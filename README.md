@@ -1,5 +1,13 @@
 # P4UOS — Private for you OS
 
+## 📐 Projeto conceitual
+
+**Leia o projeto conceitual aqui:**
+[etapa 4 — projeto conceitual](https://github.com/p33v3s-dev/p4uos/blob/main/docs/etapas/etapa-04-projeto-conceitual.md)
+— domínio, casos de uso, imagem das 4 telas e a matriz honesta do que é
+possível e do que não é possível fazer sem mexer no kernel, no bootloader
+nem no sistema base oficial. Aprovado pelo criador em 2026-12-28.
+
 > **Estado: documentação completa para leitura.** Etapas 1 a 7 escritas e
 > coerentes; projeto conceitual (etapa 4) **aprovado pelo criador em
 > 2026-12-28**. Decisão do criador: **só criar o sistema depois que estiver
