@@ -171,6 +171,10 @@
 | RI-15 | …publicar arte/documento/ISO sem mostrar antes e ter aprovação; nem substituir arte existente | D-14 | RN-08; arte nova = arquivo novo |
 | RI-16 | …colocar ISO dentro do repositório ou compactada como asset | D-10 | RN-08/RN-09 |
 | RI-17 | …esconder limitação conhecida (Linux, hardware, tamanho) da documentação | D-04, D-14 | RF-44/RF-46 |
+| RI-19 | …prometer esconder a tela inicial do firmware da máquina, ou logo animado desde o botão de ligar | Matriz de viabilidade (etapa 4, §14) | README/manual declaram a fronteira; RF-07 vale da abertura da camada em diante |
+| RI-20 | …prometer Secure Boot de fábrica ou assinatura reconhecida sem caminho oficial pronto; nem vender SHA256 como assinatura de Secure Boot | Matriz de viabilidade (etapa 4, §14) | Guia de instalação/teste declara o limite e o passo a passo |
+| RI-21 | …prometer atualização que nunca reinicia, nunca quebra, ou desempenho igual/melhor que Windows em tudo | Matriz de viabilidade (etapa 4, §14) | RF-36/RF-37 (ponto de volta) e RNF-12 (só o medido) |
+| RI-22 | …prometer rodar programa Windows, ou driver para hardware que a base oficial não suporta | Matriz de viabilidade (etapa 4, §14) | RF-04/RF-24 avisam antes; fora da lista honesta, não anuncia |
 
 ## 6. Casos de uso (resumo)
 

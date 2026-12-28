@@ -96,6 +96,11 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   responsabilidade do usuário — a interface precisa deixar isso claro sem assustar.
 - O nome **P4UOS** foi fechado em 2026-12-28; busca limpa de colisão não é
   liberação jurídica de marca — registro formal pede busca própria.
+- A **matriz de viabilidade** (etapa 4, seção 14) separa o que dá só com a
+  nossa camada, o que dá com limite e o que não dá sem mexer na base ou sem
+  o fabricante — incluindo firmware inicial (fora do nosso controle) e
+  Secure Boot (limite declarado, com passo a passo, até haver caminho
+  oficial pronto). A promessa vale da tela do instalador/login em diante.
 
 ## Como ler esta especificação
 

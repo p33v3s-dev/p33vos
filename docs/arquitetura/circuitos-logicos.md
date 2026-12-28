@@ -129,3 +129,19 @@ flowchart TB
 | M2/M4 → M1 | aplicar camada (idempotente) | alterar binário da base |
 | M3 → M7 | estado na lista honesta | prometer o que não foi provado |
 | Qualquer → base | mecanismo oficial | patch em kernel/bootloader |
+
+## 9. Fronteiras de viabilidade (matriz da etapa 4, §14)
+
+```mermaid
+flowchart LR
+    FW["Firmware da máquina<br/>⛔ não controlamos"] --> BL["Bootloader oficial<br/>⚠️ só configuração"]
+    BL --> BASE["Kernel + base oficiais<br/>⛔ não alterar"]
+    BASE --> CAMADA["Nossa camada M1–M7<br/>✅ instalador, login, KDE,<br/>loja, Guardião, Linux configurado"]
+    CAMADA -.->|"limite declarado:<br/>hardware, Linux parcial,<br/>Secure Boot"| AVISO["Aviso honesto ao usuário<br/>antes, nunca depois"]
+```
+
+Contrato novo que sai da matriz de viabilidade: **toda linha ⚠️/⛔ tem um
+aviso correspondente antes do ponto de não retorno** (instalador avisa
+hardware/Secure Boot antes de apagar disco; loja avisa Linux antes de
+instalar; atualizador cria ponto de volta antes de atualizar). Limite que
+só aparece depois é defeito do circuito, não do usuário.

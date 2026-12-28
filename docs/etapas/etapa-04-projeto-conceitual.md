@@ -337,3 +337,99 @@ classDiagram
 | Honestidade | lista Linux só com o provado; limitações no README |
 | Reversibilidade | atualização que falha volta atrás sem perder a home |
 | Aprendizagem | cada peça explicável pelo criador; código e docs didáticos |
+
+## 14. Matriz de viabilidade honesta — o que dá e o que não dá sem mexer na base
+
+> Definida a pedido do criador em 2026-12-28, **antes de implementar mais**:
+> o projeto conceitual só promete o que a nossa camada consegue entregar
+> **sem modificar bootloader, kernel nem sistema base** do FreeBSD oficial.
+> Classificação usada em toda a matriz:
+>
+> - **✅ Só nossa camada** — possível com configuração oficial, pacotes
+>   oficiais e programa nosso por cima. Não exige tocar na base.
+> - **⚠️ Possível com limite** — dá para fazer a experiência, mas existe um
+>   teto real (hardware, firmware, compatibilidade ou desempenho) que tem
+>   de ser dito ao usuário, nunca escondido.
+> - **⛔ Não possível sem mexer na base / sem o fabricante** — fora do
+>   nosso alcance dentro das decisões D1–D3; a alternativa honesta é
+>   avisar, contornar pela camada ou contribuir ao projeto FreeBSD
+>   (degraus da RN-04), nunca remendar por conta própria.
+
+### 14.1 A fronteira no tempo: quem manda em cada segundo
+
+```mermaid
+flowchart LR
+    A["Firmware da máquina<br/>logo do fabricante<br/>⛔ fora do nosso controle"] --> B["Bootloader oficial<br/>configuração nossa<br/>⚠️ janela curta"]
+    B --> C["Kernel + base oficiais<br/>logs silenciados por configuração<br/>✅ nossa camada assume a tela"]
+    C --> D["Login, desktop, programas<br/>✅ tudo nossa camada"]
+```
+
+Leitura: a promessa "simples como o Windows" vale **do momento em que o
+sistema assume em diante**. Antes disso manda o firmware do fabricante —
+nem o Windows esconde essa parte. A janela do bootloader oficial é curta e
+configurável (menu desligado, espera mínima, console mudo), mas não é zero
+absoluto e não vira animação nossa sem trocar o bootloader, o que D1 proíbe.
+
+### 14.2 Matriz por recurso
+
+| Recurso | Classe | Como / por quê (evidência) | Limite honesto | Alternativa / decisão recomendada |
+|---|---|---|---|---|
+| **Instalador gráfico tipo Windows** (próximo, próximo, concluir) | ✅ Só nossa camada | O instalador oficial `bsdinstall` é em modo texto e roteirizável por alvos separados (etapa 2, §2.7); o nosso é um programa gráfico da camada sobre as ferramentas oficiais de particionamento/instalação. Não alteramos o instalador do fabricante: simplesmente não o usamos como interface. | Precisa de vídeo/teclado/mouse funcionando no ambiente de instalação; em hardware sem driver gráfico, a tela pode cair para modo básico. | Instalador nosso em tela cheia; se o gráfico falhar, caminho de reserva simples e aviso claro — nunca terminal para o usuário comum (RI-03). |
+| **Boot silencioso** (nenhum log visível) | ✅ Só nossa camada | `boot_mute` suprime a saída do console do kernel e é variável oficial do carregador (etapa 2, §2.3); `rc_startmsgs`/`rc_info` calam os serviços; menu e espera são configuração do `loader`. | Silenciar não é o mesmo que animar: a abertura bonita começa quando a nossa camada assume a tela. | Configuração oficial + tela própria assim que possível; critério RF-07 gravado em VM. |
+| **Logo animado na abertura** | ⚠️ Possível com limite | A animação é arte e programa nossos, exibidos pela camada depois que a base sobe o suficiente para desenhar. O carregador oficial não tem animação estilo Windows de fábrica (etapa 2, §2.3). | Os primeiros instantes (firmware + janela do carregador) não têm a nossa animação. Prometer "logo desde o botão de ligar" seria falso. | Logo animado da nossa camada o mais cedo que a base permitir; medir e registrar esse tempo em hardware de referência. |
+| **Esc mostra detalhes / Esc volta** | ⚠️ Possível com limite | Durante a nossa tela de abertura, a tecla é nossa: alternamos logo ↔ mensagens reais registradas. Antes disso, quem lê o teclado é o firmware/carregador oficial. | Esc nos primeiríssimos instantes pode abrir menu do firmware ou do carregador, fora do nosso controle. | Esc vale na abertura da camada (UC-08/RF-08); documentar que Esc muito cedo é da máquina, não do P4UOS. |
+| **Login gráfico simples** | ✅ Só nossa camada | O Handbook instrui pacotes oficiais; o gerenciador de login preferido do KDE é o SDDM, instalado por `pkg` e ligado no `rc.conf` (etapa 2, §2.2). Tema e textos são nossos. | Depende do driver gráfico suportado; sem ele, modo básico. | SDDM com tema próprio roxo/preto, arte nossa, sem copiar tela de terceiros (RI-10). |
+| **Desktop KDE limpo** | ✅ Só nossa camada | KDE Plasma é ambiente suportado por pacote oficial, inclusive instalação mínima (etapa 2, §2.2). Perfil, barra, ícones e programas são seleção e configuração nossas. | KDE é pesado para máquina muito fraca; efeitos dependem da GPU suportada. | Instalação mínima + perfil nosso; efeitos desligados por padrão em hardware fraco. |
+| **Dois cliques abre tudo** | ✅ Só nossa camada | Associações de arquivo, ícones e menu são configuração do perfil KDE (M6). | Arquivo de tipo desconhecido continua desconhecido; programa que não funciona isolado segue a regra do Guardião. | Um programa certo por tipo comum (RF-12); tipo desconhecido explica em linguagem simples. |
+| **Loja de programas** | ✅ Só nossa camada | Interface nossa sobre o `pkg` oficial (instalar/remover/atualizar/auditar), sem repositório paralelo (etapa 2, §2.6). | Só existe o que existe em pacote oficial (ou pacote nosso da camada); programa sem pacote não aparece por mágica. | Loja em linguagem de gente sobre `pkg`; lista honesta decide o que é anunciado (RF-39). |
+| **Atualização simples com volta atrás** | ✅ Só nossa camada | Atualizar a base é procedimento oficial; ambientes de boot ZFS (`bectl`) são clones inicializáveis que preservam o sistema anterior e são selecionáveis no carregador; `freebsd-update` pode criar ambiente de boot ao aplicar correções. Nossa parte é a janela simples e a ordem segura: ponto de volta → base+pacotes juntos → confirmar. | Volta atrás exige ZFS com ambientes de boot configurados; disco cheio limita quantos pontos cabem. | Instalador cria ZFS com ambientes de boot por padrão; atualizador nunca atualiza base sem pacotes (módulo gráfico casa com o kernel, etapa 2, §2.8). |
+| **Home isolada: cópia da estrutura sem o sensível** | ✅ Só nossa camada | Peças oficiais existem: datasets/snapshots ZFS por programa e jails/contêineres para isolar processo e rede (etapa 2, §2.5). A cópia filtrada pela lista de sensíveis, a sincronização escolhida e o Guardião são desenho nosso (RF-47). | Programa que espera a home inteira, fala com outro programa ou precisa de rede/som/câmera pode estranhar; cópia de arquivos grandes custa tempo/espaço. Níveis de confiança e portas futuras são decisão do usuário, nada em silêncio. | Temporária por padrão, permanente opcional, sincronizar tudo/parte antes de destruir; teste de vazamento a cada entrega (RF-29…RF-35). |
+| **Linux nativo configurado de fábrica** | ⚠️ Possível com limite | O Linuxulator oficial roda binários Linux sem modificação e liga por configuração (`linux_enable`), com bibliotecas Linux por pacote oficial (etapa 2, §2.4). | A própria documentação oficial diz que a compatibilidade é **limitada** e não emula o ambiente Linux por completo: chamadas específicas, sandbox de navegador, DRM e contêineres Linux podem não funcionar. "Completo 100%" não existe. | Ligado de fábrica + **lista honesta testada** (funciona / ressalva / não funciona); navegador principal nativo; nunca anunciar sem testar (RI-05). |
+| **Programas selecionados, um de cada** | ✅ Só nossa camada | Seleção mínima de pacotes oficiais com justificativa registrada (RF-14…RF-20). | Programa favorito de alguém pode não ter pacote oficial ou não rodar isolado/Linux; entra pela loja/lista honesta, não por promessa. | Um de cada para o dia a dia; o resto pela loja. |
+| **Hardware se resolve sozinho** | ⚠️ Possível com limite | Dentro do hardware suportado, detectar e configurar é camada nossa: pacotes oficiais de driver gráfico (`drm-kmod` casado com o kernel), Wi-Fi por chip, som, USB (etapa 2, §2.8). A lista oficial de hardware compatível da versão é a referência. | Chip sem driver do fabricante/comunidade não ganha driver por configuração. Wi-Fi/GPU/Bluetooth recentes são o risco principal. | Lista de hardware suportado/testado no README; instalador detecta e **avisa antes** (RF-04); fora da lista, resposta honesta, não surpresa. |
+| **Driver para hardware não suportado** | ⛔ Não possível sem o fabricante | Driver é código de kernel; escrevê-lo ou remendar o kernel quebra D1/D2 e nos torna mantenedores. | — | Contribuir ao projeto FreeBSD ou esperar o suporte oficial (degraus RN-04); enquanto isso, avisar e, quando houver, modo de reserva (ex.: rede cabeada, vídeo básico). |
+| **Secure Boot ligado, como sai da fábrica** | ⛔ Não possível só com a camada (hoje) | A Fundação FreeBSD documenta que, no processo regular (`boot1.efi` → `loader.efi` → kernel), não há verificação criptográfica entre as etapas; o método descrito combina carregador+kernel num objeto único assinado com chaves próprias, o que altera a forma da base e exige cadastrar chaves na máquina. Isso não é "só configuração" nem vem pronto para o usuário comum. | Máquina com Secure Boot ligado pode recusar a ISO/instalação não assinada por autoridade reconhecida. | Decisão recomendada: declarar o limite no guia de teste/instalação (desligar o Secure Boot ou cadastrar chave, com passo a passo), acompanhar o suporte oficial e só prometer quando o fabricante entregar caminho pronto. Nunca esconder (RI-17). |
+| **Assinatura reconhecida de fábrica** (ISO que qualquer PC aceita sem mexer na BIOS) | ⛔ Não possível sem processo externo | Assinatura reconhecida depende de autoridade de certificação/programa de assinatura e de chaves cadastradas nos firmwares — não é algo que a camada produza sozinha. | Custo, processo e manutenção de chaves fora do escopo de aprendizado atual. | SHA256 publicado para conferir a ISO (integridade), sem fingir que isso é assinatura de Secure Boot. Reavaliar só se o projeto mudar de natureza, com aprovação do criador. |
+| **Esconder a tela inicial do firmware** (logo do fabricante, mensagens da máquina) | ⛔ Não possível sem o fabricante da máquina | Quem desenha antes do sistema é o firmware do computador; nenhum sistema operacional controla isso, nem o Windows. | Algumas máquinas permitem trocar/ocultar o logo nas opções do firmware, uma a uma, manualmente. | Não prometer; documentar como parte da máquina, fora do P4UOS (RI-19). |
+| **Desempenho igual ou melhor que Windows em tudo** | ⚠️ Possível com limite | Base enxuta, poucos programas e perfil limpo ajudam; KDE e home isolada têm custo, e driver gráfico/Wi-Fi mandam no resultado real. | Emulação de teste sem aceleração e hardware fraco distorcem qualquer número; programa Linux/isolado pode ser mais lento. | Medir em hardware de referência suportado e publicar os tempos (RNF-12); prometer só o medido. |
+| **Suspender, bateria, impressora, Bluetooth, câmera** | ⚠️ Possível com limite | São serviços e drivers oficiais configuráveis pela camada quando o hardware é suportado. | Cada modelo é um caso: suspensão e Bluetooth em notebook recente são historicamente os pontos fracos fora do Windows. | Entrar na lista honesta de hardware, testados modelo a modelo; botão visível só para o que foi provado (RF-13/RF-23). |
+| **Atualizar sem nunca reiniciar / sem nunca quebrar** | ⛔ Não possível prometer | Troca de kernel/base exige reiniciar para valer; qualquer atualização pode falhar. O que existe oficialmente é o ponto de volta (ambientes de boot). | — | Prometer o que dá: aviso simples, ponto de volta antes, volta atrás em poucos cliques (RF-36/RF-37). Nunca "nunca quebra". |
+| **Rodar programa Windows** | ⛔ Fora do conceito | Não há compatibilidade Windows na base oficial; camadas de terceiros seriam outro projeto, com outro suporte. | — | Não prometer nem anunciar; documento e arquivo comum abrem nos programas selecionados. |
+
+### 14.3 Decisões recomendadas que saem da matriz
+
+1. **A promessa pública é a da fronteira:** "da tela do instalador e do
+   login em diante, simples como o Windows" — firmware e primeiros
+   instantes são da máquina e ficam declarados, não escondidos.
+2. **Secure Boot é limite declarado**, com passo a passo no guia, até o
+   fabricante entregar caminho pronto. SHA256 confere integridade da ISO;
+   não é assinatura de Secure Boot e não será vendido como se fosse.
+3. **Hardware e Linux vivem de lista honesta testada.** Recurso fora da
+   lista é "não testado" ou "não funciona", nunca promessa genérica.
+4. **Nada da coluna ⛔ entra por remendo.** Se um dia for essencial, o
+   caminho é o degrau de contribuir ao fabricante (RN-04) ou decisão nova
+   do criador reabrindo D1–D3 — registrada, nunca silenciosa.
+5. **Cada linha ✅/⚠️ vira teste** na entrega correspondente (matriz
+   requisito → teste, RNF-14): a matriz de viabilidade não é opinião, é o
+   contrato do que cada entrega tem de provar.
+
+### 14.4 Fontes desta matriz
+
+Fontes oficiais já registradas na etapa 2 (Handbook, manuais `linux(4)`,
+`loader(8)`, `bsdinstall(8)`, licença) e, para os pontos novos:
+
+- Ambientes de boot ZFS e volta atrás: manual `bectl(8)` —
+  <https://man.freebsd.org/cgi/man.cgi?bectl> — clones inicializáveis que
+  preservam o sistema anterior, selecionáveis no carregador.
+- Criação de ambiente de boot ao atualizar: manual `freebsd-update.conf(5)`
+  (opção `CreateBootEnv`) —
+  <https://man.freebsd.org/cgi/man.cgi?query=freebsd-update.conf&sektion=5&apropos=0&manpath=FreeBSD+15.0-RELEASE+and+Ports>
+- Secure Boot: documento da Fundação FreeBSD sobre o processo regular sem
+  verificação entre etapas e o método de objeto único assinado —
+  <https://freebsdfoundation.org/freebsd-uefi-secure-boot/>
+- Hardware suportado por versão: notas da versão e lista de hardware
+  compatível oficiais (ex. 15.2-RELEASE) —
+  <https://cgit.freebsd.org/doc/tree/website/content/en/releases/15.2R/relnotes.adoc?id=cca7f4fd7949177fedd2cfb41559d3353284b877>
+
+Antes de implementar cada linha, reconferir a fonte na versão fixada da
+base (`versoes.md`), como manda a etapa 2.
