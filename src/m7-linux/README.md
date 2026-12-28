@@ -1,3 +1,3 @@
-# M7 · Compatibilidade Linux
+# M7 · Linux por VM invisível
 
-Responsabilidade: Linuxulator configurado + lista honesta. Contrato e circuito na [etapa 5](../../docs/etapas/etapa-05-projeto-logico.md) e em [circuito do módulo](../../docs/circuitos/06-linux.md) e [índice de circuitos](../../docs/circuitos/README.md). Estado: especificado; implementação por entrega da etapa 7.
+Responsabilidade: VM Linux invisível com bases Debian (`.deb`) e Rocky (`.rpm`) compartilhadas dormindo, contêiner isolado por aplicação, dois cliques instala dependências dentro do contêiner e cria ícone (loja opcional), desinstalar remove o contêiner perguntando guardar arquivos, terminais avançados atrás de confirmação com ponto de volta, lista honesta. Contrato na [etapa 5](../../docs/etapas/etapa-05-projeto-logico.md), circuito em [06-linux.md](../../docs/circuitos/06-linux.md). Estado: especificado; implementação por entrega da etapa 7.

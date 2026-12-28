@@ -24,7 +24,7 @@ abrimos o motor — assim o suporte do fabricante continua valendo.
    ferramentas oficiais — não reinventamos a parte perigosa.
 3. **Entrar**: tela de login simples, senha definida por você na instalação.
 4. **Usar**: desktop KDE limpo, barra embaixo, relógio, dois cliques abre.
-5. **Instalar programa**: loja com um clique, sem terminal.
+5. **Instalar programa**: dois cliques num `.deb`/`.rpm` e o sistema instala tudo sozinho por trás (loja opcional, sem terminal). Desinstalar remove o contêiner do programa, perguntando guardar os arquivos.
 6. **Atualizar**: um clique, com volta atrás se algo der errado.
 7. **Programas Linux**: já configurados, com lista honesta do que funciona.
 

@@ -87,14 +87,17 @@ home real e **zero** itens sensíveis marcados de teste (HI-CA-14); arquivo só 
 pelo usuário, nos dois sentidos; histórico registra cada travessia; desenho
 confere com `docs/conceito/home-isolada.md`.
 
-### Entrega 5 — Compatibilidade Linux configurada + lista honesta (M7)
+### Entrega 5 — Linux por VM invisível + lista honesta (M7)
 
-Linuxulator ativado/configurado pela camada, programas Linux abrindo pela
-loja já isolados pelo Guardião e **lista honesta** publicada com os primeiros
-programas provados (funciona / ressalva / não funciona, com data e versão).
-**Aceite:** pelo menos um programa Linux da lista "funciona" abre com dois
-cliques sem configuração manual; programa "não funciona" é barrado na loja
-com explicação; lista honesta confere com o que foi provado em teste.
+VM invisível com bases Debian (`.deb`) e Rocky (`.rpm`) compartilhadas
+dormindo, contêiner isolado por aplicação, dois cliques no pacote instalando
+dependências dentro do contêiner e criando ícone (loja opcional),
+desinstalar removendo o contêiner perguntando guardar arquivos, terminais
+avançados atrás de confirmação com ponto de volta, e **lista honesta**
+publicada. **Aceite:** `.deb` e `.rpm` de teste com dependência instalam e
+abrem só com dois cliques; contêiner não vê home oficial; desinstalar sem
+resto; terminais e ponto de volta provados; lista confere com testes
+(RF-48…RF-52).
 
 ### Entrega 6 — Polimento, nome e primeira release pública (se o criador decidir)
 

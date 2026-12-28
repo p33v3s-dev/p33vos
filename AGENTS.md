@@ -45,11 +45,12 @@ Documentos irmãos (ler nesta ordem):
 | D7 | **Dois cliques** | Abrir programa e arquivo é com dois cliques, como o usuário já conhece. |
 | D8 | **Instalador gráfico** | Instalar é por telas gráficas guiadas (idioma, disco, usuário, senha), nunca por texto/terminal. |
 | D9 | **Limpo: programas selecionados** | Vem poucos programas, escolhidos a dedo para o dia a dia. Nada de encher de pacotes "por via das dúvidas". |
-| D10 | **Programas Linux nativos configurados** | A compatibilidade Linux nativa do FreeBSD (Linuxulator) vem **já configurada**, pronta para usar. |
+| D10 | **Programas Linux sem o usuário configurar nada** | Caminho principal (ajuste de 2026-12-28, D16): máquina virtual Linux invisível com bases Debian/Rocky e contêiner por aplicação. O Linuxulator oficial pode ser caminho leve complementar, nunca a única promessa. |
 | D11 | **Lista honesta de compatibilidade** | Manter lista pública e honesta do que funciona, do que funciona com ressalva e do que **não** funciona na camada Linux. Nunca prometer "roda tudo de Linux". |
 | D12 | **Home isolada nos dois sentidos** | Programa roda sem enxergar a home real do usuário; e o usuário só leva arquivo da home para o programa (e vice-versa) escolhendo explicitamente, pela janela de sincronização. **Ajuste de 2026-12-27:** a home isolada nasce como **cópia da estrutura da home principal** (pastas, configurações comuns, fontes, tema, idioma) **sem compartilhar o sensível** — documentos, fotos, senhas, chaves, histórico e arquivos pessoais nunca copiam por padrão, por lista segura de fábrica ajustável pelo usuário (ajuste registrado, vale para nascimentos seguintes); cópia de verdade, não atalho/espelho, e escrita fica na cópia até a sincronização aprovada. Detalhe em `docs/conceito/home-isolada.md` (seções 1.2, 3.1.1 e HI-RF-13) e RF-47 da etapa 3. |
 | D13 | **Nome: P4UOS** (*Private for you OS*) | Fechado pelo criador em 2026-12-28, depois de checagem de colisão (nenhum uso exato em SO/software; GitHub e domínio livres na checagem; busca limpa não é liberação jurídica). Significado: **P**rivate = isolamento, **4U** (*for you*) = facilidade, **OS** integrado. Não trocar o nome sem aprovação do criador. |
 | D14 | **Arte própria** | Visual roxo/preto próprio. Inspirar-se na *simplicidade* do Windows/macOS é o objetivo; copiar arte, ícone, nome ou marca de terceiros é proibido. |
+| D16 | **Linux por VM invisível, dois cliques no .deb/.rpm** | Aprovado pelo criador em 2026-12-28: compatibilidade Linux por **máquina virtual invisível** em vez de depender só do Linuxulator. **Duas bases compartilhadas** — Debian para `.deb`, Rocky para `.rpm` — dormindo até serem chamadas; **cada aplicação em contêiner isolado** dentro da sua base. Dois cliques num `.deb`/`.rpm` instala tudo sozinho (dependências, Java etc. **dentro do contêiner**), cria ícone e abre como programa comum; pessoa leiga não precisa saber de nada e a **loja é opcional** (descoberta, não requisito). Desinstalar = **remover o contêiner**, perguntando antes se guarda os arquivos salvos. **Terminais específicos** para usuário avançado (sistema FreeBSD, Debian, Rocky, contêiner da aplicação) atrás de confirmação, sem alcançar a home oficial, com ponto de volta. Kernel/bootloader/base oficiais intocados. Detalhe: `docs/circuitos/06-linux.md`, etapa 4 §14, RF-48…RF-52. |
 | D15 | **Plano em partes** | Aprovado pelo criador em 2026-12-28: Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 bootloader apenas **configurado** (boot silencioso/logo/Esc), sem modificar; Parte 3 kernel apenas **configurado**/ligando recursos oficiais (Linux, isolamento, drivers), sem modificar. Sem se prender a dar suporte a nada da base; sistema base completo e oficial; atualização troca a base e reaplica a camada; cada parte é entrega pequena testável com volta atrás. Detalhe na etapa 7, seção 2.1. Não implementar antes de estar tudo redondo e do "pode" do criador. |
 
 ## 3. Proibições (nunca fazer)
@@ -63,7 +64,7 @@ Documentos irmãos (ler nesta ordem):
    entrar, abrir programa, atualizar ou sincronizar arquivos.
 4. **Não encher de programas**: cada programa pré-instalado precisa de
    justificativa de uso diário registrada na etapa 6.
-5. **Não prometer compatibilidade Linux total**: sempre a lista honesta (D11).
+5. **Não prometer compatibilidade Linux total**: sempre a lista honesta (D11). VM invisível aumenta a compatibilidade (Linux real), mas GPU pesada/jogo, hardware especial e pacote quebrado continuam limite declarado antes, nunca surpresa depois.
 6. **Não furar a home isolada**: nenhum programa ganha acesso à home real por
    padrão, por atalho ou por "conveniência". Acesso só pelo fluxo de
    sincronização escolhido pelo usuário. A cópia da estrutura do nascimento
@@ -211,8 +212,11 @@ quando for publicado, tem repositório próprio.
 3. Pegar a base **oficial** do FreeBSD na versão fixada na etapa 6, sem tocar
    kernel/bootloader.
 4. Aplicar só a nossa camada: configuração, perfil KDE, instalador gráfico,
-   loja/atualizador, Guardião da home isolada, compatibilidade Linux
-   configurada e programas selecionados (módulos da etapa 5).
+   loja opcional/atualizador, Guardião da home isolada, **VM Linux invisível
+   (bases Debian/Rocky dormindo, contêiner isolado por aplicação, dois cliques
+   em .deb/.rpm instala dependências dentro do contêiner, desinstalar remove o
+   contêiner, terminais avançados atrás de confirmação)** e programas
+   selecionados (módulos da etapa 5, circuito em `docs/circuitos/06-linux.md`).
 5. Gerar a ISO pelo build da etapa 6, testar no painel e com os testes da
    etapa 6, mostrar captura real e o artefato ao criador.
 6. Publicar só com aprovação: código + documentação + ISO (asset da release,
@@ -220,3 +224,29 @@ quando for publicado, tem repositório próprio.
    repositório principal quando aplicável.
 7. Fechar com retrospectiva de aprendizado (etapa 12) e atualizar a lista
    honesta de compatibilidade Linux com o que foi provado.
+
+## 11. Checklist de replicação sem ambiguidade (todos os circuitos)
+
+Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
+
+1. Ler `README.md`, este arquivo, etapas 1–7, `docs/circuitos/README.md` e
+   **todos** os circuitos `00`–`07`, `docs/conceito/home-isolada.md` e o mapa.
+2. Conferir as decisões D1–D16 acima; em conflito entre documentos, vale a
+   decisão mais recente do criador registrada aqui, e o documento desatualizado
+   deve ser corrigido na mesma entrega (nada fica desatualizado).
+3. Base FreeBSD oficial fixada em `versoes.md`, kernel/bootloader intocados
+   (prova por hash antes/depois da camada); nossa parte é só a camada M1–M7.
+4. Implementar por entregas pequenas da etapa 7, na ordem, cada uma com
+   critério de aceite, teste correspondente e volta atrás; só após o "pode".
+5. Circuito Linux (D16) exatamente como `docs/circuitos/06-linux.md`: duas
+   bases compartilhadas Debian (`.deb`) e Rocky (`.rpm`) em VM invisível
+   dormindo até serem chamadas; contêiner isolado por aplicação; dois cliques
+   instala dependências dentro do contêiner e cria ícone; loja opcional;
+   desinstalar remove o contêiner perguntando guardar arquivos; terminais
+   avançados (FreeBSD/Debian/Rocky/contêiner) atrás de confirmação, sem
+   alcançar a home oficial, com ponto de volta.
+6. Home isolada exatamente como D12; nenhum circuito fura o cofre — inclusive
+   contêiner Linux e terminais avançados.
+7. Antes de publicar: inventário, links internos, mapa com cobertura total,
+   vazamento (nome do criador só onde autorizado), diferença zero local/remoto
+   e relatório listando código, documentação e artefato.

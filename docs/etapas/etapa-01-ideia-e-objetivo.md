@@ -86,7 +86,7 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-01 | Sistema **completo**, usando **kernel de outro sistema** (FreeBSD). |
 | D-02 | **Não dar suporte ao kernel.** Manter o **suporte do fabricante**: FreeBSD oficial **intocado**, nossa camada por cima. Atualizar = **trocar a base** oficial, não remendar o kernel. |
 | D-03 | Recurso novo pode vir **nativo em degraus**, nesta ordem de preferência: (1) nativo na nossa distribuição/camada; (2) pacote oficial; (3) módulo separado; (4) contribuir ao fabricante (upstream); (5) **fork só em último caso**, com justificativa registrada. |
-| D-04 | **Suporte Linux nativo configurado de fábrica** (Linuxulator oficial), com **lista honesta de compatibilidade**. Motivo vivido: o criador sofreu tentando usar o Edge; não foi simples. Não prometer o que não funciona. |
+| D-04 | **Suporte Linux configurado de fábrica**, com **lista honesta de compatibilidade**. Motivo vivido: o criador sofreu tentando usar o Edge; não foi simples. Não prometer o que não funciona. **Caminho atualizado em 2026-12-28 (D-15): VM invisível Debian/Rocky + contêiner por aplicação; Linuxulator só complementar.** |
 | D-05 | **Tão simples como o Windows:** nenhum log de inicialização visível (**Esc** mostra detalhes); **dois cliques abre**; instalador **só interface gráfica**, próximo/próximo/concluir; atualização simples; **hardware se resolve sozinho**. |
 | D-06 | **Sem mexer em bootloader nem kernel** — só **configuração** e a **nossa camada**. |
 | D-07 | **Bem limpo, poucos programas selecionados — um de cada:** navegador; arquivos/fotos/música/vídeo do KDE; documentos; PDF; loja; atualizações/configurações. |
@@ -96,6 +96,7 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-11 | **Critérios do nome:** amigável para pessoa comum; curto; super comercial; bonito de falar, pronunciar e ver escrito; inglês ou letras e números estilo código; **“OS” integrado** ao nome (estilo macOS); **sem “BSD”** no nome; **sem semelhança com Windows**; significado em uma frase ligando facilidade e isolamento. |
 | D-12 | **Nome fechado: P4UOS** (*Private for you OS*), escolhido pelo criador em 2026-12-28 após checagem de colisão (nenhum uso exato em SO/software; busca limpa não é liberação jurídica). **P**rivate = isolamento, **4U** (*for you*) = facilidade, **OS** integrado. |
 | D-13 | **Aprendizado, não vender.** Aprendizado pessoal do criador e público para quem quiser aproveitar. |
+| D-15 | **Linux por máquina virtual invisível (2026-12-28):** em vez de depender só do Linuxulator, duas bases compartilhadas — **Debian para `.deb`, Rocky para `.rpm`** — dormindo até serem chamadas, **cada aplicação em contêiner isolado** dentro da base. Dois cliques no pacote instala tudo sozinho (dependências/Java dentro do contêiner), cria ícone, **loja opcional**; desinstalar = remover o contêiner perguntando guardar arquivos. **Terminais específicos** para usuário avançado (FreeBSD, Debian, Rocky, contêiner) atrás de confirmação, sem alcançar a home oficial, com ponto de volta. |
 | D-14 | **Documentação completa para leigo:** manual fora do código, **mapa de pastas/arquivos**, código comentado passo a passo, **telas no README**, **login/senha de teste** (demonstração) no README, **limitações e requisitos** também no README. |
 
 > Observação de privacidade: documentos públicos falam apenas “o criador”,

@@ -27,7 +27,7 @@ flowchart TB
         atualizador["M4 · Atualizador<br/>(com volta atrás)"]
         guardiao["M5 · Guardião da home isolada"]
         perfil["M6 · Perfil KDE<br/>desktop limpo"]
-        linux["M7 · Compatibilidade Linux<br/>configurada + lista honesta"]
+        linux["M7 · Linux por VM invisível<br/>Debian/Rocky + contêineres"]
     end
     base["Base oficial FreeBSD — intocada<br/>kernel · bootloader · sistema-base · pacotes oficiais"]
     config -->|"aplica ajustes por<br/>arquivos oficiais"| base
@@ -131,15 +131,19 @@ perfil não pode impedir o usuário de personalizar depois — ele é o ponto de
 partida limpo, não uma gaiola. Captura real do perfil é comparada com a
 imagem conceitual a cada entrega.
 
-### M7 — Compatibilidade Linux configurada
+### M7 — Linux por VM invisível (D-15/D16)
 
-Ativa e configura a compatibilidade Linux **nativa** da base (Linuxulator)
-para o usuário não configurar nada (UC-06), e mantém a **lista honesta**:
-documento vivo, versionado junto do projeto, com três estados por programa
-Linux testado — funciona / funciona com ressalva (qual) / não funciona (por
-quê, em linguagem simples) — sempre com a data e a versão em que foi provado.
-A loja (M3) lê a lista para selar cada programa Linux. Programa fora da lista
-é "não testado ainda", nunca "provavelmente funciona".
+Mantém a **VM Linux invisível** com duas bases compartilhadas — **Debian
+(`.deb`)** e **Rocky (`.rpm`)** — dormindo até serem chamadas, e um
+**contêiner isolado por aplicação** dentro da base certa. Dois cliques num
+pacote: reconhece a família, acorda a base, cria o contêiner, instala
+dependências (Java etc.) dentro dele, cria ícone e abre. Loja (M3) é
+opcional. Desinstalar remove o contêiner, perguntando guardar arquivos.
+Terminais específicos (FreeBSD/Debian/Rocky/contêiner) atrás de confirmação,
+sem alcançar a home oficial, com ponto de volta. Linuxulator oficial pode
+ser caminho leve complementar, nunca a única promessa. Mantém a **lista
+honesta** versionada (funciona / ressalva / não funciona / não testado).
+Circuito completo: `docs/circuitos/06-linux.md`.
 
 ## 2. Interfaces entre módulos (contratos)
 
@@ -148,6 +152,8 @@ A loja (M3) lê a lista para selar cada programa Linux. Programa fora da lista
 | M2 Instalador → M1/M6/M7 | "Aplique a camada/perfil/compatibilidade nesta instalação nova" — idempotente: aplicar duas vezes dá o mesmo resultado. |
 | M3 Loja → M5 Guardião | "Crie a home isolada do programa X" / "aposente a pasta de X (com ou sem apagar)". |
 | M3 Loja → M7 Lista honesta | "Qual o estado deste programa Linux?" → funciona / ressalva / não funciona / não testado. |
+| Desktop/arquivos → M7 | "Dois cliques neste .deb/.rpm": instala no contêiner e cria ícone, ou explica antes por que não dá. |
+| M7 → M5 Guardião | Sincronização de arquivos do contêiner só pela porta oficial aprovada. |
 | M6 Perfil KDE → M5 Guardião | "Abra o programa X isolado" / "entregue este arquivo da home real ao programa X" (vira sincronização escolhida). |
 | M4 Atualizador → M1/M6/M7 | "Reaplique a camada na versão nova" — sem tocar na home real nem nas pastas isoladas. |
 | M5 Guardião → usuário | Janela de sincronização: listar, marcar, sincronizar, ver histórico do que atravessou. |
@@ -268,7 +274,7 @@ da home vira fluxo visível e escolhido; nenhum atalho de conveniência fura a
 fronteira; a cópia nunca é atalho/espelho da home real. Detalhe e modelo de ameaça em
 [`docs/conceito/home-isolada.md`](../conceito/home-isolada.md).
 
-**ADR-005 — Compatibilidade Linux nativa configurada + lista honesta.**
+**ADR-005 — Linux por VM invisível + lista honesta (atualizado 2026-12-28).**
 Contexto: programas Linux são parte da promessa, mas a camada tem limites
 reais. Decisão: Linuxulator da base ativado/configurado por nós (M7) e lista
 honesta versionada lida pela loja. Consequências: nunca prometer "roda tudo";

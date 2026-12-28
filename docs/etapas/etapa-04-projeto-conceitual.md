@@ -64,7 +64,7 @@ saber onde passa o cano; quem constrói não mexe na estrutura do prédio.
 | **Desktop limpo** | KDE Plasma com perfil nosso: barra embaixo, iniciar, relógio, poucos ícones e poucos programas. |
 | **Dois cliques** | Abrir programa/arquivo com dois cliques, como o usuário já conhece. |
 | **Programas selecionados** | A lista curta e justificada de programas pré-instalados para o dia a dia (etapa 6). |
-| **Compatibilidade Linux nativa** | A camada do próprio FreeBSD (Linuxulator) que roda programas Linux; vem **já configurada** por nós. |
+| **Compatibilidade Linux** | Caminho principal: **VM Linux invisível** com bases **Debian (`.deb`)** e **Rocky (`.rpm`)** dormindo até serem chamadas, **contêiner isolado por aplicação**; dois cliques no pacote instala tudo sozinho. Linuxulator oficial pode ser caminho leve complementar. |
 | **Lista honesta** | Documento vivo do que funciona / funciona com ressalva / não funciona na camada Linux, provado em teste. |
 | **Home real** | A pasta pessoal verdadeira do usuário, com os arquivos dele. Programa nenhum enxerga ela por padrão. |
 | **Home isolada** | A pasta própria de cada programa, que para ele "parece" a home. É onde ele lê e grava. Nasce como cópia da estrutura da home real, sem o sensível. |
@@ -72,7 +72,9 @@ saber onde passa o cano; quem constrói não mexe na estrutura do prédio.
 | **Lista de sensíveis** | O que nunca copia por padrão para a home isolada (documentos, fotos, senhas, chaves, histórico, arquivos pessoais): lista segura de fábrica, ajustável pelo usuário com registro. |
 | **Guardião** | O componente que controla a fronteira home isolada ↔ home real e apresenta a janela de sincronização. |
 | **Sincronização** | O ato explícito, escolhido pelo usuário, de levar arquivos escolhidos de um lado para o outro da fronteira. |
-| **Loja** | A tela de instalar/remover programas com um clique, em linguagem de gente. |
+| **Loja (opcional)** | Tela de descobrir/instalar/remover programas em linguagem de gente; instalar `.deb`/`.rpm` com dois cliques não depende dela. |
+| **Base Linux** | Debian ou Rocky compartilhado dentro da VM invisível, dormindo até um programa da sua família ser chamado. |
+| **Contêiner da aplicação** | Caixa isolada de um programa Linux dentro da base: dependências e arquivos dele moram nela; desinstalar remove a caixa. |
 | **Atualizador** | O componente que atualiza sistema e programas com um clique e sabe voltar atrás. |
 | **ISO testável** | A imagem bootável de cada release, asset da release sem compactar, com SHA256 e guia de teste. |
 | **Painel de teste** | Ambiente que roda a ISO de verdade (tela e controles) para o criador testar antes de publicar. |
@@ -161,11 +163,15 @@ linguagem clara e volta pelo boot silencioso. A base continua sendo a oficial
 atualizada pelos canais oficiais; nossa camada se atualiza junto, sem
 reescrever a base.
 
-**UC-06 — Rodar programa Linux.** Fluxo: programa Linux instalado pela loja
-(ou entregue como arquivo, conforme a etapa 5) abre como qualquer outro,
-pela compatibilidade nativa já configurada, também dentro de home isolada.
-Se o programa está na parte "não funciona" da lista honesta, a loja diz isso
-**antes** de instalar, em linguagem clara — nunca instala para quebrar depois.
+**UC-06 — Rodar programa Linux.** Fluxo: dois cliques num `.deb`/`.rpm` (ou
+pela loja opcional) → o sistema reconhece a família, acorda a base certa
+(Debian/Rocky) na VM invisível, cria o contêiner isolado da aplicação,
+instala dependências (Java etc.) dentro dele, cria o ícone e abre como
+programa comum. A pessoa leiga não precisa saber de nada. Desinstalar remove
+o contêiner, perguntando guardar os arquivos. Usuário avançado pode abrir
+terminais específicos (FreeBSD/Debian/Rocky/contêiner) atrás de confirmação,
+sem alcançar a home oficial, com ponto de volta. Se algo não puder rodar, o
+sistema explica antes, em linguagem simples (lista honesta).
 
 **UC-07 — Sincronizar arquivos com a home isolada (os dois sentidos).**
 Fluxo sentido programa → home: o programa salvou arquivos na pasta dele; o
@@ -237,7 +243,7 @@ desenho limpo, sem copiar marca de ninguém):
 O circuito inteiro, do ligar ao atualizar: **firmware → boot silencioso →
 login → desktop KDE limpo → programas isolados → loja/atualização**, e de
 volta ao início ao reiniciar — tudo apoiado sobre a **base oficial FreeBSD
-intocada**, com a compatibilidade Linux nativa já configurada e a lista
+intocada**, com o Linux por VM invisível (Debian/Rocky, contêiner por aplicação) e a lista
 honesta ao lado. É este circuito que as etapas 5 e 6 detalham sem quebrar
 nenhuma seta dele.
 
@@ -389,7 +395,7 @@ absoluto e não vira animação nossa sem trocar o bootloader, o que D1 proíbe.
 | **Loja de programas** | ✅ Só nossa camada | Interface nossa sobre o `pkg` oficial (instalar/remover/atualizar/auditar), sem repositório paralelo (etapa 2, §2.6). | Só existe o que existe em pacote oficial (ou pacote nosso da camada); programa sem pacote não aparece por mágica. | Loja em linguagem de gente sobre `pkg`; lista honesta decide o que é anunciado (RF-39). |
 | **Atualização simples com volta atrás** | ✅ Só nossa camada | Atualizar a base é procedimento oficial; ambientes de boot ZFS (`bectl`) são clones inicializáveis que preservam o sistema anterior e são selecionáveis no carregador; `freebsd-update` pode criar ambiente de boot ao aplicar correções. Nossa parte é a janela simples e a ordem segura: ponto de volta → base+pacotes juntos → confirmar. | Volta atrás exige ZFS com ambientes de boot configurados; disco cheio limita quantos pontos cabem. | Instalador cria ZFS com ambientes de boot por padrão; atualizador nunca atualiza base sem pacotes (módulo gráfico casa com o kernel, etapa 2, §2.8). |
 | **Home isolada: cópia da estrutura sem o sensível** | ✅ Só nossa camada | Peças oficiais existem: datasets/snapshots ZFS por programa e jails/contêineres para isolar processo e rede (etapa 2, §2.5). A cópia filtrada pela lista de sensíveis, a sincronização escolhida e o Guardião são desenho nosso (RF-47). | Programa que espera a home inteira, fala com outro programa ou precisa de rede/som/câmera pode estranhar; cópia de arquivos grandes custa tempo/espaço. Níveis de confiança e portas futuras são decisão do usuário, nada em silêncio. | Temporária por padrão, permanente opcional, sincronizar tudo/parte antes de destruir; teste de vazamento a cada entrega (RF-29…RF-35). |
-| **Linux nativo configurado de fábrica** | ⚠️ Possível com limite | O Linuxulator oficial roda binários Linux sem modificação e liga por configuração (`linux_enable`), com bibliotecas Linux por pacote oficial (etapa 2, §2.4). | A própria documentação oficial diz que a compatibilidade é **limitada** e não emula o ambiente Linux por completo: chamadas específicas, sandbox de navegador, DRM e contêineres Linux podem não funcionar. "Completo 100%" não existe. | Ligado de fábrica + **lista honesta testada** (funciona / ressalva / não funciona); navegador principal nativo; nunca anunciar sem testar (RI-05). |
+| **Linux por VM invisível (.deb/.rpm, dois cliques)** | ⚠️ Possível com limite | Linux de verdade dentro de VM invisível sobre a base oficial intocada: bases Debian/Rocky compartilhadas dormindo, contêiner isolado por aplicação, dependências instaladas dentro do contêiner; loja opcional. Linuxulator pode ser caminho leve complementar. | Custo honesto: disco das duas bases, memória da base acordada, primeira abertura pode demorar, GPU pesada/jogo e hardware especial sofrem; pacote quebrado continua possível. Nunca prometer "todo pacote do mundo". | Dois cliques instala e abre; desinstalar remove o contêiner perguntando guardar arquivos; terminais avançados atrás de confirmação; **lista honesta testada**; limite explicado antes (RF-48…RF-52, RI-05). |
 | **Programas selecionados, um de cada** | ✅ Só nossa camada | Seleção mínima de pacotes oficiais com justificativa registrada (RF-14…RF-20). | Programa favorito de alguém pode não ter pacote oficial ou não rodar isolado/Linux; entra pela loja/lista honesta, não por promessa. | Um de cada para o dia a dia; o resto pela loja. |
 | **Hardware se resolve sozinho** | ⚠️ Possível com limite | Dentro do hardware suportado, detectar e configurar é camada nossa: pacotes oficiais de driver gráfico (`drm-kmod` casado com o kernel), Wi-Fi por chip, som, USB (etapa 2, §2.8). A lista oficial de hardware compatível da versão é a referência. | Chip sem driver do fabricante/comunidade não ganha driver por configuração. Wi-Fi/GPU/Bluetooth recentes são o risco principal. | Lista de hardware suportado/testado no README; instalador detecta e **avisa antes** (RF-04); fora da lista, resposta honesta, não surpresa. |
 | **Driver para hardware não suportado** | ⛔ Não possível sem o fabricante | Driver é código de kernel; escrevê-lo ou remendar o kernel quebra D1/D2 e nos torna mantenedores. | — | Contribuir ao projeto FreeBSD ou esperar o suporte oficial (degraus RN-04); enquanto isso, avisar e, quando houver, modo de reserva (ex.: rede cabeada, vídeo básico). |

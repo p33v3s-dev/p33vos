@@ -27,7 +27,7 @@ flowchart TB
     M1 --> B["Base FreeBSD oficial intocada<br/>kernel + bootloader originais"]
     M6 --> M5["M5 Guardião"]
     M3 --> M5
-    M3 --> M7["M7 Linux + lista honesta"]
+    M3 --> M7["M7 Linux VM invisível<br/>Debian/Rocky + contêineres"]
     M5 --> H[("Home oficial — o cofre")]
     M5 --> C[("Homes isoladas<br/>cópia sem o sensível")]
     M7 --> B
@@ -42,7 +42,7 @@ flowchart TB
    que aplica a camada por mecanismo oficial e de forma idempotente.
 3. Programa nenhum abre sozinho na home real: M6 e M3 pedem ao M5
    Guardião, que cria/abre a home isolada do programa.
-4. Programa Linux passa antes pela lista honesta do M7; só o aprovado
+4. Programa Linux: dois cliques no .deb/.rpm (loja opcional) acorda a base Debian/Rocky na VM invisível e instala no contêiner isolado; lista honesta avisa limite antes
    instala e abre, isolado pelo Guardião.
 5. A base oficial (kernel + bootloader originais) fica embaixo de tudo,
    intocada: suporte do fabricante continua valendo.

@@ -74,7 +74,7 @@
 | RF-15 | Vêm os programas KDE de **arquivos, fotos, música e vídeo** — um de cada | Essencial | D-07, D-08 | Inventário da ISO: exatamente um de cada tipo, todos abrindo |
 | RF-16 | Vem **um programa de documentos** (texto/planilha/apresentação) | Essencial | D-07 | Criar, salvar e reabrir documento de teste |
 | RF-17 | Vem **um leitor de PDF** | Essencial | D-07 | Abrir PDF de teste com duas páginas e rolar/zoom |
-| RF-18 | Vem **uma loja** gráfica para instalar/remover programas | Essencial | D-07 | Instalar e remover um programa de teste só pela loja |
+| RF-18 | Vem **uma loja opcional** gráfica para descobrir/instalar/remover programas (instalar `.deb`/`.rpm` com dois cliques não depende dela) | Essencial | D-07 | Instalar e remover um programa de teste só pela loja |
 | RF-19 | Vem **atualizações/configurações** em lugar visível e simples (um centro, linguagem leiga) | Essencial | D-05, D-07 | Abrir o centro e ver estado de atualização sem terminal |
 | RF-20 | Cada programa pré-instalado tem **justificativa de uso diário** registrada | Importante | D-07 | Lista de programas com justificativa conferida a cada release |
 
@@ -87,14 +87,19 @@
 | RF-23 | Impressora/pen drive comuns são reconhecidos ao plugar, com aviso simples | Desejável | D-05 | Plugar pen drive de teste: aparece e abre com dois cliques |
 | RF-24 | Existe **lista de hardware suportado/testado** na documentação e no README | Importante | D-04, D-14 | Lista publicada junto da ISO, com data e versão testada |
 
-### 3.5 Programas Linux de fábrica (D-04)
+### 3.5 Programas Linux de fábrica (D-04, D-15)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
 |---|---|---|---|---|
-| RF-25 | Compatibilidade Linux oficial (**Linuxulator**) vem **ligada e configurada de fábrica** | Essencial | D-04 | Na ISO recém-instalada, programa Linux da lista abre sem nenhum passo de configuração |
+| RF-25 | Compatibilidade Linux vem **pronta de fábrica**, sem a pessoa configurar nada: caminho principal é a **VM Linux invisível** (D-15); Linuxulator oficial pode ser caminho leve complementar | Essencial | D-04, D-15 | Na ISO recém-instalada, programa Linux da lista abre sem nenhum passo de configuração |
 | RF-26 | Programa Linux da lista aparece e abre **como programa comum** (ícone, dois cliques) | Importante | D-04, D-05 | Abrir pela área de trabalho/menu, sem terminal |
 | RF-27 | Existe **lista honesta de compatibilidade**: funciona / funciona com ressalva / **não funciona**, com versão e data do teste | Essencial | D-04 | Lista no README/manual; cada item tem evidência de teste (captura/registro) |
 | RF-28 | Programa Linux que não funciona mostra **mensagem simples e honesta**, sem erro técnico cru | Importante | D-04, D-05 | Forçar falha de teste: mensagem leiga aparece, sistema continua usável |
+| RF-48 | Existem **duas bases Linux compartilhadas** em VM invisível — **Debian para `.deb`, Rocky para `.rpm`** — dormindo até serem chamadas e acordando sozinhas; a pessoa nunca vê nem gerencia a VM | Essencial | D-15 | Clicar num `.deb` e num `.rpm` de teste: cada um abre na base certa, sem nenhuma tela de VM |
+| RF-49 | **Dois cliques** num `.deb`/`.rpm` instala tudo sozinho: reconhece a família, cria **contêiner isolado** da aplicação, instala dependências (Java etc.) **dentro do contêiner**, cria ícone e abre como programa comum; **loja é opcional** | Essencial | D-15, D-05 | Pacote de teste com dependência: instala e abre só com dois cliques, sem pergunta técnica; ícone aparece |
+| RF-50 | Cada aplicação Linux roda **isolada** no seu contêiner: não enxerga outras aplicações nem a home oficial; arquivo só atravessa pela sincronização aprovada | Essencial | D-15, D-09 | Teste: aplicação lista seu contêiner e não vê home oficial nem contêiner vizinho |
+| RF-51 | **Desinstalar = remover o contêiner** (programa, dependências e sujeira somem juntos), perguntando antes, em linguagem simples, se guarda os arquivos salvos | Essencial | D-15 | Desinstalar aplicação de teste: contêiner some sem resto; arquivos guardados chegam à home oficial só se aprovados |
+| RF-52 | Usuário avançado tem **terminais específicos** — sistema FreeBSD, Debian, Rocky e contêiner da aplicação — atrás de confirmação, sem alcançar a home oficial e com **ponto de volta** | Importante | D-15 | Abrir cada terminal pede confirmação; dentro do contêiner não se alcança a home oficial; restaurar ponto de volta desfaz mexida de teste |
 
 ### 3.6 Home isolada por programa (D-09)
 

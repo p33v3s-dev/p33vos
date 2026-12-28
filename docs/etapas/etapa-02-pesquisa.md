@@ -94,6 +94,8 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 
 ### 2.4 Suporte Linux de fábrica — Linuxulator oficial (D-04)
 
+> **Atualização de 2026-12-28 (D-15/D16):** o caminho principal passou a ser **VM Linux invisível** com bases Debian (`.deb`) e Rocky (`.rpm`) compartilhadas dormindo e contêiner isolado por aplicação, dois cliques no pacote, loja opcional, terminais avançados atrás de confirmação. O Linuxulator pesquisado abaixo fica como caminho leve complementar. Circuito vigente: `docs/circuitos/06-linux.md`.
+
 - O FreeBSD oferece **compatibilidade binária opcional com Linux**:
   instalar e rodar binários Linux **sem modificação**, em i386/amd64/arm64.
   Por padrão vem **desligada**; liga-se com `linux_enable="YES"` no

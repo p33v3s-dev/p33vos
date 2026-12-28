@@ -28,7 +28,7 @@ e com volta atrás — nunca "pega a mais nova e torce".
 | Desktop | KDE Plasma pelos pacotes oficiais da base + perfil nosso (M6) | A que a base fixada entrega; registrada em `versoes.md` |
 | Login gráfico | O gerenciador de login que acompanha o KDE nos pacotes oficiais, com tema nosso | Idem |
 | Pacotes/programas | Canais oficiais de pacotes da base (loja M3 e atualizador M4 sobre eles) | Conjunto registrado por entrega (lista de pacotes versionada) |
-| Compatibilidade Linux | Linuxulator nativo da base, ativado/configurado pela camada (M7) + conjunto Linux oficial que a base recomenda | A da base fixada; lista honesta provada nessa versão |
+| Compatibilidade Linux | **VM invisível** (M7) com bases **Debian/Rocky** compartilhadas dormindo e contêiner isolado por aplicação; Linuxulator oficial como caminho leve complementar | Versões das bases fixadas em `versoes.md` na entrega; lista honesta provada nessas versões |
 | Isolamento da home | Mecanismo oficial da base a escolher entre os candidatos avaliados na entrega do Guardião (ex.: jail, Capsicum, permissões/usuários dedicados — decisão registrada em ADR novo, com prova) | A da base fixada |
 | Instalador gráfico (M2), loja (M3), atualizador (M4), Guardião (M5) | Programas nossos, linguagem a fixar na entrega de cada um (critério: simples de manter, didático no código, boa integração com KDE) | Versão do próprio projeto (SemVer) |
 | Build da ISO | Ferramenta oficial de geração de imagem da base + nossos arquivos de camada embutidos (seção 3) | A da base fixada |

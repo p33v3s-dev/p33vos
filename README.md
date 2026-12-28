@@ -91,10 +91,13 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 - **Poucos programas, selecionados a dedo** para o dia a dia (navegador,
   arquivos, documentos, mídia, loja etc.), sem entulho pré-instalado.
 - **Loja e atualização com um clique**, com volta atrás se algo der errado.
-- **Programas Linux já configurados**: a compatibilidade Linux nativa do
-  FreeBSD vem pronta, sem o usuário configurar nada — acompanhada de uma
-  **lista honesta** do que funciona, do que funciona com ressalva e do que não
-  funciona.
+- **Programas Linux com dois cliques**: baixou um `.deb` ou `.rpm`, clicou
+  duas vezes e o sistema instala tudo sozinho por trás — máquina virtual
+  Linux invisível com bases Debian/Rocky dormindo, cada aplicação isolada no
+  seu contêiner, ícone criado, **loja opcional**. Desinstalar remove o
+  contêiner perguntando guardar os arquivos. Acompanha **lista honesta** do
+  que funciona, com ressalva ou não funciona. Detalhe no
+  [circuito Linux](docs/circuitos/06-linux.md).
 - **Home isolada nos dois sentidos**: cada programa roda numa pasta própria,
   sem enxergar a home real do usuário; arquivo só entra e sai dali quando o
   usuário escolhe, pela janela de sincronização. A pasta **nasce como cópia

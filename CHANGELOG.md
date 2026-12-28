@@ -5,6 +5,8 @@ versionamento semântico.
 
 ## [Não lançado]
 
+- Desenho Linux novo aprovado pelo criador em 2026-12-28: compatibilidade por **máquina virtual invisível** em vez de depender só do Linuxulator; bases compartilhadas **Debian (`.deb`)** e **Rocky (`.rpm`)** dormindo até serem chamadas; **contêiner isolado por aplicação**; dois cliques instala dependências dentro do contêiner e cria ícone, **loja opcional**; desinstalar remove o contêiner perguntando guardar arquivos; **terminais específicos** para usuário avançado (FreeBSD/Debian/Rocky/contêiner) atrás de confirmação, sem alcançar a home oficial, com ponto de volta. Registrado em AGENTS (D16 + checklist de replicação), etapas 1/3/4/5/6/7, circuito `docs/circuitos/06-linux.md`, README e manual. Nada implementado ainda.
+
 - Correção da vitrine do repositório em 2026-12-28: `.github/README.md` renomeado para `.github/COMUNIDADE.md`, porque o GitHub exibe o README da pasta `.github` com prioridade sobre o README principal da raiz; com o novo nome, quem entra no repositório volta a ver o README principal do P4UOS. Links e mapa atualizados.
 
 - Parte dedicada só para os circuitos do projeto, a pedido do criador em 2026-12-28: `docs/circuitos/` com índice e um documento por circuito (geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos e fronteiras), cada um com diagrama Mermaid, passo a passo, falhas e rastreabilidade; conteúdo migrado e expandido de `docs/arquitetura/circuitos-logicos.md`, caminho antigo mantido como apontamento; link visível no README raiz.
