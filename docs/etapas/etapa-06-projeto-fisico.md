@@ -186,6 +186,11 @@ cortado nem arte serrilhada) e lista honesta atualizada com o que foi provado
 na versão da entrega. Teste que falha não é "quase": ou corrige, ou a entrega
 não publica, com rollback para a última tag boa se algo já tiver ido ao ar.
 
+> **Plano em partes (2026-12-28):** instalador nosso sobre ferramentas
+> oficiais → bootloader apenas configurado → kernel apenas configurado,
+> base completa e oficial, sem suporte nosso à base — detalhe na
+> [etapa 7, seção 2.1](etapa-07-planejamento.md).
+
 ## 8. O que esta etapa entrega para a próxima
 
 - Base fixada com evidência (`versoes.md`) e demais versões **a fixar**

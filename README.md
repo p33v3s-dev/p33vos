@@ -36,8 +36,11 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 > pacotes selecionados, segurança e plano de testes.
 >
 > **🗓️ Planejamento:** [etapa 7 — planejamento](docs/etapas/etapa-07-planejamento.md)
-> — entregas pequenas, critérios de aceite e publicação. **Nada se cria
-> antes de estar tudo redondo e aprovado.**
+> — entregas pequenas, critérios de aceite e publicação, incluindo o
+> **plano em partes** aprovado em 2026-12-28: instalador nosso sobre
+> ferramentas oficiais → bootloader apenas configurado → kernel apenas
+> configurado, base completa e oficial, sem suporte nosso à base.
+> **Nada se cria antes de estar tudo redondo e aprovado.**
 >
 > **📖 Manual para leigo:** [manual do P4UOS](docs/manual/README.md) —
 > o sistema explicado em linguagem simples, com ordem de leitura.

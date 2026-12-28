@@ -5,6 +5,8 @@ versionamento semântico.
 
 ## [Não lançado]
 
+- Plano em partes aprovado pelo criador em 2026-12-28 e registrado na etapa 7 (seção 2.1): Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 bootloader apenas configurado (boot silencioso/logo/Esc), sem modificar; Parte 3 kernel apenas configurado/ligando recursos oficiais (Linux, isolamento, drivers), sem modificar; sem se prender a dar suporte a nada da base, sistema base completo e oficial, atualização trocando a base e reaplicando a camada, cada parte entrega pequena testável com volta atrás. Nada implementado ainda.
+
 - Documentação completa para leitura do criador: etapas 5 (lógico), 6 (físico) e 7 (planejamento) elevadas e coerentes com o conceitual aprovado e a matriz de viabilidade; instalador em duas camadas (cara nossa, motor oficial); manual para leigo em `docs/manual/`; README com links visíveis para conceitual/lógico/físico/planejamento/manual; mapa com cobertura total. Decisão registrada: só criar o sistema depois que estiver tudo redondo.
 
 - Projeto conceitual (etapa 4) aprovado pelo criador em 2026-12-28, incluindo a matriz de viabilidade; ajustes futuros entram registrados e varridos nos documentos afetados.

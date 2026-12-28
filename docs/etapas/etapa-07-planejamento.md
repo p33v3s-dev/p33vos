@@ -111,6 +111,34 @@ mesmo tamanho: cada uma com critério de aceite, teste no painel, documentação
 junto e publicação só com o "pode" — e retrospectiva de aprendizado (etapa
 12) fechando cada ciclo.
 
+
+### 2.1 Plano em partes (aprovado pelo criador em 2026-12-28)
+
+O sistema é criado **em partes**, nesta ordem, sem se prender a dar suporte
+a nada da base e mantendo o sistema operacional base **completo e oficial**:
+
+| Parte | O que fazemos | O que NÃO fazemos | Suporte |
+|-------|---------------|-------------------|---------|
+| **1 — Instalador** | Instalador gráfico nosso (cara do zero, telas tipo Windows) sobre as ferramentas oficiais de instalação | Não reinventamos particionamento/formatação/cópia; o motor é oficial | Motor: fabricante. Cara/fluxo: nossa camada |
+| **2 — Bootloader** | Apenas **configurar** o bootloader oficial: boot silencioso, logo, tempo de espera, **Esc** para detalhes | Não modificar, não recompilar, não trocar o bootloader | Fabricante |
+| **3 — Kernel** | Apenas **configurar/ligar** recursos oficiais já presentes: Linux nativo, isolamento, drivers oficiais | Não modificar o kernel; sem patch, sem cópia divergente | Fabricante |
+
+Regras do plano em partes:
+
+- **Base completa e oficial sempre:** kernel, bootloader, drivers e sistema
+  base são os do FreeBSD oficial, intocados (prova de hash a cada entrega).
+- **Sem suporte nosso à base:** problema de kernel/bootloader/driver é
+  reportável ao fabricante; se algo só o kernel resolver, o caminho é
+  contribuir ao projeto oficial, nunca manter fork.
+- **Atualização:** trocar a base pela versão oficial nova e reaplicar a
+  nossa camada do mesmo jeito; o suporte do fabricante vem junto.
+- **Cada parte é entrega pequena e testável**, com critério de aceite,
+  teste no painel pelo criador, documentação junto e **volta atrás**
+  (rollback para a última tag boa) se quebrar.
+- A ordem instalador → bootloader (configuração) → kernel (configuração)
+  organiza as entregas da seção 2; ela não autoriza implementar antes de
+  estar tudo redondo e do "pode" do criador sobre as etapas 5–7.
+
 ## 3. Critérios de aceite gerais (valem para toda entrega)
 
 1. **Base intocada provada:** hash de kernel/bootloader igual ao oficial da
@@ -150,7 +178,7 @@ junto e publicação só com o "pode" — e retrospectiva de aprendizado (etapa
 1. Ler e analisar a documentação completa (etapas 1–7, circuitos, manual,
    mapa) e ajudar nos ajustes. A etapa 4 foi aprovada em 2026-12-28;
    aprovar as etapas 5–7 é o "pode" que libera criar o sistema.
-2. Confirmar a ordem das entregas (MVP "liga e entra" primeiro) ou trocar a prioridade.
+2. ~~Confirmar a ordem~~ — plano em partes aprovado em 2026-12-28 (seção 2.1): instalador → bootloader só configurado → kernel só configurado, base completa e oficial, sem suporte nosso à base.
 3. ~~Fechar o nome final~~ — feito em 2026-12-28: **P4UOS** (*Private for you OS*), com checagem de colisão registrada.
 4. ~~Autorizar criar o repositório próprio e publicar a especificação~~ —
    autorizado pelo criador em 2026-12-28, junto com o fechamento do nome P4UOS.

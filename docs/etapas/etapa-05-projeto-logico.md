@@ -286,6 +286,11 @@ telas guiadas, em duas fases (base oficial pelo caminho oficial → nossa
 camada). Consequências: a ISO é a base oficial + camada embutida (build na
 etapa 6), sem kernel/bootloader alterados em nenhum momento.
 
+> **Plano em partes (2026-12-28):** instalador nosso sobre ferramentas
+> oficiais → bootloader apenas configurado → kernel apenas configurado,
+> base completa e oficial, sem suporte nosso à base — detalhe na
+> [etapa 7, seção 2.1](etapa-07-planejamento.md).
+
 ## 6. O que esta etapa entrega para a próxima
 
 - Módulos M1–M7 com responsabilidades e fronteiras claras (seção 1).

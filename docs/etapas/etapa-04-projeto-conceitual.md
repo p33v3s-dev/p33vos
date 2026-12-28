@@ -401,6 +401,11 @@ absoluto e não vira animação nossa sem trocar o bootloader, o que D1 proíbe.
 | **Atualizar sem nunca reiniciar / sem nunca quebrar** | ⛔ Não possível prometer | Troca de kernel/base exige reiniciar para valer; qualquer atualização pode falhar. O que existe oficialmente é o ponto de volta (ambientes de boot). | — | Prometer o que dá: aviso simples, ponto de volta antes, volta atrás em poucos cliques (RF-36/RF-37). Nunca "nunca quebra". |
 | **Rodar programa Windows** | ⛔ Fora do conceito | Não há compatibilidade Windows na base oficial; camadas de terceiros seriam outro projeto, com outro suporte. | — | Não prometer nem anunciar; documento e arquivo comum abrem nos programas selecionados. |
 
+> **Plano em partes (2026-12-28):** instalador nosso sobre ferramentas
+> oficiais → bootloader apenas configurado → kernel apenas configurado,
+> base completa e oficial, sem suporte nosso à base — detalhe na
+> [etapa 7, seção 2.1](etapa-07-planejamento.md).
+
 ### 14.3 Decisões recomendadas que saem da matriz
 
 1. **A promessa pública é a da fronteira:** "da tela do instalador e do
