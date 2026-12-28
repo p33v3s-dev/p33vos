@@ -66,7 +66,7 @@ com README próprio — mapa completo em
 - [`docs/manual/`](docs/manual/README.md) — manual completo para leigo
 - [`src/`](src/README.md) — código da camada por módulo (M1–M7)
 - [`assets/conceito/`](assets/conceito/README.md) — imagens conceituais
-- [`scripts/`](scripts/README.md) · [`tests/`](tests/README.md) · [`.github/`](.github/README.md)
+- [`scripts/`](scripts/README.md) · [`tests/`](tests/README.md) · [`.github/`](.github/COMUNIDADE.md)
 
 ## O nome: P4UOS
 

@@ -5,7 +5,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 ## Pastas
 
 - `.` — raiz limpa
-- `.github/` — ver README da pasta
+- `.github/` — ver COMUNIDADE.md da pasta
 - `assets/` — ver README da pasta
 - `assets/conceito/` — ver README da pasta
 - `docs/` — ver README da pasta
@@ -33,8 +33,8 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 
 | Arquivo | O que é / para que serve | Editar à mão? |
 |---|---|---|
+| `.github/COMUNIDADE.md` | comunidade/CI | sim |
 | `.github/CONTRIBUTING.md` | comunidade/CI | sim |
-| `.github/README.md` | guia da pasta | sim |
 | `.github/SECURITY.md` | comunidade/CI | sim |
 | `.gitignore` | artefatos fora do repo | sim |
 | `AGENTS.md` | regras de replicação | sim |

@@ -5,6 +5,8 @@ versionamento semântico.
 
 ## [Não lançado]
 
+- Correção da vitrine do repositório em 2026-12-28: `.github/README.md` renomeado para `.github/COMUNIDADE.md`, porque o GitHub exibe o README da pasta `.github` com prioridade sobre o README principal da raiz; com o novo nome, quem entra no repositório volta a ver o README principal do P4UOS. Links e mapa atualizados.
+
 - Parte dedicada só para os circuitos do projeto, a pedido do criador em 2026-12-28: `docs/circuitos/` com índice e um documento por circuito (geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos e fronteiras), cada um com diagrama Mermaid, passo a passo, falhas e rastreabilidade; conteúdo migrado e expandido de `docs/arquitetura/circuitos-logicos.md`, caminho antigo mantido como apontamento; link visível no README raiz.
 
 - Plano em partes aprovado pelo criador em 2026-12-28 e registrado na etapa 7 (seção 2.1): Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 bootloader apenas configurado (boot silencioso/logo/Esc), sem modificar; Parte 3 kernel apenas configurado/ligando recursos oficiais (Linux, isolamento, drivers), sem modificar; sem se prender a dar suporte a nada da base, sistema base completo e oficial, atualização trocando a base e reaplicando a camada, cada parte entrega pequena testável com volta atrás. Nada implementado ainda.

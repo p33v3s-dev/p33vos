@@ -26,7 +26,11 @@ def gerar_mapa(files):
          "pode editar à mão. Gerado por `scripts/conferir-projeto.py`; "
          "cobertura conferida a cada entrega.", "", "## Pastas", ""]
     for d in dirs:
-        L.append("- `.` — raiz limpa" if d == "." else f"- `{d}/` — ver README da pasta")
+        # .github não tem README de propósito: o GitHub o exibiria no lugar
+        # do README principal da raiz; o guia da pasta é COMUNIDADE.md.
+        L.append("- `.` — raiz limpa" if d == "." else
+                 "- `.github/` — ver COMUNIDADE.md da pasta" if d == ".github" else
+                 f"- `{d}/` — ver README da pasta")
     L += ["", "## Arquivos", "", "| Arquivo | O que é / para que serve | Editar à mão? |", "|---|---|---|"]
     for f in files:
         if f in desc: what = desc[f]
