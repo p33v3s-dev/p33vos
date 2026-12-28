@@ -10,7 +10,7 @@
 
 Mostrar, em um único desenho, como o usuário, os módulos da nossa camada
 (M1 configuração, M2 instalador, M3 loja, M4 atualizador, M5 Guardião,
-M6 perfil KDE, M7 Linux) e a base FreeBSD oficial se relacionam — e onde
+M6 perfil KDE, M7 Linux, M8 Windows/Wine invisível) e a base FreeBSD oficial se relacionam — e onde
 ficam as duas fronteiras sagradas: a **home oficial (o cofre)** e a
 **base oficial intocada**.
 
@@ -28,9 +28,11 @@ flowchart TB
     M6 --> M5["M5 Guardião"]
     M3 --> M5
     M3 --> M7["M7 Linux VM invisível<br/>Debian/Rocky + contêineres"]
+    M6 --> M8["M8 Windows Wine invisível<br/>contêiner por aplicação"]
     M5 --> H[("Home oficial — o cofre")]
     M5 --> C[("Homes isoladas<br/>cópia sem o sensível")]
     M7 --> B
+    M8 --> B
 ```
 
 ## Passo a passo (leitura do desenho)
@@ -42,9 +44,14 @@ flowchart TB
    que aplica a camada por mecanismo oficial e de forma idempotente.
 3. Programa nenhum abre sozinho na home real: M6 e M3 pedem ao M5
    Guardião, que cria/abre a home isolada do programa.
-4. Programa Linux: dois cliques no .deb/.rpm (loja opcional) acorda a base Debian/Rocky na VM invisível e instala no contêiner isolado; lista honesta avisa limite antes
-   instala e abre, isolado pelo Guardião.
-5. A base oficial (kernel + bootloader originais) fica embaixo de tudo,
+4. Programa Linux: dois cliques no .deb/.rpm (loja opcional) acorda a base
+   Debian/Rocky na VM invisível e instala no contêiner isolado; lista honesta
+   avisa limite antes.
+5. Programa Windows: dois cliques no .exe/.msi e o Wine invisível (M8),
+   configurado de fábrica, instala isolado no contêiner e cria ícone — sem
+   nenhuma tela/erro do Wine para leigo; lista honesta avisa limite antes e
+   VM Windows só com licença do usuário.
+6. A base oficial (kernel + bootloader originais) fica embaixo de tudo,
    intocada: suporte do fabricante continua valendo.
 
 ## Contratos e o que nunca pode
@@ -65,4 +72,4 @@ mecanismo oficial. Detalhe em
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RN-01, RN-02 (base intocada); UC-01…UC-09 | hash kernel/bootloader igual ao oficial; e2e por circuito filho |
+| RN-01, RN-02 (base intocada); UC-01…UC-10 | hash kernel/bootloader igual ao oficial; e2e por circuito filho |

@@ -6,7 +6,7 @@
 >
 > Metodologia P33V3S, etapa 5 de 12. Entrada: o conceito da
 > [etapa 4](etapa-04-projeto-conceitual.md) (domínio, atores, glossário,
-> UC-01…UC-09, imagem conceitual). Saída: os módulos da nossa camada, as
+> UC-01…UC-10, imagem conceitual). Saída: os módulos da nossa camada, as
 > interfaces entre eles, os fluxos principais e as decisões de arquitetura
 > (ADRs) — ainda sem amarrar tecnologia/versão, que é a etapa 6.
 
@@ -293,6 +293,15 @@ reais. Decisão: Linuxulator da base ativado/configurado por nós (M7) e lista
 honesta versionada lida pela loja. Consequências: nunca prometer "roda tudo";
 programa que não funciona é barrado na loja com explicação, não quebra depois.
 
+**ADR-008 — Windows por Wine invisível + lista honesta (2026-12-28).**
+Contexto: programa Windows é pedido natural de quem vem do Windows, mas a
+base oficial não tem compatibilidade Windows e distribuir Windows é proibido
+juridicamente para nós. Decisão: Wine escondido na camada e configurado de
+fábrica (M8), contêiner isolado por aplicação, lista honesta barrando antes
+com mensagem simples; VM Windows invisível só com licença do próprio
+usuário. Consequências: nenhuma tela/erro do Wine para leigo; nunca prometer
+"todo programa Windows"; nenhum material Microsoft no sistema.
+
 **ADR-006 — Loja/atualizador sobre os canais oficiais, com volta atrás.**
 Contexto: instalar e atualizar precisam ser um clique e seguros. Decisão: M3
 e M4 usam pacotes/canais oficiais da base e da camada; M4 registra o estado
@@ -317,7 +326,7 @@ etapa 6), sem kernel/bootloader alterados em nenhum momento.
 - Fluxos de ligar/entrar, abrir/sincronizar e instalar/atualizar (seção 3),
   rastreáveis aos UC da etapa 4.
 - Dados lógicos e seus donos (seção 4).
-- ADRs 001–007 (seção 5): a etapa 6 fixa tecnologia/versão **dentro** destas
+- ADRs 001–008 (seção 5): a etapa 6 fixa tecnologia/versão **dentro** destas
   decisões; mudar um ADR é decisão nova, registrada e aprovada pelo criador.
 
 ---
@@ -356,7 +365,8 @@ circuitos garantem:
 | Atualização | UC-05, UC-09 | falha forçada e volta atrás sem perder home |
 | Home isolada | UC-07; RF-47, HI-RF-13 | leitura negada + HI-CA-14 (zero sensível) |
 | Sincronização | UC-07 | e2e marcar/aprovar/histórico nos dois sentidos |
-| Linux | UC-06; D10/D11 | programa da lista abre; barrado explica |
+| Linux | UC-06; D10/D11/D16 | programa da lista abre; barrado explica |
+| Windows | UC-10; D17; RF-53…RF-57 | .exe/.msi da lista abre sem ver Wine; fora da lista barra antes; sem material Microsoft |
 | Base intocada | RN-01, RN-02; ADR-001 | hash kernel/bootloader igual ao oficial |
 
 Requisitos completos e critérios de aceite na

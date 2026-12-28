@@ -16,3 +16,4 @@
 - [05 — Atualização](../circuitos/05-atualizacao.md)
 - [06 — Linux](../circuitos/06-linux.md)
 - [07 — Contratos e fronteiras](../circuitos/07-contratos-e-fronteiras.md)
+- [08 — Windows (Wine invisível)](../circuitos/08-windows.md)

@@ -14,6 +14,7 @@
 | M5 → home oficial | copiar só o aprovado | copiar sensível no nascimento |
 | M2/M4 → M1 | aplicar camada (idempotente) | alterar binário da base |
 | M3 → M7 | estado na lista honesta | prometer o que não foi provado |
+| Desktop → M8 | dois cliques .exe/.msi; estado na lista honesta Windows | mostrar tela/erro do Wine a leigo; distribuir Windows/Microsoft |
 | Qualquer → base | mecanismo oficial | patch em kernel/bootloader |
 
 ## Fronteiras de viabilidade (matriz da etapa 4, §14)
@@ -23,12 +24,12 @@ flowchart LR
     FW["Firmware da máquina<br/>⛔ não controlamos"] --> BL["Bootloader oficial<br/>⚠️ só configuração"]
     BL --> BASE["Kernel + base oficiais<br/>⛔ não alterar"]
     BASE --> CAMADA["Nossa camada M1–M8<br/>✅ instalador, login, KDE,<br/>loja opcional, Guardião, Linux VM invisível, Wine invisível"]
-    CAMADA -.->|"limite declarado:<br/>hardware, Linux parcial,<br/>Secure Boot"| AVISO["Aviso honesto ao usuário<br/>antes, nunca depois"]
+    CAMADA -.->|"limite declarado:<br/>hardware, Linux/Windows parcial,<br/>Secure Boot"| AVISO["Aviso honesto ao usuário<br/>antes, nunca depois"]
 ```
 
 Contrato que sai da matriz de viabilidade: **toda linha ⚠️/⛔ tem um aviso
 correspondente antes do ponto de não retorno** (instalador avisa
-hardware/Secure Boot antes de apagar disco; loja avisa Linux antes de
+hardware/Secure Boot antes de apagar disco; loja avisa Linux/Windows antes de
 instalar; atualizador cria ponto de volta antes de atualizar). Limite que
 só aparece depois é defeito do circuito, não do usuário.
 
@@ -38,11 +39,11 @@ Parte 1 instalador nosso sobre ferramentas oficiais →
 [circuito do instalador](02-instalador.md); Parte 2 bootloader apenas
 configurado → [boot e login](01-boot-e-login.md); Parte 3 kernel apenas
 configurado/ligando recursos oficiais → [Linux](06-linux.md) e
-[home isolada](03-home-isolada-guardiao.md). Base completa e oficial,
+[home isolada](03-home-isolada-guardiao.md) e [Windows/Wine invisível](08-windows.md). Base completa e oficial,
 sem suporte nosso à base; detalhe na etapa 7, seção 2.1.
 
 ## Rastreabilidade
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RN-01, RN-02; RI-01, RI-02, RI-19…RI-22; ADR-001 | hash kernel/bootloader igual ao oficial; revisão de contratos a cada entrega |
+| RN-01, RN-02; RI-01, RI-02, RI-19…RI-23; ADR-001 | hash kernel/bootloader igual ao oficial; revisão de contratos a cada entrega |

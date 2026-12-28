@@ -201,13 +201,14 @@
 | CU-03 | Ver detalhes da inicialização | Pessoa técnica/criador | RF-08 |
 | CU-04 | Abrir arquivo com dois cliques | Pessoa usuária | RF-11, RF-12, RF-14…RF-17 |
 | CU-05 | Conectar no Wi-Fi | Pessoa usuária | RF-21, RF-22 |
-| CU-06 | Usar programa Linux da lista | Pessoa usuária | RF-25…RF-28 |
+| CU-06 | Usar programa Linux da lista | Pessoa usuária | RF-25…RF-28, RF-48…RF-52 |
 | CU-07 | Fechar programa e decidir o que sincronizar | Pessoa usuária | RF-29…RF-35, RF-47 |
 | CU-08 | Tornar a home de um programa permanente | Pessoa usuária | RF-32, RF-35 |
 | CU-09 | Instalar programa pela loja | Pessoa usuária | RF-18, RF-39, RF-40 |
 | CU-10 | Atualizar o sistema (e voltar atrás se quebrar) | Pessoa usuária | RF-19, RF-36…RF-38 |
 | CU-11 | Testar a ISO antes de publicar | Criador | RF-06, RF-45, RN-08 |
 | CU-12 | Conferir o que funciona (Linux/hardware) | Pessoa usuária/criador | RF-24, RF-27, RF-46 |
+| CU-13 | Usar programa Windows da lista (dois cliques no .exe/.msi, sem ver o Wine) | Pessoa usuária | RF-53…RF-57 |
 
 ## 7. Restrições e premissas
 

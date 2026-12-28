@@ -126,6 +126,7 @@ flowchart LR
         uc7["UC-07 Sincronizar arquivos<br/>com a home isolada"]
         uc8["UC-08 Ver detalhes do boot<br/>(Esc)"]
         uc9["UC-09 Voltar atrás<br/>após atualização ruim"]
+        uc10["UC-10 Rodar programa Windows<br/>sem ver o Wine"]
     end
     u --> uc1 & uc3 & uc4 & uc6 & uc7 & uc8
     a --> uc2 & uc5 & uc9
@@ -256,7 +257,7 @@ no README; nunca se substitui arte existente.
 
 - Domínio e não-objetivos fechados (seção 1) e atores nomeados (seção 2).
 - Glossário único (seção 3): etapa 5 e 6 usam estas palavras com estes sentidos.
-- Contexto C4 nível 1 (seção 4) e casos de uso UC-01…UC-09 (seção 5), que a
+- Contexto C4 nível 1 (seção 4) e casos de uso UC-01…UC-10 (seção 5), que a
   etapa 5 transforma em módulos/fluxos e a etapa 7 em critérios de aceite.
 - Home isolada resumida e apontada para o documento próprio (seção 6).
 - Imagem conceitual das 4 telas e diagrama do circuito completo (seção 7).
