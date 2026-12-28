@@ -1,0 +1,200 @@
+# Etapa 1 — Ideia e objetivo
+
+> **Projeto:** sistema baseado em FreeBSD
+> **Nome:** **P4UOS** (*Private for you OS* — “privado para você”), fechado
+> pelo criador em 2026-12-28 depois de checagem de colisão.
+> **Estado:** especificação publicada; nada implementado ainda.
+> **Data das decisões registradas:** 24/12/2026.
+> **Metodologia:** etapa 1 de 12 do P33V3S (ideia e objetivo).
+
+---
+
+## 1. A ideia em uma frase
+
+Criar um **sistema completo para o dia a dia**, tão simples de usar quanto o
+Windows para uma pessoa comum, **usando o kernel e a base oficiais de outro
+sistema — o FreeBSD — sem alterar esse kernel**, e colocando por cima apenas
+a **nossa camada**: configuração, escolha de poucos programas, visual,
+instalador gráfico, atualizações simples e proteções pensadas para leigo.
+
+Em linguagem simples: não vamos reinventar o motor. Vamos usar um motor
+pronto, mantido pelo fabricante, e construir a carroceria, o painel e a
+experiência de uso.
+
+## 2. Por que isso existe
+
+1. **Aprender de verdade.** Este é um projeto de aprendizagem do P33V3S.
+   O intuito é aprender — **não é criar produto para vender**.
+2. **Popularizar uma base boa.** O FreeBSD é um sistema completo, estável e
+   com licença permissiva, mas hoje ele é difícil para uma pessoa comum:
+   instala em modo texto, mostra logs, exige terminal para configurar
+   hardware, programas e compatibilidade. A ideia é remover esse atrito.
+3. **Usar em casa no futuro.** O criador pretende, um dia, usar esse sistema
+   no dia a dia. Por isso ele precisa ser simples de verdade, não só bonito
+   em captura de tela.
+
+## 3. Objetivo principal
+
+Entregar, ao longo das etapas, um sistema que uma pessoa leiga consiga:
+
+- **instalar** só com interface gráfica, no ritmo *próximo → próximo →
+  concluir*, sem terminal e sem perguntas técnicas;
+- **ligar** e ver uma abertura limpa, **sem nenhum log de inicialização
+  visível** (quem quiser detalhes aperta **Esc**);
+- **abrir programas com dois cliques**, como já está acostumada;
+- **não precisar resolver hardware na mão** — vídeo, Wi-Fi, som e afins se
+  resolvem sozinhos, dentro do que o hardware suportado permite;
+- **atualizar de forma simples**, com poucos cliques e caminho de volta se
+  algo der errado;
+- **rodar programas Linux** com suporte configurado de fábrica, sem o
+  sofrimento de configurar compatibilidade na mão;
+- **usar poucos programas, bem escolhidos** — um de cada tipo — em um
+  ambiente **KDE Plasma** limpo.
+
+## 4. Objetivo de aprendizagem
+
+Ao construir este sistema, o criador vai aprender, na prática e com
+documentação didática:
+
+- como uma distribuição/sistema derivado é montado sobre uma base oficial;
+- a diferença entre **kernel**, **sistema base**, **pacotes** e **camada de
+  experiência** — e por que não mexer no kernel muda tudo (suporte,
+  atualização, risco);
+- como funcionam, no FreeBSD, o carregador de boot (`loader`), os serviços
+  (`rc.conf`), os pacotes (`pkg`), o ZFS (snapshots e ambientes de boot),
+  as *jails*/contêineres e a compatibilidade binária com Linux
+  (*Linuxulator*);
+- como projetar para leigo: instalador gráfico, boot silencioso, loja de
+  programas, atualizações e recuperação;
+- como isolar a pasta pessoal (*home*) de cada programa, com sincronização
+  e recuperação pela “porta oficial”;
+- engenharia de verdade: requisitos com IDs e critérios de aceite,
+  rastreabilidade, testes, versionamento, release testável e rollback.
+
+Regra de ensino do projeto: **o código se documenta** — comentários didáticos
+em português, passo a passo, explicando o que cada conjunto de comandos faz,
+em que ordem e o que quebra se faltar um passo. E fora do código, um
+**manual completo para leigo** (ver §9).
+
+## 5. Decisões do criador (24/12/2026) — rastreáveis
+
+Estas decisões são a fonte da verdade das etapas 1–3. Cada requisito da
+etapa 3 aponta para uma ou mais decisões daqui.
+
+| ID | Decisão |
+|---|---|
+| D-01 | Sistema **completo**, usando **kernel de outro sistema** (FreeBSD). |
+| D-02 | **Não dar suporte ao kernel.** Manter o **suporte do fabricante**: FreeBSD oficial **intocado**, nossa camada por cima. Atualizar = **trocar a base** oficial, não remendar o kernel. |
+| D-03 | Recurso novo pode vir **nativo em degraus**, nesta ordem de preferência: (1) nativo na nossa distribuição/camada; (2) pacote oficial; (3) módulo separado; (4) contribuir ao fabricante (upstream); (5) **fork só em último caso**, com justificativa registrada. |
+| D-04 | **Suporte Linux nativo configurado de fábrica** (Linuxulator oficial), com **lista honesta de compatibilidade**. Motivo vivido: o criador sofreu tentando usar o Edge; não foi simples. Não prometer o que não funciona. |
+| D-05 | **Tão simples como o Windows:** nenhum log de inicialização visível (**Esc** mostra detalhes); **dois cliques abre**; instalador **só interface gráfica**, próximo/próximo/concluir; atualização simples; **hardware se resolve sozinho**. |
+| D-06 | **Sem mexer em bootloader nem kernel** — só **configuração** e a **nossa camada**. |
+| D-07 | **Bem limpo, poucos programas selecionados — um de cada:** navegador; arquivos/fotos/música/vídeo do KDE; documentos; PDF; loja; atualizações/configurações. |
+| D-08 | Ambiente gráfico: **KDE Plasma**. |
+| D-09 | **Home isolada por programa:** temporária por padrão, permanente opcional; isolamento **nos dois sentidos**; **sincronizar tudo ou parte antes de destruir**; recuperação **pela porta oficial** (nunca por atalho que fure o isolamento). **Ajuste de 27/12/2026:** a home isolada nasce como **cópia da estrutura da home principal** (pastas, configurações comuns, fontes, tema, idioma) **sem compartilhar o sensível** — documentos, fotos, senhas, chaves, histórico e arquivos pessoais nunca copiam por padrão, por lista segura de fábrica ajustável pelo usuário; escrita fica na cópia até a sincronização aprovada. |
+| D-10 | **Disco cabe:** 147 GB livres medidos no ambiente de trabalho; projeto estimado em 30–50 GB. No GitHub vai **só o trabalho próprio (< 1 GB)**; a ISO da release tem **limite de 2 GiB por arquivo** a resolver na etapa física/publicação (imagem menor, baixar pacotes na instalação ou outro canal aprovado — decisão futura; ISO sempre sem compactar, como asset da release). |
+| D-11 | **Critérios do nome:** amigável para pessoa comum; curto; super comercial; bonito de falar, pronunciar e ver escrito; inglês ou letras e números estilo código; **“OS” integrado** ao nome (estilo macOS); **sem “BSD”** no nome; **sem semelhança com Windows**; significado em uma frase ligando facilidade e isolamento. |
+| D-12 | **Nome fechado: P4UOS** (*Private for you OS*), escolhido pelo criador em 2026-12-28 após checagem de colisão (nenhum uso exato em SO/software; busca limpa não é liberação jurídica). **P**rivate = isolamento, **4U** (*for you*) = facilidade, **OS** integrado. |
+| D-13 | **Aprendizado, não vender.** Aprendizado pessoal do criador e público para quem quiser aproveitar. |
+| D-14 | **Documentação completa para leigo:** manual fora do código, **mapa de pastas/arquivos**, código comentado passo a passo, **telas no README**, **login/senha de teste** (demonstração) no README, **limitações e requisitos** também no README. |
+
+> Observação de privacidade: documentos públicos falam apenas “o criador”,
+> sem nome pessoal. A única exceção aprovada no P33V3S é o copyright da
+> LICENSE, quando e se o projeto for publicado.
+
+## 6. Para quem é (e para quem não é)
+
+**É para:** pessoa comum que usa o computador para navegar, ver fotos,
+ouvir música, assistir a vídeo, abrir documentos e PDF — e que hoje só
+conhece o Windows. Ela não deve precisar saber o que é kernel, terminal,
+pacote ou driver.
+
+**Não é, neste projeto:**
+
+- um sistema para servidor (o FreeBSD já faz isso muito bem sozinho);
+- um sistema para especialista que quer montar tudo na mão;
+- uma cópia do Windows: a **facilidade** é a referência, não as artes,
+  ícones, marcas ou o nome da Microsoft;
+- um produto comercial (D-13).
+
+## 7. Como o sistema se organiza (visão de leigo)
+
+Pense em camadas, como um bolo:
+
+1. **Base oficial FreeBSD (intocada)** — kernel + sistema base do fabricante.
+   É quem recebe correções e suporte do fabricante (D-02).
+2. **Pacotes oficiais** — KDE Plasma e os poucos programas escolhidos,
+   instalados pelo gerenciador oficial `pkg` (D-07, D-08).
+3. **Nossa camada** — configurações prontas (boot silencioso, Linuxulator
+   ligado, hardware detectado), instalador gráfico, loja/atualizações
+   simples, home isolada por programa e o visual próprio.
+4. **Dados da pessoa** — documentos e a home (isolada por programa, D-09),
+   separados do sistema para atualizar/trocar a base sem perder nada.
+
+Se a base oficial lançar uma versão nova, a atualização troca a base e
+reaplica a nossa camada — em vez de manter um kernel remendado por nós.
+
+## 8. Não-objetivos (o que deliberadamente não faremos)
+
+- **Não** escrever nem manter kernel próprio neste projeto (isso é o 4UOS,
+  projeto separado, do zero).
+- **Não** fazer fork do FreeBSD como caminho normal (D-03: só último caso).
+- **Não** mexer no código do bootloader nem do kernel (D-06) — só
+  configuração oficial deles.
+- **Não** encher o sistema de programas: um de cada tipo (D-07).
+- **Não** prometer compatibilidade Linux total nem hardware universal:
+  lista honesta do que funciona (D-04) e do hardware suportado.
+- **Não** usar nome com “BSD”, nem parecido com Windows, nem P33V3S (D-11).
+- **Não** vender (D-13).
+- **Não** publicar nada sem mostrar antes e ter aprovação do criador.
+
+## 9. Documentação que faz parte do objetivo (D-14)
+
+Não é “extra”: é parte da entrega.
+
+- Manual completo para leigo: visão geral, como usar, como instalar, como
+  gerar/testar a ISO, arquitetura a fundo, guia do código-fonte, glossário,
+  problemas comuns, limitações/escopo e requisitos (funcionais, não
+  funcionais e inversos).
+- **Mapa completo do projeto:** cada pasta e cada arquivo documentados (o
+  que é, para que serve, quem gera, se pode editar à mão), com README nas
+  pastas principais e conferência de cobertura total.
+- Código comentado em português, passo a passo.
+- README com **todas as telas**, **login/senha de demonstração**, o que o
+  sistema faz, o que **não** foi projetado para fazer, limitações e
+  apontamentos para o manual e para a documentação do código.
+
+## 10. Restrições conhecidas desde já
+
+- **Espaço:** 147 GB livres medidos; projeto de 30–50 GB cabe com folga
+  (D-10). GitHub só com trabalho próprio (< 1 GB); ISO de release limitada
+  a 2 GiB por arquivo — resolver antes da primeira release.
+- **Hardware:** nem todo Wi-Fi/GPU funciona no FreeBSD. Isso limita a
+  promessa “hardware se resolve sozinho” ao hardware suportado — detalhe e
+  riscos na etapa 2.
+- **Linux:** a compatibilidade é oficial, mas incompleta por natureza
+  (D-04). Edge e afins entram na lista honesta, testados um a um.
+- **Nome:** **P4UOS** (D-11, D-12), fechado em 2026-12-28.
+
+## 11. Como saberemos que deu certo (sinais de sucesso)
+
+- Uma pessoa leiga instala sem ajuda, só clicando em “próximo”.
+- Ao ligar, ela vê abertura limpa e login — nenhum log — e o Esc mostra os
+  detalhes quando alguém técnico precisa.
+- Os poucos programas abrem com dois cliques e fazem o básico bem feito.
+- Um programa Linux da lista honesta abre de fábrica, sem configurar nada.
+- Atualizar é um clique (ou poucos) e, se der errado, volta atrás.
+- Fechar um programa não vaza nem perde dados: a home isolada sincroniza o
+  que a pessoa escolheu e o resto é destruído com segurança.
+- O criador consegue **explicar de volta** como cada parte funciona — se
+  não dá para explicar, ainda não aprendeu (retrospectiva, etapa 12).
+
+## 12. Próximos passos da metodologia
+
+- **Etapa 2 — Pesquisa** (`etapa-02-pesquisa.md`): evidências em fontes
+  oficiais do FreeBSD, viabilidade, riscos e alternativas descartadas.
+- **Etapa 3 — Requisitos** (`etapa-03-requisitos.md`): RF/RNF/inversos com
+  IDs, critérios de aceite e rastreabilidade para D-01…D-14.
+- Depois, só com aprovação: projeto conceitual (com imagem conceitual e
+  diagramas de caso de uso), lógico, físico, planejamento — e só então
+  implementação.

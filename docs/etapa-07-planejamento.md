@@ -1,0 +1,157 @@
+# Etapa 7 — Planejamento e aprovação
+
+> Metodologia P33V3S, etapa 7 de 12. Entradas: conceito
+> ([etapa 4](etapa-04-projeto-conceitual.md)), desenho lógico
+> ([etapa 5](etapa-05-projeto-logico.md)) e desenho físico
+> ([etapa 6](etapa-06-projeto-fisico.md)). Saída: entregas pequenas, na ordem,
+> cada uma com critério de aceite verificável — e a regra de ouro desta etapa:
+> **só executar depois do "pode" do criador** sobre este plano. Aprovação vale
+> para o escopo aprovado; dentro dele, ações acessórias executam sem perguntar
+> de novo; decisão nova fora do escopo volta a perguntar.
+
+## 1. Como as entregas funcionam
+
+- **Entregas pequenas, uma de cada vez**, cada uma em branch curta
+  (`feat/`, `fix/`, `docs/`, `refactor/`, `chore/`), merge só via PR com
+  descrição, critério de aceite, CI verde e aprovação. `main` sagrada e
+  sempre íntegra; nunca `push --force` nela.
+- **Toda entrega que gera ISO** segue o mesmo ritual: compilar por completo →
+  ISO no **painel de teste** para o criador testar de verdade (abrir, ver,
+  parar, reiniciar — provado do jeito que ele usa) → captura real comparada
+  com a imagem conceitual → só publica com o "pode" dele sobre o artefato
+  testado.
+- **Publicação** (quando aprovada): código-fonte + documentação + ISO como
+  **asset da release com tag, sem compactar** (nunca no repositório, nunca em
+  pasta de releases), com **SHA256** e **guia de teste**; SemVer + tag +
+  release + CHANGELOG; mensagem do commit principal dizendo exatamente o que
+  mudou; relatório listando código, documentação e artefato. Se quebrar,
+  rollback imediato (revert ou última tag boa).
+- **Documentação anda junto**, nunca "depois": manual, README com telas,
+  mapa completo de pastas/arquivos, código comentado didaticamente e lista
+  honesta atualizados na mesma entrega que muda o comportamento.
+- **Sincronização com o repositório principal** P33V3S verificada a cada
+  entrega: padrão que vale para todos os projetos sobe para o principal
+  (mostrando antes, com aprovação); o específico fica aqui.
+
+## 2. As entregas (MVP em diante)
+
+### Entrega 0 — Fundação do projeto (sem ISO)
+
+Criar a árvore de pastas da etapa 6 com README em cada pasta principal,
+`versoes.md` com a versão da base oficial fixada com fonte e hash conferidos,
+CI com conferência de links/documentação e o esqueleto do manual e do mapa do
+projeto. **Aceite:** árvore confere com a etapa 6; versão fixada cita fonte
+oficial e hash; CI verde; nada publicado sem o "pode".
+
+### Entrega 1 — MVP: "liga e entra" (primeira ISO testável)
+
+Base oficial + camada mínima (M1) + perfil KDE limpo (M6): boot silencioso
+com logo em arte própria e **Esc** para detalhes, login simples, desktop
+limpo com barra/Iniciar/relógio e poucos ícones, programas selecionados
+mínimos (arquivos, navegador). Ainda sem instalador gráfico final: a ISO sobe
+para experimentar (modo ao vivo/de teste, com login de demonstração declarado
+como demonstração). **Aceite:** circuito firmware → boot silencioso → login →
+desktop provado no painel pelo criador; Esc alterna detalhes e volta; captura
+real lado a lado com a imagem conceitual; hash do kernel/bootloader igual ao
+oficial registrado; SHA256 e guia de teste prontos. É o MVP: prova a tese
+"FreeBSD oficial intocado, simples como o Windows" na tela.
+
+### Entrega 2 — Instalador gráfico (M2)
+
+Telas guiadas do UC-02 (idioma/teclado → disco com aviso claro → usuário e
+senha → progresso → reiniciar no sistema instalado), instalando base oficial
+e depois a camada. **Aceite:** instalar do zero no painel (disco virtual) e
+cair no login do sistema instalado, sem terminal em nenhum passo; cancelar
+antes da escrita não altera o disco; senha é a definida pelo usuário, sem
+senha padrão em instalação real.
+
+### Entrega 3 — Loja e atualizador (M3 + M4)
+
+Loja com busca em linguagem de gente e um clique para instalar/remover pelos
+canais oficiais; atualizador com um clique, aviso claro de reinício e
+**volta atrás** provada (UC-09). **Aceite:** instalar e remover um programa
+pela loja sem terminal; atualizar e, em teste forçado de falha, voltar atrás
+sem perder a home real; nenhum binário da base substituído (conferência de
+hash continua verde).
+
+### Entrega 4 — Guardião da home isolada (M5)
+
+Pasta isolada por programa — nascendo como **cópia da estrutura da home real
+sem o sensível** (lista segura de fábrica ajustável pelo usuário, ajuste de
+27/12/2026; RF-47/HI-RF-13) —, abertura isolada a partir do desktop/loja e
+janela de sincronização nos dois sentidos (UC-07, tela 4 do conceito), com
+histórico do que atravessou. Tecnologia de isolamento escolhida sobre mecanismo oficial
+e registrada em ADR novo, com prova. **Aceite:** programa de teste tentando
+ler a home real **não consegue** (teste e2e); caixa nova tem a estrutura da
+home real e **zero** itens sensíveis marcados de teste (HI-CA-14); arquivo só atravessa marcado
+pelo usuário, nos dois sentidos; histórico registra cada travessia; desenho
+confere com `conceito-home-isolada.md`.
+
+### Entrega 5 — Compatibilidade Linux configurada + lista honesta (M7)
+
+Linuxulator ativado/configurado pela camada, programas Linux abrindo pela
+loja já isolados pelo Guardião e **lista honesta** publicada com os primeiros
+programas provados (funciona / ressalva / não funciona, com data e versão).
+**Aceite:** pelo menos um programa Linux da lista "funciona" abre com dois
+cliques sem configuração manual; programa "não funciona" é barrado na loja
+com explicação; lista honesta confere com o que foi provado em teste.
+
+### Entrega 6 — Polimento, nome e primeira release pública (se o criador decidir)
+
+Varredura de simplicidade com usuário comum em mente, manual completo
+revisado, todas as telas no README em captura real, hardware testado
+documentado e — somente com checagem de colisão/marca e aprovação — o **nome
+final** pelos critérios do `AGENTS.md`. **Aceite:** critérios das entregas
+0–5 todos verdes na mesma ISO; documentação completa conferida (mapa com
+cobertura total, links sem quebra); criador testou no painel e, se quiser, na
+máquina dele, e disse "pode publicar".
+
+Depois da entrega 6, o ritmo vira melhoria contínua em entregas pequenas do
+mesmo tamanho: cada uma com critério de aceite, teste no painel, documentação
+junto e publicação só com o "pode" — e retrospectiva de aprendizado (etapa
+12) fechando cada ciclo.
+
+## 3. Critérios de aceite gerais (valem para toda entrega)
+
+1. **Base intocada provada:** hash de kernel/bootloader igual ao oficial da
+   versão fixada, registrado no relatório da entrega.
+2. **Circuito completo verde** no e2e da etapa 6, na parte que a entrega toca
+   (e sem regredir o resto).
+3. **Visual idêntico ao conceito:** captura real comparada com
+   `docs/conceito-sistema.png`; arte em altíssima qualidade, sem corte, sem
+   serrilhado, sem texto cortado; arte nova é arquivo novo com link no README.
+4. **Simplicidade provada:** nenhum passo do caminho do usuário comum exige
+   terminal, nome técnico de pacote ou conhecimento de partição.
+5. **Documentação completa junto:** manual, README (telas, acesso de teste
+   quando houver, o que faz/não faz, limitações), mapa de pastas/arquivos,
+   código comentado didaticamente, CHANGELOG e lista honesta atualizados.
+6. **Painel de teste provado de ponta a ponta** do jeito que o criador usa
+   (abrir, ver, parar, reiniciar) e ISO testada por ele antes de publicar.
+7. **Publicação completa e visível:** código + documentação + ISO (asset da
+   release, sem compactar, com SHA256 e guia de teste); commit principal
+   dizendo exatamente o que mudou; inventário e links conferidos.
+8. **Sincronização verificada** com o repositório principal P33V3S e
+   conferência de vazamento (nenhum dado pessoal, credencial ou nome do
+   criador fora de onde ele autorizou) antes de qualquer publicação.
+
+## 4. Riscos conhecidos e como o plano lida com eles
+
+| Risco | Tratamento no plano |
+|-------|---------------------|
+| Hardware sem suporte na base oficial | Limite declarado desde o README; lista de hardware testado por release; nunca prometer driver que a base não tem. |
+| Programa Linux importante não funcionar | Lista honesta desde a entrega 5; loja barra com explicação; nunca prometer "roda tudo". |
+| Home isolada complicar o uso | Janela de sincronização simples (tela 4 do conceito) e aceite de simplicidade na entrega 4; se complicar, redesenhar a tela, não furar a fronteira. |
+| Perfil KDE quebrar ao atualizar o KDE | Perfil é configuração versionada, não fork (ADR-002); e2e confere o desktop a cada atualização. |
+| Nome final colidir com marca existente | Checagem de colisão/marca antes de apresentar nome como viável; provisório continua até fechar. |
+| Escopo crescer e virar fork disfarçado | Proibições do `AGENTS.md` e prova de hash a cada entrega; ideia que exige fork para e volta ao criador. |
+
+## 5. O que falta para começar (decisões do criador)
+
+1. Aprovar este plano (etapas 4–7) ou pedir ajustes — é o "pode" da etapa 7.
+2. Confirmar a ordem das entregas (MVP "liga e entra" primeiro) ou trocar a prioridade.
+3. ~~Fechar o nome final~~ — feito em 2026-12-28: **P4UOS** (*Private for you OS*), com checagem de colisão registrada.
+4. ~~Autorizar criar o repositório próprio e publicar a especificação~~ —
+   autorizado pelo criador em 2026-12-28, junto com o fechamento do nome P4UOS.
+
+Nada além desta especificação foi executado: sem código, sem ISO, sem
+implementação. O próximo passo é a palavra do criador sobre o plano.

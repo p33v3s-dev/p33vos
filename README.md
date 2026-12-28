@@ -1,0 +1,120 @@
+# P4UOS — Private for you OS
+
+> **Estado: especificação.** Este projeto está nas etapas 4 a 7 da metodologia
+> (projeto conceitual, lógico, físico e planejamento), escritas a partir das
+> decisões do criador. **Ainda não há sistema implementado nem ISO.** A
+> implementação só começa depois da aprovação do criador sobre o plano da
+> etapa 7. Nome fechado pelo criador em 2026-12-28: **P4UOS**.
+
+Um sistema de desktop para o dia a dia, **simples como o Windows**, construído
+por cima do **FreeBSD oficial intocado**: kernel e bootloader originais, sem
+nenhum remendo nosso — assim o suporte do fabricante continua valendo. A nossa
+parte é uma camada por cima: configuração pronta, desktop KDE limpo,
+instalador gráfico, loja e atualização com um clique, programas selecionados,
+compatibilidade com programas Linux já configurada e a **home isolada**, que
+protege os arquivos do usuário de cada programa.
+
+O propósito é duplo: **aprender** (é um projeto de aprendizado, não um produto
+para vender) e **popularizar o FreeBSD** com um sistema que qualquer pessoa
+consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
+
+![Imagem conceitual — as 4 telas do sistema](docs/conceito-sistema.png)
+
+![Circuito completo do sistema](docs/circuito-completo.png)
+
+## O nome: P4UOS
+
+**P4UOS** pronuncia-se *pee-fór-iu-ós* e significa **Private for you OS** —
+“privado para você”: a home do usuário é o cofre, cada programa roda isolado
+fora dele, e para a pessoa é só clicar e usar. O **P** de *Private* diz o
+isolamento; o **4U** (*for you*) diz a facilidade; o **OS** fecha como
+sistema, integrado ao nome. É nome curto, comercial, em inglês e estilo
+código, sem “BSD” e sem semelhança com Windows, escolhido pelo criador em
+2026-12-28 depois de checagem de colisão (nenhum uso exato encontrado em
+sistema operacional ou software; busca limpa não é liberação jurídica).
+Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
+
+## O que o sistema faz (projetado)
+
+- **Liga sem susto**: boot silencioso, só o logo animado em arte própria;
+  apertar **Esc** mostra as mensagens reais de boot, Esc de novo volta ao logo.
+- **Instala por telas gráficas**: instalador guiado (idioma, disco, usuário,
+  senha), sem terminal e sem texto assustador.
+- **Desktop KDE Plasma limpo**: barra embaixo, botão de iniciar, relógio,
+  poucos ícones — e **dois cliques** para abrir programa e arquivo.
+- **Poucos programas, selecionados a dedo** para o dia a dia (navegador,
+  arquivos, documentos, mídia, loja etc.), sem entulho pré-instalado.
+- **Loja e atualização com um clique**, com volta atrás se algo der errado.
+- **Programas Linux já configurados**: a compatibilidade Linux nativa do
+  FreeBSD vem pronta, sem o usuário configurar nada — acompanhada de uma
+  **lista honesta** do que funciona, do que funciona com ressalva e do que não
+  funciona.
+- **Home isolada nos dois sentidos**: cada programa roda numa pasta própria,
+  sem enxergar a home real do usuário; arquivo só entra e sai dali quando o
+  usuário escolhe, pela janela de sincronização. A pasta **nasce como cópia
+  da estrutura da home principal** — pastas, configurações comuns, fontes,
+  tema e idioma — **sem o sensível**: documentos, fotos, senhas, chaves,
+  histórico e arquivos pessoais nunca copiam por padrão (lista segura de
+  fábrica, ajustável pelo usuário). Resumo na etapa 4 e detalhe em
+  [`docs/conceito-home-isolada.md`](docs/conceito-home-isolada.md).
+
+## O que o sistema não faz (não-objetivos)
+
+- **Não é um fork do FreeBSD**: não altera kernel nem bootloader, não mantém
+  base própria e não promete suporte além do que a base oficial oferece.
+- **Não roda "tudo de Linux"**: a camada de compatibilidade tem limites reais,
+  declarados na lista honesta — sem promessa milagrosa.
+- **Não é sistema de servidor nem de nicho técnico**: o foco é desktop de uso
+  diário para usuário comum; quem quer montar tudo à mão usa o FreeBSD puro.
+- **Não copia arte, ícone, nome ou marca** de Windows, macOS ou de qualquer
+  terceiro: a inspiração é a *simplicidade*, a arte é própria (roxo/preto).
+- **Não é produto comercial**: é aprendizado público, para quem quiser aproveitar.
+
+## Limitações honestas (desde já)
+
+- Hardware suportado é o que o **FreeBSD oficial** suporta: driver que não
+  existe na base não passa a existir pela nossa camada. A lista de hardware
+  testado fará parte da documentação de cada release.
+- Programas Linux dependem da camada de compatibilidade: alguns funcionam
+  bem, outros com ressalva, outros não funcionam (lista honesta, sempre).
+- A home isolada protege os arquivos do usuário de programas curiosos ou
+  comprometidos, mas **não é antivírus nem cofre**: senha fraca, arquivo
+  sincronizado por engano e programa com permissão concedida continuam sendo
+  responsabilidade do usuário — a interface precisa deixar isso claro sem assustar.
+- O nome **P4UOS** foi fechado em 2026-12-28; busca limpa de colisão não é
+  liberação jurídica de marca — registro formal pede busca própria.
+
+## Como ler esta especificação
+
+| Documento | O que tem dentro |
+|-----------|------------------|
+| [`AGENTS.md`](AGENTS.md) | Regras para qualquer agente de IA replicar o sistema sem ambiguidade: decisões fechadas, proibições, metodologia, publicação. **Comece por aqui se for construir.** |
+| [`docs/etapa-01-ideia-e-objetivo.md`](docs/etapa-01-ideia-e-objetivo.md) · [`docs/etapa-02-pesquisa.md`](docs/etapa-02-pesquisa.md) · [`docs/etapa-03-requisitos.md`](docs/etapa-03-requisitos.md) | Ideia e objetivo, pesquisa com evidência e requisitos — as entradas desta especificação. |
+| [`docs/etapa-04-projeto-conceitual.md`](docs/etapa-04-projeto-conceitual.md) | Domínio, atores, glossário, contexto C4, casos de uso, home isolada resumida, imagem conceitual. |
+| [`docs/etapa-05-projeto-logico.md`](docs/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, loja, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux), fluxos e ADRs. |
+| [`docs/etapa-06-projeto-fisico.md`](docs/etapa-06-projeto-fisico.md) | Tecnologias e versões a fixar, estrutura de pastas completa, build da ISO sem tocar kernel/bootloader, pacotes selecionados, segurança e plano de testes. |
+| [`docs/etapa-07-planejamento.md`](docs/etapa-07-planejamento.md) | Entregas pequenas (MVP em diante), critérios de aceite, publicação (ISO só como asset da release, sem compactar), painel de teste e documentação completa. |
+| [`docs/conceito-home-isolada.md`](docs/conceito-home-isolada.md) | A home isolada em detalhe: o problema, os dois sentidos do isolamento e a sincronização escolhida pelo usuário. |
+| [`docs/circuito-completo.png`](docs/circuito-completo.png) | Diagrama do circuito inteiro: firmware → boot silencioso → login → desktop → programas isolados → loja/atualização, sobre a base oficial. |
+| [`docs/conceito-sistema.png`](docs/conceito-sistema.png) | Imagem conceitual das 4 telas: boot, login, desktop KDE limpo e sincronização da home isolada. |
+| [`CHANGELOG.md`](CHANGELOG.md) · [`LICENSE`](LICENSE) | Histórico de mudanças e licença BSD 2-Clause. |
+
+## Acesso de teste
+
+Ainda não existe artefato testável (estado: especificação). Quando a primeira
+ISO existir, esta seção trará o login/senha **de demonstração** da imagem de
+teste, o link da release com a ISO (asset sem compactar), o SHA256 e o guia
+de teste — e o criador terá testado antes, no painel de teste, como manda a
+etapa 7. Senha de demonstração, quando houver, é só para testar a imagem:
+nunca é a senha de uma instalação real, que o usuário define no instalador.
+
+## Regras do projeto em resumo
+
+Metodologia de 12 etapas sem pular sem registrar o porquê; aprovação do
+criador antes de executar coisa nova e antes de publicar; artes nunca são
+substituídas (arquivo novo, nome novo, link no README); nome do criador só
+onde ele autorizar (nos documentos públicos, apenas "o criador"); trabalho em
+pastas locais com Git/terminal, evitando navegador; ISO só como asset da
+release, sem compactar; e sincronização permanente com o repositório
+principal do P33V3S quando uma mudança afetar os padrões de todos os projetos.
+O texto completo e sem ambiguidade está no [`AGENTS.md`](AGENTS.md).

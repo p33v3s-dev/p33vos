@@ -1,0 +1,282 @@
+# Etapa 5 — Projeto lógico
+
+> Metodologia P33V3S, etapa 5 de 12. Entrada: o conceito da
+> [etapa 4](etapa-04-projeto-conceitual.md) (domínio, atores, glossário,
+> UC-01…UC-09, imagem conceitual). Saída: os módulos da nossa camada, as
+> interfaces entre eles, os fluxos principais e as decisões de arquitetura
+> (ADRs) — ainda sem amarrar tecnologia/versão, que é a etapa 6.
+
+Princípio que governa tudo aqui: **a nossa camada configura e usa a base
+oficial; nunca a altera.** Todo módulo abaixo ou é configuração declarativa
+sobre mecanismos oficiais, ou é programa nosso rodando como qualquer outro
+programa sobre a base. Se um desenho exigir remendo em kernel/bootloader,
+ele está errado por definição e volta para a prancheta (ver ADR-001).
+
+## 1. Módulos
+
+```mermaid
+flowchart TB
+    subgraph camada["Nossa camada"]
+        config["M1 · Camada de configuração<br/>ajustes declarativos sobre a base oficial"]
+        instalador["M2 · Instalador gráfico"]
+        loja["M3 · Loja"]
+        atualizador["M4 · Atualizador<br/>(com volta atrás)"]
+        guardiao["M5 · Guardião da home isolada"]
+        perfil["M6 · Perfil KDE<br/>desktop limpo"]
+        linux["M7 · Compatibilidade Linux<br/>configurada + lista honesta"]
+    end
+    base["Base oficial FreeBSD — intocada<br/>kernel · bootloader · sistema-base · pacotes oficiais"]
+    config -->|"aplica ajustes por<br/>arquivos oficiais"| base
+    instalador -->|"instala a base oficial<br/>+ a nossa camada"| base
+    loja -->|"instala/remove pacotes<br/>pelos canais oficiais"| base
+    atualizador -->|"atualiza base e camada<br/>pelos canais oficiais"| base
+    guardiao -->|"cria pastas isoladas e<br/>controla a fronteira"| base
+    perfil -->|"perfil do KDE Plasma<br/>para cada usuário"| base
+    linux -->|"ativa e configura a<br/>compatibilidade nativa"| base
+```
+
+### M1 — Camada de configuração
+
+O coração da nossa camada: o conjunto **declarativo e versionado** de ajustes
+que transforma um FreeBSD oficial recém-instalado neste sistema. Cada ajuste é
+um arquivo de configuração oficial (ou valor oficial) com comentário didático
+em português dizendo o que faz, por que existe e o que quebra se sair.
+Responsabilidades: boot silencioso com Esc para detalhes (UC-01/UC-08) usando
+o mecanismo oficial de tela de boot; serviços de desktop ligados; rede,
+som, vídeo e energia com padrões sensatos para casa; idioma/teclado/fuso
+padrão; política de permissões do usuário comum (sem poder de administrador
+no dia a dia). Interface: é **dado**, não programa — quem aplica é o
+instalador (M2) na instalação e o atualizador (M4) quando a camada muda.
+Regra: ajuste que não couber em mecanismo oficial não entra; vira pergunta ao
+criador, nunca remendo.
+
+### M2 — Instalador gráfico
+
+Telas guiadas do UC-02: idioma/teclado → disco (com aviso claro e
+confirmação do que será apagado) → usuário e senha → progresso → reiniciar no
+sistema instalado. Por baixo, ele faz exatamente duas coisas, nesta ordem:
+(1) instala a **base oficial** pelo caminho oficial dela; (2) aplica a nossa
+camada (M1 + M6 + M7 + programas selecionados). Ele nunca compila nem altera
+kernel/bootloader. Interface com o usuário: só telas gráficas, linguagem de
+gente, cancelar seguro antes da escrita no disco. Interface com o sistema:
+registro (log) legível do que fez, para diagnóstico, sem expor senha.
+
+### M3 — Loja
+
+A tela de instalar/remover programas com um clique (UC-04/UC-06). Mostra nome
+e descrição em linguagem de gente, busca simples e estado claro
+(instalar / instalado / remover). Por baixo usa os **pacotes e canais
+oficiais** da base; programa Linux aparece marcado como tal, com o selo da
+lista honesta (funciona / com ressalva / não funciona — e, neste último caso,
+a loja **não instala**, explica). Ao instalar, pede ao Guardião (M5) a home
+isolada do programa; ao remover, pergunta se apaga a pasta isolada junto.
+A loja nunca pede terminal nem mostra nome técnico de pacote como se fosse a
+informação principal.
+
+### M4 — Atualizador
+
+Atualiza base oficial e nossa camada com um clique (UC-05), pelos canais
+oficiais de cada uma, e garante **volta atrás** (UC-09): antes de atualizar,
+registra o estado anterior de forma recuperável; se algo quebrar, o
+administrador volta sem reinstalar e sem perder a home real. Avisa em
+linguagem clara quando precisa reiniciar e, ao reiniciar, o circuito volta
+pelo boot silencioso. Nunca atualiza "por fora" dos canais oficiais nem
+substitui binário da base por versão nossa.
+
+### M5 — Guardião da home isolada
+
+O módulo mais nosso de todos. Responsabilidades: criar e aposentar a pasta
+isolada de cada programa — no nascimento, povoando-a com a **cópia da
+estrutura da home real filtrada pela lista de sensíveis** (pastas,
+configurações comuns, fontes, tema, idioma; documentos, fotos, senhas,
+chaves, histórico e arquivos pessoais nunca copiam por padrão; lista segura
+de fábrica, ajustável pelo usuário com registro, valendo para os nascimentos
+seguintes — ajuste de 27/12/2026); lançar cada programa enxergando **só** a
+pasta dele como home; apresentar a janela de sincronização dos dois sentidos
+(UC-07, tela 4 do conceito); registrar o que atravessou a fronteira, quando e
+por escolha de quem; e recusar qualquer passagem não escolhida pelo usuário.
+A cópia é de verdade, não atalho/espelho: escrita do programa fica nela até
+a sincronização aprovada, e home permanente só recebe a cópia no nascimento.
+Interfaces: a loja (M3) pede "crie a pasta deste programa"; o desktop/perfil
+(M6) pede "abra este programa isolado" e "abra este arquivo da home real
+naquele programa" (que vira sincronização explícita, nunca acesso direto); o
+usuário conversa com ele só pela janela de sincronização. O desenho de
+conceito e as regras da fronteira estão em
+[`conceito-home-isolada.md`](conceito-home-isolada.md); a tecnologia de
+isolamento é fixada na etapa 6, sempre sobre mecanismos oficiais da base.
+
+### M6 — Perfil KDE
+
+O desktop limpo como **perfil versionado** do KDE Plasma: barra embaixo com
+Iniciar e relógio, poucos ícones, papel de parede e tema roxo/preto em arte
+própria, dois cliques para abrir, login simples (tela 2 do conceito) e
+atalhos sensatos. É configuração do KDE entregue para cada usuário novo, não
+um fork do KDE: atualizar o KDE pela base não pode quebrar o perfil, e o
+perfil não pode impedir o usuário de personalizar depois — ele é o ponto de
+partida limpo, não uma gaiola. Captura real do perfil é comparada com a
+imagem conceitual a cada entrega.
+
+### M7 — Compatibilidade Linux configurada
+
+Ativa e configura a compatibilidade Linux **nativa** da base (Linuxulator)
+para o usuário não configurar nada (UC-06), e mantém a **lista honesta**:
+documento vivo, versionado junto do projeto, com três estados por programa
+Linux testado — funciona / funciona com ressalva (qual) / não funciona (por
+quê, em linguagem simples) — sempre com a data e a versão em que foi provado.
+A loja (M3) lê a lista para selar cada programa Linux. Programa fora da lista
+é "não testado ainda", nunca "provavelmente funciona".
+
+## 2. Interfaces entre módulos (contratos)
+
+| De → Para | Contrato (o que um pode pedir ao outro) |
+|-----------|----------------------------------------|
+| M2 Instalador → M1/M6/M7 | "Aplique a camada/perfil/compatibilidade nesta instalação nova" — idempotente: aplicar duas vezes dá o mesmo resultado. |
+| M3 Loja → M5 Guardião | "Crie a home isolada do programa X" / "aposente a pasta de X (com ou sem apagar)". |
+| M3 Loja → M7 Lista honesta | "Qual o estado deste programa Linux?" → funciona / ressalva / não funciona / não testado. |
+| M6 Perfil KDE → M5 Guardião | "Abra o programa X isolado" / "entregue este arquivo da home real ao programa X" (vira sincronização escolhida). |
+| M4 Atualizador → M1/M6/M7 | "Reaplique a camada na versão nova" — sem tocar na home real nem nas pastas isoladas. |
+| M5 Guardião → usuário | Janela de sincronização: listar, marcar, sincronizar, ver histórico do que atravessou. |
+| Qualquer módulo → base oficial | Só por mecanismo oficial (configuração, pacote, canal de atualização). Nunca binário alterado. |
+
+Regras dos contratos: nenhum módulo escreve na home real exceto o Guardião, e
+só com escolha explícita do usuário; nenhum módulo guarda senha; todo erro
+que chega ao usuário é frase clara com o que fazer, e o detalhe técnico vai
+para o registro (log), não para a tela.
+
+## 3. Fluxos principais
+
+### 3.1 Ligar e entrar (UC-01 + UC-08)
+
+```mermaid
+sequenceDiagram
+    actor U as Usuário
+    participant F as Firmware (UEFI)
+    participant B as Base oficial (bootloader/kernel originais)
+    participant C as M1 Configuração (boot silencioso)
+    participant K as M6 Perfil KDE (login/desktop)
+    U->>F: liga o computador
+    F->>B: entrega o boot ao bootloader oficial
+    B->>C: sobe com a tela de boot configurada
+    C-->>U: só o logo animado
+    opt apertar Esc
+        U->>C: Esc
+        C-->>U: mensagens reais de boot (Esc de novo volta ao logo)
+    end
+    B->>K: sistema pronto, tela de login
+    U->>K: senha
+    K-->>U: desktop limpo, pronto para dois cliques
+```
+
+### 3.2 Abrir programa e sincronizar arquivo (UC-03 + UC-07)
+
+```mermaid
+sequenceDiagram
+    actor U as Usuário
+    participant K as M6 Perfil KDE
+    participant G as M5 Guardião
+    participant P as Programa (home isolada)
+    participant H as Home real
+    U->>K: dois cliques no programa
+    K->>G: abra o programa isolado
+    G->>P: lança enxergando só a pasta dele
+    P-->>U: programa aberto, sem ver a home real
+    U->>G: quero editar esta foto da minha home
+    G-->>U: janela de sincronização (marcar arquivos)
+    U->>G: marca a foto e clica Sincronizar
+    G->>H: lê só o arquivo marcado
+    G->>P: entrega a cópia na pasta isolada
+    Note over P,H: o caminho de volta é o mesmo,<br/>sempre marcado pelo usuário
+```
+
+### 3.3 Instalar pela loja e atualizar (UC-04 + UC-05 + UC-09)
+
+```mermaid
+flowchart LR
+    a["Usuário busca na loja (M3)"] --> b{"Programa Linux?"}
+    b -->|"não"| c["Um clique: instala<br/>pelo canal oficial"]
+    b -->|"sim"| d{"Lista honesta (M7)"}
+    d -->|"funciona / ressalva"| c
+    d -->|"não funciona"| e["Loja explica e<br/>não instala"]
+    c --> f["Guardião (M5) cria<br/>a home isolada"]
+    f --> g["Programa no menu,<br/>dois cliques para abrir"]
+    h["Aviso de atualização (M4)"] --> i["Um clique: registra estado<br/>anterior e atualiza"]
+    i --> j{"Deu certo?"}
+    j -->|"sim"| k["Segue a vida;<br/>reinicia se precisar"]
+    j -->|"não"| l["Volta atrás (UC-09)<br/>sem perder a home real"]
+```
+
+## 4. Dados lógicos (o que o sistema guarda, conceitualmente)
+
+| Dado | Dono | Observação |
+|------|------|------------|
+| Configuração da camada (M1) e perfil KDE (M6) | Projeto (versionado) | Dado declarativo com comentário didático; aplicar é idempotente. |
+| Lista honesta de compatibilidade Linux (M7) | Projeto (versionado) | Estado + ressalva + data/versão da prova, por programa. |
+| Lista de programas selecionados | Projeto (versionado) | Curta e justificada item a item (etapa 6). |
+| Home real do usuário | Usuário | Intocável pelos programas; só o Guardião atravessa, com escolha explícita. |
+| Pasta isolada de cada programa | Programa (via Guardião) | Nasce cópia da estrutura da home real sem o sensível; configuração, cache e arquivos do programa moram aqui. |
+| Lista de sensíveis | Guardião (ajustável pelo usuário) | O que nunca copia por padrão no nascimento da pasta isolada; fábrica segura, ajuste registrado e só para nascimentos seguintes. |
+| Histórico de sincronizações | Guardião | O que atravessou, quando, em que sentido, por escolha de quem. |
+| Estado anterior à atualização | Atualizador (M4) | É o que permite a volta atrás do UC-09. |
+| Registros (logs) de instalação/atualização | M2/M4 | Para diagnóstico; nunca contêm senha. |
+
+## 5. Decisões de arquitetura (ADRs)
+
+**ADR-001 — Base oficial intocada, camada por cima.** Contexto: queremos
+simplicidade de desktop sem virar mantenedores de kernel. Decisão: kernel e
+bootloader originais; tudo nosso é configuração oficial ou programa sobre a
+base. Consequências: suporte do fabricante preservado; atualização da base
+pelos canais oficiais; o que não couber em mecanismo oficial não entra sem
+decisão nova do criador. Alternativa descartada: fork da base (custo de
+manutenção e perda do suporte).
+
+**ADR-002 — KDE Plasma como desktop, perfil nosso versionado.** Contexto:
+desktop familiar, barra embaixo, dois cliques. Decisão: KDE Plasma da base +
+perfil limpo nosso (M6), sem fork do KDE. Consequências: visual idêntico ao
+conceito perseguido por perfil/tema; usuário pode personalizar depois;
+atualização do KDE não pode quebrar o perfil (teste na etapa 6).
+
+**ADR-003 — Boot silencioso com Esc para detalhes.** Contexto: usuário comum
+não deve ver texto de boot; diagnóstico precisa das mensagens reais. Decisão:
+logo animado por padrão, **Esc** alterna para as mensagens e volta — nunca
+Ctrl+Alt+Del, que o firmware intercepta (lição já aprendida no projeto irmão
+4UOS). Consequências: configuração oficial de tela de boot na camada M1;
+critério de aceite próprio na etapa 7.
+
+**ADR-004 — Home isolada por programa, fronteira só pelo Guardião.**
+Contexto: programa curioso/comprometido não pode ler a home inteira, e o
+usuário não deve expor tudo para usar um programa. Decisão: pasta isolada por
+programa e sincronização explícita nos dois sentidos, vigiada pelo Guardião
+(M5); a pasta nasce como **cópia da estrutura da home real sem o sensível**
+(lista segura de fábrica, ajustável pelo usuário — ajuste de 27/12/2026),
+para programa honesto não estranhar home vazia. Consequências: abrir arquivo
+da home vira fluxo visível e escolhido; nenhum atalho de conveniência fura a
+fronteira; a cópia nunca é atalho/espelho da home real. Detalhe e modelo de ameaça em
+[`conceito-home-isolada.md`](conceito-home-isolada.md).
+
+**ADR-005 — Compatibilidade Linux nativa configurada + lista honesta.**
+Contexto: programas Linux são parte da promessa, mas a camada tem limites
+reais. Decisão: Linuxulator da base ativado/configurado por nós (M7) e lista
+honesta versionada lida pela loja. Consequências: nunca prometer "roda tudo";
+programa que não funciona é barrado na loja com explicação, não quebra depois.
+
+**ADR-006 — Loja/atualizador sobre os canais oficiais, com volta atrás.**
+Contexto: instalar e atualizar precisam ser um clique e seguros. Decisão: M3
+e M4 usam pacotes/canais oficiais da base e da camada; M4 registra o estado
+anterior antes de atualizar (UC-09). Consequências: nada de repositório
+paralelo inventado nem binário substituído; volta atrás é requisito, não favor.
+
+**ADR-007 — Instalador gráfico que instala a base oficial e depois a camada.**
+Contexto: instalar tem de ser simples como o Windows (UC-02). Decisão: M2 em
+telas guiadas, em duas fases (base oficial pelo caminho oficial → nossa
+camada). Consequências: a ISO é a base oficial + camada embutida (build na
+etapa 6), sem kernel/bootloader alterados em nenhum momento.
+
+## 6. O que esta etapa entrega para a próxima
+
+- Módulos M1–M7 com responsabilidades e fronteiras claras (seção 1).
+- Contratos entre módulos e regras invioláveis dos contratos (seção 2).
+- Fluxos de ligar/entrar, abrir/sincronizar e instalar/atualizar (seção 3),
+  rastreáveis aos UC da etapa 4.
+- Dados lógicos e seus donos (seção 4).
+- ADRs 001–007 (seção 5): a etapa 6 fixa tecnologia/versão **dentro** destas
+  decisões; mudar um ADR é decisão nova, registrada e aprovada pelo criador.

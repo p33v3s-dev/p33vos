@@ -1,0 +1,227 @@
+# Etapa 3 — Requisitos
+
+> **Projeto:** **P4UOS** (*Private for you OS*), sistema baseado em FreeBSD;
+> nome fechado pelo criador em 2026-12-28.
+> **Estado:** especificação publicada; nada implementado ainda.
+> **Fontes:** decisões D-01…D-14 da etapa 1 (24/12/2026) e evidências da
+> etapa 2. Cada requisito aponta sua origem; cada critério de aceite é
+> verificável (teste, captura real ou conferência de documento).
+> **Como ler:** **RF** = requisito funcional (o que o sistema faz);
+> **RNF** = requisito não funcional (como ele deve ser: simples, seguro,
+> leve…); **RN** = regra de negócio/decisão que manda nos demais;
+> **RI** = requisito inverso (o que o sistema **não** deve fazer nem
+> prometer). Prioridade: **Essencial** (sem isso não é o sistema),
+> **Importante** (entra no caminho até a primeira versão completa),
+> **Desejável** (depois, sem quebrar o resto).
+
+---
+
+## 1. Atores
+
+| Ator | Quem é | O que precisa |
+|---|---|---|
+| Pessoa usuária | Pessoa comum, leiga, acostumada ao Windows | Instalar, ligar, abrir programas, atualizar — sem terminal |
+| Criador | Quem projeta, testa e aprova | Testar a ISO real antes de publicar; aprender explicando de volta |
+| Fabricante (FreeBSD) | Mantém kernel/base oficiais | Continuar sendo o suporte da base (D-02) |
+| Programa | Aplicativo nativo ou Linux | Rodar sem enxergar a home real, salvo o que foi sincronizado |
+| Agente de IA | Constrói dentro do escopo aprovado | Seguir metodologia, mostrar antes de publicar |
+
+## 2. Regras de negócio (RN) — decisões que mandam
+
+| ID | Regra | Origem | Critério de aceite |
+|---|---|---|---|
+| RN-01 | A base é o FreeBSD **oficial intocado**; nossa parte é só camada por cima | D-01, D-02 | Inventário da ISO mostra kernel/bootloader oficiais sem remendo; diff da camada separado da base |
+| RN-02 | **Não damos suporte ao kernel**; problema da base é reportável ao fabricante | D-02 | Documentação diz isso com todas as letras; nenhum patch de kernel no projeto |
+| RN-03 | Atualizar = **trocar a base oficial** + reaplicar a camada | D-02 | Teste de atualização em VM: base nova + camada reaplicada + dados intactos |
+| RN-04 | Recurso novo sobe os **degraus**: nativo na camada → pacote oficial → módulo separado → contribuir ao fabricante → **fork só último caso** justificado | D-03 | Cada recurso novo registra em qual degrau entrou e por quê |
+| RN-05 | O nome é **P4UOS** (*Private for you OS*): amigável, curto, super comercial, bonito de falar/ver, inglês estilo código, **OS integrado**, **sem BSD**, sem semelhança com Windows, significado ligando facilidade e isolamento | D-11, D-12 | Checagem de colisão registrada (2026-12-28); busca limpa não é liberação jurídica |
+| RN-06 | **P4UOS** é o único nome oficial do sistema; candidatos antigos não são usados como nome | D-12 | Documentos e artefatos usam só P4UOS |
+| RN-07 | Projeto de **aprendizado, não vender** | D-13 | README/manual declaram o propósito; nenhum canal de venda |
+| RN-08 | Publicar só com aprovação do criador, mostrando antes; ISO como asset de release **sem compactar**, com SHA256 e guia de teste | D-10, D-14 | Checklist de publicação conferido item a item |
+| RN-09 | No GitHub vai **só o trabalho próprio (< 1 GB)**; ISO de release respeita o **limite de 2 GiB** por arquivo | D-10 | Tamanho do repositório e da ISO medidos e registrados a cada release |
+| RN-10 | Documentos públicos falam só “o criador” (exceção: copyright da LICENSE, se publicado) | D-14 | Varredura de nome pessoal antes de publicar: zero ocorrências fora da exceção |
+
+## 3. Requisitos funcionais (RF)
+
+### 3.1 Instalação e primeira entrada
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-01 | Instalar **só por interface gráfica**, ritmo próximo/próximo/concluir, sem terminal e sem pergunta técnica | Essencial | D-05 | Pessoa leiga (ou roteiro simulando leigo) instala em VM do início ao login sem abrir terminal; capturas de todas as telas |
+| RF-02 | Instalador pergunta só o necessário em linguagem simples: idioma/teclado, disco, nome/senha da pessoa, rede Wi-Fi | Essencial | D-05 | Lista de telas conferida; nenhuma tela pede termo técnico sem explicação |
+| RF-03 | Instalador **avisa antes de apagar** qualquer disco, mostrando qual disco e o que será perdido, com confirmação clara | Essencial | D-05 | Teste em VM: cancelar nessa tela não altera o disco |
+| RF-04 | Instalador detecta hardware sem suporte conhecido (Wi-Fi/GPU) e **avisa antes de concluir**, em linguagem simples | Importante | D-04, D-05 | Em VM/hardware de teste sem suporte, o aviso aparece; com suporte, não aparece |
+| RF-05 | Ao terminar, o sistema reinicia e cai na **tela de login gráfica**, pronta para uso, sem pós-configuração manual | Essencial | D-05, D-08 | Primeiro boot pós-instalação chega ao login KDE sem passo manual |
+| RF-06 | Existe **login/senha de demonstração** documentados no README para testar sem criar conta (deixando claro que é demonstração) | Importante | D-14 | README traz acesso de teste; login de demonstração funciona na ISO de teste |
+
+### 3.2 Ligar, entrar e usar (simples como o Windows)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-07 | Ligar mostra **abertura limpa** (logo/animação própria), **sem nenhum log de inicialização visível** | Essencial | D-05 | Vídeo/capturas do boot em VM: zero linhas de log até o login |
+| RF-08 | **Esc** durante a abertura mostra os **detalhes reais** da inicialização; Esc de novo volta à abertura limpa | Essencial | D-05 | Teste em VM gravado: Esc alterna nos dois sentidos, sem reiniciar |
+| RF-09 | Login gráfico simples (nome/foto + senha), no padrão que a pessoa já conhece, com arte própria | Essencial | D-05, D-08 | Captura real da tela de login aprovada pelo criador |
+| RF-10 | Área de trabalho **KDE Plasma** limpa: barra, menu de programas, relógio/data, poucos ícones | Essencial | D-07, D-08 | Captura real da área de trabalho; inventário de ícones/programas conferido |
+| RF-11 | **Dois cliques abre** programa e arquivo; clique único seleciona | Essencial | D-05 | Roteiro de teste no gerenciador de arquivos e na área de trabalho |
+| RF-12 | Arquivos comuns abrem no programa certo com dois cliques (foto, música, vídeo, documento, PDF) | Essencial | D-07 | Um arquivo de cada tipo abre no programa selecionado, sem perguntar |
+| RF-13 | Desligar/reiniciar/suspender por botões visíveis, sem terminal | Essencial | D-05 | Roteiro de teste das três ações em VM/hardware suportado |
+
+### 3.3 Programas selecionados — um de cada (D-07)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-14 | Vem **um navegador** que roda bem nativamente, pronto ao abrir | Essencial | D-07 | Navegador abre página real na ISO de teste; é o único navegador pré-instalado |
+| RF-15 | Vêm os programas KDE de **arquivos, fotos, música e vídeo** — um de cada | Essencial | D-07, D-08 | Inventário da ISO: exatamente um de cada tipo, todos abrindo |
+| RF-16 | Vem **um programa de documentos** (texto/planilha/apresentação) | Essencial | D-07 | Criar, salvar e reabrir documento de teste |
+| RF-17 | Vem **um leitor de PDF** | Essencial | D-07 | Abrir PDF de teste com duas páginas e rolar/zoom |
+| RF-18 | Vem **uma loja** gráfica para instalar/remover programas | Essencial | D-07 | Instalar e remover um programa de teste só pela loja |
+| RF-19 | Vem **atualizações/configurações** em lugar visível e simples (um centro, linguagem leiga) | Essencial | D-05, D-07 | Abrir o centro e ver estado de atualização sem terminal |
+| RF-20 | Cada programa pré-instalado tem **justificativa de uso diário** registrada | Importante | D-07 | Lista de programas com justificativa conferida a cada release |
+
+### 3.4 Hardware se resolve sozinho (dentro do suportado)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-21 | Vídeo, som, rede cabeada, teclado/mouse e USB comuns funcionam **sem configuração manual** no hardware suportado | Essencial | D-05 | Roteiro em VM + hardware real suportado: tudo funciona no primeiro login |
+| RF-22 | Wi-Fi suportado é detectado e a pessoa só escolhe a rede e digita a senha | Essencial | D-05 | Conectar em rede de teste só pela interface gráfica |
+| RF-23 | Impressora/pen drive comuns são reconhecidos ao plugar, com aviso simples | Desejável | D-05 | Plugar pen drive de teste: aparece e abre com dois cliques |
+| RF-24 | Existe **lista de hardware suportado/testado** na documentação e no README | Importante | D-04, D-14 | Lista publicada junto da ISO, com data e versão testada |
+
+### 3.5 Programas Linux de fábrica (D-04)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-25 | Compatibilidade Linux oficial (**Linuxulator**) vem **ligada e configurada de fábrica** | Essencial | D-04 | Na ISO recém-instalada, programa Linux da lista abre sem nenhum passo de configuração |
+| RF-26 | Programa Linux da lista aparece e abre **como programa comum** (ícone, dois cliques) | Importante | D-04, D-05 | Abrir pela área de trabalho/menu, sem terminal |
+| RF-27 | Existe **lista honesta de compatibilidade**: funciona / funciona com ressalva / **não funciona**, com versão e data do teste | Essencial | D-04 | Lista no README/manual; cada item tem evidência de teste (captura/registro) |
+| RF-28 | Programa Linux que não funciona mostra **mensagem simples e honesta**, sem erro técnico cru | Importante | D-04, D-05 | Forçar falha de teste: mensagem leiga aparece, sistema continua usável |
+
+### 3.6 Home isolada por programa (D-09)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-29 | Cada programa roda com **home isolada própria**, sem enxergar a home real da pessoa | Essencial | D-09 | Teste: programa de teste lista sua home e **não** vê arquivos da home real |
+| RF-30 | Isolamento é **nos dois sentidos**: a pessoa também só leva arquivo para o programa (e traz de volta) escolhendo explicitamente | Essencial | D-09 | Teste: sem sincronizar, arquivo novo do programa não aparece na home real, e vice-versa |
+| RF-31 | Home isolada é **temporária por padrão**: ao fechar/destruir, some o que não foi sincronizado | Essencial | D-09 | Teste: criar arquivo no programa, fechar sem sincronizar, reabrir — arquivo não está lá |
+| RF-32 | A pessoa pode tornar a home de um programa **permanente** (opcional, por programa) | Importante | D-09 | Ligar “permanente” para um programa; dados sobrevivem a fechar/reabrir e a reiniciar |
+| RF-33 | Antes de destruir, o sistema oferece **sincronizar tudo ou parte** (escolher arquivos/pastas) para a home real | Essencial | D-09 | Teste: sincronizar só um de dois arquivos; só ele chega à home real |
+| RF-34 | **Recuperação só pela porta oficial**: restaurar/sincronizar passa pelo fluxo visível ao usuário, nunca por atalho que fure o isolamento | Essencial | D-09 | Revisão do desenho + teste: nenhum caminho alternativo expõe a home real ao programa |
+| RF-35 | A pessoa entende o estado de cada programa (temporário/permanente, o que será destruído) em linguagem simples, antes de confirmar | Importante | D-05, D-09 | Capturas das telas de sincronização/confirmação aprovadas pelo criador |
+| RF-47 | A home isolada **nasce como cópia da estrutura da home principal** (pastas, configurações comuns, fontes, tema, idioma) **sem compartilhar o sensível**: documentos, fotos, senhas, chaves, histórico e arquivos pessoais **nunca copiam por padrão**, por uma **lista segura de fábrica ajustável pela pessoa** (ajuste registrado, vale para os nascimentos seguintes); a cópia é de verdade, não atalho/espelho, e a escrita do programa fica nela até a sincronização aprovada | Essencial | D-09 (ajuste de 27/12/2026) | Teste com home principal povoada de itens sensíveis marcados e tema/idioma/fonte configurados: caixa nova tem a estrutura e **zero** itens marcados; escrever na cópia não altera a home principal; ajustar a lista muda só a caixa seguinte (HI-CA-14) |
+
+### 3.7 Atualização, loja e recuperação
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-36 | Atualização do sistema e dos programas é **simples** (aviso visível, poucos cliques, progresso claro) | Essencial | D-05 | Atualizar ISO de teste em VM só pela interface gráfica |
+| RF-37 | Antes de atualizar, o sistema cria **ponto de volta** (snapshot/ambiente de boot); se der errado, **volta atrás** em poucos cliques | Essencial | D-02, D-05 | Simular atualização quebrada em VM e restaurar o estado anterior |
+| RF-38 | Atualização troca a **base oficial** e reaplica a camada **sem perder dados** da pessoa | Essencial | D-02 | Arquivos e configurações de teste intactos após atualizar |
+| RF-39 | Loja instala/remove/atualiza usando os **pacotes oficiais** (`pkg`) por baixo | Essencial | D-03, D-07 | Programa instalado pela loja consta como pacote oficial; remover limpa o programa |
+| RF-40 | Sem internet, o sistema continua usável e a loja/atualização **explica** a situação sem erro técnico | Importante | D-05 | Teste offline em VM: mensagem simples, nenhum travamento |
+
+### 3.8 Documentação e entrega (D-14)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-41 | **Manual completo para leigo** fora do código (usar, instalar, gerar/testar ISO, arquitetura, guia do código, glossário, problemas comuns, limitações, requisitos) | Essencial | D-14 | Índice do manual conferido item a item |
+| RF-42 | **Mapa completo de pastas/arquivos** (o que é, para que serve, quem gera, pode editar à mão), README nas pastas principais | Essencial | D-14 | Conferência de cobertura: 100% das pastas/arquivos do projeto no mapa |
+| RF-43 | **Código comentado passo a passo** em português (intuito, ordem, o que quebra se faltar) | Essencial | D-14 | Revisão de código: conjuntos de comandos comentados como conjunto |
+| RF-44 | **README com todas as telas**, login/senha de teste, o que faz, o que **não** faz, limitações, requisitos e apontamentos para o manual/código | Essencial | D-14 | Checklist do README conferido a cada release |
+| RF-45 | Toda release tem **ISO testável** (asset sem compactar) + **SHA256** + **guia de teste** | Essencial | D-10, D-14 | Baixar a ISO da release, conferir hash, seguir o guia até o login |
+| RF-46 | **Lista honesta** (Linux e hardware) atualizada a cada release com o que foi provado | Importante | D-04 | Diff da lista entre releases bate com os testes registrados |
+
+## 4. Requisitos não funcionais (RNF)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RNF-01 | **Simplicidade mensurável:** instalar, entrar, abrir programa, atualizar e sincronizar **sem terminal** | Essencial | D-05 | Roteiros RF-01/RF-11/RF-36/RF-33 executados sem terminal |
+| RNF-02 | **Nenhum log visível** no uso normal; detalhe só com Esc ou ferramenta técnica | Essencial | D-05 | RF-07/RF-08 gravados em VM |
+| RNF-03 | **Leve e limpo:** poucos programas, um de cada; nada “por via das dúvidas” | Essencial | D-07 | Inventário de pacotes da ISO revisado a cada release (RF-20) |
+| RNF-04 | **Segurança por isolamento:** programa comprometido não alcança a home real nem a home de outro programa | Essencial | D-09 | Testes RF-29/RF-30 + tentativa de leitura cruzada entre programas |
+| RNF-05 | **Privacidade:** nenhum dado da pessoa sai da máquina sem ação explícita dela | Essencial | D-09, D-13 | Revisão de serviços de rede da camada; lista do que conecta e por quê |
+| RNF-06 | **Atualizável sem virar fork:** camada separada e reaplicável sobre base nova | Essencial | D-02, D-03 | RN-03 testado a cada troca de base |
+| RNF-07 | **Rollback real:** voltar atrás funciona, não é só promessa | Essencial | D-05 | RF-37 simulado e registrado |
+| RNF-08 | **Honestidade:** toda promessa pública (Linux, hardware, telas) tem teste por trás | Essencial | D-04, D-14 | RF-27/RF-24/RF-44 conferidos contra evidências |
+| RNF-09 | **Tamanho sob controle:** projeto 30–50 GB no disco de trabalho (147 GB livres medidos); repositório < 1 GB; ISO ≤ 2 GiB | Importante | D-10 | Medições registradas a cada release (RN-09) |
+| RNF-10 | **Visual próprio e caprichado:** arte real, fonte suave, sem desenho quadrado por código; idêntico ao conceito aprovado | Importante | D-05, D-08 | Captura real comparada ao conceito antes de mostrar/publicar |
+| RNF-11 | **Português claro e didático** em interface, manual e comentários de código | Importante | D-14 | Revisão de textos; glossário cobre os termos técnicos inevitáveis |
+| RNF-12 | **Desempenho aceitável** em hardware comum suportado (abrir programa e navegar sem sofrimento) | Importante | D-05 | Roteiro de tempos em VM/hardware de referência, registrado por release |
+| RNF-13 | **Acessibilidade básica:** fonte legível, contraste, navegação por teclado nas telas principais | Desejável | D-05 | Conferência das telas principais com teclado e fonte ampliada |
+| RNF-14 | **Rastreabilidade:** requisito → teste → evidência, sem requisito órfão | Importante | D-14 | Matriz requisito→teste atualizada a cada entrega |
+
+## 5. Requisitos inversos (RI) — o que **não** fazer nem prometer
+
+| ID | O sistema **não** deve… | Origem | Como se verifica |
+|---|---|---|---|
+| RI-01 | …alterar kernel ou bootloader (código/binário); só configuração oficial | D-06 | RN-01: inventário/hash da base oficial |
+| RI-02 | …dar suporte ao kernel nem virar fork disfarçado | D-02, D-03 | RN-02/RN-04; fork só com justificativa e aprovação |
+| RI-03 | …exigir terminal da pessoa comum para instalar, usar, atualizar ou sincronizar | D-05 | RNF-01 |
+| RI-04 | …mostrar log de inicialização no uso normal | D-05 | RF-07 |
+| RI-05 | …prometer “roda tudo de Linux” ou compatibilidade total | D-04 | RF-27: só entra na lista o que foi testado |
+| RI-06 | …prometer hardware universal; fora do suportado, avisa | D-04, D-05 | RF-04/RF-24 |
+| RI-07 | …encher o sistema de programas duplicados | D-07 | RF-15/RF-20/RNF-03 |
+| RI-08 | …dar a qualquer programa acesso à home real por padrão, atalho ou “conveniência” | D-09 | RF-29/RF-30/RF-34 |
+| RI-09 | …destruir home temporária sem oferecer sincronizar tudo/parte antes | D-09 | RF-33 |
+| RI-18 | …copiar o sensível (documentos, fotos, senhas, chaves, histórico, arquivos pessoais) para a home isolada por padrão, ou fazer a cópia da estrutura virar atalho/espelho vivo da home principal | D-09 (ajuste de 27/12/2026) | RF-47 |
+| RI-10 | …copiar arte, ícone, nome ou marca do Windows/Microsoft (nem de terceiros) | D-05, D-11 | Revisão visual e de nomes antes de publicar |
+| RI-11 | …usar nome com “BSD”, parecido com Windows, ou P33V3S como nome do sistema | D-11 | RN-05/RN-06 |
+| RI-12 | …trocar o nome **P4UOS** ou tratar candidato antigo como nome oficial sem aprovação do criador | D-12 | RN-06 |
+| RI-13 | …ser vendido como produto | D-13 | RN-07 |
+| RI-14 | …publicar nome/dado pessoal do criador fora da exceção aprovada | D-14 | RN-10 |
+| RI-15 | …publicar arte/documento/ISO sem mostrar antes e ter aprovação; nem substituir arte existente | D-14 | RN-08; arte nova = arquivo novo |
+| RI-16 | …colocar ISO dentro do repositório ou compactada como asset | D-10 | RN-08/RN-09 |
+| RI-17 | …esconder limitação conhecida (Linux, hardware, tamanho) da documentação | D-04, D-14 | RF-44/RF-46 |
+
+## 6. Casos de uso (resumo)
+
+| ID | Caso de uso | Ator | Requisitos |
+|---|---|---|---|
+| CU-01 | Instalar o sistema em um PC | Pessoa usuária | RF-01…RF-05, RF-24 |
+| CU-02 | Ligar e entrar | Pessoa usuária | RF-07…RF-10 |
+| CU-03 | Ver detalhes da inicialização | Pessoa técnica/criador | RF-08 |
+| CU-04 | Abrir arquivo com dois cliques | Pessoa usuária | RF-11, RF-12, RF-14…RF-17 |
+| CU-05 | Conectar no Wi-Fi | Pessoa usuária | RF-21, RF-22 |
+| CU-06 | Usar programa Linux da lista | Pessoa usuária | RF-25…RF-28 |
+| CU-07 | Fechar programa e decidir o que sincronizar | Pessoa usuária | RF-29…RF-35, RF-47 |
+| CU-08 | Tornar a home de um programa permanente | Pessoa usuária | RF-32, RF-35 |
+| CU-09 | Instalar programa pela loja | Pessoa usuária | RF-18, RF-39, RF-40 |
+| CU-10 | Atualizar o sistema (e voltar atrás se quebrar) | Pessoa usuária | RF-19, RF-36…RF-38 |
+| CU-11 | Testar a ISO antes de publicar | Criador | RF-06, RF-45, RN-08 |
+| CU-12 | Conferir o que funciona (Linux/hardware) | Pessoa usuária/criador | RF-24, RF-27, RF-46 |
+
+## 7. Restrições e premissas
+
+- **Base:** FreeBSD oficial, versão fixada na etapa de projeto físico;
+  nomes de pacotes (ex. KDE) conferidos nessa versão (etapa 2, §2.2).
+- **Disco de trabalho:** 147 GB livres medidos; projeto estimado 30–50 GB.
+- **Publicação:** GitHub só trabalho próprio (< 1 GB); ISO de release
+  ≤ 2 GiB, sem compactar — se a ISO com KDE passar disso, a etapa física
+  resolve reduzindo a imagem (ex. baixar pacotes na instalação) ou com
+  canal aprovado pelo criador, nunca compactando nem enfiando no repositório.
+- **Hardware-alvo inicial:** PC comum amd64 com hardware da lista suportada;
+  outros hardwares entram pela lista honesta, testados um a um.
+- **Nome:** **P4UOS** (RN-05/RN-06), fechado em 2026-12-28.
+
+## 8. Rastreabilidade (decisão → requisitos)
+
+| Decisão | Requisitos |
+|---|---|
+| D-01/D-02 base oficial, sem suporte ao kernel | RN-01…RN-03, RF-37, RF-38, RNF-06, RI-01, RI-02 |
+| D-03 degraus até fork | RN-04, RF-39, RI-02 |
+| D-04 Linux de fábrica + lista honesta | RF-04, RF-24…RF-28, RF-46, RNF-08, RI-05, RI-06, RI-17 |
+| D-05 simples como Windows | RF-01…RF-13, RF-19, RF-21…RF-23, RF-35, RF-36, RF-40, RNF-01, RNF-02, RI-03, RI-04 |
+| D-06 sem mexer em bootloader/kernel | RN-01, RI-01 |
+| D-07 limpo, um de cada | RF-10, RF-14…RF-20, RNF-03, RI-07 |
+| D-08 KDE Plasma | RF-05, RF-09, RF-10, RF-15 |
+| D-09 home isolada (+ ajuste de 27/12/2026: cópia da estrutura sem o sensível) | RF-29…RF-35, RF-47, RNF-04, RNF-05, RI-08, RI-09, RI-18 |
+| D-10 disco/GitHub/ISO | RN-08, RN-09, RF-45, RNF-09, RI-16 |
+| D-11/D-12 nome | RN-05, RN-06, RI-10…RI-12 |
+| D-13 aprendizado, não vender | RN-07, RI-13 |
+| D-14 documentação para leigo | RN-10, RF-06, RF-24, RF-41…RF-46, RNF-08, RNF-11, RNF-14, RI-14, RI-15, RI-17 |
+
+## 9. Fora de escopo desta etapa
+
+Desenho de telas, escolha exata de pacotes/versões, desenho da home isolada
+(dataset × jail por programa), estratégia final de tamanho da ISO e nome
+definitivo são das etapas 4–7 (conceitual, lógico, físico, planejamento) —
+sempre mostrando ao criador e só implementando depois do “pode”.

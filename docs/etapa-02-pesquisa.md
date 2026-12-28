@@ -1,0 +1,268 @@
+# Etapa 2 — Pesquisa com evidência
+
+> **Projeto:** **P4UOS** (*Private for you OS*), sistema baseado em FreeBSD;
+> nome fechado pelo criador em 2026-12-28.
+> **Estado:** especificação publicada; nada implementado ainda.
+> **Decisões de referência:** D-01…D-14 da etapa 1 (24/12/2026).
+> **Método:** fontes oficiais do FreeBSD primeiro (Handbook, páginas de
+> manual, árvore de documentação). Onde a busca só devolveu cópia arquivada
+> de versão antiga do Handbook, isso está dito — antes de implementar,
+> conferir o capítulo atual no portal oficial.
+
+---
+
+## 1. Pergunta da pesquisa
+
+É viável montar um sistema completo e simples para leigo **sem tocar no
+kernel nem no bootloader do FreeBSD**, só com configuração oficial, pacotes
+oficiais e uma camada nossa por cima (D-02, D-06)? E onde estão os limites
+reais: hardware, programas Linux, tamanho da ISO?
+
+**Resposta curta:** sim, é viável — cada peça de que precisamos já existe
+oficialmente (KDE Plasma por pacote, boot silencioso por configuração,
+Linuxulator oficial, ZFS com snapshots/ambientes de boot, jails/contêineres,
+`pkg`). Os limites também são reais e precisam de lista honesta: Wi-Fi/GPU
+nem sempre têm driver, compatibilidade Linux é parcial por natureza, e uma
+ISO com KDE não cabe em 2 GiB sem estratégia.
+
+## 2. Evidências por tema
+
+### 2.1 Base oficial intocada e atualização trocando a base (D-01, D-02)
+
+- O FreeBSD é um sistema completo (kernel + base) mantido pelo projeto
+  FreeBSD; a documentação oficial cobre instalação, uso diário e atualização
+  das versões suportadas. Portal oficial do Handbook:
+  <https://docs.freebsd.org/en/books/handbook/book/>
+- A licença preferida do projeto é BSD de 2 cláusulas, feita para permitir
+  produtos derivados sem obrigações adicionais — ou seja, construir uma
+  camada/distribuição por cima é o uso previsto, não um desvio. Política de
+  licenciamento oficial: <https://docs.freebsd.org/en/articles/license-guide/>
+  (componentes como ZFS/DTrace são CDDL, aceitos em casos definidos — manter
+  os avisos de licença ao redistribuir).
+- Atualizar a base é procedimento oficial documentado (`freebsd-update`
+  para a base em conjuntos de distribuição; nas versões recentes também há
+  a base como pacotes, “pkgbase”, ainda em evolução). Capítulo oficial de
+  atualização (conferir a versão atual no portal acima antes de usar):
+  o Handbook descreve manter o sistema atualizado com `freebsd-update` ou
+  Git, e ambientes de boot ZFS (`bectl`) para atualizar sem interromper e
+  poder voltar atrás.
+- **Conclusão:** “não dar suporte ao kernel” é sustentável se (a) usarmos
+  kernel/base oficiais sem modificação, (b) nossa camada viver em
+  configuração e pacotes separados, e (c) a atualização for “trocar a base
+  + reaplicar a camada”, com ambiente de boot/snapshot para rollback.
+
+### 2.2 KDE Plasma por pacote oficial (D-07, D-08)
+
+- O Handbook tem capítulo próprio de ambientes gráficos e instrui instalar
+  **pacotes oficiais**. Plasma é listado como ambiente suportado
+  (pacote `x11/kde` nas versões atuais; `x11/kde5` nas antigas), com
+  instalação completa (`pkg install kde`) ou mínima
+  (`pkg install plasma6-plasma`, nas versões atuais), gerenciador de login
+  SDDM (`pkg install sddm`) e aplicativos KDE por categoria. Fonte oficial
+  (árvore de documentação do FreeBSD):
+  <https://github.com/freebsd/freebsd-doc/blob/main/documentation/content/en/books/handbook/desktop/_index.adoc>
+  Cópia arquivada do capítulo: <https://docs-archive.freebsd.org/doc/14.0-RELEASE/usr/local/share/doc/freebsd/en/books/handbook/desktop/index.html>
+- **Conclusão:** KDE Plasma não exige compilar nem remendar nada. Para
+  “bem limpo, um de cada” (D-07), o caminho é instalação mínima do Plasma +
+  selecionar um aplicativo de cada tipo (arquivos, fotos, música, vídeo,
+  documentos, PDF), em vez do metapacote cheio. Nomes exatos de pacotes
+  mudam entre versões (kde5 → kde, plasma5 → plasma6): a etapa de projeto
+  físico fixa a versão da base e confere os nomes nela.
+
+### 2.3 Boot silencioso só com configuração (D-05, D-06)
+
+- O carregador oficial (`loader`) tem variável documentada para calar a
+  saída do kernel: **`boot_mute`** — “toda a saída do console do kernel é
+  suprimida quando o console está mudo”, manipulável também no sistema
+  rodando via `conscontrol`. Página de manual oficial:
+  <https://man.freebsd.org/cgi/man.cgi?query=loader&sektion=8&apropos=0&manpath=FreeBSD+12.4-RELEASE>
+- Na prática documentada pela comunidade oficial (fórum do FreeBSD), o boot
+  silencioso combina `boot_mute="YES"` em `/boot/loader.conf` com
+  `rc_startmsgs=NO`/`rc_info=NO` em `/etc/rc.conf`, e `autoboot_delay`
+  curto/zero para não mostrar contagem. Isso é **configuração**, não
+  alteração do bootloader — dentro de D-06.
+- **Ressalva honesta:** o FreeBSD não traz, de fábrica, uma animação de
+  abertura estilo Windows nem um “Esc alterna detalhes” pronto como no
+  4UOS. Silenciar logs é configuração; a **abertura bonita** (logo/animação)
+  e o **Esc para detalhes** são trabalho da nossa camada (tela gráfica
+  própria assim que possível + comportamento de tecla definido por nós),
+  sem tocar no código do `loader`. O que a firmware da máquina mostra antes
+  do sistema (logo do fabricante) também está fora do nosso controle.
+- **Conclusão:** “nenhum log visível” é viável por configuração oficial;
+  “abertura bonita + Esc” é requisito da nossa camada, a projetar na etapa
+  conceitual — sem prometer que o `loader` oficial já faz isso sozinho.
+
+### 2.4 Suporte Linux de fábrica — Linuxulator oficial (D-04)
+
+- O FreeBSD oferece **compatibilidade binária opcional com Linux**:
+  instalar e rodar binários Linux **sem modificação**, em i386/amd64/arm64.
+  Por padrão vem **desligada**; liga-se com `linux_enable="YES"` no
+  `/etc/rc.conf` (o serviço carrega módulos e monta os sistemas de arquivos
+  esperados em `/compat/linux`). Programas Linux precisam das bibliotecas
+  Linux, fornecidas por pacote oficial de base Linux ou `debootstrap`.
+  Capítulo oficial (cópia arquivada; conferir a atual no portal):
+  <https://docs-archive.freebsd.org/doc/13.2-RELEASE/usr/local/share/doc/freebsd/books/handbook/linuxemu/>
+- A página de manual oficial é explícita sobre o limite: é compatibilidade
+  **limitada** de ABI — tradução de chamadas de sistema, sistemas de
+  arquivos virtuais Linux, tradução de caminhos para `/compat/linux` — e
+  **o FreeBSD não emula o ambiente Linux por completo**; parte das chamadas
+  específicas do Linux falta. Manual `linux(4)`:
+  <https://man.freebsd.org/cgi/man.cgi?query=linux&sektion=4&apropos=0&manpath=FreeBSD+14.3-RELEASE+and+Ports>
+- O próprio Handbook chama a camada de **trabalho em andamento** e aponta a
+  wiki oficial do Linuxulator para o estado atual.
+- **Leitura para o projeto:** ligar de fábrica é fácil (configuração +
+  pacote de base Linux). O difícil — e foi o sofrimento do criador com o
+  Edge — é cada programa concreto: bibliotecas faltando, recursos de kernel
+  Linux que não existem aqui (ex.: certos mecanismos de sandbox/contêiner
+  de navegadores), aceleração gráfica, DRM de vídeo, etc. Por isso D-04
+  exige **lista honesta de compatibilidade**: cada programa Linux anunciado
+  foi testado, com versão e resultado (funciona / funciona com ressalva /
+  não funciona). Navegador principal do sistema deve ser um que roda bem
+  nativamente; Edge, se entrar, entra como item testado da lista — nunca
+  como promessa genérica “roda tudo de Linux”.
+
+### 2.5 Home isolada por programa — jails/contêineres + ZFS (D-09)
+
+- **Jails** são virtualização em nível de sistema operacional do próprio
+  FreeBSD, desde a série 4.x: virtualizam sistema de arquivos, usuários e
+  rede sobre o mesmo kernel. Tipos documentados: *thick* (cópia completa da
+  base), *thin* (base compartilhada via snapshot OpenZFS ou NullFS), VNET
+  (rede própria) e até *Linux jails*. Capítulo oficial (cópia arquivada):
+  <https://docs-archive.freebsd.org/doc/14.1-RELEASE/usr/local/share/doc/freebsd/en/books/handbook/jails/>
+- Há também capítulo oficial de **contêineres OCI** (imagens, Podman sobre
+  jails): <https://docs.freebsd.org/en/books/handbook/containers/>
+- **ZFS/OpenZFS** é integrado de fábrica: root-on-ZFS, **ambientes de boot**
+  (clones do sistema para atualizar e voltar), snapshots, checksums de
+  integridade, datasets separados por uso e suporte a jails, com suporte do
+  instalador. Resumo oficial no Handbook:
+  <https://docs.freebsd.org/en/books/handbook/book/> (capítulo “The OpenZFS
+  Storage Platform”; a busca também devolveu a apresentação oficial em
+  <https://papers.freebsd.org/2019/COSCUP/philip-ZFS-filesystem.files/The%20ZFS%20filesystem.pdf>).
+- **Leitura para o projeto:** a “home isolada por programa” pode ser
+  construída com peças oficiais — um dataset/snapshot ZFS por programa
+  (criar/destruir barato, sincronizar = copiar o que foi escolhido para a
+  home real antes de destruir) e, onde fizer sentido, jail/contêiner para
+  isolar processo e rede. O desenho exato (só home isolada × jail completa
+  por programa, como programas gráficos acessam tela/som/arquivos pela
+  “porta oficial”) é decisão das etapas conceitual/lógica — com o cuidado
+  de não transformar cada programa em uma máquina pesada. Temporária por
+  padrão = dataset descartável; permanente opcional = dataset mantido.
+
+### 2.6 Pacotes, loja e atualizações simples (D-05, D-07)
+
+- Software de terceiros vem da **Coleção de Ports** (receitas de compilação)
+  e de **pacotes binários** pré-compilados, gerenciados pelo `pkg`
+  (instalar, remover, atualizar, auditar vulnerabilidades). Há ramos
+  *quarterly* (mais previsível) e *latest*. Capítulo oficial (cópia
+  arquivada): <https://docs-archive.freebsd.org/doc/13.2-RELEASE/usr/local/share/doc/freebsd/books/handbook/ports/>
+- **Conclusão:** a “loja” da nossa camada é uma interface gráfica simples
+  sobre o `pkg` oficial (e a atualização do sistema sobre o mecanismo
+  oficial da base) — não um repositório paralelo mantido por nós, salvo os
+  pacotes da própria camada. Isso mantém o suporte onde D-02 manda: no
+  fabricante.
+
+### 2.7 Instalador gráfico próximo/próximo/concluir (D-05)
+
+- O instalador oficial, `bsdinstall`, é **em modo texto** (menus), embora
+  possa ser roteirizado por alvos separados — a página de manual oficial
+  descreve instalação interativa padrão e subalvos para script:
+  <https://cgit.freebsd.org/src/tree/usr.sbin/bsdinstall/bsdinstall.8>
+- **Conclusão:** instalador **só gráfico** não vem de fábrica; é peça da
+  nossa camada, rodando sobre as ferramentas oficiais de particionamento/
+  instalação (ou roteirizando o `bsdinstall`), sem alterar o instalador do
+  fabricante no código. É um dos maiores trabalhos do projeto e precisa de
+  protótipo testável cedo (máquina virtual), inclusive o caminho de erro
+  (“disco errado”, “sem rede”, “cancelar sem quebrar nada”).
+
+### 2.8 Hardware: o limite mais importante (D-05)
+
+- Gráficos modernos (Intel/AMD) usam o pacote oficial `drm-kmod` (módulos
+  DRM/KMS fora da base, casados com a versão do kernel) e NVIDIA tem driver
+  próprio empacotado; Wi-Fi depende do chip (Intel modernos via
+  `iwlwifi`, mais antigos via `iwm`, alguns Realtek/Atheros; outros chips —
+  ex. vários MediaTek/Broadcom — sem suporte ou sem firmware). A detecção e
+  o carregamento são configuráveis (`kld_list`, grupos `video`/`wheel`),
+  mas **não existe driver onde o fabricante/comunidade não fez um**.
+- Risco prático conhecido: módulo gráfico de pacote precisa casar com a
+  ABI do kernel; atualizar a base sem atualizar o módulo pode quebrar a
+  tela — por isso a atualização simples (D-05) tem que atualizar base +
+  pacotes **juntos**, com ambiente de boot para voltar.
+- **Conclusão:** “hardware se resolve sozinho” vale como **meta dentro do
+  hardware suportado**: detectar, instalar o pacote certo e configurar sem
+  terminal. Fora da lista de hardware suportado, a resposta honesta é
+  avisar no instalador/loja, não deixar a pessoa descobrir sozinha. A lista
+  de hardware suportado/testado entra na documentação e no README (D-14).
+
+## 3. Viabilidade — resumo
+
+| Peça do objetivo | Existe oficialmente? | Nosso trabalho |
+|---|---|---|
+| Kernel/base sem suporte nosso | Sim — base oficial + licença BSD | Não tocar; trocar a base ao atualizar |
+| KDE Plasma | Sim — pacote oficial + SDDM | Seleção mínima, um de cada, visual |
+| Boot sem logs | Sim — `boot_mute` + `rc.conf` | Abertura bonita + Esc (camada nossa) |
+| Programas Linux | Parcial — Linuxulator oficial | Ligar de fábrica + lista honesta testada |
+| Home isolada | Peças sim — ZFS datasets/snapshots, jails | Desenho temporário/permanente, sincronizar, porta oficial |
+| Loja/atualização | Sim — `pkg` + atualização da base | Interface gráfica simples, rollback |
+| Instalador gráfico | Não — oficial é texto/roteirizável | Construir sobre ferramentas oficiais |
+| Hardware automático | Parcial — drivers por chip | Detecção/configuração + lista suportada |
+
+## 4. Riscos e mitigações
+
+| Risco | Impacto | Mitigação prevista |
+|---|---|---|
+| Wi-Fi/GPU sem driver no PC da pessoa | Sistema “não funciona” para ela | Lista de hardware suportado; instalador detecta e avisa antes; modo gráfico de reserva quando houver |
+| Programa Linux importante não roda (ex. Edge) | Frustração; promessa quebrada | Lista honesta testada (D-04); navegador nativo como principal; nunca anunciar sem testar |
+| ISO grande demais (> 2 GiB da release) | Não dá para publicar a ISO como asset único | Estratégias na etapa física: imagem mínima + baixar pacotes na instalação, enxugar a seleção, ou canal aprovado pelo criador (D-10) — ISO sempre sem compactar, como asset da release |
+| Atualização quebra tela/módulo gráfico | Pessoa fica sem sistema | Atualizar base+pacotes juntos; ambiente de boot ZFS/snapshot antes; voltar atrás em poucos cliques |
+| Nossa camada “gruda” na base e impede trocar a base | Viramos mantenedores de fork sem querer | Camada separada e reaplicável; teste de “base nova + camada” a cada versão; fork só último caso (D-03) |
+| Home isolada vaza ou perde dados | Segurança/confiança | Isolamento dois sentidos; sincronizar tudo/parte antes de destruir; recuperação só pela porta oficial; testes de vazamento/perda |
+| Nome colide com marca/produto | Ter que renomear tudo | Checagem de colisão feita antes de fechar **P4UOS** (D-11/D-12); busca formal de marca antes de qualquer registro comercial |
+| Escopo cresce (programas demais) | Sistema pesado, manutenção infinita | Um de cada (D-07); recurso novo sobe os degraus de D-03 |
+| Disco do ambiente de trabalho | Travar o projeto | Medido: 147 GB livres; projeto 30–50 GB; GitHub só trabalho próprio < 1 GB (D-10) |
+
+## 5. Alternativas consideradas e descartadas
+
+1. **Fork do FreeBSD / kernel próprio para este sistema** — descartado por
+   D-02/D-03: assumiria suporte de kernel, exatamente o que o criador não
+   quer. Kernel próprio é o 4UOS, projeto separado.
+2. **Base Linux em vez de FreeBSD** — descartado pela decisão de popularizar
+   o FreeBSD e pela licença permissiva; além disso, o Linuxulator e as
+   jails/ZFS integrados são justamente as peças que queremos aprender.
+3. **Só “receita” de pós-instalação** (script que configura um FreeBSD já
+   instalado) — insuficiente: não entrega instalador gráfico, boot limpo
+   desde o primeiro uso nem experiência de leigo; pode existir como
+   ferramenta interna de construção, não como produto final.
+4. **Usar uma distribuição FreeBSD pronta de desktop como base** —
+   descartado como base principal: herdaria decisões e suporte de terceiros
+   e esconderia o aprendizado; continua válido como **referência de estudo**
+   de como outros resolveram instalador/hardware.
+5. **Prometer compatibilidade Linux total / hardware universal** —
+   descartado por honestidade (D-04): a documentação oficial diz que a
+   compatibilidade é limitada.
+
+## 6. Fontes oficiais consultadas
+
+Busca feita em 24/12/2026. Links exatamente como devolvidos pela busca;
+cópias arquivadas são de versões antigas do Handbook — **antes de
+implementar, reconferir cada capítulo na versão atual** no portal oficial.
+
+- Handbook (portal oficial): <https://docs.freebsd.org/en/books/handbook/book/>
+- Compatibilidade Linux (Handbook, arquivo 13.2): <https://docs-archive.freebsd.org/doc/13.2-RELEASE/usr/local/share/doc/freebsd/books/handbook/linuxemu/>
+- Manual `linux(4)`: <https://man.freebsd.org/cgi/man.cgi?query=linux&sektion=4&apropos=0&manpath=FreeBSD+14.3-RELEASE+and+Ports>
+- Jails e contêineres (Handbook, arquivo 14.1): <https://docs-archive.freebsd.org/doc/14.1-RELEASE/usr/local/share/doc/freebsd/en/books/handbook/jails/>
+- Contêineres OCI (Handbook atual): <https://docs.freebsd.org/en/books/handbook/containers/>
+- Ambientes gráficos/KDE (árvore oficial de documentação): <https://github.com/freebsd/freebsd-doc/blob/main/documentation/content/en/books/handbook/desktop/_index.adoc>
+- Ambientes gráficos (Handbook, arquivo 14.0): <https://docs-archive.freebsd.org/doc/14.0-RELEASE/usr/local/share/doc/freebsd/en/books/handbook/desktop/index.html>
+- Manual `loader(8)` (`boot_mute`): <https://man.freebsd.org/cgi/man.cgi?query=loader&sektion=8&apropos=0&manpath=FreeBSD+12.4-RELEASE>
+- Pacotes e Ports/`pkg` (Handbook, arquivo 13.2): <https://docs-archive.freebsd.org/doc/13.2-RELEASE/usr/local/share/doc/freebsd/books/handbook/ports/>
+- Manual `bsdinstall(8)` (árvore oficial de fontes): <https://cgit.freebsd.org/src/tree/usr.sbin/bsdinstall/bsdinstall.8>
+- Política de licenciamento: <https://docs.freebsd.org/en/articles/license-guide/>
+- ZFS (apresentação em papers.freebsd.org): <https://papers.freebsd.org/2019/COSCUP/philip-ZFS-filesystem.files/The%20ZFS%20filesystem.pdf>
+
+## 7. Conclusão da etapa 2
+
+O caminho “base oficial intocada + pacotes oficiais + nossa camada” é
+viável e coerente com D-01…D-14. Os três limites que mandam no desenho são:
+**hardware suportado**, **compatibilidade Linux parcial** e **tamanho da
+ISO**. A etapa 3 transforma isso em requisitos testáveis — incluindo os
+requisitos inversos (o que o sistema **não** deve fazer/promete­r).
