@@ -4,7 +4,8 @@
 > (projeto conceitual, lógico, físico e planejamento), escritas a partir das
 > decisões do criador. **MVP "liga e entra" gerado e bootado em QEMU; ISO local aguardando teste do criador antes de release.** A
 > implementação só começa depois da aprovação do criador sobre o plano da
-> etapa 7. Nome fechado pelo criador em 2026-12-28: **P4UOS**.
+> etapa 7. Nome fechado pelo criador em 2026-12-28: **P4UOS**. Projeto
+> conceitual (etapa 4) aprovado pelo criador em 2026-12-28.
 
 Um sistema de desktop para o dia a dia, **simples como o Windows**, construído
 por cima do **FreeBSD oficial intocado**: kernel e bootloader originais, sem
@@ -23,7 +24,8 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 > **📐 Projeto conceitual:** [etapa 4 — projeto conceitual](docs/etapas/etapa-04-projeto-conceitual.md)
 > — domínio, atores, glossário, contexto C4, casos de uso, imagem conceitual
 > e a matriz honesta do que é possível e do que não é possível fazer sem
-> mexer no kernel, no bootloader nem no sistema base oficial.
+> mexer no kernel, no bootloader nem no sistema base oficial. **Aprovado
+> pelo criador em 2026-12-28.**
 
 ![Circuito completo do sistema](assets/conceito/circuito-completo.png)
 

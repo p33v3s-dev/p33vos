@@ -5,6 +5,11 @@
 > resumidos no [`AGENTS.md`](../../AGENTS.md), seção 2). Saída: o conceito do
 > sistema — o que ele é, para quem, com que palavras e com que cara — antes de
 > qualquer desenho técnico (etapa 5) ou tecnologia (etapa 6).
+>
+> **Aprovado pelo criador em 2026-12-28**, incluindo a matriz de
+> viabilidade da seção 14. Aprovação não tranca o documento: ajustes
+> futuros entram registrados, com o que mudou e por quê, varrendo onde
+> mais afetarem (requisitos, circuitos lógicos e README).
 
 ## 1. Domínio: o problema e o mundo do sistema
 

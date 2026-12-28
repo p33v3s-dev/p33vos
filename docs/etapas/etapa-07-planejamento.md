@@ -147,7 +147,8 @@ junto e publicação só com o "pode" — e retrospectiva de aprendizado (etapa
 
 ## 5. O que falta para começar (decisões do criador)
 
-1. Aprovar este plano (etapas 4–7) ou pedir ajustes — é o "pode" da etapa 7.
+1. Aprovar este plano (etapas 5–7) ou pedir ajustes — é o "pode" da etapa 7.
+   A etapa 4 (projeto conceitual) foi aprovada pelo criador em 2026-12-28.
 2. Confirmar a ordem das entregas (MVP "liga e entra" primeiro) ou trocar a prioridade.
 3. ~~Fechar o nome final~~ — feito em 2026-12-28: **P4UOS** (*Private for you OS*), com checagem de colisão registrada.
 4. ~~Autorizar criar o repositório próprio e publicar a especificação~~ —
