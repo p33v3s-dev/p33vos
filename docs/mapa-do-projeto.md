@@ -10,6 +10,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 - `assets/conceito/` — ver README da pasta
 - `docs/` — ver README da pasta
 - `docs/arquitetura/` — ver README da pasta
+- `docs/circuitos/` — ver README da pasta
 - `docs/conceito/` — ver README da pasta
 - `docs/entregas/mvp-liga-e-entra/` — ver README da pasta
 - `docs/etapas/` — ver README da pasta
@@ -49,6 +50,15 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `docs/README.md` | guia da pasta | sim |
 | `docs/arquitetura/README.md` | guia da pasta | sim |
 | `docs/arquitetura/circuitos-logicos.md` | documentação do projeto | sim |
+| `docs/circuitos/00-circuito-geral.md` | circuito do projeto (parte dedicada) | sim |
+| `docs/circuitos/01-boot-e-login.md` | circuito do projeto (parte dedicada) | sim |
+| `docs/circuitos/02-instalador.md` | circuito do projeto (parte dedicada) | sim |
+| `docs/circuitos/03-home-isolada-guardiao.md` | circuito do projeto (parte dedicada) | sim |
+| `docs/circuitos/04-sincronizacao.md` | circuito do projeto (parte dedicada) | sim |
+| `docs/circuitos/05-atualizacao.md` | circuito do projeto (parte dedicada) | sim |
+| `docs/circuitos/06-linux.md` | circuito do projeto (parte dedicada) | sim |
+| `docs/circuitos/07-contratos-e-fronteiras.md` | circuito do projeto (parte dedicada) | sim |
+| `docs/circuitos/README.md` | guia da pasta | sim |
 | `docs/conceito/README.md` | guia da pasta | sim |
 | `docs/conceito/home-isolada.md` | documentação do projeto | sim |
 | `docs/entregas/mvp-liga-e-entra/README.md` | guia da pasta | sim |
@@ -81,4 +91,4 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `tests/README.md` | guia da pasta | sim |
 | `versoes.md` | versões fixadas com fonte e hash | sim |
 
-Total: 48 arquivos, 23 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
+Total: 57 arquivos, 24 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).

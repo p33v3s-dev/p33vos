@@ -1,3 +1,7 @@
-# docs/arquitetura — circuitos lógicos
+# docs/arquitetura — arquitetura
 
-`circuitos-logicos.md`: cada módulo M1–M7 e cada fluxo em diagramas Mermaid, contratos e estados. A etapa 5 é o documento-mãe; aqui fica a visão de circuitos.
+A visão de circuitos ganhou **parte dedicada** em
+[`docs/circuitos/`](../circuitos/README.md) (um documento por circuito:
+geral, boot/login, instalador, home isolada/Guardião, sincronização,
+atualização, Linux, contratos e fronteiras). `circuitos-logicos.md` fica
+como apontamento para o caminho antigo. A etapa 5 é o documento-mãe.

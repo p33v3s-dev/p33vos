@@ -1,0 +1,69 @@
+# Circuito de boot e login — liga e entra
+
+> Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
+> Do botão de ligar ao desktop limpo, sem log na tela e com Esc para detalhes.
+> Documento-mãe: [etapa 5 — projeto lógico](../etapas/etapa-05-projeto-logico.md);
+> requisitos em [etapa 3](../etapas/etapa-03-requisitos.md); fronteiras do
+> possível na [matriz da etapa 4, §14](../etapas/etapa-04-projeto-conceitual.md).
+
+## Propósito
+
+Ligar mostra só o logo animado em arte própria; **Esc** mostra as
+mensagens reais de boot e Esc de novo volta ao logo; depois, login gráfico
+simples e desktop KDE limpo. Bootloader e kernel são os oficiais, apenas
+**configurados** (plano em partes, etapa 7 §2.1) — nunca modificados.
+
+## Diagrama
+
+```mermaid
+sequenceDiagram
+    participant F as Firmware UEFI
+    participant B as Bootloader oficial
+    participant K as Kernel oficial
+    participant M1 as M1 Configuração
+    participant M6 as M6 Login/Desktop
+    participant U as Usuário
+    F->>B: carrega o bootloader oficial
+    B->>K: entrega a máquina (sem remendo nosso)
+    K->>M1: serviços da base sobem
+    M1-->>U: logo animado, sem log na tela
+    opt Usuário aperta Esc
+        M1-->>U: mensagens reais de boot
+        U->>M1: Esc de novo
+        M1-->>U: volta ao logo
+    end
+    M1->>M6: tela de login simples
+    U->>M6: senha
+    M6-->>U: desktop limpo, barra e relógio
+```
+
+## Passo a passo
+
+1. Firmware da máquina entrega ao bootloader oficial — essa tela inicial
+   é do hardware, fora do nosso controle (fronteira declarada).
+2. Bootloader oficial, configurado por nós (silencioso, logo, tempo),
+   entrega ao kernel oficial sem remendo.
+3. Serviços da base sobem; nossa camada mostra logo animado, zero log.
+4. Esc alterna para os detalhes reais e volta — nunca Ctrl+Alt+Del, que
+   o firmware intercepta.
+5. Login gráfico simples (nome/foto + senha, arte própria) e desktop
+   limpo com barra, menu e relógio.
+
+## Falhas e volta atrás
+
+Se a camada gráfica não subir, o caminho de recuperação é o detalhe com
+Esc e o ponto de volta da atualização — nunca log cru como experiência
+normal, nunca terminal exigido do usuário comum.
+
+## Contratos e o que nunca pode
+
+- Nunca log de inicialização visível no uso normal (RI-04).
+- Nunca prometer esconder a tela do firmware (RI-19): a promessa vale da
+  abertura da nossa camada em diante.
+- Nenhum módulo altera binário de bootloader/kernel; só configuração.
+
+## Rastreabilidade
+
+| Requisitos / casos | Prova prevista |
+|---|---|
+| RF-07…RF-10; UC-01, UC-08; CU-02, CU-03 | e2e no QEMU/painel gravado: zero log até o login, Esc alterna nos dois sentidos, captura vs. conceito |

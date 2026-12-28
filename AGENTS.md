@@ -28,8 +28,9 @@ Documentos irmãos (ler nesta ordem):
 3. `docs/etapas/etapa-05-projeto-logico.md` — módulos, interfaces, fluxos, ADRs.
 4. `docs/etapas/etapa-06-projeto-fisico.md` — tecnologias, pastas, build da ISO, testes.
 5. `docs/etapas/etapa-07-planejamento.md` — entregas pequenas, critérios de aceite.
-6. `docs/conceito/home-isolada.md` — a home isolada em detalhe (resumo na etapa 4).
-7. `assets/conceito/circuito-completo.png` e `assets/conceito/conceito-sistema.png` — diagramas/imagem conceitual.
+6. `docs/circuitos/` — parte dedicada de circuitos (um documento por circuito: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos/fronteiras), a pedido do criador em 2026-12-28.
+7. `docs/conceito/home-isolada.md` — a home isolada em detalhe (resumo na etapa 4).
+8. `assets/conceito/circuito-completo.png` e `assets/conceito/conceito-sistema.png` — diagramas/imagem conceitual.
 
 ## 2. Decisões fechadas pelo criador (2026-12-24) — não reabrir sem ele
 

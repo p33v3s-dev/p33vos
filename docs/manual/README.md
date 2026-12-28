@@ -62,7 +62,7 @@ Detalhe completo na matriz de viabilidade da
 5. [Etapa 5 — projeto lógico](../etapas/etapa-05-projeto-logico.md)
 6. [Etapa 6 — projeto físico](../etapas/etapa-06-projeto-fisico.md)
 7. [Etapa 7 — planejamento](../etapas/etapa-07-planejamento.md)
-8. [Circuitos lógicos](../arquitetura/circuitos-logicos.md) e
+8. [Circuitos do projeto](../circuitos/README.md) e
    [home isolada em detalhe](../conceito/home-isolada.md)
 9. [Mapa completo do projeto](../mapa-do-projeto.md): cada pasta e arquivo.
 

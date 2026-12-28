@@ -32,6 +32,7 @@ def gerar_mapa(files):
         if f in desc: what = desc[f]
         elif f.endswith("README.md"): what = "guia da pasta"
         elif "/etapas/" in f: what = "documento de etapa da metodologia"
+        elif "/circuitos/" in f: what = "circuito do projeto (parte dedicada)"
         elif f.endswith(".png"): what = "arte conceitual própria (nunca substituir)"
         elif f.startswith("src/"): what = "módulo da nossa camada"
         elif f.startswith("scripts/"): what = "automação comentada em português"

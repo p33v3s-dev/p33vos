@@ -305,10 +305,13 @@ etapa 6), sem kernel/bootloader alterados em nenhum momento.
 
 ## 7. Circuitos lógicos completos (diagramas por módulo e fluxo)
 
-A visão de circuitos — geral, boot/login, estados da home isolada,
-sincronização, instalador, atualização com volta atrás e Linux — está em
-[`docs/arquitetura/circuitos-logicos.md`](../arquitetura/circuitos-logicos.md),
-com um diagrama Mermaid por fluxo e a tabela de contratos. Regras que os
+A visão de circuitos ganhou **parte dedicada** a pedido do criador em
+2026-12-28: [`docs/circuitos/`](../circuitos/README.md), um documento por
+circuito — geral, boot/login, instalador, estados da home isolada,
+sincronização, atualização com volta atrás, Linux e contratos/fronteiras —
+cada um com diagrama Mermaid, passo a passo, falhas e rastreabilidade.
+O caminho antigo `docs/arquitetura/circuitos-logicos.md` fica como
+apontamento. Regras que os
 circuitos garantem:
 
 1. **Único caminho para a home oficial:** M5 Guardião, com aprovação do

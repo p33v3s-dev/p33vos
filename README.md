@@ -29,7 +29,13 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 >
 > **🧩 Projeto lógico:** [etapa 5 — projeto lógico](docs/etapas/etapa-05-projeto-logico.md)
 > — módulos M1–M7, contratos, fluxos, ADRs e
-> [circuitos lógicos completos](docs/arquitetura/circuitos-logicos.md).
+> [circuitos completos](docs/circuitos/README.md) — parte dedicada,
+> um documento por circuito.
+>
+> **🔌 Circuitos do projeto:** [docs/circuitos/](docs/circuitos/README.md)
+> — parte dedicada só para os circuitos: geral, boot/login, instalador,
+> home isolada/Guardião, sincronização, atualização, Linux e contratos,
+> cada um com diagrama, passo a passo e rastreabilidade.
 >
 > **🏗️ Projeto físico:** [etapa 6 — projeto físico](docs/etapas/etapa-06-projeto-fisico.md)
 > — tecnologias e versões fixadas, pastas, build da ISO sem tocar a base,
@@ -55,7 +61,8 @@ com README próprio — mapa completo em
 
 - [`docs/etapas/`](docs/etapas/README.md) — metodologia, etapas 1 a 7
 - [`docs/conceito/`](docs/conceito/README.md) — home isolada em detalhe
-- [`docs/arquitetura/`](docs/arquitetura/README.md) — circuitos lógicos
+- [`docs/circuitos/`](docs/circuitos/README.md) — parte dedicada de circuitos, um documento por circuito
+- [`docs/arquitetura/`](docs/arquitetura/README.md) — apontamento para os circuitos
 - [`docs/manual/`](docs/manual/README.md) — manual completo para leigo
 - [`src/`](src/README.md) — código da camada por módulo (M1–M7)
 - [`assets/conceito/`](assets/conceito/README.md) — imagens conceituais
@@ -138,6 +145,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 | [`docs/etapas/etapa-05-projeto-logico.md`](docs/etapas/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, loja, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux), fluxos e ADRs. |
 | [`docs/etapas/etapa-06-projeto-fisico.md`](docs/etapas/etapa-06-projeto-fisico.md) | Tecnologias e versões fixadas/a fixar, estrutura de pastas completa, build da ISO sem tocar kernel/bootloader, pacotes selecionados, segurança e plano de testes. |
 | [`docs/etapas/etapa-07-planejamento.md`](docs/etapas/etapa-07-planejamento.md) | Entregas pequenas (MVP em diante), critérios de aceite, publicação (ISO só como asset da release, sem compactar), painel de teste e documentação completa. |
+| [`docs/circuitos/README.md`](docs/circuitos/README.md) | Parte dedicada de circuitos: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos e fronteiras — diagrama, passo a passo e rastreabilidade por circuito. |
 | [`docs/manual/README.md`](docs/manual/README.md) | Manual completo para leigo: o que é, como vai ser usar, home isolada simples, o que não faz e ordem de leitura. |
 | [`docs/conceito/home-isolada.md`](docs/conceito/home-isolada.md) | A home isolada em detalhe: o problema, os dois sentidos do isolamento e a sincronização escolhida pelo usuário. |
 | [`assets/conceito/circuito-completo.png`](assets/conceito/circuito-completo.png) | Diagrama do circuito inteiro: firmware → boot silencioso → login → desktop → programas isolados → loja/atualização, sobre a base oficial. |

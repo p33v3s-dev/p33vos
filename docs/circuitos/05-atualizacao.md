@@ -1,0 +1,55 @@
+# Circuito de atualização (M4)
+
+> Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
+> Um clique, ponto de volta antes, volta atrás sozinho se não subir.
+> Documento-mãe: [etapa 5 — projeto lógico](../etapas/etapa-05-projeto-logico.md);
+> requisitos em [etapa 3](../etapas/etapa-03-requisitos.md); fronteiras do
+> possível na [matriz da etapa 4, §14](../etapas/etapa-04-projeto-conceitual.md).
+
+## Propósito
+
+Atualizar sistema e programas com aviso visível, poucos cliques e
+progresso claro — trocando a **base oficial** pela versão nova do
+fabricante e reaplicando a nossa camada, sem perder dados da pessoa e sem
+suporte nosso à base. Loja (M3) instala/remove pelos pacotes oficiais por
+baixo; sem internet, explica sem erro técnico e o sistema continua usável.
+
+## Diagrama
+
+```mermaid
+flowchart TB
+    A["Atualização disponível"] --> B["Registra estado anterior<br/>(ponto de volta)"]
+    B --> C["Atualiza base e camada<br/>pelos canais oficiais"]
+    C --> D{"Subiu e entrou?"}
+    D -->|sim| E["Confirma e limpa o ponto antigo"]
+    D -->|não| F["Volta atrás sozinho<br/>home oficial intacta"]
+    F --> G["Avisa em linguagem simples<br/>e registra o motivo"]
+```
+
+## Passo a passo
+
+1. Aviso simples de atualização disponível, em lugar visível.
+2. **Antes** de atualizar, cria o ponto de volta (snapshot/ambiente de boot).
+3. Base e camada atualizam pelos canais oficiais de cada uma; aplicar a
+   camada é idempotente.
+4. Se subiu e entrou, confirma e limpa o ponto antigo.
+5. Se não subiu, volta atrás sozinho com a home oficial intacta, avisa em
+   linguagem simples e registra o motivo.
+
+## Falhas e volta atrás
+
+Volta atrás é requisito, não favor: atualização quebrada simulada tem de
+restaurar o estado anterior. Nunca prometer atualização que nunca reinicia
+ou nunca quebra (RI-21) — a promessa é o ponto de volta funcionando.
+
+## Contratos e o que nunca pode
+
+- Nunca atualizar sem ponto de volta criado antes.
+- Nunca perder dados da pessoa ao trocar a base e reaplicar a camada.
+- Nunca repositório paralelo inventado nem binário da base substituído.
+
+## Rastreabilidade
+
+| Requisitos / casos | Prova prevista |
+|---|---|
+| RF-18, RF-19, RF-36…RF-40; UC-04, UC-05, UC-09; CU-09, CU-10 | atualizar em VM só pela interface; falha forçada e volta atrás sem perder home; offline explica sem travar |
