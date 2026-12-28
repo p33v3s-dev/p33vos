@@ -7,10 +7,12 @@
 > da ISO, pacotes selecionados, segurança e plano de testes — o desenho que a
 > implementação (etapa 8) executa depois do "pode" do criador (etapa 7).
 
-> **Honestidade de estado:** esta etapa é especificação. Nenhuma versão foi
-> baixada, compilada ou testada ainda. Onde está "a fixar", o valor exato é
-> escolhido e registrado na primeira entrega, com evidência (fonte oficial) —
-> nunca chutado aqui como se já estivesse provado.
+> **Honestidade de estado:** documento completo para leitura do criador
+> (2026-12-28). A base já foi fixada e provada no MVP local
+> (FreeBSD 15.2-RELEASE, ver `versoes.md`); o resto continua especificação.
+> Onde está "a fixar", o valor exato é escolhido na entrega correspondente,
+> com evidência (fonte oficial) — nunca chutado. **Nenhuma implementação
+> nova antes de estar tudo redondo e aprovado pelo criador.**
 
 ## 1. Tecnologias e versões a fixar
 
@@ -21,7 +23,7 @@ e com volta atrás — nunca "pega a mais nova e torce".
 
 | Peça | Escolha | Versão |
 |------|---------|--------|
-| Base | FreeBSD oficial, ramo estável de produção (release), arquitetura x86-64 (amd64) primeiro | **A fixar** na entrega 1: a release estável vigente, citada pela página oficial, com hash oficial conferido |
+| Base | FreeBSD oficial, ramo estável de produção (release), arquitetura x86-64 (amd64) primeiro | **Fixada: 15.2-RELEASE amd64** em `versoes.md`, fonte oficial e SHA256 conferidos no MVP |
 | Boot | Bootloader oficial da base + tela de boot silenciosa por configuração oficial (M1); Esc alterna detalhes | A da base fixada; nenhuma alteração de binário |
 | Desktop | KDE Plasma pelos pacotes oficiais da base + perfil nosso (M6) | A que a base fixada entrega; registrada em `versoes.md` |
 | Login gráfico | O gerenciador de login que acompanha o KDE nos pacotes oficiais, com tema nosso | Idem |
@@ -45,54 +47,22 @@ serve, quem gera e se pode editar à mão.
 
 ```text
 p4uos/
-├── README.md                  # visão geral, telas, o que faz/não faz, limitações
-├── AGENTS.md                  # regras para qualquer agente replicar (este projeto)
-├── CHANGELOG.md               # Keep a Changelog (a partir da 1ª entrega)
-├── versoes.md                 # versões fixadas, fontes oficiais, datas (1ª entrega)
+├── README.md · LICENSE · AGENTS.md · CHANGELOG.md · versoes.md
 ├── docs/
-│   ├── etapa-04-projeto-conceitual.md
-│   ├── etapa-05-projeto-logico.md
-│   ├── etapa-06-projeto-fisico.md      # este arquivo
-│   ├── etapa-07-planejamento.md
-│   ├── conceito-home-isolada.md        # home isolada em detalhe
-│   ├── conceito-home-isolada.png
-│   ├── circuito-completo.png           # diagrama do circuito inteiro
-│   ├── conceito-sistema.png            # imagem conceitual das 4 telas
-│   ├── lista-honesta-linux.md          # compatibilidade Linux provada (M7)
-│   ├── manual/                         # manual completo para leigo
-│   │   └── README.md                   # índice do manual
-│   └── adr/                            # decisões de arquitetura (ADR-001…)
-│       └── README.md
-├── camada/                    # M1 + M6 + M7: configuração declarativa versionada
-│   ├── README.md
-│   ├── sistema/               # ajustes da base (boot silencioso, serviços…)
-│   ├── perfil-kde/            # perfil do desktop limpo (M6)
-│   └── compat-linux/          # ativação/configuração do Linuxulator (M7)
-├── instalador/                # M2: instalador gráfico
-│   └── README.md
-├── loja/                      # M3: loja de programas
-│   └── README.md
-├── atualizador/               # M4: atualização com volta atrás
-│   └── README.md
-├── guardiao/                  # M5: Guardião da home isolada
-│   └── README.md
-├── pacotes/                   # lista de programas selecionados, justificada
-│   ├── README.md
-│   └── selecionados.md
-├── assets/                    # artes próprias (nunca substituir: arquivo novo)
-│   ├── README.md
-│   ├── logo/
-│   ├── boot/                  # arte do boot silencioso
-│   └── papel-de-parede/
-├── scripts/                   # build da ISO, conferências, automações
-│   └── README.md
-├── tests/                     # testes (unitários/integração/e2e da nossa camada)
-│   ├── README.md
-│   ├── unitarios/
-│   ├── integracao/
-│   └── e2e/                   # sobe a ISO e confere o circuito inteiro
-└── .github/
-    └── workflows/             # CI: testes + conferência de links/docs
+│   ├── etapas/        # etapas 1 a 7 da metodologia
+│   ├── conceito/      # home isolada em detalhe
+│   ├── arquitetura/   # circuitos lógicos (Mermaid)
+│   ├── manual/        # manual completo para leigo
+│   ├── entregas/      # prova e guia de cada entrega (MVP…)
+│   └── mapa-do-projeto.md  # cada pasta/arquivo, gerado por script
+├── src/               # código da camada por módulo
+│   ├── m1-configuracao/  # ajustes declarativos (camada/)
+│   ├── m2-instalador/ · m3-loja/ · m4-atualizador/
+│   ├── m5-guardiao/ · m6-perfil-kde/ · m7-linux/
+├── assets/conceito/   # artes próprias (nunca substituir: arquivo novo)
+├── scripts/           # build da ISO e conferências, comentados
+├── tests/             # unitários/integração/e2e da nossa camada
+└── .github/           # comunidade, segurança e CI
 ```
 
 Regras da árvore: nada de ISO dentro do repositório (ISO é asset de release);
@@ -110,8 +80,9 @@ parte do próprio build:
 2. **Não recompilar nem remendar nada da base.** Kernel e bootloader entram
    na imagem exatamente como entregues. Qualquer passo que peça para alterar
    binário/código da base é erro de desenho: parar e reportar.
-3. **Embutir a nossa camada**: arquivos de `camada/` (M1/M6/M7), programas
-   nossos (M2–M5), pacotes selecionados (`pacotes/selecionados.md`) e artes
+3. **Embutir a nossa camada**: arquivos de `src/m1-configuracao/camada/` (M1), perfil
+   `src/m6-perfil-kde/` (M6), compatibilidade `src/m7-linux/` (M7),
+   programas nossos (M2–M5), lista de pacotes selecionados e artes
    (`assets/`), nos lugares oficiais que a base prevê para configuração e
    programas.
 4. **Gerar a ISO** com a ferramenta oficial de imagem da base, bootável em
@@ -133,7 +104,7 @@ qualquer conferência não bater — nunca gera ISO "mais ou menos".
 Critério: cada programa pré-instalado responde "para que o usuário comum
 precisa disso no dia a dia?" em uma frase. Sem resposta, não entra — a loja
 existe para o resto. A lista viva e justificada item a item é
-`pacotes/selecionados.md`; o desenho inicial é:
+lista viva versionada junto do projeto; o desenho inicial é:
 
 | Categoria | O que entra (um por função) | Por quê |
 |-----------|-----------------------------|---------|
@@ -184,14 +155,14 @@ quiser, instala pela loja — já com home isolada criada pelo Guardião.
 
 ## 6. Documentação física (onde cada coisa mora)
 
-Manual completo para leigo em `docs/manual/` (visão geral, como usar, como
-compilar, como gerar a ISO testável, arquitetura a fundo, guia do
-código-fonte, glossário, problemas comuns, limitações/escopo, requisitos
-funcionais/não funcionais/inversos); README da raiz com todas as telas em
+Manual completo para leigo em [`docs/manual/`](../manual/README.md) (o que
+é, como vai ser usar, home isolada simples, o que não faz, ordem de
+leitura; cresce com cada entrega: compilar, ISO testável, glossário,
+problemas comuns); README da raiz com todas as telas em
 captura real, acesso de teste quando houver, o que faz/não faz, limitações e
 apontamentos; mapa completo de pastas/arquivos com cobertura conferida;
 README em cada pasta principal; código comentado didaticamente em português;
-diagramas Mermaid/C4 versionados com o código; ADRs em `docs/adr/`;
+diagramas Mermaid/C4 versionados com o código; ADRs na etapa 5;
 CHANGELOG a cada release. Regras completas no [`AGENTS.md`](../../AGENTS.md),
 seção 6.
 
@@ -217,8 +188,8 @@ não publica, com rollback para a última tag boa se algo já tiver ido ao ar.
 
 ## 8. O que esta etapa entrega para a próxima
 
-- Tecnologias escolhidas e versões **a fixar com evidência** na primeira
-  entrega (seção 1), sem fingir prova que ainda não existe.
+- Base fixada com evidência (`versoes.md`) e demais versões **a fixar**
+  na entrega correspondente (seção 1), sem fingir prova que não existe.
 - Árvore de pastas completa (seção 2) e build da ISO que prova a base
   intocada (seção 3).
 - Critério e desenho inicial dos programas selecionados (seção 4).

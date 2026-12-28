@@ -118,7 +118,7 @@ junto e publicação só com o "pode" — e retrospectiva de aprendizado (etapa
 2. **Circuito completo verde** no e2e da etapa 6, na parte que a entrega toca
    (e sem regredir o resto).
 3. **Visual idêntico ao conceito:** captura real comparada com
-   `assets/conceito/conceito-sistema.png`; arte em altíssima qualidade, sem corte, sem
+   `assets/conceito/conceito-p4uos-v2.png`; arte em altíssima qualidade, sem corte, sem
    serrilhado, sem texto cortado; arte nova é arquivo novo com link no README.
 4. **Simplicidade provada:** nenhum passo do caminho do usuário comum exige
    terminal, nome técnico de pacote ou conhecimento de partição.
@@ -147,12 +147,16 @@ junto e publicação só com o "pode" — e retrospectiva de aprendizado (etapa
 
 ## 5. O que falta para começar (decisões do criador)
 
-1. Aprovar este plano (etapas 5–7) ou pedir ajustes — é o "pode" da etapa 7.
-   A etapa 4 (projeto conceitual) foi aprovada pelo criador em 2026-12-28.
+1. Ler e analisar a documentação completa (etapas 1–7, circuitos, manual,
+   mapa) e ajudar nos ajustes. A etapa 4 foi aprovada em 2026-12-28;
+   aprovar as etapas 5–7 é o "pode" que libera criar o sistema.
 2. Confirmar a ordem das entregas (MVP "liga e entra" primeiro) ou trocar a prioridade.
 3. ~~Fechar o nome final~~ — feito em 2026-12-28: **P4UOS** (*Private for you OS*), com checagem de colisão registrada.
 4. ~~Autorizar criar o repositório próprio e publicar a especificação~~ —
    autorizado pelo criador em 2026-12-28, junto com o fechamento do nome P4UOS.
 
-Nada além desta especificação foi executado: sem código, sem ISO, sem
-implementação. O próximo passo é a palavra do criador sobre o plano.
+**Estado em 2026-12-28:** especificação completa publicada; MVP "liga e
+entra" local gerado e bootado em QEMU, aguardando teste do criador, sem
+release. **Decisão do criador: só criar o sistema depois que estiver tudo
+redondo** — primeiro ele lê, analisa e ajuda sobre esta documentação.
+Nenhuma entrega nova começa antes disso e do "pode" dele.

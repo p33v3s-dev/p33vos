@@ -1,11 +1,11 @@
 # P4UOS — Private for you OS
 
-> **Estado: especificação.** Este projeto está nas etapas 4 a 7 da metodologia
-> (projeto conceitual, lógico, físico e planejamento), escritas a partir das
-> decisões do criador. **MVP "liga e entra" gerado e bootado em QEMU; ISO local aguardando teste do criador antes de release.** A
-> implementação só começa depois da aprovação do criador sobre o plano da
-> etapa 7. Nome fechado pelo criador em 2026-12-28: **P4UOS**. Projeto
-> conceitual (etapa 4) aprovado pelo criador em 2026-12-28.
+> **Estado: documentação completa para leitura.** Etapas 1 a 7 escritas e
+> coerentes; projeto conceitual (etapa 4) **aprovado pelo criador em
+> 2026-12-28**. Decisão do criador: **só criar o sistema depois que estiver
+> tudo redondo** — primeiro ele lê, analisa e ajuda. MVP "liga e entra"
+> local, boot provado em QEMU, aguardando teste; nenhuma implementação
+> nova antes dessa leitura e aprovação. Nome: **P4UOS**.
 
 Um sistema de desktop para o dia a dia, **simples como o Windows**, construído
 por cima do **FreeBSD oficial intocado**: kernel e bootloader originais, sem
@@ -26,6 +26,21 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 > e a matriz honesta do que é possível e do que não é possível fazer sem
 > mexer no kernel, no bootloader nem no sistema base oficial. **Aprovado
 > pelo criador em 2026-12-28.**
+>
+> **🧩 Projeto lógico:** [etapa 5 — projeto lógico](docs/etapas/etapa-05-projeto-logico.md)
+> — módulos M1–M7, contratos, fluxos, ADRs e
+> [circuitos lógicos completos](docs/arquitetura/circuitos-logicos.md).
+>
+> **🏗️ Projeto físico:** [etapa 6 — projeto físico](docs/etapas/etapa-06-projeto-fisico.md)
+> — tecnologias e versões fixadas, pastas, build da ISO sem tocar a base,
+> pacotes selecionados, segurança e plano de testes.
+>
+> **🗓️ Planejamento:** [etapa 7 — planejamento](docs/etapas/etapa-07-planejamento.md)
+> — entregas pequenas, critérios de aceite e publicação. **Nada se cria
+> antes de estar tudo redondo e aprovado.**
+>
+> **📖 Manual para leigo:** [manual do P4UOS](docs/manual/README.md) —
+> o sistema explicado em linguagem simples, com ordem de leitura.
 
 ![Circuito completo do sistema](assets/conceito/circuito-completo.png)
 
@@ -38,6 +53,7 @@ com README próprio — mapa completo em
 - [`docs/etapas/`](docs/etapas/README.md) — metodologia, etapas 1 a 7
 - [`docs/conceito/`](docs/conceito/README.md) — home isolada em detalhe
 - [`docs/arquitetura/`](docs/arquitetura/README.md) — circuitos lógicos
+- [`docs/manual/`](docs/manual/README.md) — manual completo para leigo
 - [`src/`](src/README.md) — código da camada por módulo (M1–M7)
 - [`assets/conceito/`](assets/conceito/README.md) — imagens conceituais
 - [`scripts/`](scripts/README.md) · [`tests/`](tests/README.md) · [`.github/`](.github/README.md)
@@ -117,8 +133,9 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 | [`docs/etapas/etapa-01-ideia-e-objetivo.md`](docs/etapas/etapa-01-ideia-e-objetivo.md) · [`docs/etapas/etapa-02-pesquisa.md`](docs/etapas/etapa-02-pesquisa.md) · [`docs/etapas/etapa-03-requisitos.md`](docs/etapas/etapa-03-requisitos.md) | Ideia e objetivo, pesquisa com evidência e requisitos — as entradas desta especificação. |
 | [`docs/etapas/etapa-04-projeto-conceitual.md`](docs/etapas/etapa-04-projeto-conceitual.md) | Domínio, atores, glossário, contexto C4, casos de uso, home isolada resumida, imagem conceitual. |
 | [`docs/etapas/etapa-05-projeto-logico.md`](docs/etapas/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, loja, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux), fluxos e ADRs. |
-| [`docs/etapas/etapa-06-projeto-fisico.md`](docs/etapas/etapa-06-projeto-fisico.md) | Tecnologias e versões a fixar, estrutura de pastas completa, build da ISO sem tocar kernel/bootloader, pacotes selecionados, segurança e plano de testes. |
+| [`docs/etapas/etapa-06-projeto-fisico.md`](docs/etapas/etapa-06-projeto-fisico.md) | Tecnologias e versões fixadas/a fixar, estrutura de pastas completa, build da ISO sem tocar kernel/bootloader, pacotes selecionados, segurança e plano de testes. |
 | [`docs/etapas/etapa-07-planejamento.md`](docs/etapas/etapa-07-planejamento.md) | Entregas pequenas (MVP em diante), critérios de aceite, publicação (ISO só como asset da release, sem compactar), painel de teste e documentação completa. |
+| [`docs/manual/README.md`](docs/manual/README.md) | Manual completo para leigo: o que é, como vai ser usar, home isolada simples, o que não faz e ordem de leitura. |
 | [`docs/conceito/home-isolada.md`](docs/conceito/home-isolada.md) | A home isolada em detalhe: o problema, os dois sentidos do isolamento e a sincronização escolhida pelo usuário. |
 | [`assets/conceito/circuito-completo.png`](assets/conceito/circuito-completo.png) | Diagrama do circuito inteiro: firmware → boot silencioso → login → desktop → programas isolados → loja/atualização, sobre a base oficial. |
 | [`assets/conceito/conceito-sistema.png`](assets/conceito/conceito-sistema.png) | Imagem conceitual das 4 telas: boot, login, desktop KDE limpo e sincronização da home isolada. |
@@ -126,11 +143,12 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 
 ## Acesso de teste
 
-Ainda não existe artefato testável (estado: especificação). Quando a primeira
-ISO existir, esta seção trará o login/senha **de demonstração** da imagem de
-teste, o link da release com a ISO (asset sem compactar), o SHA256 e o guia
-de teste — e o criador terá testado antes, no painel de teste, como manda a
-etapa 7. Senha de demonstração, quando houver, é só para testar a imagem:
+Existe um MVP "liga e entra" **local** (ISO de 1,4 GB, boot provado em
+QEMU+OVMF), aguardando o teste do criador — guia em
+[`docs/entregas/mvp-liga-e-entra/como-testar.md`](docs/entregas/mvp-liga-e-entra/como-testar.md).
+Ainda **não há release pública**: ISO só vira asset de release, sem
+compactar, com SHA256 e guia, depois do teste e do "pode" do criador.
+Senha de demonstração, quando houver em imagem de teste, é só para testar:
 nunca é a senha de uma instalação real, que o usuário define no instalador.
 
 ## Regras do projeto em resumo

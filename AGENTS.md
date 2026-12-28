@@ -7,7 +7,7 @@
 > Se algo aqui conflitar com uma ideia nova, a ideia nova só vale depois de
 > aprovação explícita do criador, registrada neste arquivo.
 
-Estado atual: **especificação** (etapas 4 a 7 escritas em 2026-12-24; ajuste
+Estado atual: **documentação completa para leitura do criador** (etapas 1 a 7, circuitos, manual e mapa; conceitual aprovado em 2026-12-28; decisão do criador: só criar o sistema depois que estiver tudo redondo, após ele ler, analisar e ajudar). Especificação original das etapas 4 a 7 escrita em 2026-12-24; ajuste
  da home isolada registrado em 2026-12-27, decisão D12; nome **P4UOS**
  fechado pelo criador em 2026-12-28, decisão D13). Reorganização de pastas, conceitual e circuitos elevados e MVP "liga e entra" aprovados pelo criador em 2026-12-28.
 

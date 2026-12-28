@@ -1,0 +1,76 @@
+# Manual do P4UOS — para pessoa leiga
+
+> Este manual explica o P4UOS em linguagem simples: o que ele é, como vai
+> funcionar e o que ele **não** promete. É documento de especificação:
+> o sistema só será criado depois que estiver tudo redondo e o criador
+> aprovar. Onde algo ainda não existe, o manual diz que não existe.
+
+## 1. O que é o P4UOS, em uma frase
+
+**P4UOS — *Private for you OS*, “privado para você”**: um sistema de desktop
+simples como o Windows, construído por cima do FreeBSD oficial intocado,
+com cada programa isolado da sua pasta pessoal.
+
+Analogia: o FreeBSD oficial é o motor, feito e mantido pelo fabricante.
+O P4UOS é o carro por cima: carroceria, painel, bancos e o cofre. Nós não
+abrimos o motor — assim o suporte do fabricante continua valendo.
+
+## 2. Como vai ser usar (o desenho aprovado)
+
+1. **Ligar**: aparece só o logo animado. Sem letras assustadoras.
+   Apertando **Esc**, quem quiser vê as mensagens reais; Esc de novo volta.
+2. **Instalar**: telas gráficas, próximo/próximo/concluir, como no Windows.
+   A cara é nossa; por baixo, quem particiona e copia o sistema são as
+   ferramentas oficiais — não reinventamos a parte perigosa.
+3. **Entrar**: tela de login simples, senha definida por você na instalação.
+4. **Usar**: desktop KDE limpo, barra embaixo, relógio, dois cliques abre.
+5. **Instalar programa**: loja com um clique, sem terminal.
+6. **Atualizar**: um clique, com volta atrás se algo der errado.
+7. **Programas Linux**: já configurados, com lista honesta do que funciona.
+
+## 3. A home isolada, explicada simples
+
+Sua pasta pessoal é o **cofre**. Cada programa mora numa casa própria,
+isolada: ele não enxerga seus documentos, fotos nem senhas.
+
+Essa casa nasce como **cópia da estrutura** da sua pasta — mesmas pastas,
+tema, idioma e configurações comuns — **sem o sensível**: documentos,
+fotos, senhas, chaves e histórico nunca copiam por padrão.
+
+Arquivo só atravessa entre a casa do programa e o cofre quando **você**
+marca e aprova, na janela de sincronização. Nada atravessa escondido.
+
+## 4. O que o P4UOS não faz (honestidade)
+
+- Não altera kernel nem bootloader: hardware sem driver oficial continua
+  sem driver — a gente avisa antes, não promete milagre.
+- Não roda “tudo de Linux”: existe lista honesta, programa a programa.
+- Não esconde a tela inicial da máquina (firmware): isso é do hardware,
+  nem o Windows esconde. Nossa promessa vale da tela do instalador em diante.
+- Secure Boot de fábrica é limite declarado, com passo a passo.
+- Home isolada reduz estrago, mas não é antivírus.
+
+Detalhe completo na matriz de viabilidade da
+[etapa 4 — projeto conceitual](../etapas/etapa-04-projeto-conceitual.md).
+
+## 5. Para ler a fundo (ordem sugerida)
+
+1. [Etapa 1 — ideia e objetivo](../etapas/etapa-01-ideia-e-objetivo.md)
+2. [Etapa 2 — pesquisa](../etapas/etapa-02-pesquisa.md)
+3. [Etapa 3 — requisitos](../etapas/etapa-03-requisitos.md)
+4. [Etapa 4 — projeto conceitual](../etapas/etapa-04-projeto-conceitual.md) ✅ aprovado em 2026-12-28
+5. [Etapa 5 — projeto lógico](../etapas/etapa-05-projeto-logico.md)
+6. [Etapa 6 — projeto físico](../etapas/etapa-06-projeto-fisico.md)
+7. [Etapa 7 — planejamento](../etapas/etapa-07-planejamento.md)
+8. [Circuitos lógicos](../arquitetura/circuitos-logicos.md) e
+   [home isolada em detalhe](../conceito/home-isolada.md)
+9. [Mapa completo do projeto](../mapa-do-projeto.md): cada pasta e arquivo.
+
+## 6. Estado atual, sem maquiagem
+
+Especificação completa publicada para leitura e análise do criador.
+Existe um MVP “liga e entra” local, com boot provado em emulação,
+aguardando teste — ver
+[entrega do MVP](../entregas/mvp-liga-e-entra/como-testar.md).
+**Nenhuma implementação nova começa antes de estar tudo redondo** e de o
+criador ler, analisar, ajudar e aprovar.

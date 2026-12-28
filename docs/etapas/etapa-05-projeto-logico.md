@@ -1,5 +1,9 @@
 # Etapa 5 — Projeto lógico
 
+> **Estado:** documento completo para leitura do criador (2026-12-28),
+> coerente com o conceitual aprovado e a matriz de viabilidade (§14 da
+> etapa 4). Nenhuma implementação nova antes de estar tudo redondo.
+>
 > Metodologia P33V3S, etapa 5 de 12. Entrada: o conceito da
 > [etapa 4](etapa-04-projeto-conceitual.md) (domínio, atores, glossário,
 > UC-01…UC-09, imagem conceitual). Saída: os módulos da nossa camada, as
@@ -54,12 +58,23 @@ criador, nunca remendo.
 
 Telas guiadas do UC-02: idioma/teclado → disco (com aviso claro e
 confirmação do que será apagado) → usuário e senha → progresso → reiniciar no
-sistema instalado. Por baixo, ele faz exatamente duas coisas, nesta ordem:
+sistema instalado. **Não é do zero inteiro: são duas camadas.** A cara é
+nossa, do zero — janela gráfica em tela cheia, logo, textos simples,
+passo a passo tipo Windows, barra de progresso e erro em linguagem de
+gente (detalhe técnico no registro, visível com Esc). O motor é oficial:
+particionar, formatar, copiar o sistema, criar o usuário e configurar o
+boot são operações delicadas que as ferramentas oficiais da base já sabem
+fazer; o instalador chama essas ferramentas na ordem certa e traduz o
+resultado para a tela. Reinventar particionamento do zero seria o caminho
+para apagar o disco errado de alguém. Por baixo, duas fases, nesta ordem:
 (1) instala a **base oficial** pelo caminho oficial dela; (2) aplica a nossa
-camada (M1 + M6 + M7 + programas selecionados). Ele nunca compila nem altera
-kernel/bootloader. Interface com o usuário: só telas gráficas, linguagem de
-gente, cancelar seguro antes da escrita no disco. Interface com o sistema:
-registro (log) legível do que fez, para diagnóstico, sem expor senha.
+camada (M1 + M6 + M7 + programas selecionados) e já deixa a home oficial
+como cofre e o Guardião (M5) configurado, sem a pessoa precisar saber que
+isso existe. Ele nunca compila nem altera kernel/bootloader. Avisos da
+matriz de viabilidade (hardware, Secure Boot) aparecem **antes** do ponto
+de não retorno. Cancelar antes da escrita no disco não altera nada.
+Interface com o sistema: registro (log) legível do que fez, para
+diagnóstico, sem expor senha.
 
 ### M3 — Loja
 
@@ -305,11 +320,18 @@ circuitos garantem:
 
 ## 8. Rastreabilidade circuito → requisito → teste
 
-| Circuito | Requisitos | Prova |
+| Circuito | Requisitos / casos | Prova |
 |---|---|---|
-| Boot/login | RF de boot silencioso e Esc | e2e no QEMU/painel |
-| Home isolada | RF-47, HI-RF-13 | teste de leitura negada + HI-CA-14 |
-| Sincronização | UC-07 | e2e marcar/aprovar/histórico |
-| Instalador | UC-02 | instalar em disco virtual |
-| Atualização | UC-09 | falha forçada e volta atrás |
-| Linux | D10/D11 | programa da lista abre; barrado explica |
+| Boot/login | UC-01, UC-08; boot silencioso e Esc | e2e no QEMU/painel; captura vs. conceito |
+| Instalador | UC-02; RF-01…RF-06; avisos RI-19…RI-22 | instalar em disco virtual; cancelar não altera disco |
+| Desktop/dois cliques | UC-03; perfil KDE M6 | e2e abrir programa/arquivo; captura real |
+| Loja | UC-04, UC-06 | instalar/remover sem terminal |
+| Atualização | UC-05, UC-09 | falha forçada e volta atrás sem perder home |
+| Home isolada | UC-07; RF-47, HI-RF-13 | leitura negada + HI-CA-14 (zero sensível) |
+| Sincronização | UC-07 | e2e marcar/aprovar/histórico nos dois sentidos |
+| Linux | UC-06; D10/D11 | programa da lista abre; barrado explica |
+| Base intocada | RN-01, RN-02; ADR-001 | hash kernel/bootloader igual ao oficial |
+
+Requisitos completos e critérios de aceite na
+[etapa 3](etapa-03-requisitos.md); fronteiras do possível na matriz da
+[etapa 4, §14](etapa-04-projeto-conceitual.md).

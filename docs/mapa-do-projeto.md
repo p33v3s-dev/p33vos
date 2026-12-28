@@ -13,6 +13,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 - `docs/conceito/` — ver README da pasta
 - `docs/entregas/mvp-liga-e-entra/` — ver README da pasta
 - `docs/etapas/` — ver README da pasta
+- `docs/manual/` — ver README da pasta
 - `scripts/` — ver README da pasta
 - `src/` — ver README da pasta
 - `src/m1-configuracao/` — ver README da pasta
@@ -61,6 +62,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `docs/etapas/etapa-05-projeto-logico.md` | documento de etapa da metodologia | sim |
 | `docs/etapas/etapa-06-projeto-fisico.md` | documento de etapa da metodologia | sim |
 | `docs/etapas/etapa-07-planejamento.md` | documento de etapa da metodologia | sim |
+| `docs/manual/README.md` | guia da pasta | sim |
 | `docs/mapa-do-projeto.md` | documentação do projeto | não — gerado por script |
 | `scripts/README.md` | guia da pasta | sim |
 | `scripts/conferir-projeto.py` | automação comentada em português | sim |
@@ -79,4 +81,4 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `tests/README.md` | guia da pasta | sim |
 | `versoes.md` | versões fixadas com fonte e hash | sim |
 
-Total: 47 arquivos, 22 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
+Total: 48 arquivos, 23 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
