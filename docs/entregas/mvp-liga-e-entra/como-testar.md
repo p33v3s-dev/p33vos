@@ -1,0 +1,8 @@
+# Como testar o MVP
+
+1. Confira o SHA256 da ISO com o arquivo `.sha256` ao lado dela.
+2. Crie uma VM UEFI (VirtualBox: Ativar EFI; VMware: Firmware UEFI;
+   QEMU: OVMF), Secure Boot desligado, 4 GB de RAM ou mais.
+3. Anexe `p4uos-mvp-liga-e-entra.iso` como CD e ligue.
+4. Esperado: boot da base oficial com a camada P4UOS, sem tocar em
+   kernel/bootloader. Esc no boot mostra detalhes do loader oficial.

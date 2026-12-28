@@ -5,6 +5,7 @@ versionamento semântico.
 
 ## [Não lançado]
 
+- MVP "liga e entra": ISO sobre FreeBSD 15.2-RELEASE oficial intocado, boot provado em QEMU+OVMF, aguardando teste do criador.
 - Reorganização de pastas em padrão de grande porte, imagem conceitual v2, projeto conceitual e circuitos lógicos elevados, mapa completo do projeto.
 
 ### Adicionado

@@ -1,0 +1,4 @@
+# P4UOS (M1): ajustes declarativos sobre a base oficial.
+# Nada aqui altera kernel/bootloader; só configuração oficial da base.
+hostname="p4uos"
+keymap="br"

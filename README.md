@@ -2,7 +2,7 @@
 
 > **Estado: especificação.** Este projeto está nas etapas 4 a 7 da metodologia
 > (projeto conceitual, lógico, físico e planejamento), escritas a partir das
-> decisões do criador. **Ainda não há sistema implementado nem ISO.** A
+> decisões do criador. **MVP "liga e entra" gerado e bootado em QEMU; ISO local aguardando teste do criador antes de release.** A
 > implementação só começa depois da aprovação do criador sobre o plano da
 > etapa 7. Nome fechado pelo criador em 2026-12-28: **P4UOS**.
 

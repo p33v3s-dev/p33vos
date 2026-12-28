@@ -11,15 +11,19 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 - `docs/` — ver README da pasta
 - `docs/arquitetura/` — ver README da pasta
 - `docs/conceito/` — ver README da pasta
+- `docs/entregas/mvp-liga-e-entra/` — ver README da pasta
 - `docs/etapas/` — ver README da pasta
 - `scripts/` — ver README da pasta
 - `src/` — ver README da pasta
 - `src/m1-configuracao/` — ver README da pasta
+- `src/m1-configuracao/camada/boot/loader.conf.d/` — ver README da pasta
+- `src/m1-configuracao/camada/etc/rc.conf.d/` — ver README da pasta
 - `src/m2-instalador/` — ver README da pasta
 - `src/m3-loja/` — ver README da pasta
 - `src/m4-atualizador/` — ver README da pasta
 - `src/m5-guardiao/` — ver README da pasta
 - `src/m6-perfil-kde/` — ver README da pasta
+- `src/m6-perfil-kde/perfil/` — ver README da pasta
 - `src/m7-linux/` — ver README da pasta
 - `tests/` — ver README da pasta
 
@@ -46,6 +50,9 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `docs/arquitetura/circuitos-logicos.md` | documentação do projeto | sim |
 | `docs/conceito/README.md` | guia da pasta | sim |
 | `docs/conceito/home-isolada.md` | documentação do projeto | sim |
+| `docs/entregas/mvp-liga-e-entra/README.md` | guia da pasta | sim |
+| `docs/entregas/mvp-liga-e-entra/como-testar.md` | documentação do projeto | sim |
+| `docs/entregas/mvp-liga-e-entra/tela-boot-mvp.png` | arte conceitual própria (nunca substituir) | sim |
 | `docs/etapas/README.md` | guia da pasta | sim |
 | `docs/etapas/etapa-01-ideia-e-objetivo.md` | documento de etapa da metodologia | sim |
 | `docs/etapas/etapa-02-pesquisa.md` | documento de etapa da metodologia | sim |
@@ -57,15 +64,19 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `docs/mapa-do-projeto.md` | documentação do projeto | não — gerado por script |
 | `scripts/README.md` | guia da pasta | sim |
 | `scripts/conferir-projeto.py` | automação comentada em português | sim |
+| `scripts/gerar-iso-mvp.sh` | automação comentada em português | sim |
 | `src/README.md` | guia da pasta | sim |
 | `src/m1-configuracao/README.md` | guia da pasta | sim |
+| `src/m1-configuracao/camada/boot/loader.conf.d/p4uos.conf` | módulo da nossa camada | sim |
+| `src/m1-configuracao/camada/etc/rc.conf.d/p4uos` | módulo da nossa camada | sim |
 | `src/m2-instalador/README.md` | guia da pasta | sim |
 | `src/m3-loja/README.md` | guia da pasta | sim |
 | `src/m4-atualizador/README.md` | guia da pasta | sim |
 | `src/m5-guardiao/README.md` | guia da pasta | sim |
 | `src/m6-perfil-kde/README.md` | guia da pasta | sim |
+| `src/m6-perfil-kde/perfil/README.md` | guia da pasta | sim |
 | `src/m7-linux/README.md` | guia da pasta | sim |
 | `tests/README.md` | guia da pasta | sim |
 | `versoes.md` | versões fixadas com fonte e hash | sim |
 
-Total: 40 arquivos, 18 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
+Total: 47 arquivos, 22 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
