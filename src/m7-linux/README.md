@@ -1,5 +1,7 @@
 # M7 · Linux por VM invisível
 
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../m1-configuracao/README.md) · [M2 — Instalador](../m2-instalador/README.md) · [M3 — Loja](../m3-loja/README.md) · [M4 — Atualizador](../m4-atualizador/README.md) · [M5 — Guardião](../m5-guardiao/README.md) · [M6 — Perfil KDE](../m6-perfil-kde/README.md) · [M7 — Linux invisível](README.md) · [M8 — Wine invisível](../m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../../docs/circuitos/README.md).
+
 Responsabilidade: VM Linux invisível leve — bases Debian (`.deb`) e Rocky (`.rpm`) mínimas, baixadas só no primeiro uso de cada família, compartilhadas e dormindo liberando memória, compressão/deduplicação e limpeza automática; contêiner isolado por aplicação; fluxo super leigo nome/desenho/botão Instalar → frases de gente → Pronto!/Abrir agora e ícone, zero jargão (loja opcional); desinstalar remove o contêiner devolvendo o espaço e perguntando guardar arquivos; terminais avançados atrás de confirmação com ponto de volta; lista honesta. Contrato na [etapa 5](../../docs/etapas/etapa-05-projeto-logico.md), circuito em [06-linux.md](../../docs/circuitos/06-linux.md). Estado: especificado; implementação por entrega da etapa 7.
 
 ```mermaid

@@ -1,5 +1,7 @@
 # AGENTS.md — regras para qualquer agente de IA replicar este sistema
 
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](src/m1-configuracao/README.md) · [M2 — Instalador](src/m2-instalador/README.md) · [M3 — Loja](src/m3-loja/README.md) · [M4 — Atualizador](src/m4-atualizador/README.md) · [M5 — Guardião](src/m5-guardiao/README.md) · [M6 — Perfil KDE](src/m6-perfil-kde/README.md) · [M7 — Linux invisível](src/m7-linux/README.md) · [M8 — Wine invisível](src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](docs/circuitos/README.md).
+
 > Este arquivo é a **especificação executável** do **P4UOS**
 > (*Private for you OS* — “privado para você”). Qualquer agente de IA (ou pessoa) que for continuar,
 > replicar ou reconstruir este sistema deve ler este arquivo inteiro antes de
@@ -32,6 +34,22 @@ Documentos irmãos (ler nesta ordem):
 7. `docs/conceito/home-isolada.md` — a home isolada em detalhe (resumo na etapa 4).
 8. `assets/conceito/circuito-completo.png` e `assets/conceito/conceito-sistema.png` — diagramas/imagem conceitual.
 
+## Referência dos módulos (M1–M8) — o que é cada M
+
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+
+| Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
+|---|---|---|---|---|
+| **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](src/m1-configuracao/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](src/m2-instalador/README.md) | [02 instalador](docs/circuitos/02-instalador.md) |
+| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](src/m3-loja/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](src/m4-atualizador/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
+| **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](src/m5-guardiao/README.md) | [03 home isolada](docs/circuitos/03-home-isolada-guardiao.md) · [04 sincronização](docs/circuitos/04-sincronizacao.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](src/m7-linux/README.md) | [06 Linux](docs/circuitos/06-linux.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](src/m8-windows/README.md) | [08 Windows](docs/circuitos/08-windows.md) |
+
+
 ## 2. Decisões fechadas pelo criador (2026-12-24) — não reabrir sem ele
 
 | # | Decisão | O que significa na prática |
@@ -55,6 +73,7 @@ Documentos irmãos (ler nesta ordem):
 | D18 | **Leveza Linux e fluxo super leigo** | Aprovado pelo criador em 2026-12-28: bases Debian/Rocky **mínimas** (só o essencial, sem desktop/programas repetidos delas), **baixadas só no primeiro uso de cada família** (`.deb` traz Debian, `.rpm` traz Rocky; quem nunca usa pacote Linux não paga o peso), **base compartilhada** entre todos os contêineres da família (cada aplicação guarda só o que é dela), base **dorme liberando memória** ao fechar o último programa dela, **compressão/deduplicação** do que é igual, **limpeza automática** de cache/temporários e **desinstalar devolve o espaço inteiro**. Fluxo para **usuário super leigo**: dois cliques no `.deb`/`.rpm` abre janela simples com **nome e desenho do programa e botão grande Instalar**; barra com **frases de gente** (“preparando”, “instalando”, “quase lá”); fim com **Pronto!** e botão **Abrir agora**, ícone criado; **nenhuma palavra técnica** na tela (nada de dependência, repositório, contêiner ou VM) e erro só em **linguagem simples**, dizendo o que fazer, sem código. Detalhe: `docs/circuitos/06-linux.md`, etapa 4 §14, RF-58, RNF-15/RNF-16. |
 | D19 | **Contas e segurança: usuário comum primeiro** | Aprovado pelo criador em 2026-12-28: **foco inicial no usuário comum**. Na instalação a pessoa cria **uma conta só** (nome e senha), **comum no dia a dia** e autorizada a aprovar administrador; elevação **só no momento certo**, em janela do sistema com **frase simples** dizendo o que vai acontecer, e o poder **acaba ao terminar a ação** (nada de sessão admin aberta, nada silencioso). **`root` trancado, sem login direto** no uso normal. **Programa isolado sem poder de administrador**, sem desenhar pedido de senha nem pedir elevação. **Família opcional:** contas separadas, cada uma com seu cofre, só a designada aprova administrador. **Empresa é futuro registrado** (contas, regras, aprovação remota pelo setor de informática, cadastro central, suporte registrado sem abrir cofre pessoal), **fora do escopo inicial** e sem complicar a conta única. Detalhe: `docs/circuitos/09-contas-e-seguranca.md`, etapa 4 §14, RF-59…RF-63. |
 | D20 | **Diagramas para tudo** | Pedido do criador em 2026-12-28: **entender vendo**. Toda documentação substantiva traz diagrama **Mermaid versionado junto do texto** no tipo que couber — fluxograma para processo/decisão, casos de uso para atores, contexto/contêineres C4 para arquitetura, sequência para conversa entre partes, estados para ciclo de vida — **sem diagrama decorativo sem sentido**: cada um responde uma pergunta (quem fala com quem, em que ordem, o que acontece se falhar) e é atualizado na mesma entrega que muda o desenho. Guia de pasta traz mapa de onde a peça mora; CHANGELOG e LICENSE são as únicas exceções (histórico e texto jurídico). |
+| D21 | **Referência dos módulos em tudo** | Pedido do criador em 2026-12-28: M1, M2 … M8 nunca aparecem sem referência. **Todo arquivo de documentação** traz, logo após o título, a legenda **“Referência dos módulos (M1–M8)”** com o nome de cada módulo e link para o código; documentos principais (README, AGENTS, etapas 1–7, índice e cada circuito, manual, `src/`) trazem ainda a **tabela completa** — código, nome, função em linguagem simples, pasta em `src/` e circuito correspondente. A **primeira citação** de um módulo em cada documento vem com o nome junto (ex.: **M5 — Guardião**); título de circuito também nomeia o módulo. O conferidor (`scripts/conferir-projeto.py`) falha se algum Markdown ficar sem a referência. |
 | D15 | **Plano em partes** | Aprovado pelo criador em 2026-12-28: Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 bootloader apenas **configurado** (boot silencioso/logo/Esc), sem modificar; Parte 3 kernel apenas **configurado**/ligando recursos oficiais (Linux, isolamento, drivers), sem modificar. Sem se prender a dar suporte a nada da base; sistema base completo e oficial; atualização troca a base e reaplica a camada; cada parte é entrega pequena testável com volta atrás. Detalhe na etapa 7, seção 2.1. Não implementar antes de estar tudo redondo e do "pode" do criador. |
 
 ## 3. Proibições (nunca fazer)
@@ -251,7 +270,7 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
 
 1. Ler `README.md`, este arquivo, etapas 1–7, `docs/circuitos/README.md` e
    **todos** os circuitos `00`–`09`, `docs/conceito/home-isolada.md` e o mapa.
-2. Conferir as decisões D1–D20 acima; em conflito entre documentos, vale a
+2. Conferir as decisões D1–D21 acima; em conflito entre documentos, vale a
    decisão mais recente do criador registrada aqui, e o documento desatualizado
    deve ser corrigido na mesma entrega (nada fica desatualizado).
 3. Base FreeBSD oficial fixada em `versoes.md`, kernel/bootloader intocados
@@ -288,6 +307,7 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
    família opcional com contas/cofres separados e só a designada elevando;
    empresa apenas futuro registrado (contas, regras, aprovação remota,
    cadastro central, suporte registrado), fora do escopo inicial.
-9. Antes de publicar: inventário, links internos, mapa com cobertura total,
+9. Referência dos módulos (D21) em **todos** os arquivos de documentação: legenda M1–M8 com nomes e links logo após o título, tabela completa nos documentos principais e primeira citação sempre com o nome junto; o conferidor reprova Markdown sem a referência.
+10. Antes de publicar: inventário, links internos, mapa com cobertura total,
    vazamento (nome do criador só onde autorizado), diferença zero local/remoto
    e relatório listando código, documentação e artefato.

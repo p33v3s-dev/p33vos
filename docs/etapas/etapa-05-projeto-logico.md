@@ -1,5 +1,7 @@
 # Etapa 5 — Projeto lógico
 
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+
 > **Estado:** documento completo para leitura do criador (2026-12-28),
 > coerente com o conceitual aprovado e a matriz de viabilidade (§14 da
 > etapa 4). Nenhuma implementação nova antes de estar tudo redondo.
@@ -16,6 +18,22 @@ sobre mecanismos oficiais, ou é programa nosso rodando como qualquer outro
 programa sobre a base. Se um desenho exigir remendo em kernel/bootloader,
 ele está errado por definição e volta para a prancheta (ver ADR-001).
 
+## Referência dos módulos (M1–M8) — o que é cada M
+
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+
+| Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
+|---|---|---|---|---|
+| **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
+| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+
+
 ## 1. Módulos
 
 ```mermaid
@@ -28,6 +46,7 @@ flowchart TB
         guardiao["M5 · Guardião da home isolada"]
         perfil["M6 · Perfil KDE<br/>desktop limpo"]
         linux["M7 · Linux por VM invisível<br/>Debian/Rocky + contêineres"]
+        windows["M8 · Windows por Wine invisível<br/>contêiner por aplicação"]
     end
     base["Base oficial FreeBSD — intocada<br/>kernel · bootloader · sistema-base · pacotes oficiais"]
     config -->|"aplica ajustes por<br/>arquivos oficiais"| base
@@ -36,7 +55,8 @@ flowchart TB
     atualizador -->|"atualiza base e camada<br/>pelos canais oficiais"| base
     guardiao -->|"cria pastas isoladas e<br/>controla a fronteira"| base
     perfil -->|"perfil do KDE Plasma<br/>para cada usuário"| base
-    linux -->|"ativa e configura a<br/>compatibilidade nativa"| base
+    linux -->|"VM invisível Debian/Rocky<br/>contêiner por aplicação"| base
+    windows -->|"Wine invisível configurado<br/>contêiner por aplicação"| base
 ```
 
 ### M1 — Camada de configuração

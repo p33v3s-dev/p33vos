@@ -2,7 +2,9 @@
 # Conferência do projeto P4UOS, passo a passo:
 # 1) gera docs/mapa-do-projeto.md com cobertura total de pastas/arquivos;
 # 2) confere todos os links internos dos Markdown;
-# 3) confere vazamento: nome do criador só na LICENSE, sem e-mail/credencial.
+# 3) confere vazamento: nome do criador só na LICENSE, sem e-mail/credencial;
+# 4) confere a referência dos módulos M1–M8 em todo Markdown (D21/RF-65):
+#    nenhum M aparece sem nome — legenda logo após o título de cada arquivo.
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
 from pathlib import Path
@@ -21,10 +23,31 @@ def gerar_mapa(files):
             ".gitignore": "artefatos fora do repo",
             "versoes.md": "versões fixadas com fonte e hash"}
     dirs = sorted({str(Path(f).parent) for f in files})
+    # Referência dos módulos (D21): o mapa também nomeia cada M, com links.
+    modulos = [
+        ("M1", "Camada de configuração", "ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta", "../src/m1-configuracao/README.md", "circuitos/01-boot-e-login.md"),
+        ("M2", "Instalador gráfico", "telas guiadas que instalam o sistema e criam a conta única comum", "../src/m2-instalador/README.md", "circuitos/02-instalador.md"),
+        ("M3", "Loja (opcional)", "descobrir, instalar e remover programas com um clique pelos canais oficiais", "../src/m3-loja/README.md", "circuitos/05-atualizacao.md"),
+        ("M4", "Atualizador", "atualizar com um clique, com ponto de volta e volta atrás", "../src/m4-atualizador/README.md", "circuitos/05-atualizacao.md"),
+        ("M5", "Guardião da home isolada", "caixa isolada de cada programa e única porta do cofre (sincronização aprovada)", "../src/m5-guardiao/README.md", "circuitos/03-home-isolada-guardiao.md"),
+        ("M6", "Perfil KDE (desktop e login)", "desktop limpo, login e janela de elevação com frase simples; dois cliques abre", "../src/m6-perfil-kde/README.md", "circuitos/01-boot-e-login.md"),
+        ("M7", "Linux por VM invisível", "programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado", "../src/m7-linux/README.md", "circuitos/06-linux.md"),
+        ("M8", "Windows por Wine invisível", "programa Windows (.exe/.msi) com dois cliques, isolado, sem ver o Wine", "../src/m8-windows/README.md", "circuitos/08-windows.md"),
+    ]
+    legenda = " · ".join(f"[{c} — {n.split(' (')[0]}]({s})" for c, n, _, s, _ in modulos)
     L = ["# Mapa completo do projeto P4UOS", "",
+         f"> **Referência dos módulos (M1–M8):** {legenda}. "
+         "Tabela completa com função e circuito no [índice de circuitos](circuitos/README.md).", "",
          "Cada pasta e cada arquivo: o que é, para que serve, quem gera e se "
          "pode editar à mão. Gerado por `scripts/conferir-projeto.py`; "
-         "cobertura conferida a cada entrega.", "", "## Pastas", ""]
+         "cobertura conferida a cada entrega.", "",
+         "## Referência dos módulos (M1–M8) — o que é cada M", "",
+         "| Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |",
+         "|---|---|---|---|---|"]
+    for c, n, funcao, s, circ in modulos:
+        pasta = s.rsplit("/", 1)[0].removeprefix("../")
+        L.append(f"| **{c}** | **{n}** | {funcao} | [`{pasta}/`]({s}) | [{circ}]({circ}) |")
+    L += ["", "## Pastas", ""]
     for d in dirs:
         # .github não tem README de propósito: o GitHub o exibiria no lugar
         # do README principal da raiz; o guia da pasta é COMUNIDADE.md.
@@ -46,7 +69,7 @@ def gerar_mapa(files):
         L.append(f"| `{f}` | {what} | {edit} |")
     L += ["", "## O projeto em um desenho", "", "```mermaid", "flowchart TB",
           '    R["Raiz: README, AGENTS, LICENSE"] --> D["docs: etapas, circuitos, manual"]',
-          '    R --> S["src: módulos M1–M8"]',
+          '    R --> S["src: M1 Configuração · M2 Instalador · M3 Loja · M4 Atualizador<br/>M5 Guardião · M6 Perfil KDE · M7 Linux invisível · M8 Wine invisível"]',
           '    R --> A["assets: artes próprias"]',
           '    D --> C["circuitos 00–09 com diagramas"]',
           '    S --> B["Base FreeBSD oficial intocada"]',
@@ -80,11 +103,17 @@ def conferir_vazamento(files):
             problemas.append(f"{f}: e-mail pessoal")
     return problemas
 
+def conferir_referencia_modulos(files):
+    # D21/RF-65: todo Markdown nomeia os módulos logo após o título.
+    return [f"{f}: sem a referência dos módulos M1–M8" for f in files
+            if f.endswith(".md")
+            and "Referência dos módulos (M1–M8)" not in (R / f).read_text(errors="ignore")]
+
 if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

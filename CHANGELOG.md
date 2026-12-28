@@ -1,9 +1,13 @@
 # Changelog
 
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](src/m1-configuracao/README.md) · [M2 — Instalador](src/m2-instalador/README.md) · [M3 — Loja](src/m3-loja/README.md) · [M4 — Atualizador](src/m4-atualizador/README.md) · [M5 — Guardião](src/m5-guardiao/README.md) · [M6 — Perfil KDE](src/m6-perfil-kde/README.md) · [M7 — Linux invisível](src/m7-linux/README.md) · [M8 — Wine invisível](src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](docs/circuitos/README.md).
+
 Todas as mudanças relevantes do P4UOS, no formato Keep a Changelog e
 versionamento semântico.
 
 ## [Não lançado]
+
+- **Referência dos módulos M1–M8 em toda a documentação**, a pedido do criador em 2026-12-28: legenda com nome e link de cada módulo logo após o título de **todos os arquivos** de documentação; **tabela completa** (código, nome, função em linguagem simples, pasta em `src/` e circuito correspondente) no README, AGENTS, etapas 1–7, índice e cada circuito 00–09, manual e `src/`; títulos de circuito nomeando o módulo e primeira citação sempre com o nome junto (ex.: M5 — Guardião). Registrado em AGENTS (D21 + checklist), etapa 1 (D-20) e requisitos (RF-65); o conferidor agora reprova Markdown sem a referência.
 
 - **Diagramas para tudo** pedidos pelo criador em 2026-12-28: entender vendo — fluxogramas, casos de uso, contexto C4, sequência e estados em **Mermaid versionado** varridos por toda a documentação (README, AGENTS, etapas 1–7, circuitos 00–09, manual, conceito, guias de pasta e mapa), cada diagrama respondendo uma pergunta real, sem desenho decorativo. Registrado em AGENTS (D20), etapa 1 (D-19) e requisitos (RF-64).
 

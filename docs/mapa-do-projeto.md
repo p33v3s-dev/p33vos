@@ -1,6 +1,21 @@
 # Mapa completo do projeto P4UOS
 
+> **Referência dos módulos (M1–M8):** [M1 — Camada de configuração](../src/m1-configuracao/README.md) · [M2 — Instalador gráfico](../src/m2-instalador/README.md) · [M3 — Loja](../src/m3-loja/README.md) · [M4 — Atualizador](../src/m4-atualizador/README.md) · [M5 — Guardião da home isolada](../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../src/m6-perfil-kde/README.md) · [M7 — Linux por VM invisível](../src/m7-linux/README.md) · [M8 — Windows por Wine invisível](../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](circuitos/README.md).
+
 Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar à mão. Gerado por `scripts/conferir-projeto.py`; cobertura conferida a cada entrega.
+
+## Referência dos módulos (M1–M8) — o que é cada M
+
+| Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
+|---|---|---|---|---|
+| **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../src/m1-configuracao/README.md) | [circuitos/01-boot-e-login.md](circuitos/01-boot-e-login.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../src/m2-instalador/README.md) | [circuitos/02-instalador.md](circuitos/02-instalador.md) |
+| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../src/m3-loja/README.md) | [circuitos/05-atualizacao.md](circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás | [`src/m4-atualizador/`](../src/m4-atualizador/README.md) | [circuitos/05-atualizacao.md](circuitos/05-atualizacao.md) |
+| **M5** | **Guardião da home isolada** | caixa isolada de cada programa e única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../src/m5-guardiao/README.md) | [circuitos/03-home-isolada-guardiao.md](circuitos/03-home-isolada-guardiao.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../src/m6-perfil-kde/README.md) | [circuitos/01-boot-e-login.md](circuitos/01-boot-e-login.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado | [`src/m7-linux/`](../src/m7-linux/README.md) | [circuitos/06-linux.md](circuitos/06-linux.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem ver o Wine | [`src/m8-windows/`](../src/m8-windows/README.md) | [circuitos/08-windows.md](circuitos/08-windows.md) |
 
 ## Pastas
 
@@ -100,7 +115,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 ```mermaid
 flowchart TB
     R["Raiz: README, AGENTS, LICENSE"] --> D["docs: etapas, circuitos, manual"]
-    R --> S["src: módulos M1–M8"]
+    R --> S["src: M1 Configuração · M2 Instalador · M3 Loja · M4 Atualizador<br/>M5 Guardião · M6 Perfil KDE · M7 Linux invisível · M8 Wine invisível"]
     R --> A["assets: artes próprias"]
     D --> C["circuitos 00–09 com diagramas"]
     S --> B["Base FreeBSD oficial intocada"]

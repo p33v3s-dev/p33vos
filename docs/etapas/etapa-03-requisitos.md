@@ -1,9 +1,11 @@
 # Etapa 3 — Requisitos
 
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+
 > **Projeto:** **P4UOS** (*Private for you OS*), sistema baseado em FreeBSD;
 > nome fechado pelo criador em 2026-12-28.
 > **Estado:** especificação publicada; nada implementado ainda.
-> **Fontes:** decisões D-01…D-19 da etapa 1 (24–28/12/2026) e evidências da
+> **Fontes:** decisões D-01…D-20 da etapa 1 (24–28/12/2026) e evidências da
 > etapa 2. Cada requisito aponta sua origem; cada critério de aceite é
 > verificável (teste, captura real ou conferência de documento).
 > **Como ler:** **RF** = requisito funcional (o que o sistema faz);
@@ -15,6 +17,22 @@
 > **Desejável** (depois, sem quebrar o resto).
 
 ---
+
+## Referência dos módulos (M1–M8) — o que é cada M
+
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+
+| Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
+|---|---|---|---|---|
+| **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
+| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+
 
 ## 1. Atores
 
@@ -147,7 +165,7 @@
 | RF-39 | Loja instala/remove/atualiza usando os **pacotes oficiais** (`pkg`) por baixo | Essencial | D-03, D-07 | Programa instalado pela loja consta como pacote oficial; remover limpa o programa |
 | RF-40 | Sem internet, o sistema continua usável e a loja/atualização **explica** a situação sem erro técnico | Importante | D-05 | Teste offline em VM: mensagem simples, nenhum travamento |
 
-### 3.8 Documentação e entrega (D-14, D-19)
+### 3.8 Documentação e entrega (D-14, D-19, D-20)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
 |---|---|---|---|---|
@@ -158,6 +176,7 @@
 | RF-45 | Toda release tem **ISO testável** (asset sem compactar) + **SHA256** + **guia de teste** | Essencial | D-10, D-14 | Baixar a ISO da release, conferir hash, seguir o guia até o login |
 | RF-46 | **Lista honesta** (Linux e hardware) atualizada a cada release com o que foi provado | Importante | D-04 | Diff da lista entre releases bate com os testes registrados |
 | RF-64 | **Diagramas para tudo:** cada tema/circuito/etapa substantivo traz diagrama **Mermaid versionado** no tipo certo (fluxograma, casos de uso, C4, sequência, estados), respondendo uma pergunta real e atualizado junto com o texto; guia de pasta traz mapa da peça | Essencial | D-19 | Varredura: nenhum documento substantivo sem diagrama; nenhum diagrama decorativo, quebrado ou desatualizado (CHANGELOG/LICENSE excetuados) |
+| RF-65 | **Referência dos módulos em tudo:** todo arquivo de documentação traz, logo após o título, a legenda **M1–M8 com nome e link** de cada módulo; documentos principais (README, AGENTS, etapas, índice e cada circuito, manual, `src/`) trazem a **tabela completa** (código, nome, função em linguagem simples, pasta em `src/`, circuito); primeira citação de cada módulo vem **com o nome junto** | Essencial | D-20 | Conferidor reprova qualquer Markdown sem a referência; varredura de títulos/citações só com código (M solto) |
 
 ## 4. Requisitos não funcionais (RNF)
 
@@ -275,6 +294,7 @@ flowchart LR
 | D-17 leveza e fluxo super leigo | RF-58, RNF-15, RNF-16, RI-24 |
 | D-18 contas e segurança, usuário comum primeiro | RF-59…RF-63, RNF-17, RI-25 |
 | D-19 diagramas para tudo | RF-64 |
+| D-20 referência dos módulos em tudo | RF-65 |
 
 ## 9. Fora de escopo desta etapa
 

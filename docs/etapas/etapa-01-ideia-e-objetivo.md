@@ -1,5 +1,7 @@
 # Etapa 1 — Ideia e objetivo
 
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+
 > **Projeto:** sistema baseado em FreeBSD
 > **Nome:** **P4UOS** (*Private for you OS* — “privado para você”), fechado
 > pelo criador em 2026-12-28 depois de checagem de colisão.
@@ -8,6 +10,22 @@
 > **Metodologia:** etapa 1 de 12 do P33V3S (ideia e objetivo).
 
 ---
+
+## Referência dos módulos (M1–M8) — o que é cada M
+
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+
+| Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
+|---|---|---|---|---|
+| **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
+| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+
 
 ## 1. A ideia em uma frase
 
@@ -101,6 +119,7 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-17 | **Leveza e fluxo super leigo (2026-12-28):** bases Debian/Rocky **mínimas**, baixadas **só no primeiro uso de cada família**, **compartilhadas** entre contêineres, dormindo e **liberando memória**, com **compressão/deduplicação**, **limpeza automática** e desinstalar **devolvendo o espaço**. Para quem não sabe nada de informática: dois cliques no `.deb`/`.rpm` abre janela simples com nome/desenho do programa e botão grande **Instalar**, barra com frases de gente, **Pronto!**/**Abrir agora** e ícone; **nenhuma palavra técnica**, erro em linguagem simples. |
 | D-18 | **Contas e segurança — usuário comum primeiro (2026-12-28):** foco inicial no **usuário comum**. Uma **conta só** criada na instalação, **comum no dia a dia**; poder de administrador só com **senha no momento certo**, em janela do sistema com **frase simples**, e o poder **acaba ao terminar a ação**. **`root` trancado, sem login direto**; **programa isolado sem poder admin** e sem pedir senha. **Família opcional** com contas/cofres separados, só a designada aprova administrador. **Empresa registrada só como futuro** (contas, regras, aprovação remota, cadastro central, suporte registrado), fora do escopo inicial. |
 | D-19 | **Diagramas para tudo (2026-12-28):** entender vendo — fluxogramas, casos de uso, contexto C4, sequência e estados em **Mermaid versionado** em toda a documentação, cada diagrama respondendo uma pergunta real, **sem desenho decorativo sem sentido** e atualizado junto com o texto. |
+| D-20 | **Referência dos módulos em tudo (2026-12-28):** M1, M2 … M8 nunca sem referência — legenda com nome e link de cada módulo logo após o título de **todo arquivo de documentação**, tabela completa (código, nome, função simples, `src/`, circuito) nos documentos principais e primeira citação sempre com o nome junto (ex.: M5 — Guardião), para entender sem caçar o que é cada M. |
 | D-14 | **Documentação completa para leigo:** manual fora do código, **mapa de pastas/arquivos**, código comentado passo a passo, **telas no README**, **login/senha de teste** (demonstração) no README, **limitações e requisitos** também no README. |
 
 > Observação de privacidade: documentos públicos falam apenas “o criador”,
@@ -212,7 +231,7 @@ Não é “extra”: é parte da entrega.
 - **Etapa 2 — Pesquisa** (`etapa-02-pesquisa.md`): evidências em fontes
   oficiais do FreeBSD, viabilidade, riscos e alternativas descartadas.
 - **Etapa 3 — Requisitos** (`etapa-03-requisitos.md`): RF/RNF/inversos com
-  IDs, critérios de aceite e rastreabilidade para D-01…D-19.
+  IDs, critérios de aceite e rastreabilidade para D-01…D-20.
 - Depois, só com aprovação: projeto conceitual (com imagem conceitual e
   diagramas de caso de uso), lógico, físico, planejamento — e só então
   implementação.
