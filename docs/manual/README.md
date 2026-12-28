@@ -27,6 +27,9 @@ abrimos o motor — assim o suporte do fabricante continua valendo.
 5. **Instalar programa**: dois cliques num `.deb`/`.rpm` e o sistema instala tudo sozinho por trás (loja opcional, sem terminal). Desinstalar remove o contêiner do programa, perguntando guardar os arquivos.
 6. **Atualizar**: um clique, com volta atrás se algo der errado.
 7. **Programas Linux**: já configurados, com lista honesta do que funciona.
+8. **Programas Windows**: dois cliques no `.exe`/`.msi` e o sistema instala
+   isolado por trás — você nunca vê o Wine. Lista honesta do que funciona;
+   Windows de verdade em VM só com a sua licença.
 
 ## 3. A home isolada, explicada simples
 
@@ -44,7 +47,8 @@ marca e aprova, na janela de sincronização. Nada atravessa escondido.
 
 - Não altera kernel nem bootloader: hardware sem driver oficial continua
   sem driver — a gente avisa antes, não promete milagre.
-- Não roda “tudo de Linux”: existe lista honesta, programa a programa.
+- Não roda “tudo de Linux” nem “tudo de Windows”: existem listas honestas,
+  programa a programa. O P4UOS nunca distribui Windows.
 - Não esconde a tela inicial da máquina (firmware): isso é do hardware,
   nem o Windows esconde. Nossa promessa vale da tela do instalador em diante.
 - Secure Boot de fábrica é limite declarado, com passo a passo.

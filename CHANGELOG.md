@@ -5,6 +5,8 @@ versionamento semântico.
 
 ## [Não lançado]
 
+- Desenho Windows aprovado pelo criador em 2026-12-28: **Wine invisível** escondido na camada e configurado de fábrica — dois cliques em `.exe`/`.msi` instala isolado no contêiner da aplicação e cria ícone, sem nenhuma tela, nome ou erro do Wine para a pessoa comum; mensagem simples antes quando não funcionar; **lista honesta** obrigatória; **VM Windows invisível só com licença do próprio usuário, nunca distribuir Windows/Microsoft**; terminal avançado atrás de confirmação com ponto de volta. Novo circuito `docs/circuitos/08-windows.md` (M8), registrado em AGENTS (D17 + checklist), etapas 1/3/4/5/6/7, README e manual. Nada implementado ainda.
+
 - Desenho Linux novo aprovado pelo criador em 2026-12-28: compatibilidade por **máquina virtual invisível** em vez de depender só do Linuxulator; bases compartilhadas **Debian (`.deb`)** e **Rocky (`.rpm`)** dormindo até serem chamadas; **contêiner isolado por aplicação**; dois cliques instala dependências dentro do contêiner e cria ícone, **loja opcional**; desinstalar remove o contêiner perguntando guardar arquivos; **terminais específicos** para usuário avançado (FreeBSD/Debian/Rocky/contêiner) atrás de confirmação, sem alcançar a home oficial, com ponto de volta. Registrado em AGENTS (D16 + checklist de replicação), etapas 1/3/4/5/6/7, circuito `docs/circuitos/06-linux.md`, README e manual. Nada implementado ainda.
 
 - Correção da vitrine do repositório em 2026-12-28: `.github/README.md` renomeado para `.github/COMUNIDADE.md`, porque o GitHub exibe o README da pasta `.github` com prioridade sobre o README principal da raiz; com o novo nome, quem entra no repositório volta a ver o README principal do P4UOS. Links e mapa atualizados.

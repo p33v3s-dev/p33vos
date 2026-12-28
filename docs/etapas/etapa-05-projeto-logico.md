@@ -145,6 +145,17 @@ ser caminho leve complementar, nunca a única promessa. Mantém a **lista
 honesta** versionada (funciona / ressalva / não funciona / não testado).
 Circuito completo: `docs/circuitos/06-linux.md`.
 
+### M8 — Windows por Wine invisível (D-16/D17)
+
+Mantém o **Wine escondido na camada, configurado de fábrica**: dois cliques
+num `.exe`/`.msi` instala **isolado no contêiner da aplicação**, cria ícone e
+abre como programa comum, sem nenhuma tela, nome ou erro do Wine para a
+pessoa comum. Mantém a **lista honesta** Windows e barra antes, com mensagem
+simples, o que não funciona. **VM Windows invisível só com licença do
+próprio usuário — nunca distribuir Windows/Microsoft.** Terminal avançado do
+contêiner atrás de confirmação, sem alcançar a home oficial, com ponto de
+volta. Circuito completo: `docs/circuitos/08-windows.md`.
+
 ## 2. Interfaces entre módulos (contratos)
 
 | De → Para | Contrato (o que um pode pedir ao outro) |
@@ -153,6 +164,8 @@ Circuito completo: `docs/circuitos/06-linux.md`.
 | M3 Loja → M5 Guardião | "Crie a home isolada do programa X" / "aposente a pasta de X (com ou sem apagar)". |
 | M3 Loja → M7 Lista honesta | "Qual o estado deste programa Linux?" → funciona / ressalva / não funciona / não testado. |
 | Desktop/arquivos → M7 | "Dois cliques neste .deb/.rpm": instala no contêiner e cria ícone, ou explica antes por que não dá. |
+| Desktop/arquivos → M8 | "Dois cliques neste .exe/.msi": Wine invisível instala no contêiner e cria ícone, ou explica antes em linguagem simples. |
+| M8 → M5 Guardião | Sincronização de arquivos do contêiner Windows só pela porta oficial aprovada. |
 | M7 → M5 Guardião | Sincronização de arquivos do contêiner só pela porta oficial aprovada. |
 | M6 Perfil KDE → M5 Guardião | "Abra o programa X isolado" / "entregue este arquivo da home real ao programa X" (vira sincronização escolhida). |
 | M4 Atualizador → M1/M6/M7 | "Reaplique a camada na versão nova" — sem tocar na home real nem nas pastas isoladas. |
@@ -299,7 +312,7 @@ etapa 6), sem kernel/bootloader alterados em nenhum momento.
 
 ## 6. O que esta etapa entrega para a próxima
 
-- Módulos M1–M7 com responsabilidades e fronteiras claras (seção 1).
+- Módulos M1–M8 com responsabilidades e fronteiras claras (seção 1).
 - Contratos entre módulos e regras invioláveis dos contratos (seção 2).
 - Fluxos de ligar/entrar, abrir/sincronizar e instalar/atualizar (seção 3),
   rastreáveis aos UC da etapa 4.
@@ -314,7 +327,7 @@ etapa 6), sem kernel/bootloader alterados em nenhum momento.
 A visão de circuitos ganhou **parte dedicada** a pedido do criador em
 2026-12-28: [`docs/circuitos/`](../circuitos/README.md), um documento por
 circuito — geral, boot/login, instalador, estados da home isolada,
-sincronização, atualização com volta atrás, Linux e contratos/fronteiras —
+sincronização, atualização com volta atrás, Linux, contratos/fronteiras e Windows —
 cada um com diagrama Mermaid, passo a passo, falhas e rastreabilidade.
 O caminho antigo `docs/arquitetura/circuitos-logicos.md` fica como
 apontamento. Regras que os

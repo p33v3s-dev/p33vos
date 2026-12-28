@@ -99,13 +99,25 @@ abrem só com dois cliques; contêiner não vê home oficial; desinstalar sem
 resto; terminais e ponto de volta provados; lista confere com testes
 (RF-48…RF-52).
 
+### Entrega 5.1 — Windows por Wine invisível + lista honesta (M8)
+
+Wine escondido na camada e configurado de fábrica, dois cliques em
+`.exe`/`.msi` instalando isolado no contêiner e criando ícone, nenhuma
+tela/erro do Wine para leigo, mensagem simples antes quando não funcionar,
+**lista honesta** publicada, VM Windows só com licença do usuário (nunca
+distribuir Microsoft), terminal avançado atrás de confirmação com ponto de
+volta. **Aceite:** `.exe`/`.msi` de teste da lista instala e abre só com dois
+cliques sem mencionar Wine; fora da lista barra antes; contêiner não vê home
+oficial; desinstalar sem resto; inventário sem material Microsoft
+(RF-53…RF-57).
+
 ### Entrega 6 — Polimento, nome e primeira release pública (se o criador decidir)
 
 Varredura de simplicidade com usuário comum em mente, manual completo
 revisado, todas as telas no README em captura real, hardware testado
 documentado e — somente com checagem de colisão/marca e aprovação — o **nome
 final** pelos critérios do `AGENTS.md`. **Aceite:** critérios das entregas
-0–5 todos verdes na mesma ISO; documentação completa conferida (mapa com
+0–5.1 todos verdes na mesma ISO; documentação completa conferida (mapa com
 cobertura total, links sem quebra); criador testou no painel e, se quiser, na
 máquina dele, e disse "pode publicar".
 

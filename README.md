@@ -28,13 +28,13 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 > pelo criador em 2026-12-28.**
 >
 > **🧩 Projeto lógico:** [etapa 5 — projeto lógico](docs/etapas/etapa-05-projeto-logico.md)
-> — módulos M1–M7, contratos, fluxos, ADRs e
+> — módulos M1–M8, contratos, fluxos, ADRs e
 > [circuitos completos](docs/circuitos/README.md) — parte dedicada,
 > um documento por circuito.
 >
 > **🔌 Circuitos do projeto:** [docs/circuitos/](docs/circuitos/README.md)
 > — parte dedicada só para os circuitos: geral, boot/login, instalador,
-> home isolada/Guardião, sincronização, atualização, Linux e contratos,
+> home isolada/Guardião, sincronização, atualização, Linux, contratos e Windows,
 > cada um com diagrama, passo a passo e rastreabilidade.
 >
 > **🏗️ Projeto físico:** [etapa 6 — projeto físico](docs/etapas/etapa-06-projeto-fisico.md)
@@ -64,7 +64,7 @@ com README próprio — mapa completo em
 - [`docs/circuitos/`](docs/circuitos/README.md) — parte dedicada de circuitos, um documento por circuito
 - [`docs/arquitetura/`](docs/arquitetura/README.md) — apontamento para os circuitos
 - [`docs/manual/`](docs/manual/README.md) — manual completo para leigo
-- [`src/`](src/README.md) — código da camada por módulo (M1–M7)
+- [`src/`](src/README.md) — código da camada por módulo (M1–M8)
 - [`assets/conceito/`](assets/conceito/README.md) — imagens conceituais
 - [`scripts/`](scripts/README.md) · [`tests/`](tests/README.md) · [`.github/`](.github/COMUNIDADE.md)
 
@@ -98,6 +98,12 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   contêiner perguntando guardar os arquivos. Acompanha **lista honesta** do
   que funciona, com ressalva ou não funciona. Detalhe no
   [circuito Linux](docs/circuitos/06-linux.md).
+- **Programas Windows com dois cliques**: baixou um `.exe` ou `.msi`, clicou
+  duas vezes e o sistema instala isolado e cria o ícone — o **Wine fica
+  escondido, configurado de fábrica**, e você nunca vê tela ou erro dele.
+  Acompanha **lista honesta**; VM Windows só com a sua própria licença, o
+  P4UOS nunca distribui Windows. Detalhe no
+  [circuito Windows](docs/circuitos/08-windows.md).
 - **Home isolada nos dois sentidos**: cada programa roda numa pasta própria,
   sem enxergar a home real do usuário; arquivo só entra e sai dali quando o
   usuário escolhe, pela janela de sincronização. A pasta **nasce como cópia
@@ -111,8 +117,9 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 
 - **Não é um fork do FreeBSD**: não altera kernel nem bootloader, não mantém
   base própria e não promete suporte além do que a base oficial oferece.
-- **Não roda "tudo de Linux"**: a camada de compatibilidade tem limites reais,
-  declarados na lista honesta — sem promessa milagrosa.
+- **Não roda "tudo de Linux" nem "tudo de Windows"**: as camadas de
+  compatibilidade têm limites reais, declarados nas listas honestas — sem
+  promessa milagrosa, e sem distribuir Windows/Microsoft.
 - **Não é sistema de servidor nem de nicho técnico**: o foco é desktop de uso
   diário para usuário comum; quem quer montar tudo à mão usa o FreeBSD puro.
 - **Não copia arte, ícone, nome ou marca** de Windows, macOS ou de qualquer
@@ -124,8 +131,9 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 - Hardware suportado é o que o **FreeBSD oficial** suporta: driver que não
   existe na base não passa a existir pela nossa camada. A lista de hardware
   testado fará parte da documentação de cada release.
-- Programas Linux dependem da camada de compatibilidade: alguns funcionam
-  bem, outros com ressalva, outros não funcionam (lista honesta, sempre).
+- Programas Linux/Windows dependem das camadas de compatibilidade: alguns
+  funcionam bem, outros com ressalva, outros não funcionam (listas honestas,
+  sempre).
 - A home isolada protege os arquivos do usuário de programas curiosos ou
   comprometidos, mas **não é antivírus nem cofre**: senha fraca, arquivo
   sincronizado por engano e programa com permissão concedida continuam sendo
@@ -145,10 +153,10 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 | [`AGENTS.md`](AGENTS.md) | Regras para qualquer agente de IA replicar o sistema sem ambiguidade: decisões fechadas, proibições, metodologia, publicação. **Comece por aqui se for construir.** |
 | [`docs/etapas/etapa-01-ideia-e-objetivo.md`](docs/etapas/etapa-01-ideia-e-objetivo.md) · [`docs/etapas/etapa-02-pesquisa.md`](docs/etapas/etapa-02-pesquisa.md) · [`docs/etapas/etapa-03-requisitos.md`](docs/etapas/etapa-03-requisitos.md) | Ideia e objetivo, pesquisa com evidência e requisitos — as entradas desta especificação. |
 | [`docs/etapas/etapa-04-projeto-conceitual.md`](docs/etapas/etapa-04-projeto-conceitual.md) | Domínio, atores, glossário, contexto C4, casos de uso, home isolada resumida, imagem conceitual. |
-| [`docs/etapas/etapa-05-projeto-logico.md`](docs/etapas/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, loja, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux), fluxos e ADRs. |
+| [`docs/etapas/etapa-05-projeto-logico.md`](docs/etapas/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, loja, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux/Windows), fluxos e ADRs. |
 | [`docs/etapas/etapa-06-projeto-fisico.md`](docs/etapas/etapa-06-projeto-fisico.md) | Tecnologias e versões fixadas/a fixar, estrutura de pastas completa, build da ISO sem tocar kernel/bootloader, pacotes selecionados, segurança e plano de testes. |
 | [`docs/etapas/etapa-07-planejamento.md`](docs/etapas/etapa-07-planejamento.md) | Entregas pequenas (MVP em diante), critérios de aceite, publicação (ISO só como asset da release, sem compactar), painel de teste e documentação completa. |
-| [`docs/circuitos/README.md`](docs/circuitos/README.md) | Parte dedicada de circuitos: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos e fronteiras — diagrama, passo a passo e rastreabilidade por circuito. |
+| [`docs/circuitos/README.md`](docs/circuitos/README.md) | Parte dedicada de circuitos: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos/fronteiras e Windows — diagrama, passo a passo e rastreabilidade por circuito. |
 | [`docs/manual/README.md`](docs/manual/README.md) | Manual completo para leigo: o que é, como vai ser usar, home isolada simples, o que não faz e ordem de leitura. |
 | [`docs/conceito/home-isolada.md`](docs/conceito/home-isolada.md) | A home isolada em detalhe: o problema, os dois sentidos do isolamento e a sincronização escolhida pelo usuário. |
 | [`assets/conceito/circuito-completo.png`](assets/conceito/circuito-completo.png) | Diagrama do circuito inteiro: firmware → boot silencioso → login → desktop → programas isolados → loja/atualização, sobre a base oficial. |

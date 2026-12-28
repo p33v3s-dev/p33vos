@@ -2,7 +2,7 @@
 
 > Metodologia P33V3S, etapa 6 de 12. Entradas: conceito
 > ([etapa 4](etapa-04-projeto-conceitual.md)) e desenho lógico
-> ([etapa 5](etapa-05-projeto-logico.md): módulos M1–M7, contratos, ADRs).
+> ([etapa 5](etapa-05-projeto-logico.md): módulos M1–M8, contratos, ADRs).
 > Saída: tecnologias e versões a fixar, estrutura de pastas completa, build
 > da ISO, pacotes selecionados, segurança e plano de testes — o desenho que a
 > implementação (etapa 8) executa depois do "pode" do criador (etapa 7).
@@ -28,6 +28,7 @@ e com volta atrás — nunca "pega a mais nova e torce".
 | Desktop | KDE Plasma pelos pacotes oficiais da base + perfil nosso (M6) | A que a base fixada entrega; registrada em `versoes.md` |
 | Login gráfico | O gerenciador de login que acompanha o KDE nos pacotes oficiais, com tema nosso | Idem |
 | Pacotes/programas | Canais oficiais de pacotes da base (loja M3 e atualizador M4 sobre eles) | Conjunto registrado por entrega (lista de pacotes versionada) |
+| Compatibilidade Windows | **Wine invisível** (M8) configurado de fábrica, contêiner isolado por aplicação, lista honesta; VM Windows só com licença do usuário, **nunca distribuir Microsoft** | Versão do Wine fixada em `versoes.md` na entrega; lista honesta provada nessa versão |
 | Compatibilidade Linux | **VM invisível** (M7) com bases **Debian/Rocky** compartilhadas dormindo e contêiner isolado por aplicação; Linuxulator oficial como caminho leve complementar | Versões das bases fixadas em `versoes.md` na entrega; lista honesta provada nessas versões |
 | Isolamento da home | Mecanismo oficial da base a escolher entre os candidatos avaliados na entrega do Guardião (ex.: jail, Capsicum, permissões/usuários dedicados — decisão registrada em ADR novo, com prova) | A da base fixada |
 | Instalador gráfico (M2), loja (M3), atualizador (M4), Guardião (M5) | Programas nossos, linguagem a fixar na entrega de cada um (critério: simples de manter, didático no código, boa integração com KDE) | Versão do próprio projeto (SemVer) |
@@ -81,7 +82,7 @@ parte do próprio build:
    na imagem exatamente como entregues. Qualquer passo que peça para alterar
    binário/código da base é erro de desenho: parar e reportar.
 3. **Embutir a nossa camada**: arquivos de `src/m1-configuracao/camada/` (M1), perfil
-   `src/m6-perfil-kde/` (M6), compatibilidade `src/m7-linux/` (M7),
+   `src/m6-perfil-kde/` (M6), compatibilidade `src/m7-linux/` (M7) e `src/m8-windows/` (M8),
    programas nossos (M2–M5), lista de pacotes selecionados e artes
    (`assets/`), nos lugares oficiais que a base prevê para configuração e
    programas.
@@ -115,7 +116,7 @@ lista viva versionada junto do projeto; o desenho inicial é:
 | Mídia | Um reprodutor de áudio/vídeo e um visualizador de imagens/PDF | Foto, vídeo e PDF sem instalar nada |
 | Loja/atualização | M3 + M4 nossos | Instalar e atualizar com um clique |
 | Proteção | M5 Guardião (home isolada) | A fronteira dos programas |
-| Compatibilidade | M7 Linux configurado | Programa Linux pronto para usar |
+| Compatibilidade | M7 Linux + M8 Wine invisível configurados | Programa Linux/Windows pronto para usar, sem ver a engrenagem |
 | Utilidades mínimas | Editor de texto simples, calculadora, captura de tela, descompactador | O básico que todo mundo procura |
 
 Fora da lista inicial, de propósito: ferramentas de desenvolvimento, servidores,

@@ -20,6 +20,7 @@
 | 05 | [Atualização](05-atualizacao.md) | um clique, ponto de volta antes, volta atrás sozinho se não subir |
 | 06 | [Linux](06-linux.md) | VM invisível Debian/Rocky, contêiner por aplicação, dois cliques em .deb/.rpm, loja opcional, terminais avançados |
 | 07 | [Contratos e fronteiras](07-contratos-e-fronteiras.md) | contratos entre módulos, o que nunca pode, fronteiras de viabilidade |
+| 08 | [Windows](08-windows.md) | Wine invisível configurado de fábrica, dois cliques em .exe/.msi, contêiner isolado, lista honesta, VM só com licença do usuário |
 
 ## Regras que todos os circuitos garantem
 
@@ -28,8 +29,8 @@
 2. **Único caminho para a base:** mecanismo oficial (configuração, pacote,
    canal de atualização); nenhum módulo altera binário da base — kernel e
    bootloader oficiais intocados, sem suporte nosso à base.
-3. **Falha segura:** atualização que não sobe volta atrás; programa Linux
-   que não funciona é barrado antes, com explicação; caixa destruída sem
+3. **Falha segura:** atualização que não sobe volta atrás; programa Linux/Windows
+   que não funciona é barrado antes, com explicação simples; caixa destruída sem
    aprovação não leva nada para o cofre.
 4. **Idempotência:** aplicar a camada duas vezes dá o mesmo resultado
    (instalador e atualizador dependem disso).

@@ -101,6 +101,16 @@
 | RF-51 | **Desinstalar = remover o contêiner** (programa, dependências e sujeira somem juntos), perguntando antes, em linguagem simples, se guarda os arquivos salvos | Essencial | D-15 | Desinstalar aplicação de teste: contêiner some sem resto; arquivos guardados chegam à home oficial só se aprovados |
 | RF-52 | Usuário avançado tem **terminais específicos** — sistema FreeBSD, Debian, Rocky e contêiner da aplicação — atrás de confirmação, sem alcançar a home oficial e com **ponto de volta** | Importante | D-15 | Abrir cada terminal pede confirmação; dentro do contêiner não se alcança a home oficial; restaurar ponto de volta desfaz mexida de teste |
 
+### 3.5.1 Programas Windows com Wine invisível (D-16)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-53 | **Wine escondido na camada, configurado de fábrica**: a pessoa comum nunca vê tela, nome ou erro do Wine | Essencial | D-16, D-05 | Instalar/abrir programa de teste: nenhuma tela ou mensagem menciona Wine |
+| RF-54 | **Dois cliques** num `.exe`/`.msi` instala **isolado no contêiner da aplicação**, cria ícone e abre como programa comum; desinstalar remove o contêiner perguntando guardar arquivos | Essencial | D-16, D-09 | Pacote de teste instala e abre só com dois cliques; contêiner não vê home oficial nem vizinho; desinstalar sem resto |
+| RF-55 | **Lista honesta Windows** (funciona/ressalva/não funciona/não testado, versão e data); fora dela, **mensagem simples antes**, sem erro técnico cru | Essencial | D-16 | Programa fora da lista é barrado antes com mensagem leiga; lista confere com testes |
+| RF-56 | **VM Windows invisível só com licença do próprio usuário**; o P4UOS nunca distribui Windows, chave ou material da Microsoft | Essencial | D-16 | Inventário da ISO/repositório sem material Microsoft; fluxo de VM pede a licença da pessoa |
+| RF-57 | Terminal avançado do contêiner Windows atrás de confirmação, sem alcançar a home oficial e com **ponto de volta** | Importante | D-16 | Abrir pede confirmação; dentro não se alcança a home oficial; restaurar desfaz mexida de teste |
+
 ### 3.6 Home isolada por programa (D-09)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
@@ -179,7 +189,8 @@
 | RI-19 | …prometer esconder a tela inicial do firmware da máquina, ou logo animado desde o botão de ligar | Matriz de viabilidade (etapa 4, §14) | README/manual declaram a fronteira; RF-07 vale da abertura da camada em diante |
 | RI-20 | …prometer Secure Boot de fábrica ou assinatura reconhecida sem caminho oficial pronto; nem vender SHA256 como assinatura de Secure Boot | Matriz de viabilidade (etapa 4, §14) | Guia de instalação/teste declara o limite e o passo a passo |
 | RI-21 | …prometer atualização que nunca reinicia, nunca quebra, ou desempenho igual/melhor que Windows em tudo | Matriz de viabilidade (etapa 4, §14) | RF-36/RF-37 (ponto de volta) e RNF-12 (só o medido) |
-| RI-22 | …prometer rodar programa Windows, ou driver para hardware que a base oficial não suporta | Matriz de viabilidade (etapa 4, §14) | RF-04/RF-24 avisam antes; fora da lista honesta, não anuncia |
+| RI-22 | …prometer rodar **todo** programa Windows, ou driver para hardware que a base oficial não suporta | Matriz de viabilidade (etapa 4, §14) | RF-55: fora da lista honesta, não anuncia; RF-04/RF-24 avisam antes |
+| RI-23 | …distribuir Windows, chave ou qualquer material da Microsoft, ou mostrar tela/erro do Wine para a pessoa comum | D-16 | RF-53/RF-56: inventário sem material Microsoft; nenhuma tela menciona Wine |
 
 ## 6. Casos de uso (resumo)
 

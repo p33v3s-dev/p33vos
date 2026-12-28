@@ -1,0 +1,85 @@
+# Circuito Windows — Wine invisível, .exe/.msi com dois cliques (M8)
+
+> Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
+> Desenho aprovado pelo criador em 2026-12-28 (decisão D17 no `AGENTS.md`,
+> D-16 na etapa 1). Documento-mãe: [etapa 5](../etapas/etapa-05-projeto-logico.md);
+> requisitos RF-53…RF-57 na [etapa 3](../etapas/etapa-03-requisitos.md);
+> fronteiras na [matriz da etapa 4, §14](../etapas/etapa-04-projeto-conceitual.md).
+
+## Propósito
+
+Programa Windows roda sem a pessoa saber que existe tradutor: o **Wine fica
+escondido na nossa camada, configurado de fábrica**, e nunca aparece para
+quem só quer usar. Dois cliques num `.exe` ou `.msi` instala **isolado no
+contêiner da aplicação**, cria ícone e abre como programa comum. Nenhuma
+tela, pergunta técnica ou erro do Wine chega à pessoa leiga. Kernel,
+bootloader e base FreeBSD oficiais intocados.
+
+## Diagrama
+
+```mermaid
+flowchart TB
+    A["Dois cliques num .exe ou .msi"] --> B{"Lista honesta:<br/>funciona?"}
+    B -->|sim / ressalva| C["Wine invisível<br/>configurado de fábrica"]
+    B -->|não / não testado| D["Mensagem simples antes<br/>sem erro do Wine"]
+    C --> E["Instala isolado no<br/>contêiner da aplicação"]
+    E --> F["Cria ícone e abre como<br/>programa comum"]
+    F --> G["Desinstalar = remover<br/>o contêiner"]
+    D -.-> H{"Usuário tem licença<br/>do Windows?"}
+    H -->|sim| I["VM Windows invisível<br/>com a licença dele"]
+    H -->|não| J["Não distribui Windows<br/>nem nada da Microsoft"]
+```
+
+## Passo a passo (pessoa leiga)
+
+1. Dois cliques no `.exe` ou `.msi` baixado. Nenhuma pergunta técnica.
+2. O sistema consulta a **lista honesta** (funciona / ressalva / não
+   funciona / não testado, com versão e data). Se não funciona, avisa
+   **antes**, em linguagem simples — nunca um erro do Wine na cara da pessoa.
+3. O Wine, escondido e já configurado, instala o programa **isolado no
+   contêiner da aplicação**: ele não enxerga outras aplicações nem a home
+   oficial; arquivo só atravessa pela sincronização aprovada (circuito 04).
+4. Cria o ícone (área de trabalho/menu) e abre como qualquer outro programa.
+   Para a pessoa, a experiência é só: baixou, dois cliques, abriu.
+5. **Desinstalar é remover o contêiner**, perguntando antes, em linguagem
+   simples, se guarda os arquivos salvos.
+
+## VM Windows: só com licença do usuário
+
+Compatibilidade quase total pede Windows de verdade em VM invisível, igual
+ao circuito Linux — mas o Windows é pago e licenciado pela Microsoft.
+**Nunca distribuímos Windows nem nada da Microsoft** dentro do P4UOS. Quem
+tiver a própria licença pode usá-la nesse caminho, com o sistema ajudando a
+instalar; sem licença, vale o Wine invisível com a lista honesta.
+
+## Usuário avançado: terminal específico
+
+Atrás de confirmação explícita, nunca por acidente: terminal do contêiner
+da aplicação Windows (e, havendo VM licenciada, dela), para suporte e
+curiosidade. Não alcança a home oficial e tem **ponto de volta** para
+desfazer mexida de suporte sem reinstalar nada. Só aqui o Wine pode aparecer
+pelo nome.
+
+## Falhas e volta atrás
+
+- Programa que não funciona no Wine: mensagem simples antes de bagunçar,
+  sem erro técnico cru; nada fica instalado pela metade.
+- Instalação interrompida: contêiner incompleto é removido ou restaurado do
+  ponto de volta; o sistema continua usável.
+- Limites honestos: compatibilidade do Wine é parcial por natureza — jogo
+  pesado, programa que exige driver/serviço interno do Windows e proteção
+  anticópia tendem a não funcionar. **Lista honesta** obrigatória; nunca
+  prometer "todo programa Windows".
+
+## Contratos e o que nunca pode
+
+- Nunca mostrar tela, nome ou erro do Wine para a pessoa comum.
+- Nunca distribuir Windows, chave ou qualquer material da Microsoft.
+- Nunca furar o cofre: contêiner e terminal não alcançam a home oficial.
+- Nunca mexer em kernel/bootloader/base para "fazer caber" um programa.
+
+## Rastreabilidade
+
+| Requisitos / casos | Prova prevista |
+|---|---|
+| RF-53…RF-57; RI-22, RI-23 | `.exe`/`.msi` de teste da lista instala e abre só com dois cliques, sem nenhuma tela do Wine; programa fora da lista é barrado antes com mensagem simples; contêiner não vê home oficial nem vizinho; desinstalar remove sem resto perguntando guardar arquivos; terminal pede confirmação e ponto de volta restaura; nenhum material Microsoft no repositório/ISO; lista honesta confere com testes |

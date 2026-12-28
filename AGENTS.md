@@ -28,7 +28,7 @@ Documentos irmãos (ler nesta ordem):
 3. `docs/etapas/etapa-05-projeto-logico.md` — módulos, interfaces, fluxos, ADRs.
 4. `docs/etapas/etapa-06-projeto-fisico.md` — tecnologias, pastas, build da ISO, testes.
 5. `docs/etapas/etapa-07-planejamento.md` — entregas pequenas, critérios de aceite.
-6. `docs/circuitos/` — parte dedicada de circuitos (um documento por circuito: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos/fronteiras), a pedido do criador em 2026-12-28.
+6. `docs/circuitos/` — parte dedicada de circuitos (um documento por circuito: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos/fronteiras, Windows), a pedido do criador em 2026-12-28.
 7. `docs/conceito/home-isolada.md` — a home isolada em detalhe (resumo na etapa 4).
 8. `assets/conceito/circuito-completo.png` e `assets/conceito/conceito-sistema.png` — diagramas/imagem conceitual.
 
@@ -51,6 +51,7 @@ Documentos irmãos (ler nesta ordem):
 | D13 | **Nome: P4UOS** (*Private for you OS*) | Fechado pelo criador em 2026-12-28, depois de checagem de colisão (nenhum uso exato em SO/software; GitHub e domínio livres na checagem; busca limpa não é liberação jurídica). Significado: **P**rivate = isolamento, **4U** (*for you*) = facilidade, **OS** integrado. Não trocar o nome sem aprovação do criador. |
 | D14 | **Arte própria** | Visual roxo/preto próprio. Inspirar-se na *simplicidade* do Windows/macOS é o objetivo; copiar arte, ícone, nome ou marca de terceiros é proibido. |
 | D16 | **Linux por VM invisível, dois cliques no .deb/.rpm** | Aprovado pelo criador em 2026-12-28: compatibilidade Linux por **máquina virtual invisível** em vez de depender só do Linuxulator. **Duas bases compartilhadas** — Debian para `.deb`, Rocky para `.rpm` — dormindo até serem chamadas; **cada aplicação em contêiner isolado** dentro da sua base. Dois cliques num `.deb`/`.rpm` instala tudo sozinho (dependências, Java etc. **dentro do contêiner**), cria ícone e abre como programa comum; pessoa leiga não precisa saber de nada e a **loja é opcional** (descoberta, não requisito). Desinstalar = **remover o contêiner**, perguntando antes se guarda os arquivos salvos. **Terminais específicos** para usuário avançado (sistema FreeBSD, Debian, Rocky, contêiner da aplicação) atrás de confirmação, sem alcançar a home oficial, com ponto de volta. Kernel/bootloader/base oficiais intocados. Detalhe: `docs/circuitos/06-linux.md`, etapa 4 §14, RF-48…RF-52. |
+| D17 | **Windows por Wine invisível, dois cliques no .exe/.msi** | Aprovado pelo criador em 2026-12-28: o **Wine fica escondido na camada, configurado de fábrica**, e a pessoa comum nunca vê tela, nome ou erro dele. Dois cliques num `.exe`/`.msi` instala **isolado no contêiner da aplicação**, cria ícone e abre como programa comum; se não funcionar, **mensagem simples antes**, sem erro técnico cru. **Lista honesta** obrigatória (funciona/ressalva/não funciona/não testado). **VM Windows invisível só com licença do próprio usuário — nunca distribuir Windows nem nada da Microsoft.** Terminal avançado do contêiner atrás de confirmação, sem alcançar a home oficial, com ponto de volta. Detalhe: `docs/circuitos/08-windows.md`, etapa 4 §14, RF-53…RF-57. |
 | D15 | **Plano em partes** | Aprovado pelo criador em 2026-12-28: Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 bootloader apenas **configurado** (boot silencioso/logo/Esc), sem modificar; Parte 3 kernel apenas **configurado**/ligando recursos oficiais (Linux, isolamento, drivers), sem modificar. Sem se prender a dar suporte a nada da base; sistema base completo e oficial; atualização troca a base e reaplica a camada; cada parte é entrega pequena testável com volta atrás. Detalhe na etapa 7, seção 2.1. Não implementar antes de estar tudo redondo e do "pode" do criador. |
 
 ## 3. Proibições (nunca fazer)
@@ -64,7 +65,7 @@ Documentos irmãos (ler nesta ordem):
    entrar, abrir programa, atualizar ou sincronizar arquivos.
 4. **Não encher de programas**: cada programa pré-instalado precisa de
    justificativa de uso diário registrada na etapa 6.
-5. **Não prometer compatibilidade Linux total**: sempre a lista honesta (D11). VM invisível aumenta a compatibilidade (Linux real), mas GPU pesada/jogo, hardware especial e pacote quebrado continuam limite declarado antes, nunca surpresa depois.
+5. **Não prometer compatibilidade Linux/Windows total nem distribuir Windows**: sempre a lista honesta (D11/D17); Windows/Microsoft nunca vai dentro do P4UOS — VM Windows só com licença do usuário. Wine nunca aparece para a pessoa comum. VM Linux invisível aumenta a compatibilidade (Linux real), mas GPU pesada/jogo, hardware especial e pacote quebrado continuam limite declarado antes, nunca surpresa depois.
 6. **Não furar a home isolada**: nenhum programa ganha acesso à home real por
    padrão, por atalho ou por "conveniência". Acesso só pelo fluxo de
    sincronização escolhido pelo usuário. A cópia da estrutura do nascimento
@@ -216,26 +217,26 @@ quando for publicado, tem repositório próprio.
    (bases Debian/Rocky dormindo, contêiner isolado por aplicação, dois cliques
    em .deb/.rpm instala dependências dentro do contêiner, desinstalar remove o
    contêiner, terminais avançados atrás de confirmação)** e programas
-   selecionados (módulos da etapa 5, circuito em `docs/circuitos/06-linux.md`).
+   selecionados e **Wine invisível configurado de fábrica (dois cliques em .exe/.msi instala isolado no contêiner, sem tela/erro do Wine para leigo; VM Windows só com licença do usuário, nunca distribuir Microsoft)** (módulos da etapa 5, circuitos em `docs/circuitos/06-linux.md` e `docs/circuitos/08-windows.md`).
 5. Gerar a ISO pelo build da etapa 6, testar no painel e com os testes da
    etapa 6, mostrar captura real e o artefato ao criador.
 6. Publicar só com aprovação: código + documentação + ISO (asset da release,
    sem compactar, com SHA256 e guia de teste) + sincronização com o
    repositório principal quando aplicável.
 7. Fechar com retrospectiva de aprendizado (etapa 12) e atualizar a lista
-   honesta de compatibilidade Linux com o que foi provado.
+   honesta de compatibilidade Linux/Windows com o que foi provado.
 
 ## 11. Checklist de replicação sem ambiguidade (todos os circuitos)
 
 Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
 
 1. Ler `README.md`, este arquivo, etapas 1–7, `docs/circuitos/README.md` e
-   **todos** os circuitos `00`–`07`, `docs/conceito/home-isolada.md` e o mapa.
-2. Conferir as decisões D1–D16 acima; em conflito entre documentos, vale a
+   **todos** os circuitos `00`–`08`, `docs/conceito/home-isolada.md` e o mapa.
+2. Conferir as decisões D1–D17 acima; em conflito entre documentos, vale a
    decisão mais recente do criador registrada aqui, e o documento desatualizado
    deve ser corrigido na mesma entrega (nada fica desatualizado).
 3. Base FreeBSD oficial fixada em `versoes.md`, kernel/bootloader intocados
-   (prova por hash antes/depois da camada); nossa parte é só a camada M1–M7.
+   (prova por hash antes/depois da camada); nossa parte é só a camada M1–M8.
 4. Implementar por entregas pequenas da etapa 7, na ordem, cada uma com
    critério de aceite, teste correspondente e volta atrás; só após o "pode".
 5. Circuito Linux (D16) exatamente como `docs/circuitos/06-linux.md`: duas
@@ -245,8 +246,15 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
    desinstalar remove o contêiner perguntando guardar arquivos; terminais
    avançados (FreeBSD/Debian/Rocky/contêiner) atrás de confirmação, sem
    alcançar a home oficial, com ponto de volta.
-6. Home isolada exatamente como D12; nenhum circuito fura o cofre — inclusive
-   contêiner Linux e terminais avançados.
-7. Antes de publicar: inventário, links internos, mapa com cobertura total,
+6. Circuito Windows (D17) exatamente como `docs/circuitos/08-windows.md`:
+   Wine escondido na camada e configurado de fábrica; dois cliques em
+   .exe/.msi instala isolado no contêiner e cria ícone; nenhuma tela, nome ou
+   erro do Wine para a pessoa comum; lista honesta barra antes com mensagem
+   simples; VM Windows invisível só com licença do usuário, nunca distribuir
+   Windows/Microsoft; terminal avançado atrás de confirmação, sem alcançar a
+   home oficial, com ponto de volta.
+7. Home isolada exatamente como D12; nenhum circuito fura o cofre — inclusive
+   contêineres Linux/Windows e terminais avançados.
+8. Antes de publicar: inventário, links internos, mapa com cobertura total,
    vazamento (nome do criador só onde autorizado), diferença zero local/remoto
    e relatório listando código, documentação e artefato.

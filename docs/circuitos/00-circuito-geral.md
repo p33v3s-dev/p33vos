@@ -1,7 +1,7 @@
 # Circuito geral do P4UOS
 
 > Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
-> O sistema inteiro em um desenho: módulos M1–M7, base oficial e o cofre.
+> O sistema inteiro em um desenho: módulos M1–M8, base oficial e o cofre.
 > Documento-mãe: [etapa 5 — projeto lógico](../etapas/etapa-05-projeto-logico.md);
 > requisitos em [etapa 3](../etapas/etapa-03-requisitos.md); fronteiras do
 > possível na [matriz da etapa 4, §14](../etapas/etapa-04-projeto-conceitual.md).
@@ -59,7 +59,7 @@ mecanismo oficial. Detalhe em
 [Boot e login](01-boot-e-login.md) · [Instalador](02-instalador.md) ·
 [Home isolada / Guardião](03-home-isolada-guardiao.md) ·
 [Sincronização](04-sincronizacao.md) · [Atualização](05-atualizacao.md) ·
-[Linux](06-linux.md)
+[Linux](06-linux.md), [Windows](08-windows.md)
 
 ## Rastreabilidade
 

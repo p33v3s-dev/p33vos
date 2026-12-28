@@ -27,6 +27,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 - `src/m6-perfil-kde/` — ver README da pasta
 - `src/m6-perfil-kde/perfil/` — ver README da pasta
 - `src/m7-linux/` — ver README da pasta
+- `src/m8-windows/` — ver README da pasta
 - `tests/` — ver README da pasta
 
 ## Arquivos
@@ -58,6 +59,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `docs/circuitos/05-atualizacao.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/06-linux.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/07-contratos-e-fronteiras.md` | circuito do projeto (parte dedicada) | sim |
+| `docs/circuitos/08-windows.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/README.md` | guia da pasta | sim |
 | `docs/conceito/README.md` | guia da pasta | sim |
 | `docs/conceito/home-isolada.md` | documentação do projeto | sim |
@@ -88,7 +90,8 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `src/m6-perfil-kde/README.md` | guia da pasta | sim |
 | `src/m6-perfil-kde/perfil/README.md` | guia da pasta | sim |
 | `src/m7-linux/README.md` | guia da pasta | sim |
+| `src/m8-windows/README.md` | guia da pasta | sim |
 | `tests/README.md` | guia da pasta | sim |
 | `versoes.md` | versões fixadas com fonte e hash | sim |
 
-Total: 57 arquivos, 24 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
+Total: 59 arquivos, 25 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).

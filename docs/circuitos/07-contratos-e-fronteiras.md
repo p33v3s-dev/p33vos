@@ -22,7 +22,7 @@
 flowchart LR
     FW["Firmware da máquina<br/>⛔ não controlamos"] --> BL["Bootloader oficial<br/>⚠️ só configuração"]
     BL --> BASE["Kernel + base oficiais<br/>⛔ não alterar"]
-    BASE --> CAMADA["Nossa camada M1–M7<br/>✅ instalador, login, KDE,<br/>loja opcional, Guardião, Linux VM invisível"]
+    BASE --> CAMADA["Nossa camada M1–M8<br/>✅ instalador, login, KDE,<br/>loja opcional, Guardião, Linux VM invisível, Wine invisível"]
     CAMADA -.->|"limite declarado:<br/>hardware, Linux parcial,<br/>Secure Boot"| AVISO["Aviso honesto ao usuário<br/>antes, nunca depois"]
 ```
 
