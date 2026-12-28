@@ -20,6 +20,11 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 
 ![Imagem conceitual do P4UOS — as 4 telas](assets/conceito/conceito-p4uos-v2.png)
 
+> **📐 Projeto conceitual:** [etapa 4 — projeto conceitual](docs/etapas/etapa-04-projeto-conceitual.md)
+> — domínio, atores, glossário, contexto C4, casos de uso, imagem conceitual
+> e a matriz honesta do que é possível e do que não é possível fazer sem
+> mexer no kernel, no bootloader nem no sistema base oficial.
+
 ![Circuito completo do sistema](assets/conceito/circuito-completo.png)
 
 ## Estrutura do projeto
