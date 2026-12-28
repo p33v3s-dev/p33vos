@@ -1,0 +1,4 @@
+# Artefatos de build nunca entram no repositório (ISO é asset de release)
+build/
+*.iso
+*.img

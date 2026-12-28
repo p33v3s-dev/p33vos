@@ -102,7 +102,7 @@ Interfaces: a loja (M3) pede "crie a pasta deste programa"; o desktop/perfil
 naquele programa" (que vira sincronização explícita, nunca acesso direto); o
 usuário conversa com ele só pela janela de sincronização. O desenho de
 conceito e as regras da fronteira estão em
-[`conceito-home-isolada.md`](conceito-home-isolada.md); a tecnologia de
+[`docs/conceito/home-isolada.md`](../conceito/home-isolada.md); a tecnologia de
 isolamento é fixada na etapa 6, sempre sobre mecanismos oficiais da base.
 
 ### M6 — Perfil KDE
@@ -251,7 +251,7 @@ programa e sincronização explícita nos dois sentidos, vigiada pelo Guardião
 para programa honesto não estranhar home vazia. Consequências: abrir arquivo
 da home vira fluxo visível e escolhido; nenhum atalho de conveniência fura a
 fronteira; a cópia nunca é atalho/espelho da home real. Detalhe e modelo de ameaça em
-[`conceito-home-isolada.md`](conceito-home-isolada.md).
+[`docs/conceito/home-isolada.md`](../conceito/home-isolada.md).
 
 **ADR-005 — Compatibilidade Linux nativa configurada + lista honesta.**
 Contexto: programas Linux são parte da promessa, mas a camada tem limites
@@ -280,3 +280,36 @@ etapa 6), sem kernel/bootloader alterados em nenhum momento.
 - Dados lógicos e seus donos (seção 4).
 - ADRs 001–007 (seção 5): a etapa 6 fixa tecnologia/versão **dentro** destas
   decisões; mudar um ADR é decisão nova, registrada e aprovada pelo criador.
+
+---
+
+## 7. Circuitos lógicos completos (diagramas por módulo e fluxo)
+
+A visão de circuitos — geral, boot/login, estados da home isolada,
+sincronização, instalador, atualização com volta atrás e Linux — está em
+[`docs/arquitetura/circuitos-logicos.md`](../arquitetura/circuitos-logicos.md),
+com um diagrama Mermaid por fluxo e a tabela de contratos. Regras que os
+circuitos garantem:
+
+1. **Único caminho para a home oficial:** M5 Guardião, com aprovação do
+   usuário item a item e histórico de cada travessia.
+2. **Único caminho para a base:** mecanismo oficial (configuração, pacote,
+   canal de atualização); nenhum módulo altera binário da base.
+3. **Falha segura:** atualização que não sobe volta atrás; programa Linux
+   que não funciona é barrado antes, com explicação; caixa destruída sem
+   aprovação não leva nada para o cofre.
+4. **Idempotência:** aplicar a camada duas vezes dá o mesmo resultado
+   (M2 e M4 dependem disso).
+5. **Sem senha guardada:** nenhum módulo armazena senha do usuário; login é
+   da base/perfil, sincronização não pede senha de novo.
+
+## 8. Rastreabilidade circuito → requisito → teste
+
+| Circuito | Requisitos | Prova |
+|---|---|---|
+| Boot/login | RF de boot silencioso e Esc | e2e no QEMU/painel |
+| Home isolada | RF-47, HI-RF-13 | teste de leitura negada + HI-CA-14 |
+| Sincronização | UC-07 | e2e marcar/aprovar/histórico |
+| Instalador | UC-02 | instalar em disco virtual |
+| Atualização | UC-09 | falha forçada e volta atrás |
+| Linux | D10/D11 | programa da lista abre; barrado explica |

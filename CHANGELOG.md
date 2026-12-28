@@ -5,6 +5,8 @@ versionamento semântico.
 
 ## [Não lançado]
 
+- Reorganização de pastas em padrão de grande porte, imagem conceitual v2, projeto conceitual e circuitos lógicos elevados, mapa completo do projeto.
+
 ### Adicionado
 
 - Especificação completa do **P4UOS** (*Private for you OS*), nome fechado

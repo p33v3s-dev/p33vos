@@ -9,8 +9,7 @@
 
 Estado atual: **especificação** (etapas 4 a 7 escritas em 2026-12-24; ajuste
  da home isolada registrado em 2026-12-27, decisão D12; nome **P4UOS**
- fechado pelo criador em 2026-12-28, decisão D13). Nada foi implementado
- ainda; esta especificação é a primeira publicação do projeto.
+ fechado pelo criador em 2026-12-28, decisão D13). Reorganização de pastas, conceitual e circuitos elevados e MVP "liga e entra" aprovados pelo criador em 2026-12-28.
 
 ---
 
@@ -25,12 +24,12 @@ não produto para vender.
 Documentos irmãos (ler nesta ordem):
 
 1. `README.md` — visão geral, o que faz / não faz, limitações.
-2. `docs/etapa-04-projeto-conceitual.md` — domínio, atores, glossário, C4, casos de uso.
-3. `docs/etapa-05-projeto-logico.md` — módulos, interfaces, fluxos, ADRs.
-4. `docs/etapa-06-projeto-fisico.md` — tecnologias, pastas, build da ISO, testes.
-5. `docs/etapa-07-planejamento.md` — entregas pequenas, critérios de aceite.
-6. `docs/conceito-home-isolada.md` — a home isolada em detalhe (resumo na etapa 4).
-7. `docs/circuito-completo.png` e `docs/conceito-sistema.png` — diagramas/imagem conceitual.
+2. `docs/etapas/etapa-04-projeto-conceitual.md` — domínio, atores, glossário, C4, casos de uso.
+3. `docs/etapas/etapa-05-projeto-logico.md` — módulos, interfaces, fluxos, ADRs.
+4. `docs/etapas/etapa-06-projeto-fisico.md` — tecnologias, pastas, build da ISO, testes.
+5. `docs/etapas/etapa-07-planejamento.md` — entregas pequenas, critérios de aceite.
+6. `docs/conceito/home-isolada.md` — a home isolada em detalhe (resumo na etapa 4).
+7. `assets/conceito/circuito-completo.png` e `assets/conceito/conceito-sistema.png` — diagramas/imagem conceitual.
 
 ## 2. Decisões fechadas pelo criador (2026-12-24) — não reabrir sem ele
 
@@ -47,7 +46,7 @@ Documentos irmãos (ler nesta ordem):
 | D9 | **Limpo: programas selecionados** | Vem poucos programas, escolhidos a dedo para o dia a dia. Nada de encher de pacotes "por via das dúvidas". |
 | D10 | **Programas Linux nativos configurados** | A compatibilidade Linux nativa do FreeBSD (Linuxulator) vem **já configurada**, pronta para usar. |
 | D11 | **Lista honesta de compatibilidade** | Manter lista pública e honesta do que funciona, do que funciona com ressalva e do que **não** funciona na camada Linux. Nunca prometer "roda tudo de Linux". |
-| D12 | **Home isolada nos dois sentidos** | Programa roda sem enxergar a home real do usuário; e o usuário só leva arquivo da home para o programa (e vice-versa) escolhendo explicitamente, pela janela de sincronização. **Ajuste de 2026-12-27:** a home isolada nasce como **cópia da estrutura da home principal** (pastas, configurações comuns, fontes, tema, idioma) **sem compartilhar o sensível** — documentos, fotos, senhas, chaves, histórico e arquivos pessoais nunca copiam por padrão, por lista segura de fábrica ajustável pelo usuário (ajuste registrado, vale para nascimentos seguintes); cópia de verdade, não atalho/espelho, e escrita fica na cópia até a sincronização aprovada. Detalhe em `docs/conceito-home-isolada.md` (seções 1.2, 3.1.1 e HI-RF-13) e RF-47 da etapa 3. |
+| D12 | **Home isolada nos dois sentidos** | Programa roda sem enxergar a home real do usuário; e o usuário só leva arquivo da home para o programa (e vice-versa) escolhendo explicitamente, pela janela de sincronização. **Ajuste de 2026-12-27:** a home isolada nasce como **cópia da estrutura da home principal** (pastas, configurações comuns, fontes, tema, idioma) **sem compartilhar o sensível** — documentos, fotos, senhas, chaves, histórico e arquivos pessoais nunca copiam por padrão, por lista segura de fábrica ajustável pelo usuário (ajuste registrado, vale para nascimentos seguintes); cópia de verdade, não atalho/espelho, e escrita fica na cópia até a sincronização aprovada. Detalhe em `docs/conceito/home-isolada.md` (seções 1.2, 3.1.1 e HI-RF-13) e RF-47 da etapa 3. |
 | D13 | **Nome: P4UOS** (*Private for you OS*) | Fechado pelo criador em 2026-12-28, depois de checagem de colisão (nenhum uso exato em SO/software; GitHub e domínio livres na checagem; busca limpa não é liberação jurídica). Significado: **P**rivate = isolamento, **4U** (*for you*) = facilidade, **OS** integrado. Não trocar o nome sem aprovação do criador. |
 | D14 | **Arte própria** | Visual roxo/preto próprio. Inspirar-se na *simplicidade* do Windows/macOS é o objetivo; copiar arte, ícone, nome ou marca de terceiros é proibido. |
 
@@ -205,7 +204,7 @@ quando for publicado, tem repositório próprio.
 
 ## 10. Como replicar do zero (resumo para outro agente)
 
-1. Ler este arquivo + README + etapas 4–7 + `docs/conceito-home-isolada.md`.
+1. Ler este arquivo + README + etapas 4–7 + `docs/conceito/home-isolada.md`.
 2. Confirmar com o criador o plano da entrega da vez (etapa 7) e esperar o "pode".
 3. Pegar a base **oficial** do FreeBSD na versão fixada na etapa 6, sem tocar
    kernel/bootloader.

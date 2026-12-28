@@ -1,0 +1,71 @@
+# Mapa completo do projeto P4UOS
+
+Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar à mão. Gerado por `scripts/conferir-projeto.py`; cobertura conferida a cada entrega.
+
+## Pastas
+
+- `.` — raiz limpa
+- `.github/` — ver README da pasta
+- `assets/` — ver README da pasta
+- `assets/conceito/` — ver README da pasta
+- `docs/` — ver README da pasta
+- `docs/arquitetura/` — ver README da pasta
+- `docs/conceito/` — ver README da pasta
+- `docs/etapas/` — ver README da pasta
+- `scripts/` — ver README da pasta
+- `src/` — ver README da pasta
+- `src/m1-configuracao/` — ver README da pasta
+- `src/m2-instalador/` — ver README da pasta
+- `src/m3-loja/` — ver README da pasta
+- `src/m4-atualizador/` — ver README da pasta
+- `src/m5-guardiao/` — ver README da pasta
+- `src/m6-perfil-kde/` — ver README da pasta
+- `src/m7-linux/` — ver README da pasta
+- `tests/` — ver README da pasta
+
+## Arquivos
+
+| Arquivo | O que é / para que serve | Editar à mão? |
+|---|---|---|
+| `.github/CONTRIBUTING.md` | comunidade/CI | sim |
+| `.github/README.md` | guia da pasta | sim |
+| `.github/SECURITY.md` | comunidade/CI | sim |
+| `.gitignore` | artefatos fora do repo | sim |
+| `AGENTS.md` | regras de replicação | sim |
+| `CHANGELOG.md` | histórico Keep a Changelog | sim |
+| `LICENSE` | BSD 2-Clause | sim |
+| `README.md` | visão geral, telas, faz/não faz, limitações | sim |
+| `assets/README.md` | guia da pasta | sim |
+| `assets/conceito/README.md` | guia da pasta | sim |
+| `assets/conceito/circuito-completo.png` | arte conceitual própria (nunca substituir) | sim |
+| `assets/conceito/conceito-home-isolada.png` | arte conceitual própria (nunca substituir) | sim |
+| `assets/conceito/conceito-p4uos-v2.png` | arte conceitual própria (nunca substituir) | sim |
+| `assets/conceito/conceito-sistema.png` | arte conceitual própria (nunca substituir) | sim |
+| `docs/README.md` | guia da pasta | sim |
+| `docs/arquitetura/README.md` | guia da pasta | sim |
+| `docs/arquitetura/circuitos-logicos.md` | documentação do projeto | sim |
+| `docs/conceito/README.md` | guia da pasta | sim |
+| `docs/conceito/home-isolada.md` | documentação do projeto | sim |
+| `docs/etapas/README.md` | guia da pasta | sim |
+| `docs/etapas/etapa-01-ideia-e-objetivo.md` | documento de etapa da metodologia | sim |
+| `docs/etapas/etapa-02-pesquisa.md` | documento de etapa da metodologia | sim |
+| `docs/etapas/etapa-03-requisitos.md` | documento de etapa da metodologia | sim |
+| `docs/etapas/etapa-04-projeto-conceitual.md` | documento de etapa da metodologia | sim |
+| `docs/etapas/etapa-05-projeto-logico.md` | documento de etapa da metodologia | sim |
+| `docs/etapas/etapa-06-projeto-fisico.md` | documento de etapa da metodologia | sim |
+| `docs/etapas/etapa-07-planejamento.md` | documento de etapa da metodologia | sim |
+| `docs/mapa-do-projeto.md` | documentação do projeto | não — gerado por script |
+| `scripts/README.md` | guia da pasta | sim |
+| `scripts/conferir-projeto.py` | automação comentada em português | sim |
+| `src/README.md` | guia da pasta | sim |
+| `src/m1-configuracao/README.md` | guia da pasta | sim |
+| `src/m2-instalador/README.md` | guia da pasta | sim |
+| `src/m3-loja/README.md` | guia da pasta | sim |
+| `src/m4-atualizador/README.md` | guia da pasta | sim |
+| `src/m5-guardiao/README.md` | guia da pasta | sim |
+| `src/m6-perfil-kde/README.md` | guia da pasta | sim |
+| `src/m7-linux/README.md` | guia da pasta | sim |
+| `tests/README.md` | guia da pasta | sim |
+| `versoes.md` | versões fixadas com fonte e hash | sim |
+
+Total: 40 arquivos, 18 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).

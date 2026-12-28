@@ -192,7 +192,7 @@ captura real, acesso de teste quando houver, o que faz/não faz, limitações e
 apontamentos; mapa completo de pastas/arquivos com cobertura conferida;
 README em cada pasta principal; código comentado didaticamente em português;
 diagramas Mermaid/C4 versionados com o código; ADRs em `docs/adr/`;
-CHANGELOG a cada release. Regras completas no [`AGENTS.md`](../AGENTS.md),
+CHANGELOG a cada release. Regras completas no [`AGENTS.md`](../../AGENTS.md),
 seção 6.
 
 ## 7. Plano de testes

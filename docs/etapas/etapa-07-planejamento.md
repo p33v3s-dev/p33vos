@@ -85,7 +85,7 @@ e registrada em ADR novo, com prova. **Aceite:** programa de teste tentando
 ler a home real **não consegue** (teste e2e); caixa nova tem a estrutura da
 home real e **zero** itens sensíveis marcados de teste (HI-CA-14); arquivo só atravessa marcado
 pelo usuário, nos dois sentidos; histórico registra cada travessia; desenho
-confere com `conceito-home-isolada.md`.
+confere com `docs/conceito/home-isolada.md`.
 
 ### Entrega 5 — Compatibilidade Linux configurada + lista honesta (M7)
 
@@ -118,7 +118,7 @@ junto e publicação só com o "pode" — e retrospectiva de aprendizado (etapa
 2. **Circuito completo verde** no e2e da etapa 6, na parte que a entrega toca
    (e sem regredir o resto).
 3. **Visual idêntico ao conceito:** captura real comparada com
-   `docs/conceito-sistema.png`; arte em altíssima qualidade, sem corte, sem
+   `assets/conceito/conceito-sistema.png`; arte em altíssima qualidade, sem corte, sem
    serrilhado, sem texto cortado; arte nova é arquivo novo com link no README.
 4. **Simplicidade provada:** nenhum passo do caminho do usuário comum exige
    terminal, nome técnico de pacote ou conhecimento de partição.

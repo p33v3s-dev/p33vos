@@ -12,7 +12,7 @@
 > Windows para quem usa. Este documento desenha **um recurso** desse sistema:
 > a **home isolada por programa**. Ele não desenha o sistema inteiro.
 
-![Circuito da home isolada por programa: você e o programa só se encontram pela porta oficial do Guardião](conceito-home-isolada.png)
+![Circuito da home isolada por programa: você e o programa só se encontram pela porta oficial do Guardião](../../assets/conceito/conceito-home-isolada.png)
 
 *Figura 1 — O circuito inteiro em uma imagem: você, o Guardião, o programa, a
 home isolada, a leitura liberada e o destino final. Nada entra nem sai sem

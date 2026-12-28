@@ -18,9 +18,22 @@ O propósito é duplo: **aprender** (é um projeto de aprendizado, não um produ
 para vender) e **popularizar o FreeBSD** com um sistema que qualquer pessoa
 consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 
-![Imagem conceitual — as 4 telas do sistema](docs/conceito-sistema.png)
+![Imagem conceitual do P4UOS — as 4 telas](assets/conceito/conceito-p4uos-v2.png)
 
-![Circuito completo do sistema](docs/circuito-completo.png)
+![Circuito completo do sistema](assets/conceito/circuito-completo.png)
+
+## Estrutura do projeto
+
+Raiz limpa (README, LICENSE, AGENTS, CHANGELOG) e pastas por tipo, cada uma
+com README próprio — mapa completo em
+[`docs/mapa-do-projeto.md`](docs/mapa-do-projeto.md):
+
+- [`docs/etapas/`](docs/etapas/README.md) — metodologia, etapas 1 a 7
+- [`docs/conceito/`](docs/conceito/README.md) — home isolada em detalhe
+- [`docs/arquitetura/`](docs/arquitetura/README.md) — circuitos lógicos
+- [`src/`](src/README.md) — código da camada por módulo (M1–M7)
+- [`assets/conceito/`](assets/conceito/README.md) — imagens conceituais
+- [`scripts/`](scripts/README.md) · [`tests/`](tests/README.md) · [`.github/`](.github/README.md)
 
 ## O nome: P4UOS
 
@@ -56,7 +69,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   tema e idioma — **sem o sensível**: documentos, fotos, senhas, chaves,
   histórico e arquivos pessoais nunca copiam por padrão (lista segura de
   fábrica, ajustável pelo usuário). Resumo na etapa 4 e detalhe em
-  [`docs/conceito-home-isolada.md`](docs/conceito-home-isolada.md).
+  [`docs/conceito/home-isolada.md`](docs/conceito/home-isolada.md).
 
 ## O que o sistema não faz (não-objetivos)
 
@@ -89,14 +102,14 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 | Documento | O que tem dentro |
 |-----------|------------------|
 | [`AGENTS.md`](AGENTS.md) | Regras para qualquer agente de IA replicar o sistema sem ambiguidade: decisões fechadas, proibições, metodologia, publicação. **Comece por aqui se for construir.** |
-| [`docs/etapa-01-ideia-e-objetivo.md`](docs/etapa-01-ideia-e-objetivo.md) · [`docs/etapa-02-pesquisa.md`](docs/etapa-02-pesquisa.md) · [`docs/etapa-03-requisitos.md`](docs/etapa-03-requisitos.md) | Ideia e objetivo, pesquisa com evidência e requisitos — as entradas desta especificação. |
-| [`docs/etapa-04-projeto-conceitual.md`](docs/etapa-04-projeto-conceitual.md) | Domínio, atores, glossário, contexto C4, casos de uso, home isolada resumida, imagem conceitual. |
-| [`docs/etapa-05-projeto-logico.md`](docs/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, loja, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux), fluxos e ADRs. |
-| [`docs/etapa-06-projeto-fisico.md`](docs/etapa-06-projeto-fisico.md) | Tecnologias e versões a fixar, estrutura de pastas completa, build da ISO sem tocar kernel/bootloader, pacotes selecionados, segurança e plano de testes. |
-| [`docs/etapa-07-planejamento.md`](docs/etapa-07-planejamento.md) | Entregas pequenas (MVP em diante), critérios de aceite, publicação (ISO só como asset da release, sem compactar), painel de teste e documentação completa. |
-| [`docs/conceito-home-isolada.md`](docs/conceito-home-isolada.md) | A home isolada em detalhe: o problema, os dois sentidos do isolamento e a sincronização escolhida pelo usuário. |
-| [`docs/circuito-completo.png`](docs/circuito-completo.png) | Diagrama do circuito inteiro: firmware → boot silencioso → login → desktop → programas isolados → loja/atualização, sobre a base oficial. |
-| [`docs/conceito-sistema.png`](docs/conceito-sistema.png) | Imagem conceitual das 4 telas: boot, login, desktop KDE limpo e sincronização da home isolada. |
+| [`docs/etapas/etapa-01-ideia-e-objetivo.md`](docs/etapas/etapa-01-ideia-e-objetivo.md) · [`docs/etapas/etapa-02-pesquisa.md`](docs/etapas/etapa-02-pesquisa.md) · [`docs/etapas/etapa-03-requisitos.md`](docs/etapas/etapa-03-requisitos.md) | Ideia e objetivo, pesquisa com evidência e requisitos — as entradas desta especificação. |
+| [`docs/etapas/etapa-04-projeto-conceitual.md`](docs/etapas/etapa-04-projeto-conceitual.md) | Domínio, atores, glossário, contexto C4, casos de uso, home isolada resumida, imagem conceitual. |
+| [`docs/etapas/etapa-05-projeto-logico.md`](docs/etapas/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, loja, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux), fluxos e ADRs. |
+| [`docs/etapas/etapa-06-projeto-fisico.md`](docs/etapas/etapa-06-projeto-fisico.md) | Tecnologias e versões a fixar, estrutura de pastas completa, build da ISO sem tocar kernel/bootloader, pacotes selecionados, segurança e plano de testes. |
+| [`docs/etapas/etapa-07-planejamento.md`](docs/etapas/etapa-07-planejamento.md) | Entregas pequenas (MVP em diante), critérios de aceite, publicação (ISO só como asset da release, sem compactar), painel de teste e documentação completa. |
+| [`docs/conceito/home-isolada.md`](docs/conceito/home-isolada.md) | A home isolada em detalhe: o problema, os dois sentidos do isolamento e a sincronização escolhida pelo usuário. |
+| [`assets/conceito/circuito-completo.png`](assets/conceito/circuito-completo.png) | Diagrama do circuito inteiro: firmware → boot silencioso → login → desktop → programas isolados → loja/atualização, sobre a base oficial. |
+| [`assets/conceito/conceito-sistema.png`](assets/conceito/conceito-sistema.png) | Imagem conceitual das 4 telas: boot, login, desktop KDE limpo e sincronização da home isolada. |
 | [`CHANGELOG.md`](CHANGELOG.md) · [`LICENSE`](LICENSE) | Histórico de mudanças e licença BSD 2-Clause. |
 
 ## Acesso de teste

@@ -2,7 +2,7 @@
 
 > Metodologia P33V3S, etapa 4 de 12. Entradas: ideia e objetivo (etapa 1),
 > pesquisa (etapa 2) e requisitos/decisões do criador de 2026-12-24 (etapa 3,
-> resumidos no [`AGENTS.md`](../AGENTS.md), seção 2). Saída: o conceito do
+> resumidos no [`AGENTS.md`](../../AGENTS.md), seção 2). Saída: o conceito do
 > sistema — o que ele é, para quem, com que palavras e com que cara — antes de
 > qualquer desenho técnico (etapa 5) ou tecnologia (etapa 6).
 
@@ -169,7 +169,7 @@ para a home real e clica em "Sincronizar". Fluxo sentido home → programa: o
 usuário marca arquivos da home real para entregar ao programa (ex.: a foto que
 ele vai editar) e sincroniza; o programa só enxerga aqueles. Nada atravessa
 sem marcação explícita; desmarcar é o padrão para arquivo sensível. Detalhe
-completo em [`conceito-home-isolada.md`](conceito-home-isolada.md).
+completo em [`docs/conceito/home-isolada.md`](../conceito/home-isolada.md).
 
 **UC-08 — Ver detalhes do boot (Esc).** Durante o boot silencioso, apertar
 **Esc** troca o logo pelas mensagens reais de boot; Esc de novo volta ao
@@ -207,13 +207,13 @@ sincroniza, ele entregou; a interface tem de deixar isso óbvio sem assustar.
 
 O desenho completo — problema, modelo de ameaça em linguagem simples, regras
 da fronteira, exceções e perguntas em aberto — está em
-[`conceito-home-isolada.md`](conceito-home-isolada.md), com a arte
+[`docs/conceito/home-isolada.md`](../conceito/home-isolada.md), com a arte
 `conceito-home-isolada.png`. Este resumo não substitui aquele documento;
 mudança de conceito na home isolada se faz lá e se reflete aqui.
 
 ## 7. Imagem conceitual e circuito completo
 
-![Imagem conceitual — as 4 telas do sistema](conceito-sistema.png)
+![Imagem conceitual — as 4 telas do sistema](../../assets/conceito/conceito-sistema.png)
 
 As quatro telas que definem a cara do sistema (arte própria, roxo/preto,
 desenho limpo, sem copiar marca de ninguém):
@@ -227,7 +227,7 @@ desenho limpo, sem copiar marca de ninguém):
    (isolada)" × "Sua home real (protegida)"), caixas de marcação por arquivo
    e botão **Sincronizar**. É a tela que torna o isolamento visível e simples.
 
-![Circuito completo do sistema](circuito-completo.png)
+![Circuito completo do sistema](../../assets/conceito/circuito-completo.png)
 
 O circuito inteiro, do ligar ao atualizar: **firmware → boot silencioso →
 login → desktop KDE limpo → programas isolados → loja/atualização**, e de
@@ -249,3 +249,91 @@ no README; nunca se substitui arte existente.
   etapa 5 transforma em módulos/fluxos e a etapa 7 em critérios de aceite.
 - Home isolada resumida e apontada para o documento próprio (seção 6).
 - Imagem conceitual das 4 telas e diagrama do circuito completo (seção 7).
+
+---
+
+## 9. Imagem conceitual atual (v2) e leitura das 4 telas
+
+![Imagem conceitual do P4UOS — as 4 telas](../../assets/conceito/conceito-p4uos-v2.png)
+
+1. **Liga sem susto** — logo animado em arte própria, sem log na tela; Esc
+   mostra as mensagens reais e Esc volta. É a promessa "simples como o
+   Windows" já no primeiro segundo.
+2. **Entra fácil** — login familiar: avatar, nome, campo de senha com seta,
+   "esqueci minha senha" e opções de entrada. Nada técnico.
+3. **Usa sem pensar** — desktop limpo estilo KDE: barra embaixo, Iniciar,
+   relógio, poucos ícones, dois cliques para abrir.
+4. **Seus arquivos no cofre** — a home oficial no centro, programas fora
+   dela; só entra e sai o que o usuário aprovar na sincronização.
+
+A imagem antiga continua guardada em `assets/conceito/conceito-sistema.png`
+(arte nunca se substitui); a v2 é a referência visual atual e toda captura
+real de entrega é comparada com ela.
+
+## 10. Contexto C4 nível 1 e contêineres nível 2
+
+```mermaid
+flowchart TB
+    U["Usuário comum<br/>instala, entra, usa"] --> S["P4UOS<br/>desktop simples e privado"]
+    S --> F["FreeBSD oficial<br/>kernel, bootloader, pacotes, atualizações"]
+    S --> L["Programas Linux<br/>via compatibilidade nativa"]
+    S --> H["Hardware do computador<br/>vídeo, rede, som, disco"]
+    T["Usuário técnico<br/>quer ver os detalhes"] -.->|Esc no boot| S
+```
+
+```mermaid
+flowchart LR
+    subgraph P4UOS["Nossa camada (o que nós mantemos)"]
+        M1[M1 Configuração] --- M6[M6 Perfil KDE]
+        M2[M2 Instalador] --- M3[M3 Loja]
+        M4[M4 Atualizador] --- M5[M5 Guardião]
+        M7[M7 Linux + lista honesta]
+    end
+    P4UOS --> B["Base oficial intocada"]
+```
+
+## 11. Casos de uso (diagramas)
+
+```mermaid
+flowchart LR
+    U((Usuário)) --> UC1[UC-01 Ligar e entrar]
+    U --> UC2[UC-02 Instalar por telas gráficas]
+    U --> UC3[UC-03 Abrir programa com dois cliques]
+    U --> UC4[UC-04 Instalar pela loja]
+    U --> UC5[UC-05 Atualizar com um clique]
+    U --> UC6[UC-06 Abrir programa isolado]
+    U --> UC7[UC-07 Sincronizar arquivos escolhidos]
+    U --> UC8[UC-08 Abrir programa Linux]
+    U --> UC9[UC-09 Voltar atrás se atualizar falhar]
+    UC6 -.->|inclui| UC7
+    UC5 -.->|inclui| UC9
+```
+
+## 12. Modelo de domínio (conceitos e relações)
+
+```mermaid
+classDiagram
+    class Usuario
+    class HomeOficial["Home oficial (cofre)"]
+    class HomeIsolada
+    class Programa
+    class Sincronizacao
+    class ListaHonesta
+    Usuario "1" --> "1" HomeOficial : dona
+    Programa "1" --> "1" HomeIsolada : roda dentro
+    HomeIsolada ..> HomeOficial : nasce cópia sem o sensível
+    Usuario --> Sincronizacao : aprova item a item
+    Sincronizacao --> HomeOficial : única porta
+    Programa ..> ListaHonesta : estado provado
+```
+
+## 13. Atributos de qualidade (o que "grande porte" significa aqui)
+
+| Atributo | Como se prova |
+|---|---|
+| Simplicidade | usuário comum instala/entras/usa sem terminal (aceite e2e) |
+| Privacidade | programa de teste não lê a home oficial (teste do Guardião) |
+| Suporte do fabricante | hash kernel/bootloader igual ao oficial a cada entrega |
+| Honestidade | lista Linux só com o provado; limitações no README |
+| Reversibilidade | atualização que falha volta atrás sem perder a home |
+| Aprendizagem | cada peça explicável pelo criador; código e docs didáticos |
