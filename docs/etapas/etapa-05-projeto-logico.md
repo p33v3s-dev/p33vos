@@ -141,7 +141,13 @@ dependências (Java etc.) dentro dele, cria ícone e abre. Loja (M3) é
 opcional. Desinstalar remove o contêiner, perguntando guardar arquivos.
 Terminais específicos (FreeBSD/Debian/Rocky/contêiner) atrás de confirmação,
 sem alcançar a home oficial, com ponto de volta. Linuxulator oficial pode
-ser caminho leve complementar, nunca a única promessa. Mantém a **lista
+ser caminho leve complementar, nunca a única promessa. **Leveza e fluxo
+super leigo (D-17):** bases mínimas baixadas só no primeiro uso de cada
+família, compartilhadas, dormindo e liberando memória,
+compressão/deduplicação, limpeza automática e desinstalar devolvendo o
+espaço; janela nome/desenho/botão **Instalar**, barra com frases de gente,
+**Pronto!**/**Abrir agora**, ícone e zero jargão (RF-58, RNF-15/RNF-16).
+Mantém a **lista
 honesta** versionada (funciona / ressalva / não funciona / não testado).
 Circuito completo: `docs/circuitos/06-linux.md`.
 
@@ -365,7 +371,7 @@ circuitos garantem:
 | Atualização | UC-05, UC-09 | falha forçada e volta atrás sem perder home |
 | Home isolada | UC-07; RF-47, HI-RF-13 | leitura negada + HI-CA-14 (zero sensível) |
 | Sincronização | UC-07 | e2e marcar/aprovar/histórico nos dois sentidos |
-| Linux | UC-06; D10/D11/D16 | programa da lista abre; barrado explica |
+| Linux | UC-06; D10/D11/D16/D18; RF-58, RNF-15/RNF-16 | fluxo leigo Instalar→Pronto! sem jargão; medições de leveza; programa da lista abre; barrado explica simples |
 | Windows | UC-10; D17; RF-53…RF-57 | .exe/.msi da lista abre sem ver Wine; fora da lista barra antes; sem material Microsoft |
 | Base intocada | RN-01, RN-02; ADR-001 | hash kernel/bootloader igual ao oficial |
 

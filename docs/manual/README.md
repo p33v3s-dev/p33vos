@@ -24,7 +24,7 @@ abrimos o motor — assim o suporte do fabricante continua valendo.
    ferramentas oficiais — não reinventamos a parte perigosa.
 3. **Entrar**: tela de login simples, senha definida por você na instalação.
 4. **Usar**: desktop KDE limpo, barra embaixo, relógio, dois cliques abre.
-5. **Instalar programa**: dois cliques num `.deb`/`.rpm` e o sistema instala tudo sozinho por trás (loja opcional, sem terminal). Desinstalar remove o contêiner do programa, perguntando guardar os arquivos.
+5. **Instalar programa**: dois cliques num `.deb`/`.rpm` e aparece só o nome e o desenho do programa com um botão grande **Instalar**; barrinha com frases simples (“preparando”, “instalando”, “quase lá”), **Pronto!** e **Abrir agora**, com ícone criado (loja opcional, sem terminal e sem palavra técnica). O sistema é leve: a base de cada família é mínima, só desce na primeira vez que você usa aquele tipo de programa, é compartilhada e dorme sem gastar memória. Desinstalar remove o contêiner do programa devolvendo o espaço, perguntando guardar os arquivos.
 6. **Atualizar**: um clique, com volta atrás se algo der errado.
 7. **Programas Linux**: já configurados, com lista honesta do que funciona.
 8. **Programas Windows**: dois cliques no `.exe`/`.msi` e o sistema instala

@@ -14,6 +14,7 @@
 | M5 → home oficial | copiar só o aprovado | copiar sensível no nascimento |
 | M2/M4 → M1 | aplicar camada (idempotente) | alterar binário da base |
 | M3 → M7 | estado na lista honesta | prometer o que não foi provado |
+| Desktop → M7 | dois cliques .deb/.rpm; janela leiga Instalar→Pronto!; base mínima sob demanda/compartilhada/dormindo | mostrar jargão/código de erro a leigo; duplicar base por aplicação; manter base acordada sem uso |
 | Desktop → M8 | dois cliques .exe/.msi; estado na lista honesta Windows | mostrar tela/erro do Wine a leigo; distribuir Windows/Microsoft |
 | Qualquer → base | mecanismo oficial | patch em kernel/bootloader |
 

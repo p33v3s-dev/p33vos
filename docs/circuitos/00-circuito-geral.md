@@ -44,8 +44,10 @@ flowchart TB
    que aplica a camada por mecanismo oficial e de forma idempotente.
 3. Programa nenhum abre sozinho na home real: M6 e M3 pedem ao M5
    Guardião, que cria/abre a home isolada do programa.
-4. Programa Linux: dois cliques no .deb/.rpm (loja opcional) acorda a base
-   Debian/Rocky na VM invisível e instala no contêiner isolado; lista honesta
+4. Programa Linux: dois cliques no .deb/.rpm (loja opcional) mostra janela
+   simples nome/desenho/botão Instalar e, por trás, acorda a base mínima
+   Debian/Rocky (baixada só no 1º uso da família) na VM invisível e instala
+   no contêiner isolado; Pronto!/Abrir agora, zero jargão; lista honesta
    avisa limite antes.
 5. Programa Windows: dois cliques no .exe/.msi e o Wine invisível (M8),
    configurado de fábrica, instala isolado no contêiner e cria ícone — sem

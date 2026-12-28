@@ -89,15 +89,18 @@ confere com `docs/conceito/home-isolada.md`.
 
 ### Entrega 5 — Linux por VM invisível + lista honesta (M7)
 
-VM invisível com bases Debian (`.deb`) e Rocky (`.rpm`) compartilhadas
-dormindo, contêiner isolado por aplicação, dois cliques no pacote instalando
-dependências dentro do contêiner e criando ícone (loja opcional),
-desinstalar removendo o contêiner perguntando guardar arquivos, terminais
+VM invisível com bases Debian (`.deb`) e Rocky (`.rpm`) **mínimas**,
+**baixadas só no primeiro uso de cada família** e **compartilhadas**
+dormindo, contêiner isolado por aplicação, fluxo **super leigo** (janela
+nome/desenho/botão **Instalar** → barra com frases de gente → **Pronto!**/
+**Abrir agora**, ícone, zero jargão), desinstalar removendo o contêiner
+**devolvendo o espaço** e perguntando guardar arquivos, terminais
 avançados atrás de confirmação com ponto de volta, e **lista honesta**
 publicada. **Aceite:** `.deb` e `.rpm` de teste com dependência instalam e
-abrem só com dois cliques; contêiner não vê home oficial; desinstalar sem
-resto; terminais e ponto de volta provados; lista confere com testes
-(RF-48…RF-52).
+abrem só pelo fluxo leigo; ISO sem bases e medições de leveza registradas
+(RNF-15); contêiner não vê home oficial; desinstalar sem resto; terminais
+e ponto de volta provados; lista confere com testes
+(RF-48…RF-52, RF-58, RNF-15/RNF-16).
 
 ### Entrega 5.1 — Windows por Wine invisível + lista honesta (M8)
 

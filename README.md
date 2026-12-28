@@ -91,11 +91,15 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 - **Poucos programas, selecionados a dedo** para o dia a dia (navegador,
   arquivos, documentos, mídia, loja etc.), sem entulho pré-instalado.
 - **Loja e atualização com um clique**, com volta atrás se algo der errado.
-- **Programas Linux com dois cliques**: baixou um `.deb` ou `.rpm`, clicou
-  duas vezes e o sistema instala tudo sozinho por trás — máquina virtual
-  Linux invisível com bases Debian/Rocky dormindo, cada aplicação isolada no
-  seu contêiner, ícone criado, **loja opcional**. Desinstalar remove o
-  contêiner perguntando guardar os arquivos. Acompanha **lista honesta** do
+- **Programas Linux com dois cliques, leve e super amigável**: baixou um
+  `.deb` ou `.rpm`, clicou duas vezes e aparece só o nome/desenho do
+  programa com um botão grande **Instalar**; barrinha com frases de gente,
+  **Pronto!**/**Abrir agora** e ícone criado — nenhuma palavra técnica.
+  Por trás, máquina virtual Linux invisível com bases Debian/Rocky
+  **mínimas, baixadas só no primeiro uso de cada família**, compartilhadas
+  e dormindo sem gastar memória; cada aplicação isolada no seu contêiner,
+  **loja opcional**. Desinstalar remove o contêiner **devolvendo o espaço**,
+  perguntando guardar os arquivos. Acompanha **lista honesta** do
   que funciona, com ressalva ou não funciona. Detalhe no
   [circuito Linux](docs/circuitos/06-linux.md).
 - **Programas Windows com dois cliques**: baixou um `.exe` ou `.msi`, clicou

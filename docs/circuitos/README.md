@@ -18,7 +18,7 @@
 | 03 | [Home isolada / Guardião](03-home-isolada-guardiao.md) | estados da caixa: nasce cópia sem o sensível, roda isolada, temporária ou permanente |
 | 04 | [Sincronização](04-sincronizacao.md) | a única porta do cofre: só atravessa o que o usuário aprovar, com histórico |
 | 05 | [Atualização](05-atualizacao.md) | um clique, ponto de volta antes, volta atrás sozinho se não subir |
-| 06 | [Linux](06-linux.md) | VM invisível Debian/Rocky, contêiner por aplicação, dois cliques em .deb/.rpm, loja opcional, terminais avançados |
+| 06 | [Linux](06-linux.md) | VM invisível leve (bases mínimas sob demanda), contêiner por aplicação, fluxo super leigo Instalar→Pronto!, loja opcional, terminais avançados |
 | 07 | [Contratos e fronteiras](07-contratos-e-fronteiras.md) | contratos entre módulos, o que nunca pode, fronteiras de viabilidade |
 | 08 | [Windows](08-windows.md) | Wine invisível configurado de fábrica, dois cliques em .exe/.msi, contêiner isolado, lista honesta, VM só com licença do usuário |
 

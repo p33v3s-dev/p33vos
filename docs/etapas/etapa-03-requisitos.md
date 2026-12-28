@@ -99,6 +99,7 @@
 | RF-49 | **Dois cliques** num `.deb`/`.rpm` instala tudo sozinho: reconhece a família, cria **contêiner isolado** da aplicação, instala dependências (Java etc.) **dentro do contêiner**, cria ícone e abre como programa comum; **loja é opcional** | Essencial | D-15, D-05 | Pacote de teste com dependência: instala e abre só com dois cliques, sem pergunta técnica; ícone aparece |
 | RF-50 | Cada aplicação Linux roda **isolada** no seu contêiner: não enxerga outras aplicações nem a home oficial; arquivo só atravessa pela sincronização aprovada | Essencial | D-15, D-09 | Teste: aplicação lista seu contêiner e não vê home oficial nem contêiner vizinho |
 | RF-51 | **Desinstalar = remover o contêiner** (programa, dependências e sujeira somem juntos), perguntando antes, em linguagem simples, se guarda os arquivos salvos | Essencial | D-15 | Desinstalar aplicação de teste: contêiner some sem resto; arquivos guardados chegam à home oficial só se aprovados |
+| RF-58 | **Fluxo super amigável para usuário super leigo:** dois cliques num `.deb`/`.rpm` abre janela simples com **nome e desenho do programa e botão grande Instalar**; barra de progresso com **frases de gente** (“preparando”, “instalando”, “quase lá”); fim com **Pronto!** e botão **Abrir agora**, ícone criado; **nenhuma palavra técnica** na tela (dependência, repositório, contêiner, VM) e erro só em **linguagem simples**, dizendo o que fazer, sem código de erro | Essencial | D-17, D-05 | Roteiro com pessoa leiga de teste: instalar `.deb` e `.rpm` só clicando; captura das telas sem jargão; falha forçada mostra frase simples e saída clara |
 | RF-52 | Usuário avançado tem **terminais específicos** — sistema FreeBSD, Debian, Rocky e contêiner da aplicação — atrás de confirmação, sem alcançar a home oficial e com **ponto de volta** | Importante | D-15 | Abrir cada terminal pede confirmação; dentro do contêiner não se alcança a home oficial; restaurar ponto de volta desfaz mexida de teste |
 
 ### 3.5.1 Programas Windows com Wine invisível (D-16)
@@ -163,6 +164,8 @@
 | RNF-12 | **Desempenho aceitável** em hardware comum suportado (abrir programa e navegar sem sofrimento) | Importante | D-05 | Roteiro de tempos em VM/hardware de referência, registrado por release |
 | RNF-13 | **Acessibilidade básica:** fonte legível, contraste, navegação por teclado nas telas principais | Desejável | D-05 | Conferência das telas principais com teclado e fonte ampliada |
 | RNF-14 | **Rastreabilidade:** requisito → teste → evidência, sem requisito órfão | Importante | D-14 | Matriz requisito→teste atualizada a cada entrega |
+| RNF-15 | **Leveza Linux mensurável:** bases Debian/Rocky **mínimas** (só o essencial), **baixadas só no primeiro uso de cada família**, **compartilhadas** entre contêineres (cada aplicação guarda só o que é dela), **dormindo e liberando memória** ao fechar o último programa, **compressão/deduplicação**, **limpeza automática** de cache/temporários e **desinstalar devolve o espaço inteiro** | Essencial | D-17 | Medir ISO sem bases, disco após 1º `.deb`, após 1º `.rpm`, após 10 aplicações e após desinstalar; memória com base dormindo × acordada; números registrados por release |
+| RNF-16 | **Zero jargão para o super leigo:** telas de instalar/abrir/desinstalar programa Linux usam só palavras de gente; detalhe técnico só atrás da porta do usuário avançado | Essencial | D-17, D-05 | Revisão das telas RF-58 com lista de palavras proibidas; roteiro leigo sem ajuda técnica |
 
 ## 5. Requisitos inversos (RI) — o que **não** fazer nem prometer
 
@@ -191,6 +194,7 @@
 | RI-21 | …prometer atualização que nunca reinicia, nunca quebra, ou desempenho igual/melhor que Windows em tudo | Matriz de viabilidade (etapa 4, §14) | RF-36/RF-37 (ponto de volta) e RNF-12 (só o medido) |
 | RI-22 | …prometer rodar **todo** programa Windows, ou driver para hardware que a base oficial não suporta | Matriz de viabilidade (etapa 4, §14) | RF-55: fora da lista honesta, não anuncia; RF-04/RF-24 avisam antes |
 | RI-23 | …distribuir Windows, chave ou qualquer material da Microsoft, ou mostrar tela/erro do Wine para a pessoa comum | D-16 | RF-53/RF-56: inventário sem material Microsoft; nenhuma tela menciona Wine |
+| RI-24 | …encher a ISO/disco com bases Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
 
@@ -201,7 +205,7 @@
 | CU-03 | Ver detalhes da inicialização | Pessoa técnica/criador | RF-08 |
 | CU-04 | Abrir arquivo com dois cliques | Pessoa usuária | RF-11, RF-12, RF-14…RF-17 |
 | CU-05 | Conectar no Wi-Fi | Pessoa usuária | RF-21, RF-22 |
-| CU-06 | Usar programa Linux da lista | Pessoa usuária | RF-25…RF-28, RF-48…RF-52 |
+| CU-06 | Usar programa Linux da lista | Pessoa usuária | RF-25…RF-28, RF-48…RF-52, RF-58, RNF-15, RNF-16 |
 | CU-07 | Fechar programa e decidir o que sincronizar | Pessoa usuária | RF-29…RF-35, RF-47 |
 | CU-08 | Tornar a home de um programa permanente | Pessoa usuária | RF-32, RF-35 |
 | CU-09 | Instalar programa pela loja | Pessoa usuária | RF-18, RF-39, RF-40 |
@@ -239,6 +243,9 @@
 | D-11/D-12 nome | RN-05, RN-06, RI-10…RI-12 |
 | D-13 aprendizado, não vender | RN-07, RI-13 |
 | D-14 documentação para leigo | RN-10, RF-06, RF-24, RF-41…RF-46, RNF-08, RNF-11, RNF-14, RI-14, RI-15, RI-17 |
+| D-15 Linux por VM invisível | RF-25…RF-28, RF-48…RF-52, RI-05 |
+| D-16 Windows por Wine invisível | RF-53…RF-57, RI-22, RI-23 |
+| D-17 leveza e fluxo super leigo | RF-58, RNF-15, RNF-16, RI-24 |
 
 ## 9. Fora de escopo desta etapa
 
