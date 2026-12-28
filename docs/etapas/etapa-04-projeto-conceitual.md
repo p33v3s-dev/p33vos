@@ -29,11 +29,15 @@ está trabalhando sem pensar no sistema". Dentro do domínio:
 - ter poucos programas, selecionados para o dia a dia;
 - instalar e atualizar programas/sistema com um clique, com volta atrás;
 - rodar programas Linux pela compatibilidade nativa já configurada;
-- proteger os arquivos do usuário de cada programa (home isolada).
+- proteger os arquivos do usuário de cada programa (home isolada);
+- **contas simples e seguras para o usuário comum** (uma conta só, comum
+  no dia a dia, elevação com senha só no momento certo — D-18).
 
 Fora do domínio (não-objetivos): alterar kernel/bootloader, manter base
 própria, suportar hardware que o FreeBSD oficial não suporta, prometer que
-"roda tudo de Linux", copiar arte/marca de terceiros e vender produto.
+"roda tudo de Linux", copiar arte/marca de terceiros, vender produto e
+**começar por empresa** (contas/regras/aprovação remota/cadastro central
+são futuro registrado em D-18; o foco inicial é o usuário comum).
 É aprendizado público: popularizar o FreeBSD mostrando que ele pode ser
 simples, e o criador usar em casa no futuro.
 
@@ -48,7 +52,9 @@ saber onde passa o cano; quem constrói não mexe na estrutura do prédio.
 |------|--------|-------------------------|
 | **Usuário comum** | Pessoa que usa computador no dia a dia e conhece o jeito Windows de usar | Ligar, entrar, dois cliques, tudo funcionando; nunca ver terminal nem mensagem assustadora |
 | **O criador** | Dono do projeto; aprova escopo, testa artefato e autoriza publicar | Ver funcionando de verdade antes de publicar; aprender construindo; usar em casa no futuro |
-| **Administrador da casa** | Quem instala e cuida do computador da família (pode ser o próprio usuário) | Instalador gráfico claro, atualização com um clique e volta atrás, senha definida na instalação |
+| **Administrador da casa** | Quem instala e cuida do computador da família (pode ser o próprio usuário, na mesma conta única) | Instalador gráfico claro, atualização com um clique e volta atrás, senha definida na instalação; aprova administrador só no momento certo |
+| **Família (opcional)** | Outras pessoas da casa, cada uma com sua conta | Cofre próprio sem enxergar o dos outros; só a conta designada aprova administrador |
+| **Empresa (futuro)** | Funcionários e setor de informática | Registrado para depois (contas, regras, aprovação remota, cadastro central, suporte registrado); fora do escopo inicial |
 | **Programa (aplicativo)** | Cada programa instalado, inclusive programas Linux | Rodar e guardar seus arquivos **na sua pasta isolada**, sem enxergar a home real |
 | **Guardião da home isolada** | Componente nosso que vigia a fronteira entre programa e home real | Só deixar arquivo passar quando o usuário escolher, nos dois sentidos |
 | **Projeto FreeBSD (fabricante da base)** | Mantenedor oficial do kernel, bootloader e base | Base usada como entregue; problema da base é reportável a ele |
@@ -78,6 +84,9 @@ saber onde passa o cano; quem constrói não mexe na estrutura do prédio.
 | **Atualizador** | O componente que atualiza sistema e programas com um clique e sabe voltar atrás. |
 | **ISO testável** | A imagem bootável de cada release, asset da release sem compactar, com SHA256 e guia de teste. |
 | **Painel de teste** | Ambiente que roda a ISO de verdade (tela e controles) para o criador testar antes de publicar. |
+| **Conta única comum** | A conta criada na instalação: uma só para tudo, **comum no dia a dia** e autorizada a aprovar administrador com a própria senha (D-18). |
+| **Elevação** | Liberar poder de administrador **só para uma ação**, com senha em janela do sistema e frase simples; terminou a ação, o poder acaba. |
+| **Root trancado** | O chefe do sistema (`root`) sem login direto no uso normal; ninguém entra como chefe. |
 | **P4UOS** | *Private for you OS* — “privado para você”: o nome do sistema, fechado pelo criador em 2026-12-28. **P**rivate = isolamento, **4U** = facilidade, **OS** integrado. |
 
 ## 4. Contexto (C4, nível 1): o sistema e o mundo ao redor
@@ -127,9 +136,10 @@ flowchart LR
         uc8["UC-08 Ver detalhes do boot<br/>(Esc)"]
         uc9["UC-09 Voltar atrás<br/>após atualização ruim"]
         uc10["UC-10 Rodar programa Windows<br/>sem ver o Wine"]
+        uc11["UC-11 Aprovar administrador<br/>só no momento certo"]
     end
-    u --> uc1 & uc3 & uc4 & uc6 & uc7 & uc8
-    a --> uc2 & uc5 & uc9
+    u --> uc1 & uc3 & uc4 & uc6 & uc7 & uc8 & uc10 & uc11
+    a --> uc2 & uc5 & uc9 & uc11
     p --> uc7
 ```
 
@@ -200,6 +210,34 @@ apertar nada.
 algo, o administrador volta ao estado anterior pelo mecanismo de volta atrás
 do atualizador (desenho na etapa 5), sem reinstalar e sem perder a home real.
 
+**UC-10 — Rodar programa Windows sem ver o Wine.** Dois cliques num
+`.exe`/`.msi` instala isolado no contêiner e cria ícone, com o Wine
+escondido e configurado de fábrica; lista honesta barra antes, com
+mensagem simples, o que não funciona; VM Windows só com licença do usuário.
+
+**UC-11 — Aprovar administrador só no momento certo (D-18).** Pré-condição:
+conta única criada na instalação, comum no dia a dia. Fluxo: ação que
+precisa de administrador (atualizar o sistema, instalar para todos, mudar
+configuração do sistema) → janela **do sistema** com frase simples dizendo
+o que vai acontecer → pessoa digita a senha → só aquela ação roda com poder
+→ terminou, o poder acaba. Alternativas: cancelar ou senha errada não faz
+a ação e não quebra nada; programa isolado nunca pede nem desenha esse
+pedido. Família opcional: contas/cofres separados, só a designada aprova.
+Empresa fica como futuro registrado, fora do escopo inicial. Circuito:
+[`docs/circuitos/09-contas-e-seguranca.md`](../circuitos/09-contas-e-seguranca.md).
+
+```mermaid
+sequenceDiagram
+    actor U as Pessoa (conta comum)
+    participant S as Sistema
+    participant P as Programa isolado
+    U->>S: ação que precisa de administrador
+    S-->>U: frase simples + senha
+    U->>S: senha certa
+    S-->>U: ação feita, poder acabou
+    P--xS: sem admin, não pede elevação
+```
+
 ## 6. Home isolada — resumo (detalhe no documento próprio)
 
 A ideia: **cada programa vive na sua própria pasta**, que para ele parece ser
@@ -265,7 +303,7 @@ no README; nunca se substitui arte existente.
 
 - Domínio e não-objetivos fechados (seção 1) e atores nomeados (seção 2).
 - Glossário único (seção 3): etapa 5 e 6 usam estas palavras com estes sentidos.
-- Contexto C4 nível 1 (seção 4) e casos de uso UC-01…UC-10 (seção 5), que a
+- Contexto C4 nível 1 (seção 4) e casos de uso UC-01…UC-11 (seção 5), que a
   etapa 5 transforma em módulos/fluxos e a etapa 7 em critérios de aceite.
 - Home isolada resumida e apontada para o documento próprio (seção 6).
 - Imagem conceitual das 4 telas e diagrama do circuito completo (seção 7).
@@ -339,12 +377,17 @@ classDiagram
     class Programa
     class Sincronizacao
     class ListaHonesta
+    class ContaUnica["Conta única comum"]
+    class Elevacao["Elevação só da ação"]
     Usuario "1" --> "1" HomeOficial : dona
     Programa "1" --> "1" HomeIsolada : roda dentro
     HomeIsolada ..> HomeOficial : nasce cópia sem o sensível
     Usuario --> Sincronizacao : aprova item a item
     Sincronizacao --> HomeOficial : única porta
     Programa ..> ListaHonesta : estado provado
+    Usuario "1" --> "1" ContaUnica : usa todo dia
+    ContaUnica --> Elevacao : aprova com senha
+    Programa ..> Elevacao : nunca pede nem recebe
 ```
 
 ## 13. Atributos de qualidade (o que "grande porte" significa aqui)
@@ -354,6 +397,7 @@ classDiagram
 | Simplicidade | usuário comum instala/entras/usa sem terminal (aceite e2e); super leigo instala `.deb`/`.rpm` só com Instalar → Pronto!/Abrir agora, zero jargão (RF-58/RNF-16) |
 | Leveza | ISO sem bases Linux; base mínima só no 1º uso da família, compartilhada, dormindo sem gastar memória; desinstalar devolve o espaço — tudo medido (RNF-15) |
 | Privacidade | programa de teste não lê a home oficial (teste do Guardião) |
+| Segurança de conta | dia a dia sem admin; elevação só da ação com frase simples; root sem login direto; programa sem admin (RF-59…RF-62) |
 | Suporte do fabricante | hash kernel/bootloader igual ao oficial a cada entrega |
 | Honestidade | lista Linux só com o provado; limitações no README |
 | Reversibilidade | atualização que falha volta atrás sem perder a home |
@@ -415,6 +459,8 @@ absoluto e não vira animação nossa sem trocar o bootloader, o que D1 proíbe.
 | **Desempenho igual ou melhor que Windows em tudo** | ⚠️ Possível com limite | Base enxuta, poucos programas e perfil limpo ajudam; KDE e home isolada têm custo, e driver gráfico/Wi-Fi mandam no resultado real. | Emulação de teste sem aceleração e hardware fraco distorcem qualquer número; programa Linux/isolado pode ser mais lento. | Medir em hardware de referência suportado e publicar os tempos (RNF-12); prometer só o medido. |
 | **Suspender, bateria, impressora, Bluetooth, câmera** | ⚠️ Possível com limite | São serviços e drivers oficiais configuráveis pela camada quando o hardware é suportado. | Cada modelo é um caso: suspensão e Bluetooth em notebook recente são historicamente os pontos fracos fora do Windows. | Entrar na lista honesta de hardware, testados modelo a modelo; botão visível só para o que foi provado (RF-13/RF-23). |
 | **Atualizar sem nunca reiniciar / sem nunca quebrar** | ⛔ Não possível prometer | Troca de kernel/base exige reiniciar para valer; qualquer atualização pode falhar. O que existe oficialmente é o ponto de volta (ambientes de boot). | — | Prometer o que dá: aviso simples, ponto de volta antes, volta atrás em poucos cliques (RF-36/RF-37). Nunca "nunca quebra". |
+| **Contas do usuário comum (uma conta, elevação curta, root trancado)** | ✅ Só nossa camada | Conta comum, grupos/permissões e elevação com senha são mecanismos oficiais da base configurados pela camada (M1/M2/M6); janela de frase simples é nossa. Programa isolado sem admin sai do isolamento (Guardião/contêiner). | Senha fraca e aprovação sem ler continuam risco; recuperação de senha esquecida é guiada e limitada, sem atalho milagroso. | Foco inicial no usuário comum (D-18): uma conta, elevação só da ação, `root` sem login direto, família opcional com cofres separados (RF-59…RF-63, circuito 09). |
+| **Empresa (regras, aprovação remota, cadastro central)** | ⚠️ Possível com limite — **futuro, fora do escopo inicial** | Peças oficiais de contas/permissões existem, mas regra central, aprovação remota e cadastro único são produto próprio a desenhar e provar. | Pesaria no desenho simples do usuário comum se entrasse agora. | Registrado no circuito 09; só entra como decisão/entrega próprias aprovadas pelo criador, sem complicar a conta única. |
 | **Programa Windows por Wine invisível (.exe/.msi, dois cliques)** | ⚠️ Possível com limite | Wine escondido na camada, configurado de fábrica: instala isolado no contêiner da aplicação, cria ícone, nenhuma tela/erro do Wine para leigo. VM Windows invisível daria compatibilidade quase total, mas **só com licença do próprio usuário**. | Compatibilidade do Wine é parcial (jogo pesado, driver/serviço interno, anticópia tendem a falhar); **nunca distribuir Windows/Microsoft**. | Dois cliques instala e abre; lista honesta barra antes com mensagem simples; terminal avançado atrás de confirmação (RF-53…RF-57, RI-22/RI-23). |
 
 > **Plano em partes (2026-12-28):** instalador nosso sobre ferramentas
@@ -435,7 +481,10 @@ absoluto e não vira animação nossa sem trocar o bootloader, o que D1 proíbe.
 4. **Nada da coluna ⛔ entra por remendo.** Se um dia for essencial, o
    caminho é o degrau de contribuir ao fabricante (RN-04) ou decisão nova
    do criador reabrindo D1–D3 — registrada, nunca silenciosa.
-5. **Cada linha ✅/⚠️ vira teste** na entrega correspondente (matriz
+5. **Contas começam pelo usuário comum (D-18):** uma conta só, comum no
+   dia a dia, elevação curta com frase simples e `root` trancado; família é
+   opção e empresa é futuro registrado, nunca peso no escopo inicial.
+6. **Cada linha ✅/⚠️ vira teste** na entrega correspondente (matriz
    requisito → teste, RNF-14): a matriz de viabilidade não é opinião, é o
    contrato do que cada entrega tem de provar.
 

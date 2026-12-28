@@ -16,6 +16,7 @@
 | M3 → M7 | estado na lista honesta | prometer o que não foi provado |
 | Desktop → M7 | dois cliques .deb/.rpm; janela leiga Instalar→Pronto!; base mínima sob demanda/compartilhada/dormindo | mostrar jargão/código de erro a leigo; duplicar base por aplicação; manter base acordada sem uso |
 | Desktop → M8 | dois cliques .exe/.msi; estado na lista honesta Windows | mostrar tela/erro do Wine a leigo; distribuir Windows/Microsoft |
+| M2/M1/M6 → contas | conta única comum; elevação só da ação com frase simples; root trancado | sessão admin aberta; login direto como root; programa pedindo senha |
 | Qualquer → base | mecanismo oficial | patch em kernel/bootloader |
 
 ## Fronteiras de viabilidade (matriz da etapa 4, §14)
@@ -47,4 +48,19 @@ sem suporte nosso à base; detalhe na etapa 7, seção 2.1.
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RN-01, RN-02; RI-01, RI-02, RI-19…RI-23; ADR-001 | hash kernel/bootloader igual ao oficial; revisão de contratos a cada entrega |
+| RN-01, RN-02; RI-01, RI-02, RI-19…RI-25; ADR-001, ADR-009; RF-59…RF-63 | hash kernel/bootloader igual ao oficial; revisão de contratos a cada entrega |
+
+## Quem pode pedir o quê
+
+```mermaid
+sequenceDiagram
+    participant D as Desktop e loja
+    participant G as Guardião
+    participant S as Sistema (contas)
+    participant P as Programa isolado
+    D->>G: abrir isolado ou sincronizar aprovado
+    D->>S: ação de administrador
+    S-->>D: frase simples e senha só da ação
+    P--xG: não acessa o cofre direto
+    P--xS: não pede elevação
+```

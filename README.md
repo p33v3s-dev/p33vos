@@ -34,7 +34,8 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 >
 > **🔌 Circuitos do projeto:** [docs/circuitos/](docs/circuitos/README.md)
 > — parte dedicada só para os circuitos: geral, boot/login, instalador,
-> home isolada/Guardião, sincronização, atualização, Linux, contratos e Windows,
+> home isolada/Guardião, sincronização, atualização, Linux, contratos, Windows
+> e contas/segurança,
 > cada um com diagrama, passo a passo e rastreabilidade.
 >
 > **🏗️ Projeto físico:** [etapa 6 — projeto físico](docs/etapas/etapa-06-projeto-fisico.md)
@@ -52,6 +53,20 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 > o sistema explicado em linguagem simples, com ordem de leitura.
 
 ![Circuito completo do sistema](assets/conceito/circuito-completo.png)
+
+## O sistema em um desenho
+
+```mermaid
+flowchart TB
+    U["Usuário comum<br/>uma conta só, dois cliques"] --> C["Nossa camada<br/>instalador · KDE limpo · loja opcional<br/>Guardião · Linux/Windows invisíveis"]
+    C --> B["Base FreeBSD oficial intocada<br/>kernel e bootloader originais"]
+    C --> H[("Home oficial — o cofre")]
+    C --> I[("Programas isolados<br/>sem admin, sem ver o cofre")]
+    U -.->|"senha só no momento certo"| C
+```
+
+Diagramas assim, em Mermaid versionado, acompanham cada tema da
+documentação — circuitos, etapas e manual — para entender vendo.
 
 ## Estrutura do projeto
 
@@ -108,6 +123,15 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   Acompanha **lista honesta**; VM Windows só com a sua própria licença, o
   P4UOS nunca distribui Windows. Detalhe no
   [circuito Windows](docs/circuitos/08-windows.md).
+- **Uma conta só, segura sem complicar**: você cria nome e senha na
+  instalação e usa o dia a dia como usuário comum, sem poder de
+  administrador aberto. Quando algo precisa desse poder, o sistema pede
+  sua senha **só naquele momento**, com frase simples, e o poder acaba ao
+  terminar. O chefe do sistema (`root`) fica trancado, sem login direto, e
+  programa isolado nunca tem poder de administrador. Família pode ter
+  contas separadas com cofres próprios; empresa fica como futuro
+  registrado, sem pesar para o usuário comum. Detalhe no
+  [circuito de contas e segurança](docs/circuitos/09-contas-e-seguranca.md).
 - **Home isolada nos dois sentidos**: cada programa roda numa pasta própria,
   sem enxergar a home real do usuário; arquivo só entra e sai dali quando o
   usuário escolhe, pela janela de sincronização. A pasta **nasce como cópia
@@ -126,6 +150,9 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   promessa milagrosa, e sem distribuir Windows/Microsoft.
 - **Não é sistema de servidor nem de nicho técnico**: o foco é desktop de uso
   diário para usuário comum; quem quer montar tudo à mão usa o FreeBSD puro.
+- **Não começa por empresa**: regras, aprovação remota e cadastro central
+  são futuro registrado; o escopo inicial é o usuário comum (e família
+  opcional), sem essa complicação.
 - **Não copia arte, ícone, nome ou marca** de Windows, macOS ou de qualquer
   terceiro: a inspiração é a *simplicidade*, a arte é própria (roxo/preto).
 - **Não é produto comercial**: é aprendizado público, para quem quiser aproveitar.
@@ -160,7 +187,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 | [`docs/etapas/etapa-05-projeto-logico.md`](docs/etapas/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, loja, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux/Windows), fluxos e ADRs. |
 | [`docs/etapas/etapa-06-projeto-fisico.md`](docs/etapas/etapa-06-projeto-fisico.md) | Tecnologias e versões fixadas/a fixar, estrutura de pastas completa, build da ISO sem tocar kernel/bootloader, pacotes selecionados, segurança e plano de testes. |
 | [`docs/etapas/etapa-07-planejamento.md`](docs/etapas/etapa-07-planejamento.md) | Entregas pequenas (MVP em diante), critérios de aceite, publicação (ISO só como asset da release, sem compactar), painel de teste e documentação completa. |
-| [`docs/circuitos/README.md`](docs/circuitos/README.md) | Parte dedicada de circuitos: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos/fronteiras e Windows — diagrama, passo a passo e rastreabilidade por circuito. |
+| [`docs/circuitos/README.md`](docs/circuitos/README.md) | Parte dedicada de circuitos: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos/fronteiras, Windows e contas/segurança — diagrama, passo a passo e rastreabilidade por circuito. |
 | [`docs/manual/README.md`](docs/manual/README.md) | Manual completo para leigo: o que é, como vai ser usar, home isolada simples, o que não faz e ordem de leitura. |
 | [`docs/conceito/home-isolada.md`](docs/conceito/home-isolada.md) | A home isolada em detalhe: o problema, os dois sentidos do isolamento e a sincronização escolhida pelo usuário. |
 | [`assets/conceito/circuito-completo.png`](assets/conceito/circuito-completo.png) | Diagrama do circuito inteiro: firmware → boot silencioso → login → desktop → programas isolados → loja/atualização, sobre a base oficial. |

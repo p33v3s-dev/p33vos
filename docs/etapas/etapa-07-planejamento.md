@@ -60,10 +60,13 @@ oficial registrado; SHA256 e guia de teste prontos. É o MVP: prova a tese
 
 Telas guiadas do UC-02 (idioma/teclado → disco com aviso claro → usuário e
 senha → progresso → reiniciar no sistema instalado), instalando base oficial
-e depois a camada. **Aceite:** instalar do zero no painel (disco virtual) e
-cair no login do sistema instalado, sem terminal em nenhum passo; cancelar
-antes da escrita não altera o disco; senha é a definida pelo usuário, sem
-senha padrão em instalação real.
+e depois a camada, já com **contas do usuário comum (D-18)**: uma conta só
+comum no dia a dia, elevação com senha só no momento certo e frase simples,
+`root` trancado sem login direto. **Aceite:** instalar do zero no painel
+(disco virtual) e cair no login do sistema instalado, sem terminal em
+nenhum passo; cancelar antes da escrita não altera o disco; senha é a
+definida pelo usuário, sem senha padrão em instalação real; dia a dia sem
+admin, elevação só da ação e root recusado (RF-59…RF-62).
 
 ### Entrega 3 — Loja e atualizador (M3 + M4)
 
@@ -124,11 +127,25 @@ final** pelos critérios do `AGENTS.md`. **Aceite:** critérios das entregas
 cobertura total, links sem quebra); criador testou no painel e, se quiser, na
 máquina dele, e disse "pode publicar".
 
+Família opcional (contas/cofres separados, só a designada eleva — RF-63)
+entra como melhoria pequena quando o criador aprovar, sem mudar a conta
+única principal. **Empresa** (contas, regras, aprovação remota, cadastro
+central, suporte registrado) fica **registrada como futuro** no circuito 09,
+fora do escopo inicial: só vira entrega com decisão nova do criador.
+
 Depois da entrega 6, o ritmo vira melhoria contínua em entregas pequenas do
 mesmo tamanho: cada uma com critério de aceite, teste no painel, documentação
 junto e publicação só com o "pode" — e retrospectiva de aprendizado (etapa
 12) fechando cada ciclo.
 
+
+```mermaid
+flowchart LR
+    E0["0 Fundação"] --> E1["1 MVP liga e entra"] --> E2["2 Instalador<br/>+ contas D-18"]
+    E2 --> E3["3 Loja e atualizador"] --> E4["4 Guardião"] --> E5["5 Linux invisível"]
+    E5 --> E51["5.1 Wine invisível"] --> E6["6 Polimento e release<br/>se o criador decidir"]
+    E6 -.-> FUT["Futuro: família opcional<br/>empresa só com decisão nova"]
+```
 
 ### 2.1 Plano em partes (aprovado pelo criador em 2026-12-28)
 
@@ -167,7 +184,8 @@ Regras do plano em partes:
    `assets/conceito/conceito-p4uos-v2.png`; arte em altíssima qualidade, sem corte, sem
    serrilhado, sem texto cortado; arte nova é arquivo novo com link no README.
 4. **Simplicidade provada:** nenhum passo do caminho do usuário comum exige
-   terminal, nome técnico de pacote ou conhecimento de partição.
+   terminal, nome técnico de pacote ou conhecimento de partição; conta
+   única comum no dia a dia e elevação só no momento certo (D-18).
 5. **Documentação completa junto:** manual, README (telas, acesso de teste
    quando houver, o que faz/não faz, limitações), mapa de pastas/arquivos,
    código comentado didaticamente, CHANGELOG e lista honesta atualizados.
@@ -189,6 +207,7 @@ Regras do plano em partes:
 | Home isolada complicar o uso | Janela de sincronização simples (tela 4 do conceito) e aceite de simplicidade na entrega 4; se complicar, redesenhar a tela, não furar a fronteira. |
 | Perfil KDE quebrar ao atualizar o KDE | Perfil é configuração versionada, não fork (ADR-002); e2e confere o desktop a cada atualização. |
 | Nome final colidir com marca existente | Checagem de colisão/marca antes de apresentar nome como viável; provisório continua até fechar. |
+| Empresa pesar no escopo inicial | D-18: foco no usuário comum; empresa só futuro registrado no circuito 09, entrega própria com decisão nova. |
 | Escopo crescer e virar fork disfarçado | Proibições do `AGENTS.md` e prova de hash a cada entrega; ideia que exige fork para e volta ao criador. |
 
 ## 5. O que falta para começar (decisões do criador)

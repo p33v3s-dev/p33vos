@@ -3,7 +3,9 @@
 > **Projeto:** **P4UOS** (*Private for you OS*), sistema baseado em FreeBSD;
 > nome fechado pelo criador em 2026-12-28.
 > **Estado:** especificação publicada; nada implementado ainda.
-> **Decisões de referência:** D-01…D-14 da etapa 1 (24/12/2026).
+> **Decisões de referência:** D-01…D-14 da etapa 1 (24/12/2026), com
+> atualizações registradas de 2026-12-28 (Linux/Windows, leveza, contas do
+> usuário comum D-18 e diagramas para tudo D-19).
 > **Método:** fontes oficiais do FreeBSD primeiro (Handbook, páginas de
 > manual, árvore de documentação). Onde a busca só devolveu cópia arquivada
 > de versão antiga do Handbook, isso está dito — antes de implementar,
@@ -209,6 +211,14 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 | Loja/atualização | Sim — `pkg` + atualização da base | Interface gráfica simples, rollback |
 | Instalador gráfico | Não — oficial é texto/roteirizável | Construir sobre ferramentas oficiais |
 | Hardware automático | Parcial — drivers por chip | Detecção/configuração + lista suportada |
+
+```mermaid
+flowchart TB
+    Q["Recurso desejado"] --> A{"Dá só com<br/>configuração/camada?"}
+    A -->|sim| OK["✅ Entra na camada<br/>com teste"]
+    A -->|com limite| LIM["⚠️ Entra declarando<br/>o limite antes"]
+    A -->|não| FAB["⛔ Não remendar a base<br/>contribuir ao fabricante<br/>ou declarar fora"]
+```
 
 ## 4. Riscos e mitigações
 

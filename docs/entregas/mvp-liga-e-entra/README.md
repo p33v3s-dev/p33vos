@@ -24,3 +24,11 @@ ainda não prova.
   instalador oficial — captura em `tela-boot-mvp.png`.
 - Ainda não prova: desktop KDE, login gráfico e boot silencioso com logo
   próprio. Isso é a evolução imediata do MVP, sem esconder o estado atual.
+
+```mermaid
+flowchart LR
+    N0["Base oficial conferida"] --> N1["Camada mínima"]
+    N1 --> N2["ISO local"]
+    N2 --> N3["Boot provado em QEMU"]
+    N3 --> N4["Teste e pode do criador"]
+```

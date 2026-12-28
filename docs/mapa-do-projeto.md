@@ -60,6 +60,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `docs/circuitos/06-linux.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/07-contratos-e-fronteiras.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/08-windows.md` | circuito do projeto (parte dedicada) | sim |
+| `docs/circuitos/09-contas-e-seguranca.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/README.md` | guia da pasta | sim |
 | `docs/conceito/README.md` | guia da pasta | sim |
 | `docs/conceito/home-isolada.md` | documentação do projeto | sim |
@@ -94,4 +95,15 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `tests/README.md` | guia da pasta | sim |
 | `versoes.md` | versões fixadas com fonte e hash | sim |
 
-Total: 59 arquivos, 25 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
+## O projeto em um desenho
+
+```mermaid
+flowchart TB
+    R["Raiz: README, AGENTS, LICENSE"] --> D["docs: etapas, circuitos, manual"]
+    R --> S["src: módulos M1–M8"]
+    R --> A["assets: artes próprias"]
+    D --> C["circuitos 00–09 com diagramas"]
+    S --> B["Base FreeBSD oficial intocada"]
+```
+
+Total: 60 arquivos, 25 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).

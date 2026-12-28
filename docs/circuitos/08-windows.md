@@ -83,3 +83,15 @@ pelo nome.
 | Requisitos / casos | Prova prevista |
 |---|---|
 | RF-53…RF-57; RI-22, RI-23 | `.exe`/`.msi` de teste da lista instala e abre só com dois cliques, sem nenhuma tela do Wine; programa fora da lista é barrado antes com mensagem simples; contêiner não vê home oficial nem vizinho; desinstalar remove sem resto perguntando guardar arquivos; terminal pede confirmação e ponto de volta restaura; nenhum material Microsoft no repositório/ISO; lista honesta confere com testes |
+
+## Estados do programa Windows
+
+```mermaid
+stateDiagram-v2
+    [*] --> Baixado: dois cliques no instalador
+    Baixado --> BarradoAntes: lista honesta diz não
+    Baixado --> InstalandoIsolado: lista permite
+    InstalandoIsolado --> Pronto: ícone criado, Wine invisível
+    Pronto --> Removido: desinstalar remove o contêiner
+    BarradoAntes --> [*]: mensagem simples
+```

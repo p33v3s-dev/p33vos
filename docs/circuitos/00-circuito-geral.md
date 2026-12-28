@@ -53,7 +53,10 @@ flowchart TB
    configurado de fábrica, instala isolado no contêiner e cria ícone — sem
    nenhuma tela/erro do Wine para leigo; lista honesta avisa limite antes e
    VM Windows só com licença do usuário.
-6. A base oficial (kernel + bootloader originais) fica embaixo de tudo,
+6. Contas (circuito 09): uma conta só, comum no dia a dia; administrador
+   só com senha no momento certo e frase simples, poder acabando ao
+   terminar a ação; `root` trancado e programa isolado sem admin.
+7. A base oficial (kernel + bootloader originais) fica embaixo de tudo,
    intocada: suporte do fabricante continua valendo.
 
 ## Contratos e o que nunca pode
@@ -68,10 +71,25 @@ mecanismo oficial. Detalhe em
 [Boot e login](01-boot-e-login.md) · [Instalador](02-instalador.md) ·
 [Home isolada / Guardião](03-home-isolada-guardiao.md) ·
 [Sincronização](04-sincronizacao.md) · [Atualização](05-atualizacao.md) ·
-[Linux](06-linux.md), [Windows](08-windows.md)
+[Linux](06-linux.md) · [Windows](08-windows.md) · [Contas e segurança](09-contas-e-seguranca.md)
 
 ## Rastreabilidade
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RN-01, RN-02 (base intocada); UC-01…UC-10 | hash kernel/bootloader igual ao oficial; e2e por circuito filho |
+| RN-01, RN-02 (base intocada); UC-01…UC-11; RF-59…RF-63 | hash kernel/bootloader igual ao oficial; e2e por circuito filho |
+
+## Sequência de um dia comum
+
+```mermaid
+sequenceDiagram
+    actor U as Usuário comum
+    participant D as Desktop M6
+    participant G as Guardião M5
+    participant P as Programa isolado
+    U->>D: liga, entra na conta única, dois cliques
+    D->>G: abrir isolado
+    G->>P: lança sem ver o cofre e sem admin
+    P-->>U: programa aberto
+    U->>G: sincroniza só o que aprovar
+```

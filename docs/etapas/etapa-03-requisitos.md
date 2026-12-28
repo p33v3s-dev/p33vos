@@ -3,7 +3,7 @@
 > **Projeto:** **P4UOS** (*Private for you OS*), sistema baseado em FreeBSD;
 > nome fechado pelo criador em 2026-12-28.
 > **Estado:** especificação publicada; nada implementado ainda.
-> **Fontes:** decisões D-01…D-14 da etapa 1 (24/12/2026) e evidências da
+> **Fontes:** decisões D-01…D-19 da etapa 1 (24–28/12/2026) e evidências da
 > etapa 2. Cada requisito aponta sua origem; cada critério de aceite é
 > verificável (teste, captura real ou conferência de documento).
 > **Como ler:** **RF** = requisito funcional (o que o sistema faz);
@@ -21,6 +21,8 @@
 | Ator | Quem é | O que precisa |
 |---|---|---|
 | Pessoa usuária | Pessoa comum, leiga, acostumada ao Windows | Instalar, ligar, abrir programas, atualizar — sem terminal |
+| Família (opcional) | Outras pessoas da casa, cada uma com sua conta | Cofre próprio, sem enxergar o dos outros; só a conta designada aprova administrador |
+| Empresa (futuro) | Funcionários e setor de informática | Registrado para depois: contas, regras, aprovação remota, cadastro central — fora do escopo inicial (D-18) |
 | Criador | Quem projeta, testa e aprova | Testar a ISO real antes de publicar; aprender explicando de volta |
 | Fabricante (FreeBSD) | Mantém kernel/base oficiais | Continuar sendo o suporte da base (D-02) |
 | Programa | Aplicativo nativo ou Linux | Rodar sem enxergar a home real, salvo o que foi sincronizado |
@@ -125,6 +127,16 @@
 | RF-35 | A pessoa entende o estado de cada programa (temporário/permanente, o que será destruído) em linguagem simples, antes de confirmar | Importante | D-05, D-09 | Capturas das telas de sincronização/confirmação aprovadas pelo criador |
 | RF-47 | A home isolada **nasce como cópia da estrutura da home principal** (pastas, configurações comuns, fontes, tema, idioma) **sem compartilhar o sensível**: documentos, fotos, senhas, chaves, histórico e arquivos pessoais **nunca copiam por padrão**, por uma **lista segura de fábrica ajustável pela pessoa** (ajuste registrado, vale para os nascimentos seguintes); a cópia é de verdade, não atalho/espelho, e a escrita do programa fica nela até a sincronização aprovada | Essencial | D-09 (ajuste de 27/12/2026) | Teste com home principal povoada de itens sensíveis marcados e tema/idioma/fonte configurados: caixa nova tem a estrutura e **zero** itens marcados; escrever na cópia não altera a home principal; ajustar a lista muda só a caixa seguinte (HI-CA-14) |
 
+### 3.6.1 Contas e segurança — usuário comum primeiro (D-18)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-59 | Na instalação a pessoa cria **uma conta só** (nome e senha), **comum no dia a dia** e autorizada a aprovar administrador com a própria senha; uso diário não pede senha nem roda com poder admin | Essencial | D-18, D-05 | Instalar criando uma conta; navegar/abrir programa/salvar arquivo sem pedido de senha e sem poder admin |
+| RF-60 | **Elevação só no momento certo:** ação de administrador abre janela **do sistema** com **frase simples** dizendo o que vai acontecer; a senha libera **só aquela ação** e o poder **acaba ao terminar**; cancelar/senha errada não faz a ação nem quebra nada | Essencial | D-18 | Ação admin de teste: frase clara, senha, ação feita e poder encerrado; repetir pede senha de novo; cancelar não altera o sistema |
+| RF-61 | **`root` trancado, sem login direto** no uso normal (gráfico, terminal comum ou rede); recuperação é caminho guiado e registrado do sistema, nunca entrar como chefe | Essencial | D-18 | Tentar login direto como root é recusado; caminho de recuperação guiado documentado e testado |
+| RF-62 | **Programa isolado sem poder de administrador:** não desenha pedido de senha, não pede elevação por conta própria e não alcança a home oficial | Essencial | D-18, D-09 | Programa de teste não eleva, não finge a janela do sistema e não lê a home oficial |
+| RF-63 | **Família opcional:** contas separadas, cada uma com seu **cofre**, sem enxergar o dos outros; só a conta **designada** aprova administrador. **Empresa é futuro registrado** (contas, regras, aprovação remota, cadastro central, suporte registrado sem abrir cofre pessoal), **fora do escopo inicial** | Importante (família) / Desejável (empresa, futuro) | D-18 | Conta de família não vê cofre da outra nem eleva sem designação; escopo inicial sem telas/regras de empresa; desenho futuro registrado no circuito 09 |
+
 ### 3.7 Atualização, loja e recuperação
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
@@ -135,7 +147,7 @@
 | RF-39 | Loja instala/remove/atualiza usando os **pacotes oficiais** (`pkg`) por baixo | Essencial | D-03, D-07 | Programa instalado pela loja consta como pacote oficial; remover limpa o programa |
 | RF-40 | Sem internet, o sistema continua usável e a loja/atualização **explica** a situação sem erro técnico | Importante | D-05 | Teste offline em VM: mensagem simples, nenhum travamento |
 
-### 3.8 Documentação e entrega (D-14)
+### 3.8 Documentação e entrega (D-14, D-19)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
 |---|---|---|---|---|
@@ -145,6 +157,7 @@
 | RF-44 | **README com todas as telas**, login/senha de teste, o que faz, o que **não** faz, limitações, requisitos e apontamentos para o manual/código | Essencial | D-14 | Checklist do README conferido a cada release |
 | RF-45 | Toda release tem **ISO testável** (asset sem compactar) + **SHA256** + **guia de teste** | Essencial | D-10, D-14 | Baixar a ISO da release, conferir hash, seguir o guia até o login |
 | RF-46 | **Lista honesta** (Linux e hardware) atualizada a cada release com o que foi provado | Importante | D-04 | Diff da lista entre releases bate com os testes registrados |
+| RF-64 | **Diagramas para tudo:** cada tema/circuito/etapa substantivo traz diagrama **Mermaid versionado** no tipo certo (fluxograma, casos de uso, C4, sequência, estados), respondendo uma pergunta real e atualizado junto com o texto; guia de pasta traz mapa da peça | Essencial | D-19 | Varredura: nenhum documento substantivo sem diagrama; nenhum diagrama decorativo, quebrado ou desatualizado (CHANGELOG/LICENSE excetuados) |
 
 ## 4. Requisitos não funcionais (RNF)
 
@@ -165,6 +178,7 @@
 | RNF-13 | **Acessibilidade básica:** fonte legível, contraste, navegação por teclado nas telas principais | Desejável | D-05 | Conferência das telas principais com teclado e fonte ampliada |
 | RNF-14 | **Rastreabilidade:** requisito → teste → evidência, sem requisito órfão | Importante | D-14 | Matriz requisito→teste atualizada a cada entrega |
 | RNF-15 | **Leveza Linux mensurável:** bases Debian/Rocky **mínimas** (só o essencial), **baixadas só no primeiro uso de cada família**, **compartilhadas** entre contêineres (cada aplicação guarda só o que é dela), **dormindo e liberando memória** ao fechar o último programa, **compressão/deduplicação**, **limpeza automática** de cache/temporários e **desinstalar devolve o espaço inteiro** | Essencial | D-17 | Medir ISO sem bases, disco após 1º `.deb`, após 1º `.rpm`, após 10 aplicações e após desinstalar; memória com base dormindo × acordada; números registrados por release |
+| RNF-17 | **Menor poder sempre:** conta comum no dia a dia, elevação curta só para a ação aprovada, `root` sem login direto e programa isolado sem admin — segurança sem complicar o usuário comum | Essencial | D-18 | RF-59…RF-62 provados juntos; nenhuma sessão admin persistente; nenhum programa com canal de elevação |
 | RNF-16 | **Zero jargão para o super leigo:** telas de instalar/abrir/desinstalar programa Linux usam só palavras de gente; detalhe técnico só atrás da porta do usuário avançado | Essencial | D-17, D-05 | Revisão das telas RF-58 com lista de palavras proibidas; roteiro leigo sem ajuda técnica |
 
 ## 5. Requisitos inversos (RI) — o que **não** fazer nem prometer
@@ -194,6 +208,7 @@
 | RI-21 | …prometer atualização que nunca reinicia, nunca quebra, ou desempenho igual/melhor que Windows em tudo | Matriz de viabilidade (etapa 4, §14) | RF-36/RF-37 (ponto de volta) e RNF-12 (só o medido) |
 | RI-22 | …prometer rodar **todo** programa Windows, ou driver para hardware que a base oficial não suporta | Matriz de viabilidade (etapa 4, §14) | RF-55: fora da lista honesta, não anuncia; RF-04/RF-24 avisam antes |
 | RI-23 | …distribuir Windows, chave ou qualquer material da Microsoft, ou mostrar tela/erro do Wine para a pessoa comum | D-16 | RF-53/RF-56: inventário sem material Microsoft; nenhuma tela menciona Wine |
+| RI-25 | …rodar o dia a dia como administrador, elevar em silêncio ou de forma permanente, permitir login direto como `root`, dar poder admin a programa isolado, ou trazer empresa (regras/aprovação remota/cadastro central) para o escopo inicial | D-18 | RF-59…RF-63: elevação só no momento certo com frase simples; root recusado; programa sem admin; escopo inicial só usuário comum/família opcional |
 | RI-24 | …encher a ISO/disco com bases Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -213,6 +228,18 @@
 | CU-11 | Testar a ISO antes de publicar | Criador | RF-06, RF-45, RN-08 |
 | CU-12 | Conferir o que funciona (Linux/hardware) | Pessoa usuária/criador | RF-24, RF-27, RF-46 |
 | CU-13 | Usar programa Windows da lista (dois cliques no .exe/.msi, sem ver o Wine) | Pessoa usuária | RF-53…RF-57 |
+| CU-14 | Aprovar ação de administrador com a senha, só naquele momento | Pessoa usuária | RF-59…RF-62, RNF-17, RI-25 |
+| CU-15 | Usar conta de família com cofre próprio (opcional) | Família | RF-63 |
+
+```mermaid
+flowchart LR
+    U["Pessoa usuária"] --> CU1["Instalar e entrar<br/>CU-01, CU-02"]
+    U --> CU2["Usar com dois cliques<br/>CU-04…CU-09"]
+    U --> CU3["Linux/Windows isolados<br/>CU-06, CU-13"]
+    U --> CU4["Aprovar admin só<br/>no momento certo · CU-14"]
+    F["Família opcional"] --> CU5["Conta com cofre próprio<br/>CU-15"]
+    E["Empresa — futuro"] -.-> CU6["Regras e cadastro central<br/>fora do escopo inicial"]
+```
 
 ## 7. Restrições e premissas
 
@@ -246,6 +273,8 @@
 | D-15 Linux por VM invisível | RF-25…RF-28, RF-48…RF-52, RI-05 |
 | D-16 Windows por Wine invisível | RF-53…RF-57, RI-22, RI-23 |
 | D-17 leveza e fluxo super leigo | RF-58, RNF-15, RNF-16, RI-24 |
+| D-18 contas e segurança, usuário comum primeiro | RF-59…RF-63, RNF-17, RI-25 |
+| D-19 diagramas para tudo | RF-64 |
 
 ## 9. Fora de escopo desta etapa
 

@@ -11,3 +11,10 @@
 Kernel e bootloader são os oficiais dessa base, sem alteração. Nunca
 distribuir Windows/Microsoft: VM Windows só com licença do usuário. Atualizar a
 base é mudança registrada aqui e no CHANGELOG, testada, com volta atrás.
+
+```mermaid
+flowchart LR
+    N0["Fonte oficial"] --> N1["Versão fixada com hash"]
+    N1 --> N2["Teste na entrega"]
+    N2 --> N3["Atualizar registrado com volta atrás"]
+```

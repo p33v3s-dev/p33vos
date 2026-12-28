@@ -113,3 +113,19 @@ reinstalar nada.
 | Requisitos / casos | Prova prevista |
 |---|---|
 | RF-25…RF-28, RF-46, RF-48…RF-52, RF-58, RNF-15, RNF-16; UC-06 | `.deb` e `.rpm` de teste com dependência instalam pelo fluxo Instalar → frases de gente → Pronto!/Abrir agora, zero jargão, ícone criado; ISO sem bases, base mínima só no 1º uso e compartilhada, dormindo sem gastar memória, desinstalar devolve o espaço (medições registradas); contêiner não vê home oficial nem vizinho; terminais pedem confirmação e ponto de volta restaura; lista honesta confere com testes |
+
+## Sequência dos dois cliques
+
+```mermaid
+sequenceDiagram
+    actor U as Pessoa leiga
+    participant S as P4UOS
+    participant B as Base Debian ou Rocky
+    participant C as Contêiner da aplicação
+    U->>S: dois cliques no pacote
+    S-->>U: nome, desenho e botão Instalar
+    U->>S: Instalar
+    S->>B: acorda só a base certa (baixa na 1ª vez)
+    B->>C: cria contêiner e instala dependências dentro
+    S-->>U: Pronto! Abrir agora, ícone criado
+```

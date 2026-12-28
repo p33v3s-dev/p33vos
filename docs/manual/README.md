@@ -22,7 +22,12 @@ abrimos o motor — assim o suporte do fabricante continua valendo.
 2. **Instalar**: telas gráficas, próximo/próximo/concluir, como no Windows.
    A cara é nossa; por baixo, quem particiona e copia o sistema são as
    ferramentas oficiais — não reinventamos a parte perigosa.
-3. **Entrar**: tela de login simples, senha definida por você na instalação.
+3. **Entrar**: tela de login simples, com a **conta única** que você criou
+   na instalação (nome e senha). No dia a dia ela é comum, sem poder de
+   administrador aberto; quando algo precisa desse poder, o sistema pede
+   sua senha só naquele momento, com frase simples, e o poder acaba ao
+   terminar. Você não precisa de duas contas nem de saber o que é `root`
+   (o chefe do sistema fica trancado, sem login direto).
 4. **Usar**: desktop KDE limpo, barra embaixo, relógio, dois cliques abre.
 5. **Instalar programa**: dois cliques num `.deb`/`.rpm` e aparece só o nome e o desenho do programa com um botão grande **Instalar**; barrinha com frases simples (“preparando”, “instalando”, “quase lá”), **Pronto!** e **Abrir agora**, com ícone criado (loja opcional, sem terminal e sem palavra técnica). O sistema é leve: a base de cada família é mínima, só desce na primeira vez que você usa aquele tipo de programa, é compartilhada e dorme sem gastar memória. Desinstalar remove o contêiner do programa devolvendo o espaço, perguntando guardar os arquivos.
 6. **Atualizar**: um clique, com volta atrás se algo der errado.
@@ -30,6 +35,16 @@ abrimos o motor — assim o suporte do fabricante continua valendo.
 8. **Programas Windows**: dois cliques no `.exe`/`.msi` e o sistema instala
    isolado por trás — você nunca vê o Wine. Lista honesta do que funciona;
    Windows de verdade em VM só com a sua licença.
+
+```mermaid
+flowchart LR
+    A["Ligar<br/>só o logo"] --> B["Entrar<br/>sua conta única"]
+    B --> C["Dois cliques<br/>programa abre isolado"]
+    C --> D{"Precisa de<br/>administrador?"}
+    D -->|não| C
+    D -->|sim| E["Senha com frase simples<br/>só para esta ação"]
+    E --> C
+```
 
 ## 3. A home isolada, explicada simples
 
@@ -42,6 +57,14 @@ fotos, senhas, chaves e histórico nunca copiam por padrão.
 
 Arquivo só atravessa entre a casa do programa e o cofre quando **você**
 marca e aprova, na janela de sincronização. Nada atravessa escondido.
+
+## 3.1 Família e empresa, sem complicar
+
+Se quiser, cada pessoa da família pode ter sua conta e seu cofre, sem
+enxergar os arquivos dos outros; só a conta escolhida aprova administrador.
+Empresa — regras para todos os computadores, aprovação pelo setor de
+informática, cadastro central — fica registrada como **futuro**: não entra
+agora e não complica a vida de quem só quer usar em casa.
 
 ## 4. O que o P4UOS não faz (honestidade)
 

@@ -907,3 +907,18 @@ como base de arquitetura:
   bootloader nem kernel**, mantendo o suporte do fabricante.
 
 **Nada entra nem sai sem passar pelo Guardião e pela sua decisão.**
+
+## Diagrama de sequência — sincronizar escolhendo
+
+```mermaid
+sequenceDiagram
+    actor U as Pessoa
+    participant G as Guardião
+    participant C as Caixa do programa
+    participant H as Home oficial (cofre)
+    C-->>G: arquivos produzidos na caixa
+    G-->>U: lista para marcar o que guardar
+    U->>G: aprova tudo, parte ou nada
+    G->>H: copia só o aprovado, com histórico
+    G->>C: destrói o resto da caixa temporária
+```

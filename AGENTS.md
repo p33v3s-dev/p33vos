@@ -53,6 +53,8 @@ Documentos irmãos (ler nesta ordem):
 | D16 | **Linux por VM invisível, dois cliques no .deb/.rpm** | Aprovado pelo criador em 2026-12-28: compatibilidade Linux por **máquina virtual invisível** em vez de depender só do Linuxulator. **Duas bases compartilhadas** — Debian para `.deb`, Rocky para `.rpm` — dormindo até serem chamadas; **cada aplicação em contêiner isolado** dentro da sua base. Dois cliques num `.deb`/`.rpm` instala tudo sozinho (dependências, Java etc. **dentro do contêiner**), cria ícone e abre como programa comum; pessoa leiga não precisa saber de nada e a **loja é opcional** (descoberta, não requisito). Desinstalar = **remover o contêiner**, perguntando antes se guarda os arquivos salvos. **Terminais específicos** para usuário avançado (sistema FreeBSD, Debian, Rocky, contêiner da aplicação) atrás de confirmação, sem alcançar a home oficial, com ponto de volta. Kernel/bootloader/base oficiais intocados. Detalhe: `docs/circuitos/06-linux.md`, etapa 4 §14, RF-48…RF-52; leveza/fluxo leigo em D18. |
 | D17 | **Windows por Wine invisível, dois cliques no .exe/.msi** | Aprovado pelo criador em 2026-12-28: o **Wine fica escondido na camada, configurado de fábrica**, e a pessoa comum nunca vê tela, nome ou erro dele. Dois cliques num `.exe`/`.msi` instala **isolado no contêiner da aplicação**, cria ícone e abre como programa comum; se não funcionar, **mensagem simples antes**, sem erro técnico cru. **Lista honesta** obrigatória (funciona/ressalva/não funciona/não testado). **VM Windows invisível só com licença do próprio usuário — nunca distribuir Windows nem nada da Microsoft.** Terminal avançado do contêiner atrás de confirmação, sem alcançar a home oficial, com ponto de volta. Detalhe: `docs/circuitos/08-windows.md`, etapa 4 §14, RF-53…RF-57. |
 | D18 | **Leveza Linux e fluxo super leigo** | Aprovado pelo criador em 2026-12-28: bases Debian/Rocky **mínimas** (só o essencial, sem desktop/programas repetidos delas), **baixadas só no primeiro uso de cada família** (`.deb` traz Debian, `.rpm` traz Rocky; quem nunca usa pacote Linux não paga o peso), **base compartilhada** entre todos os contêineres da família (cada aplicação guarda só o que é dela), base **dorme liberando memória** ao fechar o último programa dela, **compressão/deduplicação** do que é igual, **limpeza automática** de cache/temporários e **desinstalar devolve o espaço inteiro**. Fluxo para **usuário super leigo**: dois cliques no `.deb`/`.rpm` abre janela simples com **nome e desenho do programa e botão grande Instalar**; barra com **frases de gente** (“preparando”, “instalando”, “quase lá”); fim com **Pronto!** e botão **Abrir agora**, ícone criado; **nenhuma palavra técnica** na tela (nada de dependência, repositório, contêiner ou VM) e erro só em **linguagem simples**, dizendo o que fazer, sem código. Detalhe: `docs/circuitos/06-linux.md`, etapa 4 §14, RF-58, RNF-15/RNF-16. |
+| D19 | **Contas e segurança: usuário comum primeiro** | Aprovado pelo criador em 2026-12-28: **foco inicial no usuário comum**. Na instalação a pessoa cria **uma conta só** (nome e senha), **comum no dia a dia** e autorizada a aprovar administrador; elevação **só no momento certo**, em janela do sistema com **frase simples** dizendo o que vai acontecer, e o poder **acaba ao terminar a ação** (nada de sessão admin aberta, nada silencioso). **`root` trancado, sem login direto** no uso normal. **Programa isolado sem poder de administrador**, sem desenhar pedido de senha nem pedir elevação. **Família opcional:** contas separadas, cada uma com seu cofre, só a designada aprova administrador. **Empresa é futuro registrado** (contas, regras, aprovação remota pelo setor de informática, cadastro central, suporte registrado sem abrir cofre pessoal), **fora do escopo inicial** e sem complicar a conta única. Detalhe: `docs/circuitos/09-contas-e-seguranca.md`, etapa 4 §14, RF-59…RF-63. |
+| D20 | **Diagramas para tudo** | Pedido do criador em 2026-12-28: **entender vendo**. Toda documentação substantiva traz diagrama **Mermaid versionado junto do texto** no tipo que couber — fluxograma para processo/decisão, casos de uso para atores, contexto/contêineres C4 para arquitetura, sequência para conversa entre partes, estados para ciclo de vida — **sem diagrama decorativo sem sentido**: cada um responde uma pergunta (quem fala com quem, em que ordem, o que acontece se falhar) e é atualizado na mesma entrega que muda o desenho. Guia de pasta traz mapa de onde a peça mora; CHANGELOG e LICENSE são as únicas exceções (histórico e texto jurídico). |
 | D15 | **Plano em partes** | Aprovado pelo criador em 2026-12-28: Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 bootloader apenas **configurado** (boot silencioso/logo/Esc), sem modificar; Parte 3 kernel apenas **configurado**/ligando recursos oficiais (Linux, isolamento, drivers), sem modificar. Sem se prender a dar suporte a nada da base; sistema base completo e oficial; atualização troca a base e reaplica a camada; cada parte é entrega pequena testável com volta atrás. Detalhe na etapa 7, seção 2.1. Não implementar antes de estar tudo redondo e do "pode" do criador. |
 
 ## 3. Proibições (nunca fazer)
@@ -85,7 +87,11 @@ Documentos irmãos (ler nesta ordem):
 11. **Não usar navegador como caminho padrão**: trabalhar em pastas locais com
     Git e terminal/integrações conectadas. Navegador só quando não houver
     outro caminho (ex.: configurar um acesso para depois usar o terminal).
-12. **Não colocar ISO dentro do repositório** nem em pasta de releases, nem
+12. **Não abrir poder de administrador no dia a dia**: conta comum sempre;
+    elevação só no momento certo, com frase simples e poder que acaba ao
+    terminar a ação; `root` sem login direto; programa isolado nunca com
+    poder admin nem pedindo senha; empresa não entra no escopo inicial (D19).
+13. **Não colocar ISO dentro do repositório** nem em pasta de releases, nem
     compactada: ISO é **asset da release com tag, sem compactar**, com SHA256
     e guia de teste (seção 7).
 
@@ -121,6 +127,15 @@ aprovação do criador.
 10. Publicação, versionamento e rollback
 11. Documentação (README, requisitos, arquitetura com diagramas Mermaid/C4, ADRs, CHANGELOG)
 12. Retrospectiva e aprendizado (explicar de volta; se não dá para explicar, ainda não aprendeu)
+
+```mermaid
+flowchart LR
+    A["1 Ideia"] --> B["2 Pesquisa"] --> C["3 Requisitos"] --> D["4 Conceitual"]
+    D --> E["5 Lógico"] --> F["6 Físico"] --> G["7 Planejamento<br/>e aprovação"]
+    G -->|"pode do criador"| H["8 Implementação"] --> I["9 Testes"] --> J["10 Publicação"]
+    J --> K["11 Documentação"] --> L["12 Retrospectiva"]
+    L -.->|"aprendizado vira<br/>próxima ideia"| A
+```
 
 Estado neste projeto: etapas 1–3 decididas pelo criador (decisões D1–D14);
 etapas 4–7 escritas nesta especificação; etapa 8 em diante **só depois do
@@ -168,6 +183,9 @@ Regras de execução dentro da metodologia:
   e o que quebra se faltar um).
 - **Pastas bem organizadas**: código por módulo, documentação por tipo,
   raiz limpa, README espelhando as pastas (estrutura na etapa 6).
+- **Diagramas para tudo (D20)**: fluxograma, casos de uso, C4, sequência e
+  estados em Mermaid versionado, onde couber, em toda documentação
+  substantiva; nenhum diagrama decorativo ou desatualizado.
 - **Visual idêntico ao conceito aprovado**: arte real e fonte suave, nada de
   desenho quadrado/feio por código; mostrar captura real antes de publicar;
   arte em altíssima qualidade, sem corte e sem serrilhado, comparada com o
@@ -218,7 +236,7 @@ quando for publicado, tem repositório próprio.
    (bases Debian/Rocky dormindo, contêiner isolado por aplicação, dois cliques
    em .deb/.rpm instala dependências dentro do contêiner, desinstalar remove o
    contêiner, terminais avançados atrás de confirmação)** e programas
-   selecionados e **Wine invisível configurado de fábrica (dois cliques em .exe/.msi instala isolado no contêiner, sem tela/erro do Wine para leigo; VM Windows só com licença do usuário, nunca distribuir Microsoft)** (módulos da etapa 5, circuitos em `docs/circuitos/06-linux.md` e `docs/circuitos/08-windows.md`).
+   selecionados e **Wine invisível configurado de fábrica (dois cliques em .exe/.msi instala isolado no contêiner, sem tela/erro do Wine para leigo; VM Windows só com licença do usuário, nunca distribuir Microsoft)** e **contas do usuário comum primeiro (uma conta criada na instalação, comum no dia a dia, elevação com senha só no momento certo e frase simples, poder acabando ao terminar, `root` trancado sem login direto, programa isolado sem admin; família opcional com cofres separados; empresa só futuro registrado, fora do escopo inicial)** (módulos da etapa 5, circuitos em `docs/circuitos/06-linux.md`, `docs/circuitos/08-windows.md` e `docs/circuitos/09-contas-e-seguranca.md`).
 5. Gerar a ISO pelo build da etapa 6, testar no painel e com os testes da
    etapa 6, mostrar captura real e o artefato ao criador.
 6. Publicar só com aprovação: código + documentação + ISO (asset da release,
@@ -232,8 +250,8 @@ quando for publicado, tem repositório próprio.
 Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
 
 1. Ler `README.md`, este arquivo, etapas 1–7, `docs/circuitos/README.md` e
-   **todos** os circuitos `00`–`08`, `docs/conceito/home-isolada.md` e o mapa.
-2. Conferir as decisões D1–D18 acima; em conflito entre documentos, vale a
+   **todos** os circuitos `00`–`09`, `docs/conceito/home-isolada.md` e o mapa.
+2. Conferir as decisões D1–D20 acima; em conflito entre documentos, vale a
    decisão mais recente do criador registrada aqui, e o documento desatualizado
    deve ser corrigido na mesma entrega (nada fica desatualizado).
 3. Base FreeBSD oficial fixada em `versoes.md`, kernel/bootloader intocados
@@ -261,6 +279,15 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
    home oficial, com ponto de volta.
 7. Home isolada exatamente como D12; nenhum circuito fura o cofre — inclusive
    contêineres Linux/Windows e terminais avançados.
-8. Antes de publicar: inventário, links internos, mapa com cobertura total,
+8. Contas e segurança (D19) exatamente como
+   `docs/circuitos/09-contas-e-seguranca.md`: uma conta criada na instalação,
+   comum no dia a dia; elevação com senha só no momento certo, janela do
+   sistema com frase simples, poder acabando ao terminar a ação, cancelar/
+   senha errada sem efeito; `root` trancado sem login direto; programa
+   isolado sem poder admin, sem desenhar pedido de senha nem pedir elevação;
+   família opcional com contas/cofres separados e só a designada elevando;
+   empresa apenas futuro registrado (contas, regras, aprovação remota,
+   cadastro central, suporte registrado), fora do escopo inicial.
+9. Antes de publicar: inventário, links internos, mapa com cobertura total,
    vazamento (nome do criador só onde autorizado), diferença zero local/remoto
    e relatório listando código, documentação e artefato.

@@ -6,7 +6,7 @@
 >
 > Metodologia P33V3S, etapa 5 de 12. Entrada: o conceito da
 > [etapa 4](etapa-04-projeto-conceitual.md) (domínio, atores, glossário,
-> UC-01…UC-10, imagem conceitual). Saída: os módulos da nossa camada, as
+> UC-01…UC-11, imagem conceitual). Saída: os módulos da nossa camada, as
 > interfaces entre eles, os fluxos principais e as decisões de arquitetura
 > (ADRs) — ainda sem amarrar tecnologia/versão, que é a etapa 6.
 
@@ -48,8 +48,10 @@ em português dizendo o que faz, por que existe e o que quebra se sair.
 Responsabilidades: boot silencioso com Esc para detalhes (UC-01/UC-08) usando
 o mecanismo oficial de tela de boot; serviços de desktop ligados; rede,
 som, vídeo e energia com padrões sensatos para casa; idioma/teclado/fuso
-padrão; política de permissões do usuário comum (sem poder de administrador
-no dia a dia). Interface: é **dado**, não programa — quem aplica é o
+padrão; política de contas e permissões do usuário comum (D-18: uma conta só,
+comum no dia a dia, elevação com senha só para a ação aprovada, `root`
+trancado sem login direto; família opcional com cofres separados; empresa
+só futuro registrado). Interface: é **dado**, não programa — quem aplica é o
 instalador (M2) na instalação e o atualizador (M4) quando a camada muda.
 Regra: ajuste que não couber em mecanismo oficial não entra; vira pergunta ao
 criador, nunca remendo.
@@ -57,7 +59,8 @@ criador, nunca remendo.
 ### M2 — Instalador gráfico
 
 Telas guiadas do UC-02: idioma/teclado → disco (com aviso claro e
-confirmação do que será apagado) → usuário e senha → progresso → reiniciar no
+confirmação do que será apagado) → **uma conta só** (nome e senha, comum no
+dia a dia e autorizada a aprovar administrador — D-18) → progresso → reiniciar no
 sistema instalado. **Não é do zero inteiro: são duas camadas.** A cara é
 nossa, do zero — janela gráfica em tela cheia, logo, textos simples,
 passo a passo tipo Windows, barra de progresso e erro em linguagem de
@@ -68,7 +71,8 @@ fazer; o instalador chama essas ferramentas na ordem certa e traduz o
 resultado para a tela. Reinventar particionamento do zero seria o caminho
 para apagar o disco errado de alguém. Por baixo, duas fases, nesta ordem:
 (1) instala a **base oficial** pelo caminho oficial dela; (2) aplica a nossa
-camada (M1 + M6 + M7 + programas selecionados) e já deixa a home oficial
+camada (M1 + M6 + M7 + programas selecionados), deixa `root` trancado sem
+login direto e já deixa a home oficial
 como cofre e o Guardião (M5) configurado, sem a pessoa precisar saber que
 isso existe. Ele nunca compila nem altera kernel/bootloader. Avisos da
 matriz de viabilidade (hardware, Secure Boot) aparecem **antes** do ponto
@@ -125,7 +129,9 @@ isolamento é fixada na etapa 6, sempre sobre mecanismos oficiais da base.
 O desktop limpo como **perfil versionado** do KDE Plasma: barra embaixo com
 Iniciar e relógio, poucos ícones, papel de parede e tema roxo/preto em arte
 própria, dois cliques para abrir, login simples (tela 2 do conceito) e
-atalhos sensatos. É configuração do KDE entregue para cada usuário novo, não
+atalhos sensatos. Também é a cara da **elevação** (D-18): janela do sistema
+com frase simples pedindo a senha só para a ação de administrador, fora do
+alcance de qualquer programa isolado. É configuração do KDE entregue para cada usuário novo, não
 um fork do KDE: atualizar o KDE pela base não pode quebrar o perfil, e o
 perfil não pode impedir o usuário de personalizar depois — ele é o ponto de
 partida limpo, não uma gaiola. Captura real do perfil é comparada com a
@@ -177,6 +183,7 @@ volta. Circuito completo: `docs/circuitos/08-windows.md`.
 | M4 Atualizador → M1/M6/M7 | "Reaplique a camada na versão nova" — sem tocar na home real nem nas pastas isoladas. |
 | M5 Guardião → usuário | Janela de sincronização: listar, marcar, sincronizar, ver histórico do que atravessou. |
 | Qualquer módulo → base oficial | Só por mecanismo oficial (configuração, pacote, canal de atualização). Nunca binário alterado. |
+| M2/M1/M6 → contas (D-18) | M2 cria a conta única comum; M1 fixa a política (elevação curta, `root` trancado); M6 desenha login e janela de elevação com frase simples. Programa isolado não tem canal de elevação. |
 
 Regras dos contratos: nenhum módulo escreve na home real exceto o Guardião, e
 só com escolha explícita do usuário; nenhum módulo guarda senha; todo erro
@@ -245,6 +252,36 @@ flowchart LR
     j -->|"não"| l["Volta atrás (UC-09)<br/>sem perder a home real"]
 ```
 
+### 3.4 Aprovar administrador só no momento certo (UC-11, D-18)
+
+```mermaid
+sequenceDiagram
+    actor U as Pessoa (conta comum)
+    participant S as Sistema (M6/M1)
+    participant A as Ação de administrador
+    participant P as Programa isolado
+    U->>S: pede ação do sistema
+    S-->>U: frase simples + senha
+    alt senha certa
+        U->>S: senha
+        S->>A: libera só esta ação
+        A-->>S: terminou, poder acaba
+    else cancelar ou senha errada
+        S-->>U: nada foi feito, sem quebra
+    end
+    P--xS: sem poder admin, não pede elevação
+```
+
+```mermaid
+stateDiagram-v2
+    [*] --> ContaComum: criada na instalação
+    ContaComum --> ElevacaoPedida: ação de administrador
+    ElevacaoPedida --> ContaComum: cancelar ou senha errada
+    ElevacaoPedida --> PoderDaAcao: senha certa
+    PoderDaAcao --> ContaComum: ação terminou
+    note right of ContaComum: root trancado, sem login direto
+```
+
 ## 4. Dados lógicos (o que o sistema guarda, conceitualmente)
 
 | Dado | Dono | Observação |
@@ -258,6 +295,7 @@ flowchart LR
 | Histórico de sincronizações | Guardião | O que atravessou, quando, em que sentido, por escolha de quem. |
 | Estado anterior à atualização | Atualizador (M4) | É o que permite a volta atrás do UC-09. |
 | Registros (logs) de instalação/atualização | M2/M4 | Para diagnóstico; nunca contêm senha. |
+| Conta única e política de elevação | M1/M2/M6 (mecanismo oficial da base) | Conta comum no dia a dia; elevação só da ação; `root` trancado; nenhum módulo guarda senha. Família opcional com cofres separados; empresa futuro registrado. |
 
 ## 5. Decisões de arquitetura (ADRs)
 
@@ -320,6 +358,18 @@ telas guiadas, em duas fases (base oficial pelo caminho oficial → nossa
 camada). Consequências: a ISO é a base oficial + camada embutida (build na
 etapa 6), sem kernel/bootloader alterados em nenhum momento.
 
+**ADR-009 — Contas: usuário comum primeiro (2026-12-28).** Contexto: quem
+vem do Windows usa uma conta só para tudo, mas viver como administrador
+expõe o sistema a qualquer programa. Decisão: uma conta criada na
+instalação, comum no dia a dia e autorizada a aprovar administrador;
+elevação com senha só no momento certo, em janela do sistema com frase
+simples, poder acabando ao terminar a ação; `root` trancado sem login
+direto; programa isolado sem admin e sem canal de elevação. Família
+opcional com contas/cofres separados (só a designada eleva); empresa
+(contas, regras, aprovação remota, cadastro central, suporte registrado)
+fica como futuro registrado, fora do escopo inicial. Consequências:
+simplicidade de conta única sem poder aberto; nenhum módulo guarda senha.
+
 > **Plano em partes (2026-12-28):** instalador nosso sobre ferramentas
 > oficiais → bootloader apenas configurado → kernel apenas configurado,
 > base completa e oficial, sem suporte nosso à base — detalhe na
@@ -332,7 +382,7 @@ etapa 6), sem kernel/bootloader alterados em nenhum momento.
 - Fluxos de ligar/entrar, abrir/sincronizar e instalar/atualizar (seção 3),
   rastreáveis aos UC da etapa 4.
 - Dados lógicos e seus donos (seção 4).
-- ADRs 001–008 (seção 5): a etapa 6 fixa tecnologia/versão **dentro** destas
+- ADRs 001–009 (seção 5): a etapa 6 fixa tecnologia/versão **dentro** destas
   decisões; mudar um ADR é decisão nova, registrada e aprovada pelo criador.
 
 ---
@@ -342,7 +392,7 @@ etapa 6), sem kernel/bootloader alterados em nenhum momento.
 A visão de circuitos ganhou **parte dedicada** a pedido do criador em
 2026-12-28: [`docs/circuitos/`](../circuitos/README.md), um documento por
 circuito — geral, boot/login, instalador, estados da home isolada,
-sincronização, atualização com volta atrás, Linux, contratos/fronteiras e Windows —
+sincronização, atualização com volta atrás, Linux, contratos/fronteiras, Windows e contas/segurança —
 cada um com diagrama Mermaid, passo a passo, falhas e rastreabilidade.
 O caminho antigo `docs/arquitetura/circuitos-logicos.md` fica como
 apontamento. Regras que os
@@ -373,6 +423,7 @@ circuitos garantem:
 | Sincronização | UC-07 | e2e marcar/aprovar/histórico nos dois sentidos |
 | Linux | UC-06; D10/D11/D16/D18; RF-58, RNF-15/RNF-16 | fluxo leigo Instalar→Pronto! sem jargão; medições de leveza; programa da lista abre; barrado explica simples |
 | Windows | UC-10; D17; RF-53…RF-57 | .exe/.msi da lista abre sem ver Wine; fora da lista barra antes; sem material Microsoft |
+| Contas e segurança | UC-11; D19; RF-59…RF-63, RNF-17, RI-25 | conta única comum; elevação só da ação; root recusado; programa sem admin; família/cofres; sem empresa no escopo inicial |
 | Base intocada | RN-01, RN-02; ADR-001 | hash kernel/bootloader igual ao oficial |
 
 Requisitos completos e critérios de aceite na

@@ -44,7 +44,14 @@ def gerar_mapa(files):
         else: what = "documentação do projeto"
         edit = "não — gerado por script" if f == "docs/mapa-do-projeto.md" else "sim"
         L.append(f"| `{f}` | {what} | {edit} |")
-    L += ["", f"Total: {len(files)} arquivos, {len(dirs)} pastas (contando a raiz). "
+    L += ["", "## O projeto em um desenho", "", "```mermaid", "flowchart TB",
+          '    R["Raiz: README, AGENTS, LICENSE"] --> D["docs: etapas, circuitos, manual"]',
+          '    R --> S["src: módulos M1–M8"]',
+          '    R --> A["assets: artes próprias"]',
+          '    D --> C["circuitos 00–09 com diagramas"]',
+          '    S --> B["Base FreeBSD oficial intocada"]',
+          "```", "",
+          f"Total: {len(files)} arquivos, {len(dirs)} pastas (contando a raiz). "
           "Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar)."]
     (R / "docs/mapa-do-projeto.md").write_text("\n".join(L) + "\n")
     return dirs

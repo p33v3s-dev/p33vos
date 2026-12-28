@@ -30,6 +30,7 @@ e com volta atrás — nunca "pega a mais nova e torce".
 | Pacotes/programas | Canais oficiais de pacotes da base (loja M3 e atualizador M4 sobre eles) | Conjunto registrado por entrega (lista de pacotes versionada) |
 | Compatibilidade Windows | **Wine invisível** (M8) configurado de fábrica, contêiner isolado por aplicação, lista honesta; VM Windows só com licença do usuário, **nunca distribuir Microsoft** | Versão do Wine fixada em `versoes.md` na entrega; lista honesta provada nessa versão |
 | Compatibilidade Linux | **VM invisível** (M7) com bases **Debian/Rocky mínimas** compartilhadas dormindo e contêiner isolado por aplicação; Linuxulator oficial como caminho leve complementar. **Leveza (D-17/RNF-15):** bases fora da ISO, baixadas só no primeiro uso de cada família, compartilhadas, dormindo e liberando memória, compressão/deduplicação, limpeza automática, desinstalar devolve o espaço; medições disco/memória por release | Versões das bases fixadas em `versoes.md` na entrega; lista honesta provada nessas versões |
+| Contas e elevação | Conta única comum criada pelo instalador (M2), política declarativa no M1 e janela de elevação do M6 sobre mecanismos oficiais de contas/permissões da base; `root` trancado sem login direto; família opcional com cofres separados; empresa futuro registrado (D-18) | Mecanismo oficial da base fixada; prova RF-59…RF-63 na entrega correspondente |
 | Isolamento da home | Mecanismo oficial da base a escolher entre os candidatos avaliados na entrega do Guardião (ex.: jail, Capsicum, permissões/usuários dedicados — decisão registrada em ADR novo, com prova) | A da base fixada |
 | Instalador gráfico (M2), loja (M3), atualizador (M4), Guardião (M5) | Programas nossos, linguagem a fixar na entrega de cada um (critério: simples de manter, didático no código, boa integração com KDE) | Versão do próprio projeto (SemVer) |
 | Build da ISO | Ferramenta oficial de geração de imagem da base + nossos arquivos de camada embutidos (seção 3) | A da base fixada |
@@ -38,6 +39,20 @@ e com volta atrás — nunca "pega a mais nova e torce".
 Critérios de fixação (valem para toda linha): fonte oficial, versão estável
 (nunca ramo de desenvolvimento para o usuário), hash/assinatura conferidos
 quando a fonte oferece, e registro em `versoes.md` com data e motivo.
+
+```mermaid
+flowchart TB
+    subgraph camada["Nossa camada M1–M8"]
+        M1["M1 Configuração e contas"] --> M6["M6 KDE e elevação"]
+        M2["M2 Instalador"] --> M1
+        M3["M3 Loja opcional"] --> M5["M5 Guardião"]
+        M4["M4 Atualizador"] --> M1
+        M7["M7 Linux invisível"] --> M5
+        M8["M8 Wine invisível"] --> M5
+    end
+    camada --> B["Base FreeBSD oficial intocada"]
+    M5 --> H[("Home oficial — cofre")]
+```
 
 ## 2. Estrutura de pastas completa
 
@@ -100,6 +115,17 @@ O script de build mora em `scripts/`, é comentado didaticamente em português
 (intuito, ordem e o que quebra se faltar um passo) e falha alto e claro se
 qualquer conferência não bater — nunca gera ISO "mais ou menos".
 
+```mermaid
+sequenceDiagram
+    participant B as Build
+    participant F as Fonte oficial FreeBSD
+    participant I as ISO P4UOS
+    B->>F: baixa base fixada e confere hash
+    B->>I: embute só a nossa camada
+    B->>I: prova kernel/bootloader idênticos ao oficial
+    B-->>I: SHA256 e guia de teste
+```
+
 ## 4. Pacotes selecionados (a lista curta, justificada)
 
 Critério: cada programa pré-instalado responde "para que o usuário comum
@@ -127,8 +153,17 @@ quiser, instala pela loja — já com home isolada criada pelo Guardião.
 
 - **Base oficial e canais oficiais**: atualização da base e dos pacotes só
   pelos canais oficiais; hash/assinatura conferidos no build e na atualização.
-- **Usuário comum sem poder de administrador** no dia a dia; ação
-  administrativa pede a senha definida na instalação, em tela clara.
+- **Contas — usuário comum primeiro (D-18):** uma conta só criada na
+  instalação, **comum no dia a dia**; ação administrativa pede a senha
+  definida na instalação em janela do sistema com **frase simples**, libera
+  **só aquela ação** e o poder acaba ao terminar. **`root` trancado, sem
+  login direto** no uso normal; recuperação guiada e registrada, nunca
+  entrar como chefe. **Programa isolado sem poder admin**, sem desenhar
+  pedido de senha nem pedir elevação. **Família opcional** com
+  contas/cofres separados, só a designada eleva. **Empresa** (regras,
+  aprovação remota, cadastro central, suporte registrado) é **futuro
+  registrado**, fora do escopo inicial. Circuito:
+  [`docs/circuitos/09-contas-e-seguranca.md`](../circuitos/09-contas-e-seguranca.md).
 - **Home isolada como padrão**: todo programa — nativo ou Linux — nasce com
   pasta isolada; nenhum nasce enxergando a home real (ADR-004). Exceção, se um
   dia existir, é decisão registrada e aprovada, nunca atalho silencioso.
@@ -177,7 +212,7 @@ com rastreabilidade requisito → teste e CI verde antes de qualquer merge:
 |-------|-------------|----------|
 | **Unitários** (`tests/unitarios/`) | Peças nossas isoladas | Regras do Guardião (o que pode atravessar), filtro da lista de sensíveis na cópia da estrutura (sensível marcado nunca copia; estrutura copia), leitura da lista honesta pela loja, idempotência da camada |
 | **Integração** (`tests/integracao/`) | Módulos conversando pelos contratos da etapa 5 | Loja instala → Guardião cria pasta isolada; atualizador registra estado e volta atrás |
-| **E2E na ISO** (`tests/e2e/`) | O circuito inteiro, como o usuário vive | Sobe a ISO: boot silencioso → Esc mostra detalhes → login → desktop limpo → dois cliques abre programa isolado → sincroniza arquivo → loja instala → atualiza |
+| **E2E na ISO** (`tests/e2e/`) | O circuito inteiro, como o usuário vive | Sobe a ISO: boot silencioso → Esc mostra detalhes → login na conta única comum → desktop limpo → dois cliques abre programa isolado sem admin → sincroniza arquivo → loja instala → ação admin pede senha com frase simples e o poder acaba → atualiza; login direto como root recusado |
 | **Conferências de build** | Base intocada e artefato íntegro | Hash do kernel/bootloader igual ao oficial; SHA256 da ISO; links e mapa de arquivos conferidos |
 | **Teste do criador** | A experiência real, no painel e/ou na máquina dele | Abrir, ver, parar, reiniciar o painel; instalar e usar; só publica com o "pode" dele |
 

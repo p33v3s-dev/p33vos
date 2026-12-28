@@ -53,3 +53,15 @@ ou nunca quebra (RI-21) — a promessa é o ponto de volta funcionando.
 | Requisitos / casos | Prova prevista |
 |---|---|
 | RF-18, RF-19, RF-36…RF-40; UC-04, UC-05, UC-09; CU-09, CU-10 | atualizar em VM só pela interface; falha forçada e volta atrás sem perder home; offline explica sem travar |
+
+## Estados da atualização
+
+```mermaid
+stateDiagram-v2
+    [*] --> Atual: sistema funcionando
+    Atual --> PontoDeVolta: um clique em atualizar
+    PontoDeVolta --> Atualizando: base nova + camada
+    Atualizando --> Atual: subiu e conferiu
+    Atualizando --> VoltouAtras: não subiu ou quebrou
+    VoltouAtras --> Atual: estado anterior restaurado
+```

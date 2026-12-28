@@ -6,3 +6,10 @@
 3. Anexe `p4uos-mvp-liga-e-entra.iso` como CD e ligue.
 4. Esperado: boot da base oficial com a camada P4UOS, sem tocar em
    kernel/bootloader. Esc no boot mostra detalhes do loader oficial.
+
+```mermaid
+flowchart LR
+    N0["Conferir SHA256"] --> N1["VM UEFI sem Secure Boot"]
+    N1 --> N2["Anexar ISO e ligar"]
+    N2 --> N3["Boot com camada P4UOS"]
+```

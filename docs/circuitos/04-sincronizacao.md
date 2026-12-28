@@ -57,3 +57,13 @@ claro sem assustar.
 | Requisitos / casos | Prova prevista |
 |---|---|
 | RF-30, RF-33…RF-35; UC-07; CU-07 | e2e: sincronizar só um de dois arquivos — só ele chega à home real; histórico confere nos dois sentidos |
+
+## Decisão de cada arquivo
+
+```mermaid
+flowchart TB
+    A["Arquivo na caixa ou no cofre"] --> B{"Pessoa marcou<br/>e aprovou?"}
+    B -->|sim| C["Atravessa pela porta oficial<br/>com histórico"]
+    B -->|não| D["Fica onde está<br/>nada atravessa escondido"]
+    C --> E["Outro lado recebe a cópia"]
+```

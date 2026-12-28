@@ -46,8 +46,10 @@ sequenceDiagram
 3. Serviços da base sobem; nossa camada mostra logo animado, zero log.
 4. Esc alterna para os detalhes reais e volta — nunca Ctrl+Alt+Del, que
    o firmware intercepta.
-5. Login gráfico simples (nome/foto + senha, arte própria) e desktop
-   limpo com barra, menu e relógio.
+5. Login gráfico simples (nome/foto + senha, arte própria) na **conta
+   única comum** e desktop limpo com barra, menu e relógio. Administrador
+   só depois, com senha no momento certo (circuito
+   [09](09-contas-e-seguranca.md)); `root` não entra direto.
 
 ## Falhas e volta atrás
 
@@ -67,3 +69,16 @@ normal, nunca terminal exigido do usuário comum.
 | Requisitos / casos | Prova prevista |
 |---|---|
 | RF-07…RF-10; UC-01, UC-08; CU-02, CU-03 | e2e no QEMU/painel gravado: zero log até o login, Esc alterna nos dois sentidos, captura vs. conceito |
+
+## Estados da abertura
+
+```mermaid
+stateDiagram-v2
+    [*] --> Firmware: liga
+    Firmware --> LogoAnimado: base oficial assume
+    LogoAnimado --> Detalhes: Esc
+    Detalhes --> LogoAnimado: Esc de novo
+    LogoAnimado --> Login: sistema pronto
+    Login --> Desktop: senha da conta única
+    Login --> Login: senha errada, tentar de novo
+```

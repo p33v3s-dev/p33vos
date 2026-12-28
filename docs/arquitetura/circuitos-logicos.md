@@ -17,3 +17,11 @@
 - [06 — Linux](../circuitos/06-linux.md)
 - [07 — Contratos e fronteiras](../circuitos/07-contratos-e-fronteiras.md)
 - [08 — Windows (Wine invisível)](../circuitos/08-windows.md)
+- [09 — Contas e segurança](../circuitos/09-contas-e-seguranca.md)
+
+```mermaid
+flowchart LR
+    N0["Caminho antigo"] --> N1["Apontamento"]
+    N1 --> N2["Índice de circuitos"]
+    N2 --> N3["Circuitos 00–09"]
+```

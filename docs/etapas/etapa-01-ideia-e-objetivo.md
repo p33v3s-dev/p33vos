@@ -99,6 +99,8 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-16 | **Windows por Wine invisível (2026-12-28):** dois cliques num `.exe`/`.msi` instala isolado no contêiner da aplicação e cria ícone, com o **Wine escondido na camada e configurado de fábrica** — a pessoa comum nunca vê tela, nome ou erro dele; se não funcionar, mensagem simples antes. **Lista honesta** obrigatória. **VM Windows invisível só com licença do próprio usuário; nunca distribuir Windows nem nada da Microsoft.** Terminal avançado atrás de confirmação, sem alcançar a home oficial, com ponto de volta. |
 | D-15 | **Linux por máquina virtual invisível (2026-12-28):** em vez de depender só do Linuxulator, duas bases compartilhadas — **Debian para `.deb`, Rocky para `.rpm`** — dormindo até serem chamadas, **cada aplicação em contêiner isolado** dentro da base. Dois cliques no pacote instala tudo sozinho (dependências/Java dentro do contêiner), cria ícone, **loja opcional**; desinstalar = remover o contêiner perguntando guardar arquivos. **Terminais específicos** para usuário avançado (FreeBSD, Debian, Rocky, contêiner) atrás de confirmação, sem alcançar a home oficial, com ponto de volta. |
 | D-17 | **Leveza e fluxo super leigo (2026-12-28):** bases Debian/Rocky **mínimas**, baixadas **só no primeiro uso de cada família**, **compartilhadas** entre contêineres, dormindo e **liberando memória**, com **compressão/deduplicação**, **limpeza automática** e desinstalar **devolvendo o espaço**. Para quem não sabe nada de informática: dois cliques no `.deb`/`.rpm` abre janela simples com nome/desenho do programa e botão grande **Instalar**, barra com frases de gente, **Pronto!**/**Abrir agora** e ícone; **nenhuma palavra técnica**, erro em linguagem simples. |
+| D-18 | **Contas e segurança — usuário comum primeiro (2026-12-28):** foco inicial no **usuário comum**. Uma **conta só** criada na instalação, **comum no dia a dia**; poder de administrador só com **senha no momento certo**, em janela do sistema com **frase simples**, e o poder **acaba ao terminar a ação**. **`root` trancado, sem login direto**; **programa isolado sem poder admin** e sem pedir senha. **Família opcional** com contas/cofres separados, só a designada aprova administrador. **Empresa registrada só como futuro** (contas, regras, aprovação remota, cadastro central, suporte registrado), fora do escopo inicial. |
+| D-19 | **Diagramas para tudo (2026-12-28):** entender vendo — fluxogramas, casos de uso, contexto C4, sequência e estados em **Mermaid versionado** em toda a documentação, cada diagrama respondendo uma pergunta real, **sem desenho decorativo sem sentido** e atualizado junto com o texto. |
 | D-14 | **Documentação completa para leigo:** manual fora do código, **mapa de pastas/arquivos**, código comentado passo a passo, **telas no README**, **login/senha de teste** (demonstração) no README, **limitações e requisitos** também no README. |
 
 > Observação de privacidade: documentos públicos falam apenas “o criador”,
@@ -137,6 +139,15 @@ Pense em camadas, como um bolo:
 Se a base oficial lançar uma versão nova, a atualização troca a base e
 reaplica a nossa camada — em vez de manter um kernel remendado por nós.
 
+```mermaid
+flowchart TB
+    U["Pessoa comum<br/>só quer usar"] --> P["P4UOS<br/>nossa camada simples e privada"]
+    P --> F["FreeBSD oficial intocado<br/>suporte do fabricante"]
+    P --> H[("Home oficial — cofre")]
+    P --> I[("Cada programa isolado<br/>sem admin")]
+    CR["O criador<br/>aprova e testa"] --> P
+```
+
 ## 8. Não-objetivos (o que deliberadamente não faremos)
 
 - **Não** escrever nem manter kernel próprio neste projeto (isso é o 4UOS,
@@ -149,6 +160,9 @@ reaplica a nossa camada — em vez de manter um kernel remendado por nós.
   lista honesta do que funciona (D-04) e do hardware suportado.
 - **Não** usar nome com “BSD”, nem parecido com Windows, nem P33V3S (D-11).
 - **Não** vender (D-13).
+- **Não** começar por empresa: contas/regras/aprovação remota/cadastro
+  central são futuro registrado (D-18); o escopo inicial é o usuário comum
+  com uma conta só, comum no dia a dia.
 - **Não** publicar nada sem mostrar antes e ter aprovação do criador.
 
 ## 9. Documentação que faz parte do objetivo (D-14)
@@ -181,7 +195,8 @@ Não é “extra”: é parte da entrega.
 
 ## 11. Como saberemos que deu certo (sinais de sucesso)
 
-- Uma pessoa leiga instala sem ajuda, só clicando em “próximo”.
+- Uma pessoa leiga instala sem ajuda, só clicando em “próximo”, criando
+  uma conta só e usando o dia a dia sem poder de administrador aberto.
 - Ao ligar, ela vê abertura limpa e login — nenhum log — e o Esc mostra os
   detalhes quando alguém técnico precisa.
 - Os poucos programas abrem com dois cliques e fazem o básico bem feito.
@@ -197,7 +212,7 @@ Não é “extra”: é parte da entrega.
 - **Etapa 2 — Pesquisa** (`etapa-02-pesquisa.md`): evidências em fontes
   oficiais do FreeBSD, viabilidade, riscos e alternativas descartadas.
 - **Etapa 3 — Requisitos** (`etapa-03-requisitos.md`): RF/RNF/inversos com
-  IDs, critérios de aceite e rastreabilidade para D-01…D-14.
+  IDs, critérios de aceite e rastreabilidade para D-01…D-19.
 - Depois, só com aprovação: projeto conceitual (com imagem conceitual e
   diagramas de caso de uso), lógico, físico, planejamento — e só então
   implementação.

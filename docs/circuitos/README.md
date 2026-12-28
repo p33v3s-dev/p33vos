@@ -21,6 +21,18 @@
 | 06 | [Linux](06-linux.md) | VM invisível leve (bases mínimas sob demanda), contêiner por aplicação, fluxo super leigo Instalar→Pronto!, loja opcional, terminais avançados |
 | 07 | [Contratos e fronteiras](07-contratos-e-fronteiras.md) | contratos entre módulos, o que nunca pode, fronteiras de viabilidade |
 | 08 | [Windows](08-windows.md) | Wine invisível configurado de fábrica, dois cliques em .exe/.msi, contêiner isolado, lista honesta, VM só com licença do usuário |
+| 09 | [Contas e segurança](09-contas-e-seguranca.md) | usuário comum primeiro: uma conta só comum no dia a dia, elevação com senha só no momento certo, root trancado, programa sem admin; família opcional, empresa futuro |
+
+```mermaid
+flowchart TB
+    G["00 Geral"] --> B["01 Boot e login"] --> C["09 Contas e segurança"]
+    G --> I["02 Instalador"] --> C
+    G --> H["03 Home isolada"] --> S["04 Sincronização"]
+    G --> A["05 Atualização"]
+    G --> L["06 Linux"] --> S
+    G --> W["08 Windows"] --> S
+    G --> K["07 Contratos e fronteiras"]
+```
 
 ## Regras que todos os circuitos garantem
 
@@ -35,7 +47,10 @@
 4. **Idempotência:** aplicar a camada duas vezes dá o mesmo resultado
    (instalador e atualizador dependem disso).
 5. **Sem senha guardada:** nenhum módulo armazena senha do usuário.
-6. **Aviso antes do ponto de não retorno:** toda linha ⚠️/⛔ da matriz de
+6. **Menor poder sempre:** conta comum no dia a dia, elevação só da ação
+   aprovada com frase simples, `root` sem login direto e programa isolado
+   sem admin (circuito 09).
+7. **Aviso antes do ponto de não retorno:** toda linha ⚠️/⛔ da matriz de
    viabilidade tem aviso correspondente **antes** (hardware/Secure Boot
    antes de apagar disco; Linux antes de instalar; ponto de volta antes de
    atualizar). Limite que só aparece depois é defeito do circuito.

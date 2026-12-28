@@ -64,3 +64,16 @@ linguagem simples antes de confirmar.
 | Requisitos / casos | Prova prevista |
 |---|---|
 | RF-29…RF-35, RF-47; HI-RF-13; UC-07; CU-07, CU-08 | leitura da home real negada; caixa nova com estrutura e zero itens sensíveis marcados (HI-CA-14); temporária some sem sincronizar; permanente sobrevive a reiniciar |
+
+## Sequência do nascimento da caixa
+
+```mermaid
+sequenceDiagram
+    participant G as Guardião
+    participant H as Home oficial (cofre)
+    participant C as Caixa do programa
+    G->>H: lê só a estrutura permitida
+    Note over G: lista de sensíveis filtra<br/>documentos, fotos, senhas, chaves
+    G->>C: copia estrutura sem o sensível
+    C-->>G: programa roda só na caixa, sem admin
+```

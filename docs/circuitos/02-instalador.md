@@ -34,7 +34,10 @@ flowchart LR
    será perdido, confirmação clara; cancelar aqui não altera nada.
 3. Avisos de fronteira antes do ponto de não retorno: hardware sem
    suporte conhecido e Secure Boot são avisados **antes** de concluir.
-4. Usuário e senha definidos pela pessoa (nunca senha guardada por nós).
+4. **Uma conta só** (nome e senha definidos pela pessoa, nunca senha
+   guardada por nós): comum no dia a dia e autorizada a aprovar
+   administrador só no momento certo; `root` nasce trancado, sem login
+   direto (circuito [09](09-contas-e-seguranca.md)).
 5. Base oficial instalada pelo caminho oficial; depois a camada aplicada
    de forma idempotente (M1 + M6 + M7 + programas selecionados).
 6. Reinicia e cai na tela de login gráfica, pronta, sem pós-configuração.
@@ -54,4 +57,19 @@ quem quiser ver. Antes de escrever no disco, tudo é cancelável sem efeito.
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RF-01…RF-06, RF-24; UC-02; CU-01; avisos RI-19…RI-22 | instalar em disco virtual do início ao login sem terminal; cancelar na tela do disco não altera o disco; capturas de todas as telas |
+| RF-01…RF-06, RF-24, RF-59, RF-61; UC-02, UC-11; CU-01, CU-14; avisos RI-19…RI-22, RI-25 | instalar em disco virtual do início ao login sem terminal; cancelar na tela do disco não altera o disco; capturas de todas as telas |
+
+## Sequência da instalação
+
+```mermaid
+sequenceDiagram
+    actor U as Pessoa
+    participant I as Instalador nosso (cara)
+    participant O as Ferramentas oficiais (motor)
+    U->>I: idioma, disco, conta única e senha
+    I-->>U: aviso antes de apagar, confirmar
+    I->>O: particionar, copiar base oficial, configurar boot
+    O-->>I: base pronta, root trancado
+    I->>I: aplica camada e Guardião
+    I-->>U: reinicia no login, pronto para usar
+```
