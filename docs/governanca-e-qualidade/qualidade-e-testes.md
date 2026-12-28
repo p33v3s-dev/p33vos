@@ -1,0 +1,29 @@
+# Qualidade e testes
+
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+
+Qualidade aqui é prova, não adjetivo: nada publica sem teste registrado e volta atrás conhecida. Pirâmide de testes adaptada ao tamanho do projeto de aprendizagem.
+
+| Nível | O que prova | Quando roda |
+|---|---|---|
+| Conferência automática | Links, referência M1–M8, diagramas, mapa, vazamento | Toda entrega (`scripts/conferir-projeto.py`) |
+| Teste de módulo | Cada módulo cumpre seu contrato e fronteiras | Toda mudança no módulo |
+| Teste de circuito | Fluxo inteiro: instalar, entrar, dois cliques, sincronizar, atualizar e voltar | Toda entrega que toca o circuito |
+| Teste em VM | ISO real liga e entra; atualização quebrada volta atrás | Toda release |
+| Roteiro leigo | Pessoa sem informática instala/abre/desinstala sem ajuda técnica | Toda tela nova ou mudada |
+| Lista honesta | Linux/Windows/hardware: só entra o provado | Toda release |
+
+Portões de qualidade: CI/conferidor verde, captura real comparada ao conceito, SHA256 da ISO, changelog e mapa atualizados, aprovação do criador sobre o artefato testado. Falhou um portão, não publica — corrige ou volta atrás.
+
+```mermaid
+flowchart TB
+    A["Conferência automática"] --> B["Teste de módulo"]
+    B --> C["Teste de circuito"]
+    C --> D["ISO real em VM"]
+    D --> E["Roteiro leigo"]
+    E --> F{"Todos verdes?"}
+    F -->|"sim"| G["Mostrar ao criador"]
+    F -->|"não"| H["Corrigir ou voltar atrás"]
+    H --> A
+```
+

@@ -1,0 +1,27 @@
+# Rastreabilidade completa
+
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+
+Cada decisão do criador precisa ser encontrável em requisito, circuito, módulo e prova — sem órfão e sem promessa solta. Esta tabela é o índice; o detalhe vive nos documentos ligados.
+
+| Decisão | Requisitos | Circuito | Módulos | Prova |
+|---|---|---|---|---|
+| Base oficial intocada, suporte do fabricante | RN-01…RN-03, RI-01, RI-02 | 00, 07 | M1 — Configuração | Hash da base, troca de base em VM |
+| Simples como o Windows, dois cliques | RF-01…RF-13, RNF-01, RNF-02 | 01, 02 | M2 — Instalador · M6 — Perfil KDE | Roteiro leigo sem terminal |
+| Home isolada, cópia sem o sensível | RF-29…RF-35, RF-47, RI-08, RI-18 | 03, 04 | M5 — Guardião | Leitura cruzada negada, sincronização aprovada |
+| Atualização com volta atrás | RF-36…RF-38, RNF-07 | 05 | M4 — Atualizador · M3 — Loja | Atualização quebrada simulada |
+| Linux por VM invisível, leve e leigo | RF-48…RF-52, RF-58, RNF-15, RNF-16 | 06 | M7 — Linux invisível | Dois cliques `.deb`/`.rpm`, medições |
+| Windows por Wine invisível | RF-53…RF-57, RI-23 | 08 | M8 — Wine invisível | Dois cliques `.exe`/`.msi`, lista honesta |
+| Contas: usuário comum primeiro | RF-59…RF-63, RNF-17, RI-25 | 09 | M1 — Configuração · M6 — Perfil KDE | Elevação curta, `root` recusado |
+| Diagramas e referência M1–M8 em tudo | RF-64, RF-65 | Todos | Todos | Conferidor automático |
+| Governança e qualidade de grande empresa | RF-66, RNF-18, RI-26 | Todos | Todos | Esta pasta + portões de qualidade |
+
+```mermaid
+flowchart LR
+    D["Decisão do criador"] --> R["Requisito com ID"]
+    R --> C["Circuito desenhado"]
+    C --> M["Módulo dono"]
+    M --> T["Teste e evidência"]
+    T -->|"falhou"| D
+```
+

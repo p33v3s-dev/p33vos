@@ -165,7 +165,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-39 | Loja instala/remove/atualiza usando os **pacotes oficiais** (`pkg`) por baixo | Essencial | D-03, D-07 | Programa instalado pela loja consta como pacote oficial; remover limpa o programa |
 | RF-40 | Sem internet, o sistema continua usável e a loja/atualização **explica** a situação sem erro técnico | Importante | D-05 | Teste offline em VM: mensagem simples, nenhum travamento |
 
-### 3.8 Documentação e entrega (D-14, D-19, D-20)
+### 3.8 Documentação e entrega (D-14, D-19, D-20, D-21)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
 |---|---|---|---|---|
@@ -176,6 +176,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-45 | Toda release tem **ISO testável** (asset sem compactar) + **SHA256** + **guia de teste** | Essencial | D-10, D-14 | Baixar a ISO da release, conferir hash, seguir o guia até o login |
 | RF-46 | **Lista honesta** (Linux e hardware) atualizada a cada release com o que foi provado | Importante | D-04 | Diff da lista entre releases bate com os testes registrados |
 | RF-64 | **Diagramas para tudo:** cada tema/circuito/etapa substantivo traz diagrama **Mermaid versionado** no tipo certo (fluxograma, casos de uso, C4, sequência, estados), respondendo uma pergunta real e atualizado junto com o texto; guia de pasta traz mapa da peça | Essencial | D-19 | Varredura: nenhum documento substantivo sem diagrama; nenhum diagrama decorativo, quebrado ou desatualizado (CHANGELOG/LICENSE excetuados) |
+| RF-66 | **Governança e qualidade de grande empresa:** registro de riscos com dono e resposta, pirâmide de testes com portões de qualidade, segurança/privacidade, acessibilidade/idiomas, suporte/manutenção com dono por peça, versionamento/releases com rollback e rastreabilidade completa decisão → requisito → circuito → módulo → prova, em `docs/governanca-e-qualidade/` | Essencial | D-21 | Índice da pasta conferido item a item; nenhum risco/requisito órfão; portões verdes antes de publicar |
 | RF-65 | **Referência dos módulos em tudo:** todo arquivo de documentação traz, logo após o título, a legenda **M1–M8 com nome e link** de cada módulo; documentos principais (README, AGENTS, etapas, índice e cada circuito, manual, `src/`) trazem a **tabela completa** (código, nome, função em linguagem simples, pasta em `src/`, circuito); primeira citação de cada módulo vem **com o nome junto** | Essencial | D-20 | Conferidor reprova qualquer Markdown sem a referência; varredura de títulos/citações só com código (M solto) |
 
 ## 4. Requisitos não funcionais (RNF)
@@ -194,10 +195,11 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RNF-10 | **Visual próprio e caprichado:** arte real, fonte suave, sem desenho quadrado por código; idêntico ao conceito aprovado | Importante | D-05, D-08 | Captura real comparada ao conceito antes de mostrar/publicar |
 | RNF-11 | **Português claro e didático** em interface, manual e comentários de código | Importante | D-14 | Revisão de textos; glossário cobre os termos técnicos inevitáveis |
 | RNF-12 | **Desempenho aceitável** em hardware comum suportado (abrir programa e navegar sem sofrimento) | Importante | D-05 | Roteiro de tempos em VM/hardware de referência, registrado por release |
-| RNF-13 | **Acessibilidade básica:** fonte legível, contraste, navegação por teclado nas telas principais | Desejável | D-05 | Conferência das telas principais com teclado e fonte ampliada |
+| RNF-13 | **Acessibilidade e idiomas:** fonte legível/ampliável, contraste, nada só por cor, teclado nas telas principais; português claro de origem, textos traduzíveis, espanhol próximo idioma | Importante | D-05, D-21 | Conferência das telas principais com teclado e fonte ampliada |
 | RNF-14 | **Rastreabilidade:** requisito → teste → evidência, sem requisito órfão | Importante | D-14 | Matriz requisito→teste atualizada a cada entrega |
 | RNF-15 | **Leveza Linux mensurável:** bases Debian/Rocky **mínimas** (só o essencial), **baixadas só no primeiro uso de cada família**, **compartilhadas** entre contêineres (cada aplicação guarda só o que é dela), **dormindo e liberando memória** ao fechar o último programa, **compressão/deduplicação**, **limpeza automática** de cache/temporários e **desinstalar devolve o espaço inteiro** | Essencial | D-17 | Medir ISO sem bases, disco após 1º `.deb`, após 1º `.rpm`, após 10 aplicações e após desinstalar; memória com base dormindo × acordada; números registrados por release |
 | RNF-17 | **Menor poder sempre:** conta comum no dia a dia, elevação curta só para a ação aprovada, `root` sem login direto e programa isolado sem admin — segurança sem complicar o usuário comum | Essencial | D-18 | RF-59…RF-62 provados juntos; nenhuma sessão admin persistente; nenhum programa com canal de elevação |
+| RNF-18 | **Qualidade provada, não declarada:** toda promessa pública tem teste/evidência registrados; limitação conhecida declarada; publicar só com portões verdes e rollback conhecido | Essencial | D-21 | `docs/governanca-e-qualidade/qualidade-e-testes.md` conferido a cada release |
 | RNF-16 | **Zero jargão para o super leigo:** telas de instalar/abrir/desinstalar programa Linux usam só palavras de gente; detalhe técnico só atrás da porta do usuário avançado | Essencial | D-17, D-05 | Revisão das telas RF-58 com lista de palavras proibidas; roteiro leigo sem ajuda técnica |
 
 ## 5. Requisitos inversos (RI) — o que **não** fazer nem prometer
@@ -228,6 +230,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RI-22 | …prometer rodar **todo** programa Windows, ou driver para hardware que a base oficial não suporta | Matriz de viabilidade (etapa 4, §14) | RF-55: fora da lista honesta, não anuncia; RF-04/RF-24 avisam antes |
 | RI-23 | …distribuir Windows, chave ou qualquer material da Microsoft, ou mostrar tela/erro do Wine para a pessoa comum | D-16 | RF-53/RF-56: inventário sem material Microsoft; nenhuma tela menciona Wine |
 | RI-25 | …rodar o dia a dia como administrador, elevar em silêncio ou de forma permanente, permitir login direto como `root`, dar poder admin a programa isolado, ou trazer empresa (regras/aprovação remota/cadastro central) para o escopo inicial | D-18 | RF-59…RF-63: elevação só no momento certo com frase simples; root recusado; programa sem admin; escopo inicial só usuário comum/família opcional |
+| RI-26 | …declarar qualidade/profissionalismo sem prova, esconder risco conhecido, ou deixar decisão/requisito órfão sem circuito, módulo e teste | D-21 | Registro de riscos e rastreabilidade conferidos; conferidor verde |
 | RI-24 | …encher a ISO/disco com bases Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -295,6 +298,7 @@ flowchart LR
 | D-18 contas e segurança, usuário comum primeiro | RF-59…RF-63, RNF-17, RI-25 |
 | D-19 diagramas para tudo | RF-64 |
 | D-20 referência dos módulos em tudo | RF-65 |
+| D-21 governança e qualidade de grande empresa | RF-66, RNF-13, RNF-18, RI-26 |
 
 ## 9. Fora de escopo desta etapa
 

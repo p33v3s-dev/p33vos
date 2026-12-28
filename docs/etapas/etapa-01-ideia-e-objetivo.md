@@ -120,6 +120,7 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-18 | **Contas e segurança — usuário comum primeiro (2026-12-28):** foco inicial no **usuário comum**. Uma **conta só** criada na instalação, **comum no dia a dia**; poder de administrador só com **senha no momento certo**, em janela do sistema com **frase simples**, e o poder **acaba ao terminar a ação**. **`root` trancado, sem login direto**; **programa isolado sem poder admin** e sem pedir senha. **Família opcional** com contas/cofres separados, só a designada aprova administrador. **Empresa registrada só como futuro** (contas, regras, aprovação remota, cadastro central, suporte registrado), fora do escopo inicial. |
 | D-19 | **Diagramas para tudo (2026-12-28):** entender vendo — fluxogramas, casos de uso, contexto C4, sequência e estados em **Mermaid versionado** em toda a documentação, cada diagrama respondendo uma pergunta real, **sem desenho decorativo sem sentido** e atualizado junto com o texto. |
 | D-20 | **Referência dos módulos em tudo (2026-12-28):** M1, M2 … M8 nunca sem referência — legenda com nome e link de cada módulo logo após o título de **todo arquivo de documentação**, tabela completa (código, nome, função simples, `src/`, circuito) nos documentos principais e primeira citação sempre com o nome junto (ex.: M5 — Guardião), para entender sem caçar o que é cada M. |
+| D-21 | **Super profissional e super completo (2026-12-28):** padrão de grande empresa em todo o projeto — governança e qualidade em `docs/governanca-e-qualidade/` (riscos com dono/resposta, pirâmide de testes e portões, segurança/privacidade, acessibilidade/idiomas, suporte/manutenção, versionamento/releases/rollback, rastreabilidade decisão → requisito → circuito → módulo → prova), coerência total entre etapas/circuitos/requisitos/módulos, nada inventado e limites honestos. |
 | D-14 | **Documentação completa para leigo:** manual fora do código, **mapa de pastas/arquivos**, código comentado passo a passo, **telas no README**, **login/senha de teste** (demonstração) no README, **limitações e requisitos** também no README. |
 
 > Observação de privacidade: documentos públicos falam apenas “o criador”,
@@ -231,7 +232,7 @@ Não é “extra”: é parte da entrega.
 - **Etapa 2 — Pesquisa** (`etapa-02-pesquisa.md`): evidências em fontes
   oficiais do FreeBSD, viabilidade, riscos e alternativas descartadas.
 - **Etapa 3 — Requisitos** (`etapa-03-requisitos.md`): RF/RNF/inversos com
-  IDs, critérios de aceite e rastreabilidade para D-01…D-20.
+  IDs, critérios de aceite e rastreabilidade para D-01…D-21.
 - Depois, só com aprovação: projeto conceitual (com imagem conceitual e
   diagramas de caso de uso), lógico, físico, planejamento — e só então
   implementação.

@@ -1,0 +1,21 @@
+# Segurança e privacidade
+
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+
+Princípios: menor poder sempre, isolamento por padrão, nenhum dado sai da máquina sem ação explícita da pessoa, e limite declarado em vez de promessa. Segurança para compreender e defender, nunca atacar.
+
+- **Contas:** usuário comum no dia a dia, elevação curta com frase simples, `root` sem login direto (circuito 09).
+- **Isolamento:** cada programa na sua caixa, home oficial como cofre, sincronização só aprovada (circuitos 03/04).
+- **Pacotes de fora:** `.deb`/`.rpm`/`.exe`/`.msi` nascem isolados, sem admin, removíveis com o contêiner (circuitos 06/08).
+- **Rede e telemetria:** nenhum envio escondido; o que conecta, conecta por função visível (atualizar, loja, baixar base no primeiro uso) e está listado no manual.
+- **Segredos:** senha é da pessoa, nunca no repositório, nunca pedida em chat; nome/dado pessoal fora dos documentos públicos, exceção só a LICENSE.
+- **Incidente:** vazamento ou quebra de isolamento é avisado ao criador imediatamente, com contenção (voltar atrás/desativar caminho) antes de qualquer explicação longa.
+
+```mermaid
+flowchart TB
+    P["Pessoa"] -->|"senha só no momento certo"| E["Elevação curta"]
+    A["Programa"] --> C["Caixa isolada<br/>sem admin"]
+    C -.->|"só sincronização aprovada"| H["Home oficial — cofre"]
+    C -.->|"nunca direto"| S["Sistema e outras caixas"]
+```
+

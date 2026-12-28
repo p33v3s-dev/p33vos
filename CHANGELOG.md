@@ -7,6 +7,8 @@ versionamento semântico.
 
 ## [Não lançado]
 
+- **Super profissional e super completo**, a pedido do criador em 2026-12-28: nova parte `docs/governanca-e-qualidade/` com índice e documentos de **riscos** (dono e resposta), **qualidade e testes** (pirâmide e portões), **segurança e privacidade**, **acessibilidade e idiomas**, **suporte e manutenção** (dono por peça), **versionamento e releases** (rollback) e **rastreabilidade completa** decisão → requisito → circuito → módulo → prova; requisitos RF-66/RNF-18/RI-26 e RNF-13 elevado; registrado em AGENTS (D22 + checklist) e etapa 1 (D-21); conferidor agora também reprova documento substantivo sem diagrama. Nada inventado, limites honestos. Nada implementado ainda.
+
 - **Referência dos módulos M1–M8 em toda a documentação**, a pedido do criador em 2026-12-28: legenda com nome e link de cada módulo logo após o título de **todos os arquivos** de documentação; **tabela completa** (código, nome, função em linguagem simples, pasta em `src/` e circuito correspondente) no README, AGENTS, etapas 1–7, índice e cada circuito 00–09, manual e `src/`; títulos de circuito nomeando o módulo e primeira citação sempre com o nome junto (ex.: M5 — Guardião). Registrado em AGENTS (D21 + checklist), etapa 1 (D-20) e requisitos (RF-65); o conferidor agora reprova Markdown sem a referência.
 
 - **Diagramas para tudo** pedidos pelo criador em 2026-12-28: entender vendo — fluxogramas, casos de uso, contexto C4, sequência e estados em **Mermaid versionado** varridos por toda a documentação (README, AGENTS, etapas 1–7, circuitos 00–09, manual, conceito, guias de pasta e mapa), cada diagrama respondendo uma pergunta real, sem desenho decorativo. Registrado em AGENTS (D20), etapa 1 (D-19) e requisitos (RF-64).

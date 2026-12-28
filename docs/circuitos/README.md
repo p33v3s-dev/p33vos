@@ -82,3 +82,5 @@ circuito → requisito/caso → prova. Requisitos e critérios de aceite na
 [`docs/conceito/home-isolada.md`](../conceito/home-isolada.md); imagem do
 circuito completo em
 [`assets/conceito/circuito-completo.png`](../../assets/conceito/circuito-completo.png).
+
+Qualidade, riscos, suporte, releases e rastreabilidade do projeto inteiro: [governança e qualidade](../governanca-e-qualidade/README.md).

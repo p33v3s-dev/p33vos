@@ -29,6 +29,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 - `docs/conceito/` — ver README da pasta
 - `docs/entregas/mvp-liga-e-entra/` — ver README da pasta
 - `docs/etapas/` — ver README da pasta
+- `docs/governanca-e-qualidade/` — ver README da pasta
 - `docs/manual/` — ver README da pasta
 - `scripts/` — ver README da pasta
 - `src/` — ver README da pasta
@@ -90,6 +91,14 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `docs/etapas/etapa-05-projeto-logico.md` | documento de etapa da metodologia | sim |
 | `docs/etapas/etapa-06-projeto-fisico.md` | documento de etapa da metodologia | sim |
 | `docs/etapas/etapa-07-planejamento.md` | documento de etapa da metodologia | sim |
+| `docs/governanca-e-qualidade/README.md` | guia da pasta | sim |
+| `docs/governanca-e-qualidade/acessibilidade-e-idiomas.md` | governança e qualidade (grande empresa) | sim |
+| `docs/governanca-e-qualidade/qualidade-e-testes.md` | governança e qualidade (grande empresa) | sim |
+| `docs/governanca-e-qualidade/rastreabilidade.md` | governança e qualidade (grande empresa) | sim |
+| `docs/governanca-e-qualidade/riscos.md` | governança e qualidade (grande empresa) | sim |
+| `docs/governanca-e-qualidade/seguranca-e-privacidade.md` | governança e qualidade (grande empresa) | sim |
+| `docs/governanca-e-qualidade/suporte-e-manutencao.md` | governança e qualidade (grande empresa) | sim |
+| `docs/governanca-e-qualidade/versionamento-e-releases.md` | governança e qualidade (grande empresa) | sim |
 | `docs/manual/README.md` | guia da pasta | sim |
 | `docs/mapa-do-projeto.md` | documentação do projeto | não — gerado por script |
 | `scripts/README.md` | guia da pasta | sim |
@@ -121,4 +130,4 @@ flowchart TB
     S --> B["Base FreeBSD oficial intocada"]
 ```
 
-Total: 60 arquivos, 25 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
+Total: 68 arquivos, 26 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).

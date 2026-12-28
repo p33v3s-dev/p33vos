@@ -119,3 +119,13 @@ aguardando teste — ver
 [entrega do MVP](../entregas/mvp-liga-e-entra/como-testar.md).
 **Nenhuma implementação nova começa antes de estar tudo redondo** e de o
 criador ler, analisar, ajudar e aprovar.
+
+## Para quem quer o padrão profissional inteiro
+
+Riscos, qualidade e testes, segurança e privacidade, acessibilidade e idiomas, suporte e manutenção, versionamento e releases e rastreabilidade completa ficam em [governança e qualidade](../governanca-e-qualidade/README.md) — a parte de grande empresa do projeto, em linguagem clara.
+
+```mermaid
+flowchart LR
+    M["Manual para leigo"] --> G["Governança e qualidade"]
+    G --> C["Circuitos 00–09"]
+```

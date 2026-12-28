@@ -1,0 +1,29 @@
+# Registro de riscos
+
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+
+Risco registrado não é medo: é plano. Cada risco tem dono (módulo), sinal de alerta e resposta decidida antes de acontecer. Revisado a cada entrega e a cada troca de base oficial.
+
+| # | Risco | Impacto | Resposta decidida | Dono |
+|---|---|---|---|---|
+| R-01 | Base oficial nova quebra a camada | Alto | Ponto de volta antes de atualizar; reaplicar camada em VM e só publicar verde; rollback em poucos cliques | M4 — Atualizador |
+| R-02 | Hardware sem driver oficial | Alto | Lista honesta, aviso antes de instalar, nunca promessa universal | M2 — Instalador |
+| R-03 | Pacote Linux/Windows não roda isolado | Médio | Lista honesta, mensagem simples antes, contêiner removível sem resto | M7 — Linux invisível · M8 — Wine invisível |
+| R-04 | Programa malicioso tenta sair da caixa | Alto | Home isolada nos dois sentidos, sem admin, sincronização só aprovada | M5 — Guardião |
+| R-05 | Cópia da estrutura vaza o sensível | Alto | Lista segura de fábrica, “na dúvida, não copia”, teste dedicado | M5 — Guardião |
+| R-06 | Atualização quebra e pessoa fica sem sistema | Alto | Ambiente de boot anterior preservado e volta atrás provada em VM | M4 — Atualizador |
+| R-07 | Disco enche com bases/contêineres | Médio | Bases mínimas sob demanda, limpeza automática, desinstalar devolve espaço, medição por release | M7 — Linux invisível |
+| R-08 | Nome/marca de terceiro em arte ou texto | Médio | Arte própria, revisão visual e de nomes antes de publicar | M6 — Perfil KDE |
+| R-09 | Documentação desatualiza e agente replica errado | Médio | Conferidor automático, varredura a cada decisão, AGENTS como fonte de replicação | Todos |
+| R-10 | Pessoa leiga trava numa tela | Alto | Zero jargão, roteiro leigo testado, erro em linguagem simples dizendo o que fazer | M6 — Perfil KDE |
+
+```mermaid
+flowchart LR
+    I["Identificar risco"] --> A["Avaliar impacto"]
+    A --> P["Plano e dono"]
+    P --> T["Teste que prova a resposta"]
+    T -->|"falhou"| P
+    T -->|"passou"| M["Monitorar a cada release"]
+    M --> I
+```
+

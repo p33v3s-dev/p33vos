@@ -3,7 +3,8 @@
 # 1) gera docs/mapa-do-projeto.md com cobertura total de pastas/arquivos;
 # 2) confere todos os links internos dos Markdown;
 # 3) confere vazamento: nome do criador só na LICENSE, sem e-mail/credencial;
-# 4) confere a referência dos módulos M1–M8 em todo Markdown (D21/RF-65):
+# 4) confere diagrama Mermaid em todo documento substantivo (D20/RF-64,
+#    CHANGELOG excetuado) e a referência dos módulos M1–M8 (D21/RF-65):
 #    nenhum M aparece sem nome — legenda logo após o título de cada arquivo.
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
@@ -60,6 +61,7 @@ def gerar_mapa(files):
         elif f.endswith("README.md"): what = "guia da pasta"
         elif "/etapas/" in f: what = "documento de etapa da metodologia"
         elif "/circuitos/" in f: what = "circuito do projeto (parte dedicada)"
+        elif "/governanca-e-qualidade/" in f: what = "governança e qualidade (grande empresa)"
         elif f.endswith(".png"): what = "arte conceitual própria (nunca substituir)"
         elif f.startswith("src/"): what = "módulo da nossa camada"
         elif f.startswith("scripts/"): what = "automação comentada em português"
@@ -103,6 +105,12 @@ def conferir_vazamento(files):
             problemas.append(f"{f}: e-mail pessoal")
     return problemas
 
+def conferir_diagramas(files):
+    # D20/RF-64: documento substantivo sem diagrama não passa.
+    return [f"{f}: sem diagrama Mermaid" for f in files
+            if f.endswith(".md") and f != "CHANGELOG.md"
+            and "```mermaid" not in (R / f).read_text(errors="ignore")]
+
 def conferir_referencia_modulos(files):
     # D21/RF-65: todo Markdown nomeia os módulos logo após o título.
     return [f"{f}: sem a referência dos módulos M1–M8" for f in files
@@ -113,7 +121,7 @@ if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

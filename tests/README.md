@@ -10,3 +10,5 @@ flowchart TB
     I --> E["Ponta a ponta na ISO<br/>como o usuário vive"]
     E --> C["Teste do criador<br/>painel e pode publicar"]
 ```
+
+Qualidade, riscos, suporte, releases e rastreabilidade do projeto inteiro: [governança e qualidade](../docs/governanca-e-qualidade/qualidade-e-testes.md).
