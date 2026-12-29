@@ -7,7 +7,9 @@
 > **Estado:** especificação publicada; nada implementado ainda.
 > **Decisões de referência:** D-01…D-14 da etapa 1 (24/12/2026), com
 > atualizações registradas de 2026-12-28 (Linux/Windows, leveza, contas do
-> usuário comum D-18 e diagramas para tudo D-19).
+> usuário comum D-18 e diagramas para tudo D-19) e a **conferência de
+> premissas de 2026-12-29 (D-22)**: pkgbase caminho principal e sessão
+> Wayland, contra as fontes oficiais citadas em §2.1/§2.2.
 > **Método:** fontes oficiais do FreeBSD primeiro (Handbook, páginas de
 > manual, árvore de documentação). Onde a busca só devolveu cópia arquivada
 > de versão antiga do Handbook, isso está dito — antes de implementar,
@@ -22,13 +24,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
 ## 1. Pergunta da pesquisa
@@ -39,9 +41,10 @@ oficiais e uma camada nossa por cima (D-02, D-06)? E onde estão os limites
 reais: hardware, programas Linux, tamanho da ISO?
 
 **Resposta curta:** sim, é viável — cada peça de que precisamos já existe
-oficialmente (KDE Plasma por pacote, boot silencioso por configuração,
-Linuxulator oficial, ZFS com snapshots/ambientes de boot, jails/contêineres,
-`pkg`). Os limites também são reais e precisam de lista honesta: Wi-Fi/GPU
+oficialmente (KDE Plasma por pacote em **sessão Wayland**, boot silencioso
+por configuração, Linuxulator oficial, ZFS com snapshots/ambientes de boot,
+jails/contêineres, `pkg` — inclusive a própria base por **pkgbase**, o
+método recomendado do fabricante na 15.2; D-22). Os limites também são reais e precisam de lista honesta: Wi-Fi/GPU
 nem sempre têm driver, compatibilidade Linux é parcial por natureza, e uma
 ISO com KDE não cabe em 2 GiB sem estratégia.
 
@@ -59,19 +62,31 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
   licenciamento oficial: <https://docs.freebsd.org/en/articles/license-guide/>
   (componentes como ZFS/DTrace são CDDL, aceitos em casos definidos — manter
   os avisos de licença ao redistribuir).
-- Atualizar a base é procedimento oficial documentado (`freebsd-update`
-  para a base em conjuntos de distribuição; nas versões recentes também há
-  a base como pacotes, “pkgbase”, ainda em evolução). Capítulo oficial de
-  atualização (conferir a versão atual no portal acima antes de usar):
-  o Handbook descreve manter o sistema atualizado com `freebsd-update` ou
-  Git, e ambientes de boot ZFS (`bectl`) para atualizar sem interromper e
-  poder voltar atrás.
+- **Conferência de premissa (2026-12-29, D-22) — pkgbase é o caminho
+  principal:** o anúncio oficial do **FreeBSD 15.2-RELEASE** (15/12/2026, a
+  base já fixada no projeto) diz que o **sistema base empacotado
+  (“pkgbase”) é agora o método de instalação recomendado**. Ou seja: a base
+  deixou de ser “ainda em evolução” — instalar e atualizar a base pelo
+  mesmo gerenciador de pacotes (`pkg`) que instala os programas é o caminho
+  que o próprio fabricante recomenda. Fonte oficial:
+  <https://lists.freebsd.org/archives/freebsd-announce/2026-December/000375.html>
+  A 15.2 tem suporte até **30/09/2027** e a série 15 até **31/12/2029**
+  (registrado em `versoes.md`).
+- O caminho antigo continua existindo como **transição**: `freebsd-update`
+  (base em conjuntos de distribuição; pode criar ambiente de boot ao aplicar
+  correções) e Git são descritos no Handbook, e ambientes de boot ZFS
+  (`bectl`) permitem atualizar sem interromper e voltar atrás. No desenho do
+  P4UOS, `freebsd-update` é **só caminho de transição registrado** — nunca o
+  principal (RI-27).
 - **Conclusão:** “não dar suporte ao kernel” é sustentável se (a) usarmos
   kernel/base oficiais sem modificação, (b) nossa camada viver em
-  configuração e pacotes separados, e (c) a atualização for “trocar a base
-  + reaplicar a camada”, com ambiente de boot/snapshot para rollback.
+  configuração e pacotes separados, e (c) o **M2 — Instalador** e o
+  **M4 — Atualizador** nascerem com **pkgbase como caminho principal**
+  (base + programas juntos pelo mesmo `pkg`, **ponto de volta ZFS antes** de
+  atualizar), reaplicando a camada e com ambiente de boot/snapshot para
+  rollback. Isso reforça, não enfraquece, a regra da base oficial intocada.
 
-### 2.2 KDE Plasma por pacote oficial (D-07, D-08)
+### 2.2 KDE Plasma por pacote oficial, sessão Wayland (D-07, D-08, D-22)
 
 - O Handbook tem capítulo próprio de ambientes gráficos e instrui instalar
   **pacotes oficiais**. Plasma é listado como ambiente suportado
@@ -82,12 +97,27 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
   (árvore de documentação do FreeBSD):
   <https://github.com/freebsd/freebsd-doc/blob/main/documentation/content/en/books/handbook/desktop/_index.adoc>
   Cópia arquivada do capítulo: <https://docs-archive.freebsd.org/doc/14.0-RELEASE/usr/local/share/doc/freebsd/en/books/handbook/desktop/index.html>
-- **Conclusão:** KDE Plasma não exige compilar nem remendar nada. Para
-  “bem limpo, um de cada” (D-07), o caminho é instalação mínima do Plasma +
-  selecionar um aplicativo de cada tipo (arquivos, fotos, música, vídeo,
-  documentos, PDF), em vez do metapacote cheio. Nomes exatos de pacotes
-  mudam entre versões (kde5 → kde, plasma5 → plasma6): a etapa de projeto
-  físico fixa a versão da base e confere os nomes nela.
+- **Conferência de premissa (2026-12-29, D-22) — Plasma 6.8 é só Wayland:**
+  o relatório trimestral do KDE no FreeBSD registra que o **Plasma 6.7 é a
+  última versão com sessão X11** e que o **6.8 é exclusivo Wayland**, com
+  programas X11 atendidos pelo **Xwayland**; o **SDDM já ganhou correções
+  para iniciar o login sob KWin Wayland**. E a árvore de ports já atualizou
+  o Plasma para **6.8.4 em 01/12/2026** — quem instala pelos pacotes oficiais
+  hoje já recebe a sessão Wayland. Fontes oficiais:
+  <https://www.freebsd.org/status/report-2026-07-2026-09/kde/> ·
+  <https://cgit.freebsd.org/ports/commit/?id=a9ddf21755d34dcf9b4f63567baf4e010a68ee48>
+- **Conclusão:** KDE Plasma não exige compilar nem remendar nada, mas a
+  sessão do **M6 — Perfil KDE** é **Wayland desde o nascimento** (login SDDM
+  sob KWin Wayland) — prometer sessão X11 seria prometer o que o pacote
+  oficial não entrega mais (RI-27). O **M8 — Wine invisível** e programas X11
+  antigos rodam via **Xwayland**, com **teste próprio na lista honesta**
+  (compartilhamento de tela, GPU e captura são os pontos sensíveis
+  conhecidos desse caminho). Para “bem limpo, um de cada” (D-07), o caminho
+  é instalação mínima do Plasma + selecionar um aplicativo de cada tipo
+  (arquivos, fotos, música, vídeo, documentos, PDF), em vez do metapacote
+  cheio. Nomes exatos de pacotes mudam entre versões (kde5 → kde, plasma5 →
+  plasma6): a etapa de projeto físico fixa a versão da base e confere os
+  nomes nela.
 
 ### 2.3 Boot silencioso só com configuração (D-05, D-06)
 
@@ -180,10 +210,10 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
   *quarterly* (mais previsível) e *latest*. Capítulo oficial (cópia
   arquivada): <https://docs-archive.freebsd.org/doc/13.2-RELEASE/usr/local/share/doc/freebsd/books/handbook/ports/>
 - **Conclusão:** a “loja” da nossa camada é uma interface gráfica simples
-  sobre o `pkg` oficial (e a atualização do sistema sobre o mecanismo
-  oficial da base) — não um repositório paralelo mantido por nós, salvo os
-  pacotes da própria camada. Isso mantém o suporte onde D-02 manda: no
-  fabricante.
+  sobre o `pkg` oficial — o mesmo gerenciador que, por **pkgbase**, instala
+  e atualiza a própria base (D-22) — e não um repositório paralelo mantido
+  por nós, salvo os pacotes da própria camada. Isso mantém o suporte onde
+  D-02 manda: no fabricante.
 
 ### 2.7 Instalador gráfico próximo/próximo/concluir (D-05)
 
@@ -221,12 +251,12 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 
 | Peça do objetivo | Existe oficialmente? | Nosso trabalho |
 |---|---|---|
-| Kernel/base sem suporte nosso | Sim — base oficial + licença BSD | Não tocar; trocar a base ao atualizar |
-| KDE Plasma | Sim — pacote oficial + SDDM | Seleção mínima, um de cada, visual |
+| Kernel/base sem suporte nosso | Sim — base oficial + licença BSD; **pkgbase é o método recomendado na 15.2** | Não tocar; M2/M4 com pkgbase principal, ponto de volta ZFS |
+| KDE Plasma | Sim — pacote oficial + SDDM; **Plasma 6.8.4 só Wayland** | Seleção mínima, um de cada, visual; sessão Wayland, X11/Wine via Xwayland testado |
 | Boot sem logs | Sim — `boot_mute` + `rc.conf` | Abertura bonita + Esc (camada nossa) |
 | Programas Linux | Parcial — Linuxulator oficial | Ligar de fábrica + lista honesta testada |
 | Home isolada | Peças sim — ZFS datasets/snapshots, jails | Desenho temporário/permanente, sincronizar, porta oficial |
-| Loja/atualização | Sim — `pkg` + atualização da base | Interface gráfica simples, rollback |
+| Loja/atualização | Sim — `pkg` para programas **e** base (pkgbase) | Interface gráfica simples, ponto de volta ZFS, rollback |
 | Instalador gráfico | Não — oficial é texto/roteirizável | Construir sobre ferramentas oficiais |
 | Hardware automático | Parcial — drivers por chip | Detecção/configuração + lista suportada |
 
@@ -245,7 +275,9 @@ flowchart TB
 | Wi-Fi/GPU sem driver no PC da pessoa | Sistema “não funciona” para ela | Lista de hardware suportado; instalador detecta e avisa antes; modo gráfico de reserva quando houver |
 | Programa Linux importante não roda (ex. Edge) | Frustração; promessa quebrada | Lista honesta testada (D-04); navegador nativo como principal; nunca anunciar sem testar |
 | ISO grande demais (> 2 GiB da release) | Não dá para publicar a ISO como asset único | Estratégias na etapa física: imagem mínima + baixar pacotes na instalação, enxugar a seleção, ou canal aprovado pelo criador (D-10) — ISO sempre sem compactar, como asset da release |
-| Atualização quebra tela/módulo gráfico | Pessoa fica sem sistema | Atualizar base+pacotes juntos; ambiente de boot ZFS/snapshot antes; voltar atrás em poucos cliques |
+| Atualização quebra tela/módulo gráfico | Pessoa fica sem sistema | Atualizar base+pacotes juntos pelo pkgbase; ambiente de boot ZFS/snapshot antes; voltar atrás em poucos cliques |
+| Programa X11/Wine estranha o Xwayland (tela/GPU/captura) | Compartilhar tela, jogo ou captura falha sem aviso | Teste próprio na lista honesta do M8 antes de anunciar; limite dito antes (D-22) |
+| Base fixada sai de suporte (15.2 até 30/09/2027) | Sistema sem correção do fabricante | Acompanhar a série 15 (até 31/12/2029), trocar a base registrada em `versoes.md` com volta atrás |
 | Nossa camada “gruda” na base e impede trocar a base | Viramos mantenedores de fork sem querer | Camada separada e reaplicável; teste de “base nova + camada” a cada versão; fork só último caso (D-03) |
 | Home isolada vaza ou perde dados | Segurança/confiança | Isolamento dois sentidos; sincronizar tudo/parte antes de destruir; recuperação só pela porta oficial; testes de vazamento/perda |
 | Nome colide com marca/produto | Ter que renomear tudo | Checagem de colisão feita antes de fechar **P4UOS** (D-11/D-12); busca formal de marca antes de qualquer registro comercial |
@@ -290,11 +322,13 @@ implementar, reconferir cada capítulo na versão atual** no portal oficial.
 - Manual `bsdinstall(8)` (árvore oficial de fontes): <https://cgit.freebsd.org/src/tree/usr.sbin/bsdinstall/bsdinstall.8>
 - Política de licenciamento: <https://docs.freebsd.org/en/articles/license-guide/>
 - ZFS (apresentação em papers.freebsd.org): <https://papers.freebsd.org/2019/COSCUP/philip-ZFS-filesystem.files/The%20ZFS%20filesystem.pdf>
+- **Conferência de premissas de 2026-12-29 (D-22):** anúncio oficial do FreeBSD 15.2-RELEASE (pkgbase recomendado; suporte 15.2 até 30/09/2027, série 15 até 31/12/2029): <https://lists.freebsd.org/archives/freebsd-announce/2026-December/000375.html> · KDE on FreeBSD 2026Q3 (Plasma 6.7 último X11, 6.8 só Wayland, SDDM sob KWin Wayland): <https://www.freebsd.org/status/report-2026-07-2026-09/kde/> · ports, Plasma 6.8.4 em 01/12/2026: <https://cgit.freebsd.org/ports/commit/?id=a9ddf21755d34dcf9b4f63567baf4e010a68ee48>
 
 ## 7. Conclusão da etapa 2
 
 O caminho “base oficial intocada + pacotes oficiais + nossa camada” é
-viável e coerente com D-01…D-14. Os três limites que mandam no desenho são:
+viável e coerente com D-01…D-14 e com a conferência de premissas D-22
+(pkgbase principal, sessão Wayland). Os três limites que mandam no desenho são:
 **hardware suportado**, **compatibilidade Linux parcial** e **tamanho da
 ISO**. A etapa 3 transforma isso em requisitos testáveis — incluindo os
 requisitos inversos (o que o sistema **não** deve fazer/promete­r).

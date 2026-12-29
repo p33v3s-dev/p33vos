@@ -18,13 +18,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**, caminho oficial recomendado) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (login SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
 ## 1. A ideia em uma frase
@@ -67,7 +67,8 @@ Entregar, ao longo das etapas, um sistema que uma pessoa leiga consiga:
 - **rodar programas Linux** com suporte configurado de fábrica, sem o
   sofrimento de configurar compatibilidade na mão;
 - **usar poucos programas, bem escolhidos** — um de cada tipo — em um
-  ambiente **KDE Plasma** limpo.
+  ambiente **KDE Plasma** limpo, em **sessão Wayland** (a única que o
+  Plasma 6.8 dos pacotes oficiais entrega; D-22).
 
 ## 4. Objetivo de aprendizagem
 
@@ -108,7 +109,7 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-05 | **Tão simples como o Windows:** nenhum log de inicialização visível (**Esc** mostra detalhes); **dois cliques abre**; instalador **só interface gráfica**, próximo/próximo/concluir; atualização simples; **hardware se resolve sozinho**. |
 | D-06 | **Sem mexer em bootloader nem kernel** — só **configuração** e a **nossa camada**. |
 | D-07 | **Bem limpo, poucos programas selecionados — um de cada:** navegador; arquivos/fotos/música/vídeo do KDE; documentos; PDF; loja; atualizações/configurações. |
-| D-08 | Ambiente gráfico: **KDE Plasma**. |
+| D-08 | Ambiente gráfico: **KDE Plasma**, em **sessão Wayland desde o nascimento** (ajuste de 2026-12-29, D-22: Plasma 6.8 é só Wayland). |
 | D-09 | **Home isolada por programa:** temporária por padrão, permanente opcional; isolamento **nos dois sentidos**; **sincronizar tudo ou parte antes de destruir**; recuperação **pela porta oficial** (nunca por atalho que fure o isolamento). **Ajuste de 27/12/2026:** a home isolada nasce como **cópia da estrutura da home principal** (pastas, configurações comuns, fontes, tema, idioma) **sem compartilhar o sensível** — documentos, fotos, senhas, chaves, histórico e arquivos pessoais nunca copiam por padrão, por lista segura de fábrica ajustável pelo usuário; escrita fica na cópia até a sincronização aprovada. |
 | D-10 | **Disco cabe:** 147 GB livres medidos no ambiente de trabalho; projeto estimado em 30–50 GB. No GitHub vai **só o trabalho próprio (< 1 GB)**; a ISO da release tem **limite de 2 GiB por arquivo** a resolver na etapa física/publicação (imagem menor, baixar pacotes na instalação ou outro canal aprovado — decisão futura; ISO sempre sem compactar, como asset da release). |
 | D-11 | **Critérios do nome:** amigável para pessoa comum; curto; super comercial; bonito de falar, pronunciar e ver escrito; inglês ou letras e números estilo código; **“OS” integrado** ao nome (estilo macOS); **sem “BSD”** no nome; **sem semelhança com Windows**; significado em uma frase ligando facilidade e isolamento. |
@@ -121,6 +122,7 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-19 | **Diagramas para tudo (2026-12-28):** entender vendo — fluxogramas, casos de uso, contexto C4, sequência e estados em **Mermaid versionado** em toda a documentação, cada diagrama respondendo uma pergunta real, **sem desenho decorativo sem sentido** e atualizado junto com o texto. |
 | D-20 | **Referência dos módulos em tudo (2026-12-28):** M1, M2 … M8 nunca sem referência — legenda com nome e link de cada módulo logo após o título de **todo arquivo de documentação**, tabela completa (código, nome, função simples, `src/`, circuito) nos documentos principais e primeira citação sempre com o nome junto (ex.: M5 — Guardião), para entender sem caçar o que é cada M. |
 | D-21 | **Super profissional e super completo (2026-12-28):** padrão de grande empresa em todo o projeto — governança e qualidade em `docs/governanca-e-qualidade/` (riscos com dono/resposta, pirâmide de testes e portões, segurança/privacidade, acessibilidade/idiomas, suporte/manutenção, versionamento/releases/rollback, rastreabilidade decisão → requisito → circuito → módulo → prova), coerência total entre etapas/circuitos/requisitos/módulos, nada inventado e limites honestos. |
+| D-22 | **Premissas conferidas nas fontes oficiais (2026-12-29):** o **pkgbase** (sistema base empacotado) é o **método de instalação recomendado** do FreeBSD 15.2 — **M2 — Instalador** e **M4 — Atualizador** nascem com pkgbase como caminho principal (base e programas pelo mesmo gerenciador, ponto de volta ZFS antes) e `freebsd-update` só como transição. O **KDE Plasma 6.8 é exclusivo Wayland** (6.7 foi o último com sessão X11; ports em 6.8.4 desde 01/12/2026) — **M6 — Perfil KDE** nasce em sessão Wayland, login **SDDM sob KWin Wayland**, e **M8 — Wine invisível**/programas X11 rodam via **Xwayland** com teste na lista honesta; nunca prometer sessão X11. Base 15.2 com suporte até **30/09/2027**, série 15 até **31/12/2029**. Fontes oficiais na etapa 2 (§2.1/§2.2). |
 | D-14 | **Documentação completa para leigo:** manual fora do código, **mapa de pastas/arquivos**, código comentado passo a passo, **telas no README**, **login/senha de teste** (demonstração) no README, **limitações e requisitos** também no README. |
 
 > Observação de privacidade: documentos públicos falam apenas “o criador”,
@@ -146,10 +148,13 @@ pacote ou driver.
 
 Pense em camadas, como um bolo:
 
-1. **Base oficial FreeBSD (intocada)** — kernel + sistema base do fabricante.
-   É quem recebe correções e suporte do fabricante (D-02).
-2. **Pacotes oficiais** — KDE Plasma e os poucos programas escolhidos,
-   instalados pelo gerenciador oficial `pkg` (D-07, D-08).
+1. **Base oficial FreeBSD (intocada)** — kernel + sistema base do fabricante,
+   instalada e atualizada por **pkgbase** (base empacotada, método
+   recomendado do fabricante na 15.2; D-22). É quem recebe correções e
+   suporte do fabricante (D-02) — 15.2 até 30/09/2027, série 15 até 31/12/2029.
+2. **Pacotes oficiais** — KDE Plasma (sessão **Wayland**, D-22) e os poucos
+   programas escolhidos, instalados pelo mesmo gerenciador oficial `pkg`
+   (D-07, D-08).
 3. **Nossa camada** — configurações prontas (boot silencioso, Linuxulator
    ligado, hardware detectado), instalador gráfico, loja/atualizações
    simples, home isolada por programa e o visual próprio.
@@ -180,6 +185,8 @@ flowchart TB
   lista honesta do que funciona (D-04) e do hardware suportado.
 - **Não** usar nome com “BSD”, nem parecido com Windows, nem P33V3S (D-11).
 - **Não** vender (D-13).
+- **Não** prometer sessão X11 nem tratar `freebsd-update` como caminho
+  principal: sessão é Wayland e base é pkgbase (D-22).
 - **Não** começar por empresa: contas/regras/aprovação remota/cadastro
   central são futuro registrado (D-18); o escopo inicial é o usuário comum
   com uma conta só, comum no dia a dia.
@@ -232,7 +239,7 @@ Não é “extra”: é parte da entrega.
 - **Etapa 2 — Pesquisa** (`etapa-02-pesquisa.md`): evidências em fontes
   oficiais do FreeBSD, viabilidade, riscos e alternativas descartadas.
 - **Etapa 3 — Requisitos** (`etapa-03-requisitos.md`): RF/RNF/inversos com
-  IDs, critérios de aceite e rastreabilidade para D-01…D-21.
+  IDs, critérios de aceite e rastreabilidade para D-01…D-22.
 - Depois, só com aprovação: projeto conceitual (com imagem conceitual e
   diagramas de caso de uso), lógico, físico, planejamento — e só então
   implementação.

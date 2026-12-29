@@ -23,30 +23,30 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
 
 
 ## Diagrama
 
 ```mermaid
 flowchart TB
-    U["Usuário comum"] -->|dois cliques| M6["M6 Perfil KDE"]
-    U -->|instala| M2["M2 Instalador"]
+    U["Usuário comum"] -->|dois cliques| M6["M6 Perfil KDE<br/>sessão Wayland"]
+    U -->|instala| M2["M2 Instalador<br/>base por pkgbase"]
     U -->|um clique| M3["M3 Loja"]
-    U -->|um clique| M4["M4 Atualizador"]
+    U -->|um clique| M4["M4 Atualizador<br/>pkgbase + ponto de volta ZFS"]
     M2 --> M1["M1 Configuração"]
     M4 --> M1
     M1 --> B["Base FreeBSD oficial intocada<br/>kernel + bootloader originais"]
     M6 --> M5["M5 Guardião"]
     M3 --> M5
     M3 --> M7["M7 Linux VM invisível<br/>Debian/Rocky + contêineres"]
-    M6 --> M8["M8 Windows Wine invisível<br/>contêiner por aplicação"]
+    M6 --> M8["M8 Windows Wine invisível<br/>contêiner por aplicação · Xwayland"]
     M5 --> H[("Home oficial — o cofre")]
     M5 --> C[("Homes isoladas<br/>cópia sem o sensível")]
     M7 --> B
@@ -58,8 +58,11 @@ flowchart TB
 1. O usuário só conversa com a nossa camada: desktop (M6), instalador
    (M2), loja (M3) e atualizador (M4) — sempre dois cliques / um clique,
    nunca terminal.
-2. Instalador e atualizador não mexem na base diretamente: pedem ao M1,
-   que aplica a camada por mecanismo oficial e de forma idempotente.
+2. Instalador e atualizador não mexem na base diretamente: o M2 instala e
+   o M4 atualiza a base por **pkgbase** (método recomendado do fabricante;
+   `freebsd-update` só transição), o M4 cria o **ponto de volta ZFS antes**,
+   e ambos pedem ao M1 que aplique a camada por mecanismo oficial e de
+   forma idempotente (D23/RF-67).
 3. Programa nenhum abre sozinho na home real: M6 e M3 pedem ao M5
    Guardião, que cria/abre a home isolada do programa.
 4. Programa Linux: dois cliques no .deb/.rpm (loja opcional) mostra janela
@@ -68,14 +71,18 @@ flowchart TB
    no contêiner isolado; Pronto!/Abrir agora, zero jargão; lista honesta
    avisa limite antes.
 5. Programa Windows: dois cliques no .exe/.msi e o Wine invisível (M8),
-   configurado de fábrica, instala isolado no contêiner e cria ícone — sem
-   nenhuma tela/erro do Wine para leigo; lista honesta avisa limite antes e
-   VM Windows só com licença do usuário.
+   configurado de fábrica, instala isolado no contêiner e cria ícone, com a
+   janela via **Xwayland** na sessão Wayland do M6 — sem nenhuma tela/erro
+   do Wine para leigo; lista honesta (com teste de Xwayland: tela/GPU/
+   captura) avisa limite antes e VM Windows só com licença do usuário.
 6. Contas (circuito 09): uma conta só, comum no dia a dia; administrador
    só com senha no momento certo e frase simples, poder acabando ao
    terminar a ação; `root` trancado e programa isolado sem admin.
-7. A base oficial (kernel + bootloader originais) fica embaixo de tudo,
-   intocada: suporte do fabricante continua valendo.
+7. Login e desktop são **Wayland desde o nascimento** (SDDM sob KWin
+   Wayland; Plasma 6.8 não tem sessão X11 — D23/RF-68).
+8. A base oficial (kernel + bootloader originais) fica embaixo de tudo,
+   intocada: suporte do fabricante continua valendo (15.2 até 30/09/2027,
+   série 15 até 31/12/2029).
 
 ## Contratos e o que nunca pode
 
@@ -95,7 +102,7 @@ mecanismo oficial. Detalhe em
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RN-01, RN-02 (base intocada); UC-01…UC-11; RF-59…RF-63 | hash kernel/bootloader igual ao oficial; e2e por circuito filho |
+| RN-01, RN-02, RN-11 (base intocada, pkgbase/Wayland); UC-01…UC-11; RF-59…RF-63, RF-67, RF-68 | hash kernel/bootloader igual ao oficial; e2e por circuito filho |
 
 ## Sequência de um dia comum
 

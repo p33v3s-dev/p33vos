@@ -2,7 +2,7 @@
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](m1-configuracao/README.md) · [M2 — Instalador](m2-instalador/README.md) · [M3 — Loja](m3-loja/README.md) · [M4 — Atualizador](m4-atualizador/README.md) · [M5 — Guardião](m5-guardiao/README.md) · [M6 — Perfil KDE](m6-perfil-kde/README.md) · [M7 — Linux invisível](m7-linux/README.md) · [M8 — Wine invisível](m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../docs/circuitos/README.md).
 
-Um módulo por pasta, espelhando a etapa 5: M1 configuração · M2 instalador · M3 loja · M4 atualizador · M5 Guardião · M6 perfil KDE · M7 Linux · M8 Windows (Wine invisível). Código comentado didaticamente em português. Kernel/bootloader oficiais nunca entram aqui.
+Um módulo por pasta, espelhando a etapa 5: M1 configuração · M2 instalador (base por **pkgbase**) · M3 loja · M4 atualizador (**pkgbase** + ponto de volta ZFS) · M5 Guardião · M6 perfil KDE (**sessão Wayland**, SDDM sob KWin Wayland) · M7 Linux · M8 Windows (Wine invisível via **Xwayland**). Código comentado didaticamente em português. Kernel/bootloader oficiais nunca entram aqui.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
@@ -11,22 +11,22 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](m1-configuracao/README.md) | [01 boot e login](../docs/circuitos/01-boot-e-login.md) · [09 contas](../docs/circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](m2-instalador/README.md) | [02 instalador](../docs/circuitos/02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**, método recomendado) e criam a conta única comum | [`src/m2-instalador/`](m2-instalador/README.md) | [02 instalador](../docs/circuitos/02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](m3-loja/README.md) | [05 atualização](../docs/circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](m4-atualizador/README.md) | [05 atualização](../docs/circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](m4-atualizador/README.md) | [05 atualização](../docs/circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](m5-guardiao/README.md) | [03 home isolada](../docs/circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../docs/circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](m6-perfil-kde/README.md) | [01 boot e login](../docs/circuitos/01-boot-e-login.md) · [09 contas](../docs/circuitos/09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](m6-perfil-kde/README.md) | [01 boot e login](../docs/circuitos/01-boot-e-login.md) · [09 contas](../docs/circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](m7-linux/README.md) | [06 Linux](../docs/circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](m8-windows/README.md) | [08 Windows](../docs/circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](m8-windows/README.md) | [08 Windows](../docs/circuitos/08-windows.md) |
 
 
 ```mermaid
 flowchart TB
     M1["M1 Configuração e contas"] --> B["Base oficial intocada"]
-    M2["M2 Instalador"] --> M1
+    M2["M2 Instalador · pkgbase"] --> M1
     M3["M3 Loja"] --> M5["M5 Guardião"]
-    M4["M4 Atualizador"] --> M1
-    M6["M6 KDE e elevação"] --> M5
+    M4["M4 Atualizador · pkgbase"] --> M1
+    M6["M6 KDE Wayland e elevação"] --> M5
     M7["M7 Linux invisível"] --> M5
-    M8["M8 Wine invisível"] --> M5
+    M8["M8 Wine invisível · Xwayland"] --> M5
 ```

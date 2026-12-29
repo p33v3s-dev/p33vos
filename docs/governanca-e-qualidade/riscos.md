@@ -11,7 +11,9 @@ Risco registrado não é medo: é plano. Cada risco tem dono (módulo), sinal de
 | R-03 | Pacote Linux/Windows não roda isolado | Médio | Lista honesta, mensagem simples antes, contêiner removível sem resto | M7 — Linux invisível · M8 — Wine invisível |
 | R-04 | Programa malicioso tenta sair da caixa | Alto | Home isolada nos dois sentidos, sem admin, sincronização só aprovada | M5 — Guardião |
 | R-05 | Cópia da estrutura vaza o sensível | Alto | Lista segura de fábrica, “na dúvida, não copia”, teste dedicado | M5 — Guardião |
-| R-06 | Atualização quebra e pessoa fica sem sistema | Alto | Ambiente de boot anterior preservado e volta atrás provada em VM | M4 — Atualizador |
+| R-06 | Atualização quebra e pessoa fica sem sistema | Alto | Ponto de volta ZFS/ambiente de boot anterior preservado, atualização pelo pkgbase e volta atrás provada em VM | M4 — Atualizador |
+| R-11 | Programa X11/Wine estranha o Xwayland (compartilhamento de tela, GPU, captura) | Médio | Teste próprio na lista honesta do M8 antes de anunciar; limite dito antes; nunca prometer sessão X11 (D23/RF-68) | M6 — Perfil KDE · M8 — Wine invisível |
+| R-12 | Base fixada sai de suporte ou premissa oficial muda (método/sessão) | Alto | Reconferir fontes oficiais a cada troca de base (RNF-19); 15.2 até 30/09/2027, série 15 até 31/12/2029; trocar a base pelo pkgbase com ponto de volta | M2 — Instalador · M4 — Atualizador |
 | R-07 | Disco enche com bases/contêineres | Médio | Bases mínimas sob demanda, limpeza automática, desinstalar devolve espaço, medição por release | M7 — Linux invisível |
 | R-08 | Nome/marca de terceiro em arte ou texto | Médio | Arte própria, revisão visual e de nomes antes de publicar | M6 — Perfil KDE |
 | R-09 | Documentação desatualiza e agente replica errado | Médio | Conferidor automático, varredura a cada decisão, AGENTS como fonte de replicação | Todos |

@@ -610,7 +610,10 @@ parede. Pense em camadas: se uma falhar, a próxima ainda segura.
 ### 6.4. Por que isso mantém o suporte do fabricante
 
 - **Kernel e bootloader intactos:** nenhuma linha alterada na base; atualizações
-  oficiais do FreeBSD entram sem conflito com o nosso recurso.
+  oficiais do FreeBSD entram sem conflito com o nosso recurso — pelo
+  **pkgbase** (caminho recomendado do fabricante; D23), com ponto de volta
+  ZFS antes, e o desktop em **sessão Wayland** (programa X11 via Xwayland
+  testado na lista honesta).
 - **Mecanismos documentados pelo fabricante:** jails, Capsicum, MAC, ZFS,
   `nullfs` e limites de recursos são recursos oficiais, com manual e handbook —
   não são truques nem desvios não suportados (fontes na seção 13).

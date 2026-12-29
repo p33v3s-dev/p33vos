@@ -12,8 +12,9 @@
 
 Instalar só por interface gráfica, ritmo próximo/próximo/concluir, sem
 terminal e sem pergunta técnica. O instalador é **programa nosso** sobre
-ferramentas oficiais: particionar, formatar, copiar o sistema e configurar
-o boot são operações do motor oficial — reinventá-las seria o caminho para
+ferramentas oficiais: particionar, formatar, instalar a base **por
+pkgbase** (sistema base empacotado, método recomendado do fabricante na
+15.2 — D23/RF-67) e configurar o boot são operações do motor oficial — reinventá-las seria o caminho para
 apagar o disco errado. Ao criar o usuário, já deixa a home oficial como
 cofre e o Guardião configurado, sem a pessoa precisar saber que existe.
 
@@ -24,13 +25,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
 
 
 ## Diagrama
@@ -39,9 +40,9 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 flowchart LR
     A["Idioma e teclado"] --> B["Disco<br/>aviso claro do que será apagado"]
     B --> C["Usuário e senha"]
-    C --> D["Instala base oficial<br/>pelo caminho oficial"]
+    C --> D["Instala base oficial<br/>por pkgbase (recomendado)"]
     D --> E["Aplica a camada<br/>M1 + M6 + M7 + programas"]
-    E --> F["Reinicia no login<br/>do sistema instalado"]
+    E --> F["Reinicia no login Wayland<br/>do sistema instalado"]
     B -.->|cancelar antes de escrever| Z["Nada muda no disco"]
 ```
 
@@ -56,9 +57,12 @@ flowchart LR
    guardada por nós): comum no dia a dia e autorizada a aprovar
    administrador só no momento certo; `root` nasce trancado, sem login
    direto (circuito [09](09-contas-e-seguranca.md)).
-5. Base oficial instalada pelo caminho oficial; depois a camada aplicada
-   de forma idempotente (M1 + M6 + M7 + programas selecionados).
-6. Reinicia e cai na tela de login gráfica, pronta, sem pós-configuração.
+5. Base oficial instalada **por pkgbase** (caminho principal; 
+   `freebsd-update` não é caminho de instalação nova), com ZFS e ambientes
+   de boot por padrão para o ponto de volta das atualizações; depois a
+   camada aplicada de forma idempotente (M1 + M6 + M7 + programas).
+6. Reinicia e cai na tela de login gráfica (**SDDM sob KWin Wayland**),
+   pronta, sem pós-configuração.
 
 ## Falhas e volta atrás
 
@@ -69,13 +73,15 @@ quem quiser ver. Antes de escrever no disco, tudo é cancelável sem efeito.
 
 - Nunca instalar por texto/terminal como caminho do usuário comum.
 - Nunca apagar disco sem aviso e confirmação claros.
-- Nunca alterar binário da base; instalar é pelo caminho oficial.
+- Nunca alterar binário da base; instalar é pelo caminho oficial
+  recomendado (**pkgbase**), nunca apresentando `freebsd-update` como
+  caminho principal (RI-27).
 
 ## Rastreabilidade
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RF-01…RF-06, RF-24, RF-59, RF-61; UC-02, UC-11; CU-01, CU-14; avisos RI-19…RI-22, RI-25 | instalar em disco virtual do início ao login sem terminal; cancelar na tela do disco não altera o disco; capturas de todas as telas |
+| RF-01…RF-06, RF-24, RF-59, RF-61, RF-67; UC-02, UC-11; CU-01, CU-14; avisos RI-19…RI-22, RI-25, RI-27 | instalar em disco virtual por pkgbase do início ao login Wayland sem terminal; cancelar na tela do disco não altera o disco; capturas de todas as telas |
 
 ## Sequência da instalação
 
@@ -86,8 +92,8 @@ sequenceDiagram
     participant O as Ferramentas oficiais (motor)
     U->>I: idioma, disco, conta única e senha
     I-->>U: aviso antes de apagar, confirmar
-    I->>O: particionar, copiar base oficial, configurar boot
+    I->>O: particionar, instalar base oficial por pkgbase, configurar boot
     O-->>I: base pronta, root trancado
     I->>I: aplica camada e Guardião
-    I-->>U: reinicia no login, pronto para usar
+    I-->>U: reinicia no login Wayland, pronto para usar
 ```

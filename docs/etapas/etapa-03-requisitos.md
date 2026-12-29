@@ -5,8 +5,8 @@
 > **Projeto:** **P4UOS** (*Private for you OS*), sistema baseado em FreeBSD;
 > nome fechado pelo criador em 2026-12-28.
 > **Estado:** especificação publicada; nada implementado ainda.
-> **Fontes:** decisões D-01…D-20 da etapa 1 (24–28/12/2026) e evidências da
-> etapa 2. Cada requisito aponta sua origem; cada critério de aceite é
+> **Fontes:** decisões D-01…D-22 da etapa 1 (24–29/12/2026) e evidências da
+> etapa 2 (incluindo a conferência de premissas D-22: pkgbase + Wayland). Cada requisito aponta sua origem; cada critério de aceite é
 > verificável (teste, captura real ou conferência de documento).
 > **Como ler:** **RF** = requisito funcional (o que o sistema faz);
 > **RNF** = requisito não funcional (como ele deve ser: simples, seguro,
@@ -25,13 +25,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
 ## 1. Atores
@@ -53,6 +53,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RN-01 | A base é o FreeBSD **oficial intocado**; nossa parte é só camada por cima | D-01, D-02 | Inventário da ISO mostra kernel/bootloader oficiais sem remendo; diff da camada separado da base |
 | RN-02 | **Não damos suporte ao kernel**; problema da base é reportável ao fabricante | D-02 | Documentação diz isso com todas as letras; nenhum patch de kernel no projeto |
 | RN-03 | Atualizar = **trocar a base oficial** + reaplicar a camada | D-02 | Teste de atualização em VM: base nova + camada reaplicada + dados intactos |
+| RN-11 | **Caminho oficial recomendado manda:** base instalada/atualizada por **pkgbase** (método recomendado do fabricante na 15.2) e desktop em **sessão Wayland** (única do Plasma 6.8); `freebsd-update` só transição e sessão X11 nunca prometida | D-22 | RF-67/RF-68 provados; varredura da documentação sem premissa velha (conferidor) |
 | RN-04 | Recurso novo sobe os **degraus**: nativo na camada → pacote oficial → módulo separado → contribuir ao fabricante → **fork só último caso** justificado | D-03 | Cada recurso novo registra em qual degrau entrou e por quê |
 | RN-05 | O nome é **P4UOS** (*Private for you OS*): amigável, curto, super comercial, bonito de falar/ver, inglês estilo código, **OS integrado**, **sem BSD**, sem semelhança com Windows, significado ligando facilidade e isolamento | D-11, D-12 | Checagem de colisão registrada (2026-12-28); busca limpa não é liberação jurídica |
 | RN-06 | **P4UOS** é o único nome oficial do sistema; candidatos antigos não são usados como nome | D-12 | Documentos e artefatos usam só P4UOS |
@@ -72,6 +73,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-03 | Instalador **avisa antes de apagar** qualquer disco, mostrando qual disco e o que será perdido, com confirmação clara | Essencial | D-05 | Teste em VM: cancelar nessa tela não altera o disco |
 | RF-04 | Instalador detecta hardware sem suporte conhecido (Wi-Fi/GPU) e **avisa antes de concluir**, em linguagem simples | Importante | D-04, D-05 | Em VM/hardware de teste sem suporte, o aviso aparece; com suporte, não aparece |
 | RF-05 | Ao terminar, o sistema reinicia e cai na **tela de login gráfica**, pronta para uso, sem pós-configuração manual | Essencial | D-05, D-08 | Primeiro boot pós-instalação chega ao login KDE sem passo manual |
+| RF-67 | **Base por pkgbase como caminho principal:** o instalador (M2) instala a base empacotada e o atualizador (M4) atualiza **base e programas pelo mesmo gerenciador `pkg`**, com **ponto de volta ZFS criado antes**; `freebsd-update` existe só como **caminho de transição registrado**, nunca o principal nem promessa ao usuário comum | Essencial | D-22 | Instalar e atualizar em VM pelo caminho pkgbase; inventário mostra base como pacotes oficiais; falha forçada volta ao ponto ZFS; nenhum fluxo principal chama `freebsd-update` |
 | RF-06 | Existe **login/senha de demonstração** documentados no README para testar sem criar conta (deixando claro que é demonstração) | Importante | D-14 | README traz acesso de teste; login de demonstração funciona na ISO de teste |
 
 ### 3.2 Ligar, entrar e usar (simples como o Windows)
@@ -82,6 +84,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-08 | **Esc** durante a abertura mostra os **detalhes reais** da inicialização; Esc de novo volta à abertura limpa | Essencial | D-05 | Teste em VM gravado: Esc alterna nos dois sentidos, sem reiniciar |
 | RF-09 | Login gráfico simples (nome/foto + senha), no padrão que a pessoa já conhece, com arte própria | Essencial | D-05, D-08 | Captura real da tela de login aprovada pelo criador |
 | RF-10 | Área de trabalho **KDE Plasma** limpa: barra, menu de programas, relógio/data, poucos ícones | Essencial | D-07, D-08 | Captura real da área de trabalho; inventário de ícones/programas conferido |
+| RF-68 | **Sessão Wayland desde o nascimento:** login **SDDM sob KWin Wayland** e desktop Plasma 6.8 em sessão Wayland (sem sessão X11); **M8 — Wine invisível** e programas X11 antigos rodam via **Xwayland**, com **teste próprio na lista honesta** cobrindo compartilhamento de tela, GPU e captura antes de anunciar | Essencial | D-22, D-08 | Sessão conferida como Wayland no login e no desktop (captura/registro); programa X11 e `.exe` de teste abrem via Xwayland; itens de tela/GPU/captura constam da lista honesta com versão e data |
 | RF-11 | **Dois cliques abre** programa e arquivo; clique único seleciona | Essencial | D-05 | Roteiro de teste no gerenciador de arquivos e na área de trabalho |
 | RF-12 | Arquivos comuns abrem no programa certo com dois cliques (foto, música, vídeo, documento, PDF) | Essencial | D-07 | Um arquivo de cada tipo abre no programa selecionado, sem perguntar |
 | RF-13 | Desligar/reiniciar/suspender por botões visíveis, sem terminal | Essencial | D-05 | Roteiro de teste das três ações em VM/hardware suportado |
@@ -161,7 +164,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 |---|---|---|---|---|
 | RF-36 | Atualização do sistema e dos programas é **simples** (aviso visível, poucos cliques, progresso claro) | Essencial | D-05 | Atualizar ISO de teste em VM só pela interface gráfica |
 | RF-37 | Antes de atualizar, o sistema cria **ponto de volta** (snapshot/ambiente de boot); se der errado, **volta atrás** em poucos cliques | Essencial | D-02, D-05 | Simular atualização quebrada em VM e restaurar o estado anterior |
-| RF-38 | Atualização troca a **base oficial** e reaplica a camada **sem perder dados** da pessoa | Essencial | D-02 | Arquivos e configurações de teste intactos após atualizar |
+| RF-38 | Atualização troca a **base oficial** (por pkgbase, RF-67) e reaplica a camada **sem perder dados** da pessoa | Essencial | D-02, D-22 | Arquivos e configurações de teste intactos após atualizar |
 | RF-39 | Loja instala/remove/atualiza usando os **pacotes oficiais** (`pkg`) por baixo | Essencial | D-03, D-07 | Programa instalado pela loja consta como pacote oficial; remover limpa o programa |
 | RF-40 | Sem internet, o sistema continua usável e a loja/atualização **explica** a situação sem erro técnico | Importante | D-05 | Teste offline em VM: mensagem simples, nenhum travamento |
 
@@ -189,6 +192,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RNF-04 | **Segurança por isolamento:** programa comprometido não alcança a home real nem a home de outro programa | Essencial | D-09 | Testes RF-29/RF-30 + tentativa de leitura cruzada entre programas |
 | RNF-05 | **Privacidade:** nenhum dado da pessoa sai da máquina sem ação explícita dela | Essencial | D-09, D-13 | Revisão de serviços de rede da camada; lista do que conecta e por quê |
 | RNF-06 | **Atualizável sem virar fork:** camada separada e reaplicável sobre base nova | Essencial | D-02, D-03 | RN-03 testado a cada troca de base |
+| RNF-19 | **Premissas conferidas nas fontes oficiais:** método de instalação/atualização da base, sessão gráfica e datas de suporte da base fixada são reconferidos no anúncio/relatório oficial a cada troca de base e registrados com fonte e data (`versoes.md`); premissa velha em documento é defeito | Essencial | D-22 | Conferência registrada por troca de base; conferidor reprova premissa velha conhecida; datas 15.2 até 30/09/2027 e série 15 até 31/12/2029 em `versoes.md` |
 | RNF-07 | **Rollback real:** voltar atrás funciona, não é só promessa | Essencial | D-05 | RF-37 simulado e registrado |
 | RNF-08 | **Honestidade:** toda promessa pública (Linux, hardware, telas) tem teste por trás | Essencial | D-04, D-14 | RF-27/RF-24/RF-44 conferidos contra evidências |
 | RNF-09 | **Tamanho sob controle:** projeto 30–50 GB no disco de trabalho (147 GB livres medidos); repositório < 1 GB; ISO ≤ 2 GiB | Importante | D-10 | Medições registradas a cada release (RN-09) |
@@ -231,14 +235,15 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RI-23 | …distribuir Windows, chave ou qualquer material da Microsoft, ou mostrar tela/erro do Wine para a pessoa comum | D-16 | RF-53/RF-56: inventário sem material Microsoft; nenhuma tela menciona Wine |
 | RI-25 | …rodar o dia a dia como administrador, elevar em silêncio ou de forma permanente, permitir login direto como `root`, dar poder admin a programa isolado, ou trazer empresa (regras/aprovação remota/cadastro central) para o escopo inicial | D-18 | RF-59…RF-63: elevação só no momento certo com frase simples; root recusado; programa sem admin; escopo inicial só usuário comum/família opcional |
 | RI-26 | …declarar qualidade/profissionalismo sem prova, esconder risco conhecido, ou deixar decisão/requisito órfão sem circuito, módulo e teste | D-21 | Registro de riscos e rastreabilidade conferidos; conferidor verde |
+| RI-27 | …prometer **sessão X11**, tratar `freebsd-update` como caminho principal, descrever pkgbase como “ainda em evolução”, ou anunciar programa X11/Wine sem o teste de Xwayland (tela/GPU/captura) na lista honesta | D-22 | RF-67/RF-68; varredura da documentação e conferidor sem premissa velha |
 | RI-24 | …encher a ISO/disco com bases Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
 
 | ID | Caso de uso | Ator | Requisitos |
 |---|---|---|---|
-| CU-01 | Instalar o sistema em um PC | Pessoa usuária | RF-01…RF-05, RF-24 |
-| CU-02 | Ligar e entrar | Pessoa usuária | RF-07…RF-10 |
+| CU-01 | Instalar o sistema em um PC | Pessoa usuária | RF-01…RF-05, RF-24, RF-67 |
+| CU-02 | Ligar e entrar | Pessoa usuária | RF-07…RF-10, RF-68 |
 | CU-03 | Ver detalhes da inicialização | Pessoa técnica/criador | RF-08 |
 | CU-04 | Abrir arquivo com dois cliques | Pessoa usuária | RF-11, RF-12, RF-14…RF-17 |
 | CU-05 | Conectar no Wi-Fi | Pessoa usuária | RF-21, RF-22 |
@@ -246,10 +251,10 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | CU-07 | Fechar programa e decidir o que sincronizar | Pessoa usuária | RF-29…RF-35, RF-47 |
 | CU-08 | Tornar a home de um programa permanente | Pessoa usuária | RF-32, RF-35 |
 | CU-09 | Instalar programa pela loja | Pessoa usuária | RF-18, RF-39, RF-40 |
-| CU-10 | Atualizar o sistema (e voltar atrás se quebrar) | Pessoa usuária | RF-19, RF-36…RF-38 |
+| CU-10 | Atualizar o sistema (e voltar atrás se quebrar) | Pessoa usuária | RF-19, RF-36…RF-38, RF-67 |
 | CU-11 | Testar a ISO antes de publicar | Criador | RF-06, RF-45, RN-08 |
 | CU-12 | Conferir o que funciona (Linux/hardware) | Pessoa usuária/criador | RF-24, RF-27, RF-46 |
-| CU-13 | Usar programa Windows da lista (dois cliques no .exe/.msi, sem ver o Wine) | Pessoa usuária | RF-53…RF-57 |
+| CU-13 | Usar programa Windows da lista (dois cliques no .exe/.msi, sem ver o Wine) | Pessoa usuária | RF-53…RF-57, RF-68 (Xwayland) |
 | CU-14 | Aprovar ação de administrador com a senha, só naquele momento | Pessoa usuária | RF-59…RF-62, RNF-17, RI-25 |
 | CU-15 | Usar conta de família com cofre próprio (opcional) | Família | RF-63 |
 
@@ -265,8 +270,10 @@ flowchart LR
 
 ## 7. Restrições e premissas
 
-- **Base:** FreeBSD oficial, versão fixada na etapa de projeto físico;
-  nomes de pacotes (ex. KDE) conferidos nessa versão (etapa 2, §2.2).
+- **Base:** FreeBSD oficial **15.2-RELEASE amd64** (fixada em `versoes.md`),
+  instalada/atualizada por **pkgbase**; suporte da 15.2 até **30/09/2027** e
+  da série 15 até **31/12/2029** (D-22). Nomes de pacotes (ex. KDE Plasma
+  6.8.4, sessão **Wayland**) conferidos nessa versão (etapa 2, §2.1/§2.2).
 - **Disco de trabalho:** 147 GB livres medidos; projeto estimado 30–50 GB.
 - **Publicação:** GitHub só trabalho próprio (< 1 GB); ISO de release
   ≤ 2 GiB, sem compactar — se a ISO com KDE passar disso, a etapa física
@@ -299,6 +306,7 @@ flowchart LR
 | D-19 diagramas para tudo | RF-64 |
 | D-20 referência dos módulos em tudo | RF-65 |
 | D-21 governança e qualidade de grande empresa | RF-66, RNF-13, RNF-18, RI-26 |
+| D-22 premissas oficiais: pkgbase principal + sessão Wayland | RN-11, RF-67, RF-68, RNF-19, RI-27 (e RF-38 atualizado) |
 
 ## 9. Fora de escopo desta etapa
 

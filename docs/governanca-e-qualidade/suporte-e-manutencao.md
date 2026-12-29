@@ -6,12 +6,12 @@ Quem cuida do quê, para o suporte nunca cair no colo errado: base oficial é do
 
 | Peça | Quem dá suporte | Como a pessoa percebe |
 |---|---|---|
-| Kernel, drivers, base | Projeto FreeBSD (fabricante) | Atualização traz a correção oficial |
+| Kernel, drivers, base | Projeto FreeBSD (fabricante) — 15.2 até 30/09/2027, série 15 até 31/12/2029 | Atualização pelo pkgbase traz a correção oficial |
 | Nossa camada M1–M8 | Projeto P4UOS | Atualização com ponto de volta |
 | Programa Linux/Windows | Quem fez o programa | Lista honesta diz o estado conhecido |
 | Conta, arquivos, sincronização | A própria pessoa, com o manual | Mensagem simples e volta atrás |
 
-Manutenção: acompanhar releases oficiais da base, reaplicar a camada, rodar a pirâmide de testes, atualizar lista honesta e medições, publicar só verde. Fim de vida de uma versão é declarado no changelog com caminho de atualização; nada some em silêncio. Empresa com suporte formal é futuro registrado, fora do escopo inicial.
+Manutenção: acompanhar releases oficiais da base e suas **datas de suporte** (registradas em `versoes.md`; trocar a base antes do fim do suporte, pelo pkgbase com ponto de volta ZFS), reaplicar a camada, rodar a pirâmide de testes, atualizar lista honesta e medições, publicar só verde. Fim de vida de uma versão é declarado no changelog com caminho de atualização; nada some em silêncio. Empresa com suporte formal é futuro registrado, fora do escopo inicial.
 
 ```mermaid
 sequenceDiagram

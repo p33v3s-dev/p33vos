@@ -15,13 +15,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
 
 
 ## Contratos entre módulos (resumo; detalhe na etapa 5)
@@ -31,6 +31,8 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | M6/M3 → M5 | abrir isolado / criar caixa | acessar a home oficial direto |
 | M5 → home oficial | copiar só o aprovado | copiar sensível no nascimento |
 | M2/M4 → M1 | aplicar camada (idempotente) | alterar binário da base |
+| M2/M4 → base | instalar/atualizar por **pkgbase** (principal); M4 cria **ponto de volta ZFS antes** | `freebsd-update` como caminho principal; atualizar sem ponto de volta |
+| M6/M8 → sessão | **Wayland** (SDDM sob KWin Wayland); X11/Wine via **Xwayland** testado | prometer sessão X11; anunciar sem teste de Xwayland |
 | M3 → M7 | estado na lista honesta | prometer o que não foi provado |
 | Desktop → M7 | dois cliques .deb/.rpm; janela leiga Instalar→Pronto!; base mínima sob demanda/compartilhada/dormindo | mostrar jargão/código de erro a leigo; duplicar base por aplicação; manter base acordada sem uso |
 | Desktop → M8 | dois cliques .exe/.msi; estado na lista honesta Windows | mostrar tela/erro do Wine a leigo; distribuir Windows/Microsoft |
@@ -44,13 +46,14 @@ flowchart LR
     FW["Firmware da máquina<br/>⛔ não controlamos"] --> BL["Bootloader oficial<br/>⚠️ só configuração"]
     BL --> BASE["Kernel + base oficiais<br/>⛔ não alterar"]
     BASE --> CAMADA["Nossa camada M1–M8<br/>✅ instalador, login, KDE,<br/>loja opcional, Guardião, Linux VM invisível, Wine invisível"]
-    CAMADA -.->|"limite declarado:<br/>hardware, Linux/Windows parcial,<br/>Secure Boot"| AVISO["Aviso honesto ao usuário<br/>antes, nunca depois"]
+    CAMADA -.->|"limite declarado:<br/>hardware, Linux/Windows parcial,<br/>Secure Boot, Xwayland tela/GPU/captura"| AVISO["Aviso honesto ao usuário<br/>antes, nunca depois"]
 ```
 
 Contrato que sai da matriz de viabilidade: **toda linha ⚠️/⛔ tem um aviso
 correspondente antes do ponto de não retorno** (instalador avisa
 hardware/Secure Boot antes de apagar disco; loja avisa Linux/Windows antes de
-instalar; atualizador cria ponto de volta antes de atualizar). Limite que
+instalar; atualizador cria ponto de volta ZFS antes de atualizar pelo
+pkgbase; lista honesta registra o teste de Xwayland antes de anunciar). Limite que
 só aparece depois é defeito do circuito, não do usuário.
 
 ## Plano em partes aplicado aos circuitos
@@ -66,7 +69,7 @@ sem suporte nosso à base; detalhe na etapa 7, seção 2.1.
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RN-01, RN-02; RI-01, RI-02, RI-19…RI-25; ADR-001, ADR-009; RF-59…RF-63 | hash kernel/bootloader igual ao oficial; revisão de contratos a cada entrega |
+| RN-01, RN-02, RN-11; RI-01, RI-02, RI-19…RI-27; ADR-001, ADR-009, ADR-010, ADR-011; RF-59…RF-63, RF-67, RF-68 | hash kernel/bootloader igual ao oficial; revisão de contratos a cada entrega |
 
 ## Quem pode pedir o quê
 

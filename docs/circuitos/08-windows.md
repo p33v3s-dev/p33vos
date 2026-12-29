@@ -5,7 +5,7 @@
 > Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
 > Desenho aprovado pelo criador em 2026-12-28 (decisão D17 no `AGENTS.md`,
 > D-16 na etapa 1). Documento-mãe: [etapa 5](../etapas/etapa-05-projeto-logico.md);
-> requisitos RF-53…RF-57 na [etapa 3](../etapas/etapa-03-requisitos.md);
+> requisitos RF-53…RF-57 e RF-68 (Xwayland) na [etapa 3](../etapas/etapa-03-requisitos.md);
 > fronteiras na [matriz da etapa 4, §14](../etapas/etapa-04-projeto-conceitual.md).
 
 ## Propósito
@@ -13,8 +13,10 @@
 Programa Windows roda sem a pessoa saber que existe tradutor: o **Wine fica
 escondido na nossa camada, configurado de fábrica**, e nunca aparece para
 quem só quer usar. Dois cliques num `.exe` ou `.msi` instala **isolado no
-contêiner da aplicação**, cria ícone e abre como programa comum. Nenhuma
-tela, pergunta técnica ou erro do Wine chega à pessoa leiga. Kernel,
+contêiner da aplicação**, cria ícone e abre como programa comum, com a
+janela via **Xwayland** na sessão Wayland do M6 — Perfil KDE (o Plasma 6.8
+não tem sessão X11; D23/RF-68). Nenhuma tela, pergunta técnica ou erro do
+Wine chega à pessoa leiga. Kernel,
 bootloader e base FreeBSD oficiais intocados.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
@@ -24,13 +26,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
 
 
 ## Diagrama
@@ -41,7 +43,7 @@ flowchart TB
     B -->|sim / ressalva| C["Wine invisível<br/>configurado de fábrica"]
     B -->|não / não testado| D["Mensagem simples antes<br/>sem erro do Wine"]
     C --> E["Instala isolado no<br/>contêiner da aplicação"]
-    E --> F["Cria ícone e abre como<br/>programa comum"]
+    E --> F["Cria ícone e abre como<br/>programa comum (via Xwayland)"]
     F --> G["Desinstalar = remover<br/>o contêiner"]
     D -.-> H{"Usuário tem licença<br/>do Windows?"}
     H -->|sim| I["VM Windows invisível<br/>com a licença dele"]
@@ -57,8 +59,9 @@ flowchart TB
 3. O Wine, escondido e já configurado, instala o programa **isolado no
    contêiner da aplicação**: ele não enxerga outras aplicações nem a home
    oficial; arquivo só atravessa pela sincronização aprovada (circuito 04).
-4. Cria o ícone (área de trabalho/menu) e abre como qualquer outro programa.
-   Para a pessoa, a experiência é só: baixou, dois cliques, abriu.
+4. Cria o ícone (área de trabalho/menu) e abre como qualquer outro programa
+   — por trás, a janela roda via **Xwayland** na sessão Wayland. Para a
+   pessoa, a experiência é só: baixou, dois cliques, abriu.
 5. **Desinstalar é remover o contêiner**, perguntando antes, em linguagem
    simples, se guarda os arquivos salvos.
 
@@ -86,8 +89,10 @@ pelo nome.
   ponto de volta; o sistema continua usável.
 - Limites honestos: compatibilidade do Wine é parcial por natureza — jogo
   pesado, programa que exige driver/serviço interno do Windows e proteção
-  anticópia tendem a não funcionar. **Lista honesta** obrigatória; nunca
-  prometer "todo programa Windows".
+  anticópia tendem a não funcionar. **Lista honesta** obrigatória, com
+  **teste próprio de Xwayland** (compartilhamento de tela, GPU e captura
+  são os pontos sensíveis desse caminho); nunca prometer "todo programa
+  Windows" nem sessão X11.
 
 ## Contratos e o que nunca pode
 
@@ -95,12 +100,13 @@ pelo nome.
 - Nunca distribuir Windows, chave ou qualquer material da Microsoft.
 - Nunca furar o cofre: contêiner e terminal não alcançam a home oficial.
 - Nunca mexer em kernel/bootloader/base para "fazer caber" um programa.
+- Nunca anunciar programa sem o teste de Xwayland na lista honesta (RI-27).
 
 ## Rastreabilidade
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RF-53…RF-57; RI-22, RI-23 | `.exe`/`.msi` de teste da lista instala e abre só com dois cliques, sem nenhuma tela do Wine; programa fora da lista é barrado antes com mensagem simples; contêiner não vê home oficial nem vizinho; desinstalar remove sem resto perguntando guardar arquivos; terminal pede confirmação e ponto de volta restaura; nenhum material Microsoft no repositório/ISO; lista honesta confere com testes |
+| RF-53…RF-57, RF-68; RI-22, RI-23, RI-27 | `.exe`/`.msi` de teste da lista instala e abre só com dois cliques, sem nenhuma tela do Wine; programa fora da lista é barrado antes com mensagem simples; contêiner não vê home oficial nem vizinho; desinstalar remove sem resto perguntando guardar arquivos; terminal pede confirmação e ponto de volta restaura; nenhum material Microsoft no repositório/ISO; lista honesta confere com testes, incluindo Xwayland (tela/GPU/captura) |
 
 ## Estados do programa Windows
 

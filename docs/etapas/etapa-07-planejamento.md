@@ -20,13 +20,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
 ## 1. Como as entregas funcionam
@@ -66,12 +66,14 @@ oficial e hash; CI verde; nada publicado sem o "pode".
 ### Entrega 1 — MVP: "liga e entra" (primeira ISO testável)
 
 Base oficial + camada mínima (M1) + perfil KDE limpo (M6): boot silencioso
-com logo em arte própria e **Esc** para detalhes, login simples, desktop
-limpo com barra/Iniciar/relógio e poucos ícones, programas selecionados
+com logo em arte própria e **Esc** para detalhes, login simples (**SDDM sob
+KWin Wayland**), desktop limpo em **sessão Wayland** (Plasma 6.8.4; D-22)
+com barra/Iniciar/relógio e poucos ícones, programas selecionados
 mínimos (arquivos, navegador). Ainda sem instalador gráfico final: a ISO sobe
 para experimentar (modo ao vivo/de teste, com login de demonstração declarado
-como demonstração). **Aceite:** circuito firmware → boot silencioso → login →
-desktop provado no painel pelo criador; Esc alterna detalhes e volta; captura
+como demonstração). **Aceite:** circuito firmware → boot silencioso → login Wayland →
+desktop Wayland provado no painel pelo criador (sessão conferida como
+Wayland, nunca X11); Esc alterna detalhes e volta; captura
 real lado a lado com a imagem conceitual; hash do kernel/bootloader igual ao
 oficial registrado; SHA256 e guia de teste prontos. É o MVP: prova a tese
 "FreeBSD oficial intocado, simples como o Windows" na tela.
@@ -79,11 +81,14 @@ oficial registrado; SHA256 e guia de teste prontos. É o MVP: prova a tese
 ### Entrega 2 — Instalador gráfico (M2)
 
 Telas guiadas do UC-02 (idioma/teclado → disco com aviso claro → usuário e
-senha → progresso → reiniciar no sistema instalado), instalando base oficial
-e depois a camada, já com **contas do usuário comum (D-18)**: uma conta só
+senha → progresso → reiniciar no sistema instalado), instalando a base
+oficial **por pkgbase** (método recomendado do fabricante; D-22/RF-67, com
+ZFS/ambientes de boot por padrão) e depois a camada, já com **contas do
+usuário comum (D-18)**: uma conta só
 comum no dia a dia, elevação com senha só no momento certo e frase simples,
 `root` trancado sem login direto. **Aceite:** instalar do zero no painel
-(disco virtual) e cair no login do sistema instalado, sem terminal em
+(disco virtual) pelo caminho pkgbase e cair no login Wayland do sistema
+instalado, sem terminal em
 nenhum passo; cancelar antes da escrita não altera o disco; senha é a
 definida pelo usuário, sem senha padrão em instalação real; dia a dia sem
 admin, elevação só da ação e root recusado (RF-59…RF-62).
@@ -91,11 +96,13 @@ admin, elevação só da ação e root recusado (RF-59…RF-62).
 ### Entrega 3 — Loja e atualizador (M3 + M4)
 
 Loja com busca em linguagem de gente e um clique para instalar/remover pelos
-canais oficiais; atualizador com um clique, aviso claro de reinício e
-**volta atrás** provada (UC-09). **Aceite:** instalar e remover um programa
-pela loja sem terminal; atualizar e, em teste forçado de falha, voltar atrás
-sem perder a home real; nenhum binário da base substituído (conferência de
-hash continua verde).
+canais oficiais; atualizador com um clique pelo **pkgbase** (base e
+programas pelo mesmo `pkg`; `freebsd-update` só transição registrada),
+**ponto de volta ZFS antes**, aviso claro de reinício e **volta atrás**
+provada (UC-09, D-22/RF-67). **Aceite:** instalar e remover um programa
+pela loja sem terminal; atualizar pelo pkgbase e, em teste forçado de
+falha, voltar ao ponto ZFS sem perder a home real; nenhum binário da base
+substituído (conferência de hash continua verde).
 
 ### Entrega 4 — Guardião da home isolada (M5)
 
@@ -128,14 +135,16 @@ e ponto de volta provados; lista confere com testes
 ### Entrega 5.1 — Windows por Wine invisível + lista honesta (M8)
 
 Wine escondido na camada e configurado de fábrica, dois cliques em
-`.exe`/`.msi` instalando isolado no contêiner e criando ícone, nenhuma
-tela/erro do Wine para leigo, mensagem simples antes quando não funcionar,
-**lista honesta** publicada, VM Windows só com licença do usuário (nunca
-distribuir Microsoft), terminal avançado atrás de confirmação com ponto de
-volta. **Aceite:** `.exe`/`.msi` de teste da lista instala e abre só com dois
-cliques sem mencionar Wine; fora da lista barra antes; contêiner não vê home
+`.exe`/`.msi` instalando isolado no contêiner e criando ícone, janela via
+**Xwayland** na sessão Wayland do M6, nenhuma tela/erro do Wine para leigo,
+mensagem simples antes quando não funcionar, **lista honesta** publicada
+com **teste próprio de Xwayland** (compartilhamento de tela, GPU e captura),
+VM Windows só com licença do usuário (nunca distribuir Microsoft), terminal
+avançado atrás de confirmação com ponto de volta. **Aceite:** `.exe`/`.msi`
+de teste da lista instala e abre só com dois cliques sem mencionar Wine,
+via Xwayland provado; fora da lista barra antes; contêiner não vê home
 oficial; desinstalar sem resto; inventário sem material Microsoft
-(RF-53…RF-57).
+(RF-53…RF-57, RF-68).
 
 ### Entrega 6 — Polimento, nome e primeira release pública (se o criador decidir)
 
@@ -185,8 +194,10 @@ Regras do plano em partes:
 - **Sem suporte nosso à base:** problema de kernel/bootloader/driver é
   reportável ao fabricante; se algo só o kernel resolver, o caminho é
   contribuir ao projeto oficial, nunca manter fork.
-- **Atualização:** trocar a base pela versão oficial nova e reaplicar a
-  nossa camada do mesmo jeito; o suporte do fabricante vem junto.
+- **Atualização:** trocar a base pela versão oficial nova **pelo pkgbase**
+  (caminho principal; `freebsd-update` só transição), com ponto de volta
+  ZFS antes, e reaplicar a nossa camada do mesmo jeito; o suporte do
+  fabricante vem junto (15.2 até 30/09/2027, série 15 até 31/12/2029).
 - **Cada parte é entrega pequena e testável**, com critério de aceite,
   teste no painel pelo criador, documentação junto e **volta atrás**
   (rollback para a última tag boa) se quebrar.
@@ -225,7 +236,9 @@ Regras do plano em partes:
 | Hardware sem suporte na base oficial | Limite declarado desde o README; lista de hardware testado por release; nunca prometer driver que a base não tem. |
 | Programa Linux importante não funcionar | Lista honesta desde a entrega 5; loja barra com explicação; nunca prometer "roda tudo". |
 | Home isolada complicar o uso | Janela de sincronização simples (tela 4 do conceito) e aceite de simplicidade na entrega 4; se complicar, redesenhar a tela, não furar a fronteira. |
-| Perfil KDE quebrar ao atualizar o KDE | Perfil é configuração versionada, não fork (ADR-002); e2e confere o desktop a cada atualização. |
+| Perfil KDE quebrar ao atualizar o KDE | Perfil é configuração versionada, não fork (ADR-002); e2e confere o desktop Wayland a cada atualização. |
+| Programa X11/Wine estranhar o Xwayland (tela/GPU/captura) | Teste próprio na lista honesta do M8 antes de anunciar (RF-68); limite dito antes, nunca surpresa. |
+| Base fixada sair de suporte | Acompanhar datas oficiais (15.2 até 30/09/2027; série 15 até 31/12/2029), trocar a base pelo pkgbase registrada em `versoes.md`, com ponto de volta (RNF-19). |
 | Nome final colidir com marca existente | Checagem de colisão/marca antes de apresentar nome como viável; provisório continua até fechar. |
 | Empresa pesar no escopo inicial | D-18: foco no usuário comum; empresa só futuro registrado no circuito 09, entrega própria com decisão nova. |
 | Escopo crescer e virar fork disfarçado | Proibições do `AGENTS.md` e prova de hash a cada entrega; ideia que exige fork para e volta ao criador. |

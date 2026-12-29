@@ -6,7 +6,7 @@ Princípios: menor poder sempre, isolamento por padrão, nenhum dado sai da máq
 
 - **Contas:** usuário comum no dia a dia, elevação curta com frase simples, `root` sem login direto (circuito 09).
 - **Isolamento:** cada programa na sua caixa, home oficial como cofre, sincronização só aprovada (circuitos 03/04).
-- **Pacotes de fora:** `.deb`/`.rpm`/`.exe`/`.msi` nascem isolados, sem admin, removíveis com o contêiner (circuitos 06/08).
+- **Pacotes de fora:** `.deb`/`.rpm`/`.exe`/`.msi` nascem isolados, sem admin, removíveis com o contêiner (circuitos 06/08). Janela de programa X11/Wine roda via Xwayland na sessão Wayland, com captura/compartilhamento de tela provados na lista honesta antes de anunciar (RF-68) — nada de captura escondida como “funciona”.
 - **Rede e telemetria:** nenhum envio escondido; o que conecta, conecta por função visível (atualizar, loja, baixar base no primeiro uso) e está listado no manual.
 - **Segredos:** senha é da pessoa, nunca no repositório, nunca pedida em chat; nome/dado pessoal fora dos documentos públicos, exceção só a LICENSE.
 - **Incidente:** vazamento ou quebra de isolamento é avisado ao criador imediatamente, com contenção (voltar atrás/desativar caminho) antes de qualquer explicação longa.

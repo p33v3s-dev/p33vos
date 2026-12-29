@@ -11,7 +11,8 @@ Qualidade aqui é prova, não adjetivo: nada publica sem teste registrado e volt
 | Teste de circuito | Fluxo inteiro: instalar, entrar, dois cliques, sincronizar, atualizar e voltar | Toda entrega que toca o circuito |
 | Teste em VM | ISO real liga e entra; atualização quebrada volta atrás | Toda release |
 | Roteiro leigo | Pessoa sem informática instala/abre/desinstala sem ajuda técnica | Toda tela nova ou mudada |
-| Lista honesta | Linux/Windows/hardware: só entra o provado | Toda release |
+| Lista honesta | Linux/Windows/hardware: só entra o provado, incluindo Xwayland (tela/GPU/captura) | Toda release |
+| Premissas oficiais | Método da base (pkgbase), sessão gráfica (Wayland) e datas de suporte reconferidos nas fontes oficiais | Toda troca de base (RNF-19) |
 
 Portões de qualidade: CI/conferidor verde, captura real comparada ao conceito, SHA256 da ISO, changelog e mapa atualizados, aprovação do criador sobre o artefato testado. Falhou um portão, não publica — corrige ou volta atrás.
 

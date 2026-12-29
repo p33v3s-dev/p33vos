@@ -27,13 +27,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
 ## 1. Módulos
@@ -42,21 +42,21 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 flowchart TB
     subgraph camada["Nossa camada"]
         config["M1 · Camada de configuração<br/>ajustes declarativos sobre a base oficial"]
-        instalador["M2 · Instalador gráfico"]
+        instalador["M2 · Instalador gráfico<br/>base por pkgbase"]
         loja["M3 · Loja"]
-        atualizador["M4 · Atualizador<br/>(com volta atrás)"]
+        atualizador["M4 · Atualizador<br/>pkgbase + ponto de volta ZFS"]
         guardiao["M5 · Guardião da home isolada"]
-        perfil["M6 · Perfil KDE<br/>desktop limpo"]
+        perfil["M6 · Perfil KDE<br/>desktop limpo · sessão Wayland"]
         linux["M7 · Linux por VM invisível<br/>Debian/Rocky + contêineres"]
-        windows["M8 · Windows por Wine invisível<br/>contêiner por aplicação"]
+        windows["M8 · Windows por Wine invisível<br/>contêiner por aplicação · Xwayland"]
     end
     base["Base oficial FreeBSD — intocada<br/>kernel · bootloader · sistema-base · pacotes oficiais"]
     config -->|"aplica ajustes por<br/>arquivos oficiais"| base
     instalador -->|"instala a base oficial<br/>+ a nossa camada"| base
     loja -->|"instala/remove pacotes<br/>pelos canais oficiais"| base
-    atualizador -->|"atualiza base e camada<br/>pelos canais oficiais"| base
+    atualizador -->|"atualiza base e programas<br/>pelo pkgbase (mesmo pkg)"| base
     guardiao -->|"cria pastas isoladas e<br/>controla a fronteira"| base
-    perfil -->|"perfil do KDE Plasma<br/>para cada usuário"| base
+    perfil -->|"perfil do KDE Plasma Wayland<br/>SDDM sob KWin Wayland"| base
     linux -->|"VM invisível Debian/Rocky<br/>contêiner por aplicação"| base
     windows -->|"Wine invisível configurado<br/>contêiner por aplicação"| base
 ```
@@ -92,7 +92,9 @@ boot são operações delicadas que as ferramentas oficiais da base já sabem
 fazer; o instalador chama essas ferramentas na ordem certa e traduz o
 resultado para a tela. Reinventar particionamento do zero seria o caminho
 para apagar o disco errado de alguém. Por baixo, duas fases, nesta ordem:
-(1) instala a **base oficial** pelo caminho oficial dela; (2) aplica a nossa
+(1) instala a **base oficial por pkgbase** — o sistema base empacotado,
+**método de instalação recomendado** do fabricante na 15.2 (D-22/RF-67),
+com ZFS e ambientes de boot por padrão para o ponto de volta; (2) aplica a nossa
 camada (M1 + M6 + M7 + programas selecionados), deixa `root` trancado sem
 login direto e já deixa a home oficial
 como cofre e o Guardião (M5) configurado, sem a pessoa precisar saber que
@@ -116,13 +118,15 @@ informação principal.
 
 ### M4 — Atualizador
 
-Atualiza base oficial e nossa camada com um clique (UC-05), pelos canais
-oficiais de cada uma, e garante **volta atrás** (UC-09): antes de atualizar,
-registra o estado anterior de forma recuperável; se algo quebrar, o
-administrador volta sem reinstalar e sem perder a home real. Avisa em
+Atualiza base oficial e nossa camada com um clique (UC-05) pelo **pkgbase**
+— base e programas juntos pelo mesmo gerenciador `pkg`, o método recomendado
+do fabricante na 15.2 (D-22/RF-67); `freebsd-update` só como caminho de
+transição registrado, nunca o principal. Garante **volta atrás** (UC-09):
+**antes** de atualizar, cria o **ponto de volta ZFS** (ambiente de boot);
+se algo quebrar, volta sem reinstalar e sem perder a home real. Avisa em
 linguagem clara quando precisa reiniciar e, ao reiniciar, o circuito volta
-pelo boot silencioso. Nunca atualiza "por fora" dos canais oficiais nem
-substitui binário da base por versão nossa.
+pelo boot silencioso. Nunca atualiza "por fora" dos canais oficiais, nunca
+sem ponto de volta, nem substitui binário da base por versão nossa.
 
 ### M5 — Guardião da home isolada
 
@@ -148,10 +152,14 @@ isolamento é fixada na etapa 6, sempre sobre mecanismos oficiais da base.
 
 ### M6 — Perfil KDE
 
-O desktop limpo como **perfil versionado** do KDE Plasma: barra embaixo com
-Iniciar e relógio, poucos ícones, papel de parede e tema roxo/preto em arte
-própria, dois cliques para abrir, login simples (tela 2 do conceito) e
-atalhos sensatos. Também é a cara da **elevação** (D-18): janela do sistema
+O desktop limpo como **perfil versionado** do KDE Plasma, em **sessão
+Wayland desde o nascimento** (D-22/RF-68): o Plasma 6.8.4 dos pacotes
+oficiais é exclusivo Wayland (6.7 foi o último com sessão X11), então o
+login é **SDDM sob KWin Wayland** e nunca se promete sessão X11. Barra
+embaixo com Iniciar e relógio, poucos ícones, papel de parede e tema
+roxo/preto em arte própria, dois cliques para abrir, login simples (tela 2
+do conceito) e atalhos sensatos. Programa X11 antigo aparece via
+**Xwayland**, provado na lista honesta. Também é a cara da **elevação** (D-18): janela do sistema
 com frase simples pedindo a senha só para a ação de administrador, fora do
 alcance de qualquer programa isolado. É configuração do KDE entregue para cada usuário novo, não
 um fork do KDE: atualizar o KDE pela base não pode quebrar o perfil, e o
@@ -188,7 +196,10 @@ pessoa comum. Mantém a **lista honesta** Windows e barra antes, com mensagem
 simples, o que não funciona. **VM Windows invisível só com licença do
 próprio usuário — nunca distribuir Windows/Microsoft.** Terminal avançado do
 contêiner atrás de confirmação, sem alcançar a home oficial, com ponto de
-volta. Circuito completo: `docs/circuitos/08-windows.md`.
+volta. A janela do programa roda via **Xwayland** na sessão Wayland do M6
+(D-22/RF-68), com **teste próprio na lista honesta** — compartilhamento de
+tela, GPU e captura são os pontos sensíveis desse caminho. Circuito
+completo: `docs/circuitos/08-windows.md`.
 
 ## 2. Interfaces entre módulos (contratos)
 
@@ -205,6 +216,8 @@ volta. Circuito completo: `docs/circuitos/08-windows.md`.
 | M4 Atualizador → M1/M6/M7 | "Reaplique a camada na versão nova" — sem tocar na home real nem nas pastas isoladas. |
 | M5 Guardião → usuário | Janela de sincronização: listar, marcar, sincronizar, ver histórico do que atravessou. |
 | Qualquer módulo → base oficial | Só por mecanismo oficial (configuração, pacote, canal de atualização). Nunca binário alterado. |
+| M2/M4 → base oficial | Instalar/atualizar a base por **pkgbase** (caminho principal); `freebsd-update` só transição registrada; M4 cria **ponto de volta ZFS antes** (RF-67). |
+| M6/M8 → sessão gráfica | Sessão **Wayland** (SDDM sob KWin Wayland); M8/X11 só via **Xwayland** testado na lista honesta; nunca sessão X11 (RF-68). |
 | M2/M1/M6 → contas (D-18) | M2 cria a conta única comum; M1 fixa a política (elevação curta, `root` trancado); M6 desenha login e janela de elevação com frase simples. Programa isolado não tem canal de elevação. |
 
 Regras dos contratos: nenhum módulo escreve na home real exceto o Guardião, e
@@ -222,7 +235,7 @@ sequenceDiagram
     participant F as Firmware (UEFI)
     participant B as Base oficial (bootloader/kernel originais)
     participant C as M1 Configuração (boot silencioso)
-    participant K as M6 Perfil KDE (login/desktop)
+    participant K as M6 Perfil KDE (login SDDM/KWin Wayland, desktop Wayland)
     U->>F: liga o computador
     F->>B: entrega o boot ao bootloader oficial
     B->>C: sobe com a tela de boot configurada
@@ -231,9 +244,9 @@ sequenceDiagram
         U->>C: Esc
         C-->>U: mensagens reais de boot (Esc de novo volta ao logo)
     end
-    B->>K: sistema pronto, tela de login
+    B->>K: sistema pronto, tela de login (SDDM sob KWin Wayland)
     U->>K: senha
-    K-->>U: desktop limpo, pronto para dois cliques
+    K-->>U: desktop limpo Wayland, pronto para dois cliques
 ```
 
 ### 3.2 Abrir programa e sincronizar arquivo (UC-03 + UC-07)
@@ -268,7 +281,7 @@ flowchart LR
     d -->|"não funciona"| e["Loja explica e<br/>não instala"]
     c --> f["Guardião (M5) cria<br/>a home isolada"]
     f --> g["Programa no menu,<br/>dois cliques para abrir"]
-    h["Aviso de atualização (M4)"] --> i["Um clique: registra estado<br/>anterior e atualiza"]
+    h["Aviso de atualização (M4)"] --> i["Um clique: ponto de volta ZFS<br/>e atualiza pelo pkgbase"]
     i --> j{"Deu certo?"}
     j -->|"sim"| k["Segue a vida;<br/>reinicia se precisar"]
     j -->|"não"| l["Volta atrás (UC-09)<br/>sem perder a home real"]
@@ -331,9 +344,10 @@ manutenção e perda do suporte).
 
 **ADR-002 — KDE Plasma como desktop, perfil nosso versionado.** Contexto:
 desktop familiar, barra embaixo, dois cliques. Decisão: KDE Plasma da base +
-perfil limpo nosso (M6), sem fork do KDE. Consequências: visual idêntico ao
-conceito perseguido por perfil/tema; usuário pode personalizar depois;
-atualização do KDE não pode quebrar o perfil (teste na etapa 6).
+perfil limpo nosso (M6), sem fork do KDE, em **sessão Wayland** (ADR-011).
+Consequências: visual idêntico ao conceito perseguido por perfil/tema;
+usuário pode personalizar depois; atualização do KDE não pode quebrar o
+perfil (teste na etapa 6).
 
 **ADR-003 — Boot silencioso com Esc para detalhes.** Contexto: usuário comum
 não deve ver texto de boot; diagnóstico precisa das mensagens reais. Decisão:
@@ -370,9 +384,10 @@ usuário. Consequências: nenhuma tela/erro do Wine para leigo; nunca prometer
 
 **ADR-006 — Loja/atualizador sobre os canais oficiais, com volta atrás.**
 Contexto: instalar e atualizar precisam ser um clique e seguros. Decisão: M3
-e M4 usam pacotes/canais oficiais da base e da camada; M4 registra o estado
-anterior antes de atualizar (UC-09). Consequências: nada de repositório
-paralelo inventado nem binário substituído; volta atrás é requisito, não favor.
+e M4 usam pacotes/canais oficiais da base e da camada; M4 cria o **ponto de
+volta ZFS antes** de atualizar (UC-09) e atualiza a base por **pkgbase**
+(ADR-010). Consequências: nada de repositório paralelo inventado nem binário
+substituído; volta atrás é requisito, não favor.
 
 **ADR-007 — Instalador gráfico que instala a base oficial e depois a camada.**
 Contexto: instalar tem de ser simples como o Windows (UC-02). Decisão: M2 em
@@ -392,6 +407,34 @@ opcional com contas/cofres separados (só a designada eleva); empresa
 fica como futuro registrado, fora do escopo inicial. Consequências:
 simplicidade de conta única sem poder aberto; nenhum módulo guarda senha.
 
+**ADR-010 — pkgbase como caminho principal de instalar/atualizar a base
+(2026-12-29, D-22).** Contexto: a especificação tratava a base empacotada
+como “ainda em evolução” e o `freebsd-update` como caminho de atualização;
+o anúncio oficial do FreeBSD 15.2-RELEASE diz que o sistema base empacotado
+é o **método de instalação recomendado**. Decisão: M2 instala e M4 atualiza
+com **pkgbase como caminho principal** — base e programas pelo mesmo `pkg`,
+**ponto de volta ZFS antes** de atualizar — e `freebsd-update` só como
+caminho de transição registrado. Consequências: um só gerenciador para base
+e programas (módulo gráfico casa com o kernel na mesma operação); suporte
+do fabricante reforçado, base continua intocada; datas de suporte da base
+(15.2 até 30/09/2027, série 15 até 31/12/2029) acompanhadas em `versoes.md`
+(RNF-19). Alternativa descartada: nascer com `freebsd-update` principal e
+migrar depois — seria nascer no caminho que o fabricante já aposentou como
+recomendação.
+
+**ADR-011 — Sessão Wayland desde o nascimento; X11/Wine via Xwayland
+(2026-12-29, D-22).** Contexto: nenhum documento dizia qual é a sessão
+gráfica; o relatório KDE on FreeBSD 2026Q3 registra Plasma 6.7 como último
+com sessão X11 e **6.8 exclusivo Wayland**, SDDM já corrigido para login sob
+KWin Wayland, e os ports já entregam **Plasma 6.8.4** (01/12/2026). Decisão:
+M6 nasce em **sessão Wayland** com login **SDDM sob KWin Wayland**; M8/Wine
+e programas X11 antigos rodam via **Xwayland**, com **teste próprio na
+lista honesta** (compartilhamento de tela, GPU e captura). Consequências:
+nunca prometer sessão X11 (RI-27); captura/compartilhamento de tela e GPU
+viram item provado, não surpresa. Alternativa descartada: fixar Plasma 6.7
+para manter X11 — seria nascer numa versão que o pacote oficial já deixou
+para trás.
+
 > **Plano em partes (2026-12-28):** instalador nosso sobre ferramentas
 > oficiais → bootloader apenas configurado → kernel apenas configurado,
 > base completa e oficial, sem suporte nosso à base — detalhe na
@@ -404,7 +447,7 @@ simplicidade de conta única sem poder aberto; nenhum módulo guarda senha.
 - Fluxos de ligar/entrar, abrir/sincronizar e instalar/atualizar (seção 3),
   rastreáveis aos UC da etapa 4.
 - Dados lógicos e seus donos (seção 4).
-- ADRs 001–009 (seção 5): a etapa 6 fixa tecnologia/versão **dentro** destas
+- ADRs 001–011 (seção 5): a etapa 6 fixa tecnologia/versão **dentro** destas
   decisões; mudar um ADR é decisão nova, registrada e aprovada pelo criador.
 
 ---
@@ -423,7 +466,8 @@ circuitos garantem:
 1. **Único caminho para a home oficial:** M5 Guardião, com aprovação do
    usuário item a item e histórico de cada travessia.
 2. **Único caminho para a base:** mecanismo oficial (configuração, pacote,
-   canal de atualização); nenhum módulo altera binário da base.
+   canal de atualização) — base por **pkgbase** como caminho principal
+   (D-22), sessão gráfica **Wayland**; nenhum módulo altera binário da base.
 3. **Falha segura:** atualização que não sobe volta atrás; programa Linux
    que não funciona é barrado antes, com explicação; caixa destruída sem
    aprovação não leva nada para o cofre.
@@ -437,14 +481,14 @@ circuitos garantem:
 | Circuito | Requisitos / casos | Prova |
 |---|---|---|
 | Boot/login | UC-01, UC-08; boot silencioso e Esc | e2e no QEMU/painel; captura vs. conceito |
-| Instalador | UC-02; RF-01…RF-06; avisos RI-19…RI-22 | instalar em disco virtual; cancelar não altera disco |
-| Desktop/dois cliques | UC-03; perfil KDE M6 | e2e abrir programa/arquivo; captura real |
+| Instalador | UC-02; RF-01…RF-06, RF-67; avisos RI-19…RI-22 | instalar em disco virtual por pkgbase; cancelar não altera disco |
+| Desktop/dois cliques | UC-03; perfil KDE M6; RF-68 | e2e abrir programa/arquivo em sessão Wayland; login SDDM/KWin Wayland; captura real |
 | Loja | UC-04, UC-06 | instalar/remover sem terminal |
-| Atualização | UC-05, UC-09 | falha forçada e volta atrás sem perder home |
+| Atualização | UC-05, UC-09; RF-67 | atualizar pelo pkgbase com ponto de volta ZFS; falha forçada e volta atrás sem perder home |
 | Home isolada | UC-07; RF-47, HI-RF-13 | leitura negada + HI-CA-14 (zero sensível) |
 | Sincronização | UC-07 | e2e marcar/aprovar/histórico nos dois sentidos |
 | Linux | UC-06; D10/D11/D16/D18; RF-58, RNF-15/RNF-16 | fluxo leigo Instalar→Pronto! sem jargão; medições de leveza; programa da lista abre; barrado explica simples |
-| Windows | UC-10; D17; RF-53…RF-57 | .exe/.msi da lista abre sem ver Wine; fora da lista barra antes; sem material Microsoft |
+| Windows | UC-10; D17; RF-53…RF-57, RF-68 | .exe/.msi da lista abre sem ver Wine, via Xwayland (tela/GPU/captura na lista honesta); fora da lista barra antes; sem material Microsoft |
 | Contas e segurança | UC-11; D19; RF-59…RF-63, RNF-17, RI-25 | conta única comum; elevação só da ação; root recusado; programa sem admin; família/cofres; sem empresa no escopo inicial |
 | Base intocada | RN-01, RN-02; ADR-001 | hash kernel/bootloader igual ao oficial |
 

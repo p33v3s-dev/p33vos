@@ -8,7 +8,7 @@ Simples como o Windows inclui quem enxerga, ouve, digita ou lê com dificuldade 
 - **Teclado:** instalar, entrar, abrir, atualizar e sincronizar sem mouse nas telas principais.
 - **Linguagem:** frases curtas de gente, zero jargão para o leigo, glossário no manual.
 - **Idiomas:** português claro é a língua de origem da interface e da documentação; textos da nossa camada nascem preparados para tradução (sem frase colada em imagem), espanhol é o próximo idioma natural do projeto; idioma do sistema não muda o isolamento nem as permissões.
-- **Prova:** conferência das telas principais com teclado, fonte ampliada e contraste a cada release; limitação conhecida entra no README/manual, nunca escondida.
+- **Prova:** conferência das telas principais com teclado, fonte ampliada e contraste a cada release, **na sessão Wayland real** (login SDDM sob KWin Wayland e desktop; D23) — acessibilidade que só funciona na sessão antiga não conta; limitação conhecida entra no README/manual, nunca escondida.
 
 ```mermaid
 flowchart LR

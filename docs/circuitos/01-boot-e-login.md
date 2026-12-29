@@ -12,7 +12,10 @@
 
 Ligar mostra só o logo animado em arte própria; **Esc** mostra as
 mensagens reais de boot e Esc de novo volta ao logo; depois, login gráfico
-simples e desktop KDE limpo. Bootloader e kernel são os oficiais, apenas
+simples (**SDDM sob KWin Wayland**) e desktop KDE limpo em **sessão
+Wayland** — o Plasma 6.8.4 dos pacotes oficiais é exclusivo Wayland
+(D23/RF-68); programa X11 antigo roda via Xwayland. Bootloader e kernel
+são os oficiais, apenas
 **configurados** (plano em partes, etapa 7 §2.1) — nunca modificados.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
@@ -22,13 +25,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
 
 
 ## Diagrama
@@ -39,7 +42,7 @@ sequenceDiagram
     participant B as Bootloader oficial
     participant K as Kernel oficial
     participant M1 as M1 Configuração
-    participant M6 as M6 Login/Desktop
+    participant M6 as M6 Login SDDM/KWin Wayland e Desktop Wayland
     participant U as Usuário
     F->>B: carrega o bootloader oficial
     B->>K: entrega a máquina (sem remendo nosso)
@@ -50,9 +53,9 @@ sequenceDiagram
         U->>M1: Esc de novo
         M1-->>U: volta ao logo
     end
-    M1->>M6: tela de login simples
+    M1->>M6: tela de login simples (SDDM sob KWin Wayland)
     U->>M6: senha
-    M6-->>U: desktop limpo, barra e relógio
+    M6-->>U: desktop limpo Wayland, barra e relógio
 ```
 
 ## Passo a passo
@@ -64,8 +67,10 @@ sequenceDiagram
 3. Serviços da base sobem; nossa camada mostra logo animado, zero log.
 4. Esc alterna para os detalhes reais e volta — nunca Ctrl+Alt+Del, que
    o firmware intercepta.
-5. Login gráfico simples (nome/foto + senha, arte própria) na **conta
-   única comum** e desktop limpo com barra, menu e relógio. Administrador
+5. Login gráfico simples (nome/foto + senha, arte própria, **SDDM sob
+   KWin Wayland**) na **conta única comum** e desktop limpo em **sessão
+   Wayland** com barra, menu e relógio — sem sessão X11 para prometer
+   (Plasma 6.8 é só Wayland). Administrador
    só depois, com senha no momento certo (circuito
    [09](09-contas-e-seguranca.md)); `root` não entra direto.
 
@@ -81,12 +86,14 @@ normal, nunca terminal exigido do usuário comum.
 - Nunca prometer esconder a tela do firmware (RI-19): a promessa vale da
   abertura da nossa camada em diante.
 - Nenhum módulo altera binário de bootloader/kernel; só configuração.
+- Nunca prometer sessão X11: login/desktop são Wayland; X11/Wine só via
+  Xwayland provado na lista honesta (RI-27).
 
 ## Rastreabilidade
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RF-07…RF-10; UC-01, UC-08; CU-02, CU-03 | e2e no QEMU/painel gravado: zero log até o login, Esc alterna nos dois sentidos, captura vs. conceito |
+| RF-07…RF-10, RF-68; UC-01, UC-08; CU-02, CU-03 | e2e no QEMU/painel gravado: zero log até o login, Esc alterna nos dois sentidos, sessão conferida como Wayland (SDDM/KWin), captura vs. conceito |
 
 ## Estados da abertura
 
@@ -97,6 +104,6 @@ stateDiagram-v2
     LogoAnimado --> Detalhes: Esc
     Detalhes --> LogoAnimado: Esc de novo
     LogoAnimado --> Login: sistema pronto
-    Login --> Desktop: senha da conta única
+    Login --> Desktop: senha da conta única (sessão Wayland)
     Login --> Login: senha errada, tentar de novo
 ```

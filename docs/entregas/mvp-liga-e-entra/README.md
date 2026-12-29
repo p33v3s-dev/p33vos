@@ -26,6 +26,10 @@ ainda não prova.
   instalador oficial — captura em `tela-boot-mvp.png`.
 - Ainda não prova: desktop KDE, login gráfico e boot silencioso com logo
   próprio. Isso é a evolução imediata do MVP, sem esconder o estado atual.
+- Premissas de 2026-12-29 (D23) valem para a evolução, não para este MVP já
+  gerado: instalar/atualizar a base por **pkgbase** como caminho principal
+  e desktop em **sessão Wayland** (SDDM sob KWin Wayland; X11/Wine via
+  Xwayland testado). Nada disso foi provado nesta ISO ainda.
 
 ```mermaid
 flowchart LR

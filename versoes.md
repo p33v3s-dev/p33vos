@@ -4,7 +4,9 @@
 
 | Peça | Versão | Fonte oficial | Conferência |
 |---|---|---|---|
-| Base | FreeBSD 15.2-RELEASE amd64 | https://lists.freebsd.org/archives/freebsd-announce/2026-December/000375.html | SHA256 oficial da ISO conferido no build |
+| Base | FreeBSD 15.2-RELEASE amd64 — suporte até **30/09/2027**; série 15 até **31/12/2029** | https://lists.freebsd.org/archives/freebsd-announce/2026-December/000375.html | SHA256 oficial da ISO conferido no build |
+| Instalação/atualização da base | **pkgbase** (sistema base empacotado) — método recomendado do fabricante na 15.2; `freebsd-update` só transição (D23/RF-67) | https://lists.freebsd.org/archives/freebsd-announce/2026-December/000375.html | M2/M4 nascem com pkgbase principal + ponto de volta ZFS; prova na entrega correspondente |
+| Desktop (M6) | KDE Plasma **6.8.4**, sessão **Wayland** exclusiva (6.7 foi o último com X11); login SDDM sob KWin Wayland; X11/Wine via Xwayland (D23/RF-68) | https://www.freebsd.org/status/report-2026-07-2026-09/kde/ · https://cgit.freebsd.org/ports/commit/?id=a9ddf21755d34dcf9b4f63567baf4e010a68ee48 | Versão conferida na árvore de ports em 01/12/2026; sessão e Xwayland provados na entrega do M6/M8 |
 | ISO base (disc1) | FreeBSD-15.2-RELEASE-amd64-disc1.iso | https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/15.2/ | `ca434b4ab155ac8d68938ef19bcbbda18041dd7b67e3c9ce2ffa5ac2d5185b7a` |
 
 | Wine (M8) | a fixar na entrega 5.1 | fonte oficial do Wine/FreeBSD ports | lista honesta provada nessa versão |
@@ -12,11 +14,14 @@
 
 Kernel e bootloader são os oficiais dessa base, sem alteração. Nunca
 distribuir Windows/Microsoft: VM Windows só com licença do usuário. Atualizar a
-base é mudança registrada aqui e no CHANGELOG, testada, com volta atrás.
+base é mudança registrada aqui e no CHANGELOG, testada, com volta atrás —
+incluindo reconferir método recomendado (pkgbase), sessão gráfica (Wayland)
+e datas de suporte nas fontes oficiais (RNF-19). Conferência de premissas
+registrada em 2026-12-29 (D23); nada implementado ainda.
 
 ```mermaid
 flowchart LR
-    N0["Fonte oficial"] --> N1["Versão fixada com hash"]
+    N0["Fonte oficial"] --> N1["Versão fixada com hash<br/>pkgbase · Wayland · suporte"]
     N1 --> N2["Teste na entrega"]
     N2 --> N3["Atualizar registrado com volta atrás"]
 ```

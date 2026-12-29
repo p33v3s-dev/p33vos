@@ -5,7 +5,10 @@
 # 3) confere vazamento: nome do criador só na LICENSE, sem e-mail/credencial;
 # 4) confere diagrama Mermaid em todo documento substantivo (D20/RF-64,
 #    CHANGELOG excetuado) e a referência dos módulos M1–M8 (D21/RF-65):
-#    nenhum M aparece sem nome — legenda logo após o título de cada arquivo.
+#    nenhum M aparece sem nome — legenda logo após o título de cada arquivo;
+# 5) confere as premissas oficiais (D23/RF-67/RF-68/RNF-19): pkgbase como
+#    caminho principal e sessão Wayland nos documentos-chave, e nenhuma
+#    premissa velha (pkgbase "ainda em evolução", sessão X11 prometida).
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
 from pathlib import Path
@@ -27,13 +30,13 @@ def gerar_mapa(files):
     # Referência dos módulos (D21): o mapa também nomeia cada M, com links.
     modulos = [
         ("M1", "Camada de configuração", "ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta", "../src/m1-configuracao/README.md", "circuitos/01-boot-e-login.md"),
-        ("M2", "Instalador gráfico", "telas guiadas que instalam o sistema e criam a conta única comum", "../src/m2-instalador/README.md", "circuitos/02-instalador.md"),
+        ("M2", "Instalador gráfico", "telas guiadas que instalam o sistema (base por pkgbase) e criam a conta única comum", "../src/m2-instalador/README.md", "circuitos/02-instalador.md"),
         ("M3", "Loja (opcional)", "descobrir, instalar e remover programas com um clique pelos canais oficiais", "../src/m3-loja/README.md", "circuitos/05-atualizacao.md"),
-        ("M4", "Atualizador", "atualizar com um clique, com ponto de volta e volta atrás", "../src/m4-atualizador/README.md", "circuitos/05-atualizacao.md"),
+        ("M4", "Atualizador", "atualizar com um clique pelo pkgbase, com ponto de volta ZFS e volta atrás", "../src/m4-atualizador/README.md", "circuitos/05-atualizacao.md"),
         ("M5", "Guardião da home isolada", "caixa isolada de cada programa e única porta do cofre (sincronização aprovada)", "../src/m5-guardiao/README.md", "circuitos/03-home-isolada-guardiao.md"),
-        ("M6", "Perfil KDE (desktop e login)", "desktop limpo, login e janela de elevação com frase simples; dois cliques abre", "../src/m6-perfil-kde/README.md", "circuitos/01-boot-e-login.md"),
+        ("M6", "Perfil KDE (desktop e login)", "desktop limpo em sessão Wayland (SDDM sob KWin Wayland), login e janela de elevação com frase simples; dois cliques abre", "../src/m6-perfil-kde/README.md", "circuitos/01-boot-e-login.md"),
         ("M7", "Linux por VM invisível", "programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado", "../src/m7-linux/README.md", "circuitos/06-linux.md"),
-        ("M8", "Windows por Wine invisível", "programa Windows (.exe/.msi) com dois cliques, isolado, sem ver o Wine", "../src/m8-windows/README.md", "circuitos/08-windows.md"),
+        ("M8", "Windows por Wine invisível", "programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via Xwayland", "../src/m8-windows/README.md", "circuitos/08-windows.md"),
     ]
     legenda = " · ".join(f"[{c} — {n.split(' (')[0]}]({s})" for c, n, _, s, _ in modulos)
     L = ["# Mapa completo do projeto P4UOS", "",
@@ -71,7 +74,7 @@ def gerar_mapa(files):
         L.append(f"| `{f}` | {what} | {edit} |")
     L += ["", "## O projeto em um desenho", "", "```mermaid", "flowchart TB",
           '    R["Raiz: README, AGENTS, LICENSE"] --> D["docs: etapas, circuitos, manual"]',
-          '    R --> S["src: M1 Configuração · M2 Instalador · M3 Loja · M4 Atualizador<br/>M5 Guardião · M6 Perfil KDE · M7 Linux invisível · M8 Wine invisível"]',
+          '    R --> S["src: M1 Configuração · M2 Instalador (pkgbase) · M3 Loja · M4 Atualizador (pkgbase)<br/>M5 Guardião · M6 Perfil KDE (Wayland) · M7 Linux invisível · M8 Wine invisível (Xwayland)"]',
           '    R --> A["assets: artes próprias"]',
           '    D --> C["circuitos 00–09 com diagramas"]',
           '    S --> B["Base FreeBSD oficial intocada"]',
@@ -111,6 +114,32 @@ def conferir_diagramas(files):
             if f.endswith(".md") and f != "CHANGELOG.md"
             and "```mermaid" not in (R / f).read_text(errors="ignore")]
 
+def conferir_premissas(files):
+    # D23/RF-67/RF-68/RNF-19: premissa velha em documento é defeito.
+    problemas = []
+    velhas = ["\u201cpkgbase\u201d, ainda em evolução",
+              "sessão X11 desde o nascimento",
+              "freebsd-update como caminho principal de instalação"]
+    chave = ["AGENTS.md", "README.md", "versoes.md",
+             "docs/etapas/etapa-02-pesquisa.md",
+             "docs/etapas/etapa-03-requisitos.md",
+             "docs/circuitos/02-instalador.md",
+             "docs/circuitos/05-atualizacao.md",
+             "docs/circuitos/01-boot-e-login.md",
+             "docs/circuitos/08-windows.md"]
+    for f in files:
+        if not f.endswith(".md"): continue
+        texto = (R / f).read_text(errors="ignore")
+        for v in velhas:
+            if v in texto:
+                problemas.append(f"{f}: premissa velha: {v}")
+    for f in chave:
+        texto = (R / f).read_text(errors="ignore")
+        for termo in ("pkgbase", "Wayland"):
+            if termo not in texto:
+                problemas.append(f"{f}: sem premissa oficial {termo} (D23)")
+    return problemas
+
 def conferir_referencia_modulos(files):
     # D21/RF-65: todo Markdown nomeia os módulos logo após o título.
     return [f"{f}: sem a referência dos módulos M1–M8" for f in files
@@ -121,7 +150,7 @@ if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

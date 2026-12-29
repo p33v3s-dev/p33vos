@@ -12,8 +12,10 @@
 Um sistema de desktop para o dia a dia, **simples como o Windows**, construído
 por cima do **FreeBSD oficial intocado**: kernel e bootloader originais, sem
 nenhum remendo nosso — assim o suporte do fabricante continua valendo. A nossa
-parte é uma camada por cima: configuração pronta, desktop KDE limpo,
-instalador gráfico, loja e atualização com um clique, programas selecionados,
+parte é uma camada por cima: configuração pronta, desktop KDE limpo em
+**sessão Wayland**, instalador gráfico que instala a base por **pkgbase**
+(método recomendado do fabricante), loja e atualização com um clique pelo
+mesmo caminho, programas selecionados,
 compatibilidade com programas Linux já configurada e a **home isolada**, que
 protege os arquivos do usuário de cada programa.
 
@@ -60,8 +62,8 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 
 ```mermaid
 flowchart TB
-    U["Usuário comum<br/>uma conta só, dois cliques"] --> C["Nossa camada<br/>instalador · KDE limpo · loja opcional<br/>Guardião · Linux/Windows invisíveis"]
-    C --> B["Base FreeBSD oficial intocada<br/>kernel e bootloader originais"]
+    U["Usuário comum<br/>uma conta só, dois cliques"] --> C["Nossa camada<br/>instalador pkgbase · KDE Wayland · loja opcional<br/>Guardião · Linux/Windows invisíveis (Xwayland)"]
+    C --> B["Base FreeBSD oficial intocada<br/>kernel e bootloader originais · pkgbase"]
     C --> H[("Home oficial — o cofre")]
     C --> I[("Programas isolados<br/>sem admin, sem ver o cofre")]
     U -.->|"senha só no momento certo"| C
@@ -77,13 +79,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](src/m1-configuracao/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](src/m2-instalador/README.md) | [02 instalador](docs/circuitos/02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**, método recomendado) e criam a conta única comum | [`src/m2-instalador/`](src/m2-instalador/README.md) | [02 instalador](docs/circuitos/02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](src/m3-loja/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](src/m4-atualizador/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](src/m4-atualizador/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](src/m5-guardiao/README.md) | [03 home isolada](docs/circuitos/03-home-isolada-guardiao.md) · [04 sincronização](docs/circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](src/m7-linux/README.md) | [06 Linux](docs/circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](src/m8-windows/README.md) | [08 Windows](docs/circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](src/m8-windows/README.md) | [08 Windows](docs/circuitos/08-windows.md) |
 
 
 ## Estrutura do projeto
@@ -119,11 +121,16 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   apertar **Esc** mostra as mensagens reais de boot, Esc de novo volta ao logo.
 - **Instala por telas gráficas**: instalador guiado (idioma, disco, usuário,
   senha), sem terminal e sem texto assustador.
-- **Desktop KDE Plasma limpo**: barra embaixo, botão de iniciar, relógio,
-  poucos ícones — e **dois cliques** para abrir programa e arquivo.
+- **Desktop KDE Plasma limpo em sessão Wayland**: barra embaixo, botão de
+  iniciar, relógio, poucos ícones — e **dois cliques** para abrir programa
+  e arquivo. Login **SDDM sob KWin Wayland**; o Plasma 6.8.4 dos pacotes
+  oficiais não tem sessão X11, e programa antigo roda via **Xwayland**
+  provado na lista honesta.
 - **Poucos programas, selecionados a dedo** para o dia a dia (navegador,
   arquivos, documentos, mídia, loja etc.), sem entulho pré-instalado.
-- **Loja e atualização com um clique**, com volta atrás se algo der errado.
+- **Loja e atualização com um clique**: base e programas atualizam juntos
+  pelo **pkgbase** (o método recomendado do fabricante), com **ponto de
+  volta ZFS antes** e volta atrás se algo der errado.
 - **Programas Linux com dois cliques, leve e super amigável**: baixou um
   `.deb` ou `.rpm`, clicou duas vezes e aparece só o nome/desenho do
   programa com um botão grande **Instalar**; barrinha com frases de gente,
@@ -139,8 +146,9 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   duas vezes e o sistema instala isolado e cria o ícone — o **Wine fica
   escondido, configurado de fábrica**, e você nunca vê tela ou erro dele.
   Acompanha **lista honesta**; VM Windows só com a sua própria licença, o
-  P4UOS nunca distribui Windows. Detalhe no
-  [circuito Windows](docs/circuitos/08-windows.md).
+  P4UOS nunca distribui Windows. A janela roda via **Xwayland**, com teste
+  próprio na lista honesta (compartilhamento de tela, GPU e captura).
+  Detalhe no [circuito Windows](docs/circuitos/08-windows.md).
 - **Uma conta só, segura sem complicar**: você cria nome e senha na
   instalação e usa o dia a dia como usuário comum, sem poder de
   administrador aberto. Quando algo precisa desse poder, o sistema pede
@@ -166,6 +174,9 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 - **Não roda "tudo de Linux" nem "tudo de Windows"**: as camadas de
   compatibilidade têm limites reais, declarados nas listas honestas — sem
   promessa milagrosa, e sem distribuir Windows/Microsoft.
+- **Não promete sessão X11 nem caminho de atualização aposentado**: a
+  sessão é Wayland e a base instala/atualiza por pkgbase, os caminhos
+  oficiais atuais (conferência de premissas de 2026-12-29, etapa 2).
 - **Não é sistema de servidor nem de nicho técnico**: o foco é desktop de uso
   diário para usuário comum; quem quer montar tudo à mão usa o FreeBSD puro.
 - **Não começa por empresa**: regras, aprovação remota e cadastro central
@@ -180,6 +191,10 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 - Hardware suportado é o que o **FreeBSD oficial** suporta: driver que não
   existe na base não passa a existir pela nossa camada. A lista de hardware
   testado fará parte da documentação de cada release.
+- A base fixada é o **FreeBSD 15.2-RELEASE**, com suporte do fabricante até
+  **30/09/2027** (série 15 até **31/12/2029**): trocar a base antes do fim
+  do suporte, registrado em [`versoes.md`](versoes.md), faz parte do plano
+  — nunca ficar sem correção oficial em silêncio.
 - Programas Linux/Windows dependem das camadas de compatibilidade: alguns
   funcionam bem, outros com ressalva, outros não funcionam (listas honestas,
   sempre).

@@ -11,10 +11,15 @@
 ## Propósito
 
 Atualizar sistema e programas com aviso visível, poucos cliques e
-progresso claro — trocando a **base oficial** pela versão nova do
-fabricante e reaplicando a nossa camada, sem perder dados da pessoa e sem
-suporte nosso à base. Loja (M3) instala/remove pelos pacotes oficiais por
-baixo; sem internet, explica sem erro técnico e o sistema continua usável.
+progresso claro — pelo **pkgbase**, o método recomendado do fabricante na
+15.2 (D23/RF-67): **base e programas juntos pelo mesmo gerenciador `pkg`**,
+trocando a **base oficial** pela versão nova e reaplicando a nossa camada,
+sem perder dados da pessoa e sem suporte nosso à base. `freebsd-update`
+fica só como **caminho de transição registrado**, nunca o principal. Loja
+(M3) instala/remove pelos pacotes oficiais por baixo — o mesmo `pkg`; sem
+internet, explica sem erro técnico e o sistema continua usável. Suporte da
+base acompanhado em `versoes.md` (15.2 até 30/09/2027, série 15 até
+31/12/2029).
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
@@ -23,21 +28,21 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
 
 
 ## Diagrama
 
 ```mermaid
 flowchart TB
-    A["Atualização disponível"] --> B["Registra estado anterior<br/>(ponto de volta)"]
-    B --> C["Atualiza base e camada<br/>pelos canais oficiais"]
+    A["Atualização disponível"] --> B["Cria ponto de volta ZFS<br/>(ambiente de boot)"]
+    B --> C["Atualiza base e programas<br/>pelo pkgbase (mesmo pkg)<br/>e reaplica a camada"]
     C --> D{"Subiu e entrou?"}
     D -->|sim| E["Confirma e limpa o ponto antigo"]
     D -->|não| F["Volta atrás sozinho<br/>home oficial intacta"]
@@ -47,9 +52,11 @@ flowchart TB
 ## Passo a passo
 
 1. Aviso simples de atualização disponível, em lugar visível.
-2. **Antes** de atualizar, cria o ponto de volta (snapshot/ambiente de boot).
-3. Base e camada atualizam pelos canais oficiais de cada uma; aplicar a
-   camada é idempotente.
+2. **Antes** de atualizar, cria o **ponto de volta ZFS** (ambiente de
+   boot/snapshot) — sem ele, não atualiza.
+3. Base e programas atualizam juntos pelo **pkgbase** (mesmo `pkg`, módulo
+   gráfico casando com o kernel) e a camada é reaplicada de forma
+   idempotente.
 4. Se subiu e entrou, confirma e limpa o ponto antigo.
 5. Se não subiu, volta atrás sozinho com a home oficial intacta, avisa em
    linguagem simples e registra o motivo.
@@ -62,7 +69,9 @@ ou nunca quebra (RI-21) — a promessa é o ponto de volta funcionando.
 
 ## Contratos e o que nunca pode
 
-- Nunca atualizar sem ponto de volta criado antes.
+- Nunca atualizar sem ponto de volta ZFS criado antes.
+- Nunca tratar `freebsd-update` como caminho principal nem pkgbase como
+  “ainda em evolução” (RI-27); transição, quando usada, é registrada.
 - Nunca perder dados da pessoa ao trocar a base e reaplicar a camada.
 - Nunca repositório paralelo inventado nem binário da base substituído.
 
@@ -70,7 +79,7 @@ ou nunca quebra (RI-21) — a promessa é o ponto de volta funcionando.
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RF-18, RF-19, RF-36…RF-40; UC-04, UC-05, UC-09; CU-09, CU-10 | atualizar em VM só pela interface; falha forçada e volta atrás sem perder home; offline explica sem travar |
+| RF-18, RF-19, RF-36…RF-40, RF-67; UC-04, UC-05, UC-09; CU-09, CU-10 | atualizar em VM só pela interface, pelo pkgbase com ponto de volta ZFS; falha forçada e volta atrás sem perder home; offline explica sem travar |
 
 ## Estados da atualização
 
@@ -78,7 +87,7 @@ ou nunca quebra (RI-21) — a promessa é o ponto de volta funcionando.
 stateDiagram-v2
     [*] --> Atual: sistema funcionando
     Atual --> PontoDeVolta: um clique em atualizar
-    PontoDeVolta --> Atualizando: base nova + camada
+    PontoDeVolta --> Atualizando: base nova pelo pkgbase + camada
     Atualizando --> Atual: subiu e conferiu
     Atualizando --> VoltouAtras: não subiu ou quebrou
     VoltouAtras --> Atual: estado anterior restaurado

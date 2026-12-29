@@ -15,7 +15,12 @@ com cada programa isolado da sua pasta pessoal.
 
 Analogia: o FreeBSD oficial é o motor, feito e mantido pelo fabricante.
 O P4UOS é o carro por cima: carroceria, painel, bancos e o cofre. Nós não
-abrimos o motor — assim o suporte do fabricante continua valendo.
+abrimos o motor — assim o suporte do fabricante continua valendo. E usamos
+os caminhos que o próprio fabricante recomenda hoje: a base instala e
+atualiza por **pkgbase** (base e programas pelo mesmo gerenciador) e a tela
+de entrada/desktop usa **Wayland**, a sessão atual do KDE — conferido nas
+fontes oficiais em 2026-12-29, sem você precisar saber o que essas palavras
+significam para usar.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
@@ -24,13 +29,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**, método recomendado) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
 ## 2. Como vai ser usar (o desenho aprovado)
@@ -46,9 +51,15 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
    sua senha só naquele momento, com frase simples, e o poder acaba ao
    terminar. Você não precisa de duas contas nem de saber o que é `root`
    (o chefe do sistema fica trancado, sem login direto).
-4. **Usar**: desktop KDE limpo, barra embaixo, relógio, dois cliques abre.
+4. **Usar**: desktop KDE limpo (sessão Wayland, a atual do KDE), barra
+   embaixo, relógio, dois cliques abre. Programa antigo que espera a sessão
+   anterior roda por uma ponte chamada Xwayland, testada antes de anunciar.
 5. **Instalar programa**: dois cliques num `.deb`/`.rpm` e aparece só o nome e o desenho do programa com um botão grande **Instalar**; barrinha com frases simples (“preparando”, “instalando”, “quase lá”), **Pronto!** e **Abrir agora**, com ícone criado (loja opcional, sem terminal e sem palavra técnica). O sistema é leve: a base de cada família é mínima, só desce na primeira vez que você usa aquele tipo de programa, é compartilhada e dorme sem gastar memória. Desinstalar remove o contêiner do programa devolvendo o espaço, perguntando guardar os arquivos.
-6. **Atualizar**: um clique, com volta atrás se algo der errado.
+6. **Atualizar**: um clique — sistema e programas juntos pelo caminho
+   recomendado do fabricante (pkgbase), com **ponto de volta criado antes**
+   e volta atrás se algo der errado. A base atual (FreeBSD 15.2) tem
+   suporte do fabricante até 30/09/2027; trocar para a próxima antes disso
+   faz parte do plano, sem você precisar acompanhar datas.
 7. **Programas Linux**: já configurados, com lista honesta do que funciona.
 8. **Programas Windows**: dois cliques no `.exe`/`.msi` e o sistema instala
    isolado por trás — você nunca vê o Wine. Lista honesta do que funciona;
@@ -89,7 +100,10 @@ agora e não complica a vida de quem só quer usar em casa.
 - Não altera kernel nem bootloader: hardware sem driver oficial continua
   sem driver — a gente avisa antes, não promete milagre.
 - Não roda “tudo de Linux” nem “tudo de Windows”: existem listas honestas,
-  programa a programa. O P4UOS nunca distribui Windows.
+  programa a programa — incluindo o teste da ponte Xwayland
+  (compartilhar tela, GPU e captura). O P4UOS nunca distribui Windows.
+- Não promete a sessão gráfica antiga (X11): o KDE atual é só Wayland, e é
+  assim que o P4UOS nasce.
 - Não esconde a tela inicial da máquina (firmware): isso é do hardware,
   nem o Windows esconde. Nossa promessa vale da tela do instalador em diante.
 - Secure Boot de fábrica é limite declarado, com passo a passo.

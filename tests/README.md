@@ -2,7 +2,7 @@
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](../src/m1-configuracao/README.md) · [M2 — Instalador](../src/m2-instalador/README.md) · [M3 — Loja](../src/m3-loja/README.md) · [M4 — Atualizador](../src/m4-atualizador/README.md) · [M5 — Guardião](../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../src/m7-linux/README.md) · [M8 — Wine invisível](../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../docs/circuitos/README.md).
 
-Pirâmide: unitários, integração e ponta a ponta (boot no QEMU). Cada requisito com teste correspondente; rastreabilidade requisito→teste.
+Pirâmide: unitários, integração e ponta a ponta (boot no QEMU). Cada requisito com teste correspondente; rastreabilidade requisito→teste. Inclui, desde a conferência de premissas de 2026-12-29 (D23): instalar/atualizar por **pkgbase** com **ponto de volta ZFS** e volta atrás (RF-67), login **SDDM sob KWin Wayland** e desktop em **sessão Wayland** conferidos como Wayland, e programa X11/Wine via **Xwayland** com tela/GPU/captura na lista honesta (RF-68).
 
 ```mermaid
 flowchart TB

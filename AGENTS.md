@@ -41,13 +41,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](src/m1-configuracao/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](src/m2-instalador/README.md) | [02 instalador](docs/circuitos/02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**, caminho oficial recomendado) e criam a conta única comum | [`src/m2-instalador/`](src/m2-instalador/README.md) | [02 instalador](docs/circuitos/02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](src/m3-loja/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](src/m4-atualizador/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase** (base e programas no mesmo gerenciador), com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](src/m4-atualizador/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](src/m5-guardiao/README.md) | [03 home isolada](docs/circuitos/03-home-isolada-guardiao.md) · [04 sincronização](docs/circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (login SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](src/m7-linux/README.md) | [06 Linux](docs/circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](src/m8-windows/README.md) | [08 Windows](docs/circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** na sessão Wayland | [`src/m8-windows/`](src/m8-windows/README.md) | [08 Windows](docs/circuitos/08-windows.md) |
 
 
 ## 2. Decisões fechadas pelo criador (2026-12-24) — não reabrir sem ele
@@ -57,7 +57,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | D1 | **FreeBSD oficial intocado** | Kernel e bootloader são os originais do projeto FreeBSD, sem nenhum remendo nosso. |
 | D2 | **Suporte do fabricante** | Como a base é oficial, problema da base é problema reportável ao FreeBSD; nós não viramos mantenedores de um kernel próprio. |
 | D3 | **A nossa parte é uma camada** | Configuração, perfil de desktop, instalador gráfico, loja/atualizador, Guardião da home isolada e seleção de pacotes. Nada além disso sem aprovação. |
-| D4 | **Desktop KDE Plasma** | Ambiente gráfico é o KDE Plasma, com perfil nosso limpo (barra embaixo, relógio, poucos ícones). |
+| D4 | **Desktop KDE Plasma** | Ambiente gráfico é o KDE Plasma, com perfil nosso limpo (barra embaixo, relógio, poucos ícones), em **sessão Wayland desde o nascimento** (D23). |
 | D5 | **Simples como o Windows** | Usuário comum instala, entra e usa sem terminal, sem manual e sem susto. |
 | D6 | **Boot silencioso, Esc mostra detalhes** | Ligar mostra só o logo animado (arte própria). Apertar **Esc** mostra as mensagens reais de boot; Esc de novo volta ao logo. Nunca Ctrl+Alt+Del para isso (o firmware intercepta). |
 | D7 | **Dois cliques** | Abrir programa e arquivo é com dois cliques, como o usuário já conhece. |
@@ -75,6 +75,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | D20 | **Diagramas para tudo** | Pedido do criador em 2026-12-28: **entender vendo**. Toda documentação substantiva traz diagrama **Mermaid versionado junto do texto** no tipo que couber — fluxograma para processo/decisão, casos de uso para atores, contexto/contêineres C4 para arquitetura, sequência para conversa entre partes, estados para ciclo de vida — **sem diagrama decorativo sem sentido**: cada um responde uma pergunta (quem fala com quem, em que ordem, o que acontece se falhar) e é atualizado na mesma entrega que muda o desenho. Guia de pasta traz mapa de onde a peça mora; CHANGELOG e LICENSE são as únicas exceções (histórico e texto jurídico). |
 | D21 | **Referência dos módulos em tudo** | Pedido do criador em 2026-12-28: M1, M2 … M8 nunca aparecem sem referência. **Todo arquivo de documentação** traz, logo após o título, a legenda **“Referência dos módulos (M1–M8)”** com o nome de cada módulo e link para o código; documentos principais (README, AGENTS, etapas 1–7, índice e cada circuito, manual, `src/`) trazem ainda a **tabela completa** — código, nome, função em linguagem simples, pasta em `src/` e circuito correspondente. A **primeira citação** de um módulo em cada documento vem com o nome junto (ex.: **M5 — Guardião**); título de circuito também nomeia o módulo. O conferidor (`scripts/conferir-projeto.py`) falha se algum Markdown ficar sem a referência. |
 | D22 | **Super profissional e super completo** | Pedido do criador em 2026-12-28: padrão de grande empresa em todo o projeto. Governança e qualidade vivem em `docs/governanca-e-qualidade/` — registro de riscos com dono e resposta, pirâmide de testes com portões (publicar só verde, com rollback conhecido), segurança/privacidade, acessibilidade/idiomas, suporte/manutenção com dono por peça, versionamento/releases e rastreabilidade completa decisão → requisito → circuito → módulo → prova. Coerência total entre etapas, circuitos, requisitos e módulos M1–M8; lacuna vira documento/requisito registrado, nunca prática inventada nem promessa sem prova. Detalhe: RF-66, RNF-18, RI-26. |
+| D23 | **Premissas conferidas nas fontes oficiais: pkgbase caminho principal + sessão Wayland** | Aprovado pelo criador em 2026-12-29, após conferência contra as fontes oficiais. **pkgbase:** o anúncio do FreeBSD 15.2-RELEASE (15/12/2026) diz que o sistema base empacotado é o **método de instalação recomendado**; o **M2 — Instalador** e o **M4 — Atualizador** nascem com pkgbase como caminho principal (base e programas pelo mesmo gerenciador de pacotes `pkg`, **ponto de volta ZFS antes** de atualizar) e `freebsd-update` só como **caminho de transição**, nunca o contrário. **Wayland:** o Plasma 6.7 é a última versão com sessão X11 e o **6.8 é exclusivo Wayland** (ports já em **6.8.4 desde 01/12/2026**); o **M6 — Perfil KDE** nasce em **sessão Wayland**, com login **SDDM sob KWin Wayland**, e o **M8 — Wine invisível** e programas X11 antigos rodam via **Xwayland**, com **teste próprio na lista honesta** (compartilhamento de tela, GPU e captura são os pontos sensíveis). Prometer sessão X11 é proibido: o pacote oficial não entrega mais. **Suporte da base:** 15.2 até **30/09/2027**, série 15 até **31/12/2029** (registrado em `versoes.md`). Nada disso mexe em kernel/bootloader/base: são os caminhos oficiais, nossa camada só configura por cima (M1 — Configuração). Fontes: anúncio da 15.2, relatório KDE on FreeBSD 2026Q3 e commit da árvore de ports (etapa 2, §2.1/§2.2). Detalhe: RF-67/RF-68, RI-27, ADR-010/ADR-011, circuitos 01/02/05/08. Nada implementado ainda. |
 | D15 | **Plano em partes** | Aprovado pelo criador em 2026-12-28: Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 bootloader apenas **configurado** (boot silencioso/logo/Esc), sem modificar; Parte 3 kernel apenas **configurado**/ligando recursos oficiais (Linux, isolamento, drivers), sem modificar. Sem se prender a dar suporte a nada da base; sistema base completo e oficial; atualização troca a base e reaplica a camada; cada parte é entrega pequena testável com volta atrás. Detalhe na etapa 7, seção 2.1. Não implementar antes de estar tudo redondo e do "pode" do criador. |
 
 ## 3. Proibições (nunca fazer)
@@ -112,8 +113,16 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
     terminar a ação; `root` sem login direto; programa isolado nunca com
     poder admin nem pedindo senha; empresa não entra no escopo inicial (D19).
 13. **Não colocar ISO dentro do repositório** nem em pasta de releases, nem
-    compactada: ISO é **asset da release com tag, sem compactar**, com SHA256
-    e guia de teste (seção 7).
+   compactada: ISO é **asset da release com tag, sem compactar**, com SHA256
+   e guia de teste (seção 7).
+14. **Não tratar `freebsd-update` como caminho principal nem pkgbase como
+   "ainda em evolução"**: pkgbase é o método recomendado do fabricante na
+   base 15.2 e o caminho principal de M2/M4; `freebsd-update` é só transição
+   registrada (D23). Atualizar sem ponto de volta ZFS criado antes, nunca.
+15. **Não prometer sessão X11**: o Plasma 6.8 dos pacotes oficiais é só
+   Wayland; sessão do M6 é Wayland desde o nascimento (SDDM sob KWin
+   Wayland) e programa X11/Wine roda via Xwayland, provado na lista honesta
+   antes de anunciar (D23).
 
 ## 4. Nome fechado: P4UOS
 
@@ -256,7 +265,7 @@ quando for publicado, tem repositório próprio.
    (bases Debian/Rocky dormindo, contêiner isolado por aplicação, dois cliques
    em .deb/.rpm instala dependências dentro do contêiner, desinstalar remove o
    contêiner, terminais avançados atrás de confirmação)** e programas
-   selecionados e **Wine invisível configurado de fábrica (dois cliques em .exe/.msi instala isolado no contêiner, sem tela/erro do Wine para leigo; VM Windows só com licença do usuário, nunca distribuir Microsoft)** e **contas do usuário comum primeiro (uma conta criada na instalação, comum no dia a dia, elevação com senha só no momento certo e frase simples, poder acabando ao terminar, `root` trancado sem login direto, programa isolado sem admin; família opcional com cofres separados; empresa só futuro registrado, fora do escopo inicial)** (módulos da etapa 5, circuitos em `docs/circuitos/06-linux.md`, `docs/circuitos/08-windows.md` e `docs/circuitos/09-contas-e-seguranca.md`).
+   selecionados e **Wine invisível configurado de fábrica (dois cliques em .exe/.msi instala isolado no contêiner, sem tela/erro do Wine para leigo; VM Windows só com licença do usuário, nunca distribuir Microsoft)** e **contas do usuário comum primeiro (uma conta criada na instalação, comum no dia a dia, elevação com senha só no momento certo e frase simples, poder acabando ao terminar, `root` trancado sem login direto, programa isolado sem admin; família opcional com cofres separados; empresa só futuro registrado, fora do escopo inicial)** e **premissas oficiais conferidas (D23): base instalada/atualizada por pkgbase como caminho principal (`freebsd-update` só transição), ponto de volta ZFS antes de atualizar, sessão KDE Wayland desde o nascimento com login SDDM sob KWin Wayland e Wine/programas X11 via Xwayland com teste na lista honesta; suporte da base 15.2 até 30/09/2027 e da série 15 até 31/12/2029** (módulos da etapa 5, circuitos em `docs/circuitos/06-linux.md`, `docs/circuitos/08-windows.md` e `docs/circuitos/09-contas-e-seguranca.md`).
 5. Gerar a ISO pelo build da etapa 6, testar no painel e com os testes da
    etapa 6, mostrar captura real e o artefato ao criador.
 6. Publicar só com aprovação: código + documentação + ISO (asset da release,
@@ -271,7 +280,7 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
 
 1. Ler `README.md`, este arquivo, etapas 1–7, `docs/circuitos/README.md` e
    **todos** os circuitos `00`–`09`, `docs/conceito/home-isolada.md` e o mapa.
-2. Conferir as decisões D1–D22 acima; em conflito entre documentos, vale a
+2. Conferir as decisões D1–D23 acima; em conflito entre documentos, vale a
    decisão mais recente do criador registrada aqui, e o documento desatualizado
    deve ser corrigido na mesma entrega (nada fica desatualizado).
 3. Base FreeBSD oficial fixada em `versoes.md`, kernel/bootloader intocados
@@ -310,6 +319,7 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
    cadastro central, suporte registrado), fora do escopo inicial.
 9. Referência dos módulos (D21) em **todos** os arquivos de documentação: legenda M1–M8 com nomes e links logo após o título, tabela completa nos documentos principais e primeira citação sempre com o nome junto; o conferidor reprova Markdown sem a referência.
 10. Governança e qualidade (D22): riscos, testes/portões, segurança/privacidade, acessibilidade/idiomas, suporte/manutenção, versionamento/releases/rollback e rastreabilidade em `docs/governanca-e-qualidade/`, coerentes com requisitos e circuitos; nada inventado, limite honesto declarado.
-10. Antes de publicar: inventário, links internos, mapa com cobertura total,
+11. Premissas oficiais (D23) exatamente como circuitos 01/02/05/08: M2 instala e M4 atualiza com **pkgbase como caminho principal** (base e programas pelo mesmo `pkg`), `freebsd-update` só como transição registrada, **ponto de volta ZFS antes** de atualizar e volta atrás provada; M6 em **sessão Wayland desde o nascimento**, login **SDDM sob KWin Wayland**, nunca sessão X11 prometida; M8/Wine e programas X11 via **Xwayland**, com teste próprio na lista honesta (compartilhamento de tela, GPU e captura); datas de suporte da base (15.2 até 30/09/2027, série 15 até 31/12/2029) conferidas em `versoes.md` a cada troca de base.
+12. Antes de publicar: inventário, links internos, mapa com cobertura total,
    vazamento (nome do criador só onde autorizado), diferença zero local/remoto
    e relatório listando código, documentação e artefato.

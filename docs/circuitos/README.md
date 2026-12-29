@@ -17,13 +17,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
+| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
 | **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique, com ponto de volta e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo, tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
 
 
 ## Índice dos circuitos
@@ -31,14 +31,14 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | # | Circuito | O que ele garante |
 |---|----------|-------------------|
 | 00 | [Circuito geral](00-circuito-geral.md) | o sistema inteiro em um desenho; regra de ouro do cofre |
-| 01 | [Boot e login](01-boot-e-login.md) | liga e entra: logo sem log, Esc mostra detalhes, login simples |
-| 02 | [Instalador](02-instalador.md) | telas guiadas tipo Windows; cara nossa, motor oficial; aviso antes de apagar |
+| 01 | [Boot e login](01-boot-e-login.md) | liga e entra: logo sem log, Esc mostra detalhes, login SDDM sob KWin Wayland, desktop Wayland |
+| 02 | [Instalador](02-instalador.md) | telas guiadas tipo Windows; cara nossa, motor oficial, base por pkgbase; aviso antes de apagar |
 | 03 | [Home isolada / Guardião](03-home-isolada-guardiao.md) | estados da caixa: nasce cópia sem o sensível, roda isolada, temporária ou permanente |
 | 04 | [Sincronização](04-sincronizacao.md) | a única porta do cofre: só atravessa o que o usuário aprovar, com histórico |
-| 05 | [Atualização](05-atualizacao.md) | um clique, ponto de volta antes, volta atrás sozinho se não subir |
+| 05 | [Atualização](05-atualizacao.md) | um clique pelo pkgbase, ponto de volta ZFS antes, volta atrás sozinho se não subir |
 | 06 | [Linux](06-linux.md) | VM invisível leve (bases mínimas sob demanda), contêiner por aplicação, fluxo super leigo Instalar→Pronto!, loja opcional, terminais avançados |
 | 07 | [Contratos e fronteiras](07-contratos-e-fronteiras.md) | contratos entre módulos, o que nunca pode, fronteiras de viabilidade |
-| 08 | [Windows](08-windows.md) | Wine invisível configurado de fábrica, dois cliques em .exe/.msi, contêiner isolado, lista honesta, VM só com licença do usuário |
+| 08 | [Windows](08-windows.md) | Wine invisível configurado de fábrica via Xwayland, dois cliques em .exe/.msi, contêiner isolado, lista honesta com teste de Xwayland, VM só com licença do usuário |
 | 09 | [Contas e segurança](09-contas-e-seguranca.md) | usuário comum primeiro: uma conta só comum no dia a dia, elevação com senha só no momento certo, root trancado, programa sem admin; família opcional, empresa futuro |
 
 ```mermaid
@@ -57,8 +57,11 @@ flowchart TB
 1. **Único caminho para a home oficial:** M5 Guardião, com aprovação do
    usuário item a item e histórico de cada travessia.
 2. **Único caminho para a base:** mecanismo oficial (configuração, pacote,
-   canal de atualização); nenhum módulo altera binário da base — kernel e
-   bootloader oficiais intocados, sem suporte nosso à base.
+   canal de atualização) — base instalada/atualizada por **pkgbase** como
+   caminho principal (`freebsd-update` só transição) e sessão gráfica
+   **Wayland** (X11/Wine via Xwayland); nenhum módulo altera binário da
+   base — kernel e bootloader oficiais intocados, sem suporte nosso à base
+   (D23/RF-67/RF-68).
 3. **Falha segura:** atualização que não sobe volta atrás; programa Linux/Windows
    que não funciona é barrado antes, com explicação simples; caixa destruída sem
    aprovação não leva nada para o cofre.
