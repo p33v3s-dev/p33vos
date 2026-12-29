@@ -1,4 +1,4 @@
-# P4UOS — Private for you OS
+# P4UOS (codinome provisório) — Private for you OS
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](src/m1-configuracao/README.md) · [M2 — Instalador](src/m2-instalador/README.md) · [M3 — Programas](src/m3-programas/README.md) · [M4 — Atualizador](src/m4-atualizador/README.md) · [M5 — Guardião](src/m5-guardiao/README.md) · [M6 — Perfil KDE](src/m6-perfil-kde/README.md) · [M7 — Linux invisível](src/m7-linux/README.md) · [M8 — Compatibilidade isolada](src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](docs/circuitos/README.md).
 
@@ -8,7 +8,8 @@
 
 > **Estado: documentação completa para leitura.** Etapas 1 a 7 escritas e
 > coerentes; projeto conceitual (etapa 4) **aprovado pelo criador em
-> 2026-12-28**. Decisão do criador: **só criar o sistema depois que estiver
+> 2026-12-28**, com ajustes posteriores aprovados um a um; a versão atual
+> aguarda leitura/análise e aprovação das etapas 5–7. Decisão do criador: **só criar o sistema depois que estiver
 > tudo redondo** — primeiro ele lê, analisa e ajuda. MVP "liga e entra"
 > local, boot provado em QEMU, aguardando teste; nenhuma implementação
 > nova antes dessa leitura e aprovação. **P4UOS é codinome provisório** (D37): o **nome oficial está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório não é renomeado agora.
@@ -74,7 +75,7 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 > cada um com diagrama, passo a passo e rastreabilidade.
 >
 > **🏗️ Projeto físico:** [etapa 6 — projeto físico](docs/etapas/etapa-06-projeto-fisico.md)
-> — tecnologias e versões fixadas, pastas, build da ISO sem tocar a base,
+> — tecnologias e versões fixadas, pastas, build da ISO sobre a base oficial,
 > pacotes selecionados, segurança e plano de testes.
 >
 > **🗓️ Planejamento:** [etapa 7 — planejamento](docs/etapas/etapa-07-planejamento.md)
@@ -102,7 +103,7 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 ```mermaid
 flowchart TB
     U["Usuário comum<br/>uma conta só, dois cliques"] --> C["Nossa camada<br/>instalador pkgbase · KDE Wayland · sem loja<br/>Guardião · Linux e programas .exe/.msi invisíveis (Wine em Wayland direto)"]
-    C --> B["Base FreeBSD oficial<br/>kernel/bootloader originais · pkgbase<br/>correção oficial troca a base"]
+    C --> B["Base FreeBSD oficial<br/>base oficial colada · pkgbase<br/>correção oficial troca a base"]
     C --> H[("Home oficial — o cofre")]
     C --> I[("Programas isolados<br/>sem admin, sem ver o cofre")]
     U -.->|"senha só no momento certo"| C
@@ -117,19 +118,19 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
-| **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](src/m1-configuracao/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**, método recomendado) e criam a conta única comum | [`src/m2-instalador/`](src/m2-instalador/README.md) | [02 instalador](docs/circuitos/02-instalador.md) |
-| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](src/m3-programas/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
+| **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](src/m1-configuracao/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
+| **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**, método recomendado) e criam a conta única comum | [`src/m2-instalador/`](src/m2-instalador/README.md) | [02 instalador](docs/circuitos/02-instalador.md) |
+| **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](src/m3-programas/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](src/m4-atualizador/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
-| **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](src/m5-guardiao/README.md) | [03 home isolada](docs/circuitos/03-home-isolada-guardiao.md) · [04 sincronização](docs/circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
-| **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](src/m7-linux/README.md) | [06 Linux](docs/circuitos/06-linux.md) |
-| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](src/m8-compatibilidade/README.md) | [08 compatibilidade](docs/circuitos/08-compatibilidade.md) |
+| **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](src/m5-guardiao/README.md) | [03 home isolada](docs/circuitos/03-home-isolada-guardiao.md) · [04 sincronização](docs/circuitos/04-sincronizacao.md) |
+| **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
+| **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](src/m7-linux/README.md) | [06 Linux](docs/circuitos/06-linux.md) |
+| **M8** | **Compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](src/m8-compatibilidade/README.md) | [08 compatibilidade](docs/circuitos/08-compatibilidade.md) |
 
 
 ## Estrutura do projeto
 
-Raiz limpa (README, LICENSE, AGENTS, CHANGELOG) e pastas por tipo, cada uma
+Raiz limpa (README, LICENSE, AGENTS, CHANGELOG, versoes.md) e pastas por tipo, cada uma
 com README próprio — mapa completo em
 [`docs/mapa-do-projeto.md`](docs/mapa-do-projeto.md):
 
@@ -138,6 +139,9 @@ com README próprio — mapa completo em
 - [`docs/circuitos/`](docs/circuitos/README.md) — parte dedicada de circuitos, um documento por circuito
 - [`docs/arquitetura/`](docs/arquitetura/README.md) — apontamento para os circuitos
 - [`docs/manual/`](docs/manual/README.md) — manual completo para leigo
+- [`docs/governanca-e-qualidade/`](docs/governanca-e-qualidade/README.md) — riscos, qualidade, segurança, acessibilidade, suporte, releases e rastreabilidade
+- [`docs/entregas/mvp-liga-e-entra/`](docs/entregas/mvp-liga-e-entra/README.md) — MVP local histórico, aguardando teste
+- [`versoes.md`](versoes.md) — versões fixadas, fontes e hashes
 - [`src/`](src/README.md) — código da camada por módulo (M1–M8)
 - [`assets/conceito/`](assets/conceito/README.md) — imagens conceituais
 - [`scripts/`](scripts/README.md) · [`tests/`](tests/README.md) · [`.github/`](.github/COMUNIDADE.md)
@@ -150,10 +154,7 @@ com README próprio — mapa completo em
 “privado para você”: a home do usuário é o cofre, cada programa roda isolado
 fora dele, e para a pessoa é só clicar e usar. O **P** de *Private* diz o
 isolamento; o **4U** (*for you*) diz a facilidade; o **OS** fecha como
-sistema, integrado ao nome. É nome curto, comercial, em inglês e estilo
-código, sem “BSD” e sem semelhança com marca de terceiro, escolhido pelo criador em
-2026-12-28 depois de checagem de colisão (nenhum uso exato encontrado em
-sistema operacional ou software; busca limpa não é liberação jurídica).
+sistema, integrado ao nome. O codinome foi escolhido pelo criador em 2026-12-28 depois de checagem de colisão (nenhum uso exato encontrado em sistema operacional ou software; busca limpa não é liberação jurídica) e declarado provisório em 2026-12-29 (D37), porque o nome oficial ainda será escolhido.
 Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 
 ## O que o sistema faz (projetado)
@@ -212,7 +213,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   registrado, sem pesar para o usuário comum. Detalhe no
   [circuito de contas e segurança](docs/circuitos/09-contas-e-seguranca.md).
 - **ZFS resiliente sem sistema arrastado (D39):** o ZFS fica **ativo por padrão** como fundação de integridade do sistema: gravação transacional (copy-on-write) e somas de verificação conferem os dados, de modo que corrupção silenciosa seja detectada em vez de entregue como se estivesse boa; após **desligamentos bruscos repetidos**, o sistema deve acordar no **último estado íntegro confirmado**, sem tela de reparo nem pergunta técnica para a pessoa comum. **Pontos de volta** automáticos antes de atualização e de mudança arriscada permitem voltar ao estado limpo sem perder o cofre. Isso não é promessa absoluta: trabalho ainda não salvo por um programa pode se perder, falha física do disco pode exigir cópia de segurança externa e snapshot não substitui backup. Desempenho é critério, não enfeite: **compressão leve**, **cache inteligente** em memória, **verificação profunda em hora ociosa** e **desempenho medido e publicado por entrega**; proteção que custe velocidade perceptível deve ser ajustada e explicada, nunca escondida.
-- **Ambiente gráfico único e original (D40):** **Ambiente gráfico único e original (D40/RF-79):** por baixo continua o **KDE oficial** dos pacotes do fabricante, com suporte dele e sessão Wayland (D23); por cima, tudo nosso e criado do zero — **tema de janelas desenhado só para este projeto, ícones originais, fontes, cores, tela de login, menu de programas e animações** com identidade própria, diferente de tudo e super agradável para quem só quer usar. **Nada de copiar arte, ícone, nome ou marca de terceiro** (D14/D35): originalidade é desenho e proteção jurídica. O caminho é obrigatório: **conceito visual aprovado pelo criador tela por tela** (login, área de trabalho, janelas, menu de programas e ícones) **antes** de virar tema de verdade; depois, tema sobre o KDE oficial provado com **captura real** comparada ao conceito aprovado **antes de publicar** — visual nunca declarado pronto sem o veredito do criador e sem captura real. Acessibilidade faz parte da beleza: fonte legível/ampliável, contraste, nada só por cor e teclado nas telas principais (RNF-13/RNF-23).
+- **Ambiente gráfico único e original (D40/RF-79):** por baixo continua o **KDE oficial** dos pacotes do fabricante, com suporte dele e sessão Wayland (D23); por cima, tudo nosso e criado do zero — **tema de janelas desenhado só para este projeto, ícones originais, fontes, cores, tela de login, menu de programas e animações** com identidade própria, diferente de tudo e super agradável para quem só quer usar. **Nada de copiar arte, ícone, nome ou marca de terceiro** (D14/D35): originalidade é desenho e proteção jurídica. O caminho é obrigatório: **conceito visual aprovado pelo criador tela por tela** (login, área de trabalho, janelas, menu de programas e ícones) **antes** de virar tema de verdade; depois, tema sobre o KDE oficial provado com **captura real** comparada ao conceito aprovado **antes de publicar** — visual nunca declarado pronto sem o veredito do criador e sem captura real. Acessibilidade faz parte da beleza: fonte legível/ampliável, contraste, nada só por cor e teclado nas telas principais (RNF-13/RNF-23).
 - **Home isolada nos dois sentidos**: cada programa roda numa pasta própria,
   sem enxergar a home real do usuário; arquivo só entra e sai dali quando o
   usuário escolhe, pela janela de sincronização. A pasta **nasce como cópia
@@ -241,7 +242,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   são futuro registrado; o escopo inicial é o usuário comum (e família
   opcional), sem essa complicação.
 - **Não copia arte, ícone, nome ou marca** de qualquer
-  terceiro: a inspiração é a *simplicidade*, a arte é própria (roxo/preto).
+  terceiro: a inspiração é a *simplicidade* e a arte será própria, no conceito visual aprovado tela por tela (D40).
 - **Não é produto comercial**: é aprendizado público, para quem quiser aproveitar.
 
 ## Limitações honestas (desde já)
@@ -257,7 +258,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   funcionam bem, outros com ressalva, outros não funcionam (listas honestas,
   sempre).
 - A home isolada protege os arquivos do usuário de programas curiosos ou
-  comprometidos, mas **não é antivírus nem cofre**: senha fraca, arquivo
+  comprometidos, mas **não é antivírus nem cofre absoluto**: senha fraca, arquivo
   sincronizado por engano e programa com permissão concedida continuam sendo
   responsabilidade do usuário — a interface precisa deixar isso claro sem assustar.
 - **P4UOS é codinome provisório** (D37); o nome oficial está em aberto e
@@ -276,8 +277,8 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 | [`AGENTS.md`](AGENTS.md) | Regras para qualquer agente de IA replicar o sistema sem ambiguidade: decisões fechadas, proibições, metodologia, publicação. **Comece por aqui se for construir.** |
 | [`docs/etapas/etapa-01-ideia-e-objetivo.md`](docs/etapas/etapa-01-ideia-e-objetivo.md) · [`docs/etapas/etapa-02-pesquisa.md`](docs/etapas/etapa-02-pesquisa.md) · [`docs/etapas/etapa-03-requisitos.md`](docs/etapas/etapa-03-requisitos.md) | Ideia e objetivo, pesquisa com evidência e requisitos — as entradas desta especificação. |
 | [`docs/etapas/etapa-04-projeto-conceitual.md`](docs/etapas/etapa-04-projeto-conceitual.md) | Centro do projeto: sumário executivo, princípios, domínio, atores, glossário, C4, casos de uso, experiência, defesa em camadas, matriz de viabilidade e rastreabilidade. |
-| [`docs/etapas/etapa-05-projeto-logico.md`](docs/etapas/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, programas de fábrica, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux e programas .exe/.msi), fluxos e ADRs. |
-| [`docs/etapas/etapa-06-projeto-fisico.md`](docs/etapas/etapa-06-projeto-fisico.md) | Tecnologias e versões fixadas/a fixar, estrutura de pastas completa, build da ISO sem tocar kernel/bootloader, pacotes selecionados, segurança e plano de testes. |
+| [`docs/etapas/etapa-05-projeto-logico.md`](docs/etapas/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, programas de fábrica, atualizador, Guardião, perfil KDE, compatibilidade Linux e programas .exe/.msi), fluxos e ADRs. |
+| [`docs/etapas/etapa-06-projeto-fisico.md`](docs/etapas/etapa-06-projeto-fisico.md) | Tecnologias e versões fixadas/a fixar, estrutura de pastas completa, build da ISO sobre a base oficial, pacotes selecionados, segurança e plano de testes. |
 | [`docs/etapas/etapa-07-planejamento.md`](docs/etapas/etapa-07-planejamento.md) | Entregas pequenas (MVP em diante), critérios de aceite, publicação (ISO só como asset da release, sem compactar), painel de teste e documentação completa. |
 | [`docs/arquitetura/modelo-sistema-proprio.md`](docs/arquitetura/modelo-sistema-proprio.md) | **Fork suave (sistema derivado) com suporte oficial:** onde mudanças complexas moram, remendo mínimo excepcional, teste automático a cada base e contribuição ao fabricante, em fork suave, sem suporte eterno. |
 | [`docs/circuitos/README.md`](docs/circuitos/README.md) | Parte dedicada de circuitos: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos/fronteiras, programas .exe/.msi e contas/segurança — diagrama, passo a passo e rastreabilidade por circuito. |

@@ -23,14 +23,14 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
-| **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
-| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
+| **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
+| **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
+| **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
+| **M8** | **Compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
 
 
 ## 1. Como as entregas funcionam
@@ -82,7 +82,7 @@ real lado a lado com a imagem conceitual; hash do kernel/bootloader igual ao
 oficial registrado; SHA256 e guia de teste prontos. É o MVP: prova a tese
 "FreeBSD oficial, em fork suave, simples para quem só quer usar" na tela.
 
-### Entrega 2 — Instalador gráfico (M2)
+### Entrega 2 — Instalador (M2)
 
 Telas guiadas do UC-02 (idioma/teclado → disco com aviso claro → usuário e
 senha → progresso → reiniciar no sistema instalado), instalando a base
@@ -97,7 +97,7 @@ nenhum passo; cancelar antes da escrita não altera o disco; senha é a
 definida pelo usuário, sem senha padrão em instalação real; dia a dia sem
 admin, elevação só da ação e root recusado (RF-59…RF-62).
 
-### Entrega 3 — Programas de fábrica e atualizador, sem loja (M3 + M4)
+### Entrega 3 — Programas e atualizador, sem loja (M3 + M4)
 
 Seleção enxuta de fábrica dos pacotes oficiais (M3, **sem loja/catálogo/
 servidor/curadoria** — D-29) e atualizador com um clique pelo **pkgbase** (base e
@@ -108,7 +108,7 @@ por dois cliques da fonte oficial, isolado, sem terminal nem loja; atualizar pel
 falha, voltar ao ponto ZFS sem perder a home real; nenhum binário da base
 substituído (conferência de hash continua verde).
 
-### Entrega 4 — Guardião da home isolada (M5)
+### Entrega 4 — Guardião (M5)
 
 Pasta isolada por programa — nascendo como **cópia da estrutura da home real
 sem o sensível** (lista segura de fábrica ajustável pelo usuário, ajuste de
@@ -121,7 +121,7 @@ home real e **zero** itens sensíveis marcados de teste (HI-CA-14); arquivo só 
 pelo usuário, nos dois sentidos; histórico registra cada travessia; desenho
 confere com `docs/conceito/home-isolada.md`.
 
-### Entrega 5 — Linux por VM invisível + lista honesta (M7)
+### Entrega 5 — Linux invisível + lista honesta (M7)
 
 VM invisível com base Debian (`.deb`) **mínima**,
 **baixada só no primeiro uso** e **compartilhada**
@@ -136,7 +136,7 @@ abrem só pelo fluxo leigo; ISO sem a base e medições de leveza registradas
 e ponto de volta provados; lista confere com testes
 (RF-48…RF-52, RF-58, RNF-15/RNF-16).
 
-### Entrega 5.1 — Programas .exe/.msi por compatibilidade isolada + lista honesta (M8)
+### Entrega 5.1 — Compatibilidade isolada + lista honesta (M8)
 
 Wine escondido na camada e configurado de fábrica, dois cliques em
 `.exe`/`.msi` instalando isolado no contêiner e criando ícone, janela em **Wayland direto por padrão** na sessão Wayland do
@@ -177,7 +177,7 @@ junto e publicação só com o "pode" — e retrospectiva de aprendizado (etapa
 ```mermaid
 flowchart LR
     E0["0 Fundação"] --> E1["1 MVP liga e entra"] --> E2["2 Instalador<br/>+ contas D-18"]
-    E2 --> E3["3 Programas de fábrica e atualizador"] --> E4["4 Guardião"] --> E5["5 Linux invisível"]
+    E2 --> E3["3 Programas e atualizador"] --> E4["4 Guardião"] --> E5["5 Linux invisível"]
     E5 --> E51["5.1 compatibilidade isolada"] --> E6["6 Polimento e release<br/>se o criador decidir"]
     E6 -.-> FUT["Futuro: família opcional<br/>empresa só com decisão nova"]
 ```
@@ -189,7 +189,7 @@ a nada da base e mantendo o sistema operacional base **completo e oficial**:
 
 | Parte | O que fazemos | O que NÃO fazemos | Suporte |
 |-------|---------------|-------------------|---------|
-| **1 — Instalador** | Instalador gráfico nosso (cara do zero, telas simples e guiado) sobre as ferramentas oficiais de instalação | Não reinventamos particionamento/formatação/cópia; o motor é oficial | Motor: fabricante. Cara/fluxo: nossa camada |
+| **1 — Instalador** | Instalador nosso (cara do zero, telas simples e guiado) sobre as ferramentas oficiais de instalação | Não reinventamos particionamento/formatação/cópia; o motor é oficial | Motor: fabricante. Cara/fluxo: nossa camada |
 | **2 — Bootloader** | Apenas **configurar** o bootloader oficial: boot silencioso, logo, tempo de espera, **Esc** para detalhes | Não modificar, não recompilar, não trocar o bootloader | Fabricante |
 | **3 — Kernel** | **Configurar/ligar** recursos oficiais e, quando necessário, **módulo separado nas portas oficiais**; remendo mínimo isolado só quando inevitável (D-23) | Não virar fork; sem remendo espalhado, sem cópia divergente | Base: fabricante. Módulo/remendo excepcional: projeto, com plano de saída |
 

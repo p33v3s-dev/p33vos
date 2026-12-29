@@ -17,8 +17,8 @@ Cada decisão do criador precisa ser encontrável em requisito, circuito, módul
 | Atualização com volta atrás | RF-36…RF-38, RNF-07 | 05 | M4 — Atualizador · M3 — Programas | Atualização quebrada simulada |
 | Premissas oficiais: pkgbase principal + sessão Wayland (D23) | RN-11, RF-67, RF-68, RNF-19, RI-27 | 01, 02, 05, 08 | M2 — Instalador · M4 — Atualizador · M6 — Perfil KDE · M8 — Compatibilidade isolada | Instalar/atualizar por pkgbase com ponto de volta ZFS; sessão Wayland conferida; Wayland direto/Xwayland automático na lista honesta; conferidor sem premissa velha |
 | Wine em Wayland direto por padrão; Xwayland automático (D34) | RF-76, RI-34, CU-18 | 08 | M8 — Compatibilidade isolada · M6 — Perfil KDE | Primeira abertura direta, detecção/troca automática, escolha no contêiner, reteste após atualizar o Wine, tela/GPU/captura na lista honesta |
-| Linux por VM invisível, leve e leigo | RF-48…RF-52, RF-58, RNF-15, RNF-16 | 06 | M7 — Linux invisível | Dois cliques `.deb`, medições |
-| Programas .exe/.msi por compatibilidade isolada | RF-53…RF-57, RI-23 | 08 | M8 — Compatibilidade isolada | Dois cliques `.exe`/`.msi`, lista honesta |
+| Linux invisível, leve e leigo | RF-48…RF-52, RF-58, RNF-15, RNF-16 | 06 | M7 — Linux invisível | Dois cliques `.deb`, medições |
+| Compatibilidade isolada | RF-53…RF-57, RI-23 | 08 | M8 — Compatibilidade isolada | Dois cliques `.exe`/`.msi`, lista honesta |
 | Contas: usuário comum primeiro | RF-59…RF-63, RNF-17, RI-25 | 09 | M1 — Configuração · M6 — Perfil KDE | Elevação curta, `root` recusado |
 | Diagramas e referência M1–M8 em tudo | RF-64, RF-65 | Todos | Todos | Conferidor automático |
 | Governança e qualidade de grande empresa | RF-66, RNF-18, RI-26 | Todos | Todos | Esta pasta + portões de qualidade |

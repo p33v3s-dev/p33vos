@@ -31,14 +31,14 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
-| **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
-| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
+| **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
+| **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
+| **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
+| **M8** | **Compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
 
 
 ## 1. Módulos
@@ -46,14 +46,14 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 ```mermaid
 flowchart TB
     subgraph camada["Nossa camada"]
-        config["M1 · Camada de configuração<br/>ajustes declarativos sobre a base oficial"]
-        instalador["M2 · Instalador gráfico<br/>base por pkgbase"]
-        prog["M3 · Programas de fábrica"]
+        config["M1 · Configuração<br/>ajustes declarativos sobre a base oficial"]
+        instalador["M2 · Instalador<br/>base por pkgbase"]
+        prog["M3 · Programas"]
         atualizador["M4 · Atualizador<br/>pkgbase + ponto de volta ZFS"]
-        guardiao["M5 · Guardião da home isolada"]
+        guardiao["M5 · Guardião"]
         perfil["M6 · Perfil KDE<br/>desktop limpo · sessão Wayland"]
-        linux["M7 · Linux por VM invisível<br/>Debian + contêineres"]
-        M8["M8 · Programas .exe/.msi por compatibilidade isolada<br/>contêiner por aplicação · Wayland direto"]
+        linux["M7 · Linux invisível<br/>Debian + contêineres"]
+        M8["M8 · Compatibilidade isolada<br/>contêiner por aplicação · Wayland direto"]
     end
     base["Base oficial FreeBSD<br/>kernel · bootloader · sistema-base · pacotes oficiais"]
     modsep["Módulos separados nossos<br/>portas oficiais do kernel"]
@@ -68,7 +68,7 @@ flowchart TB
     M8 -->|"compatibilidade isolada configurado<br/>contêiner por aplicação"| base
 ```
 
-### M1 — Camada de configuração
+### M1 — Configuração
 
 O coração da nossa camada: o conjunto **declarativo e versionado** de ajustes
 que transforma um FreeBSD oficial recém-instalado neste sistema. Cada ajuste é
@@ -86,7 +86,7 @@ Regra: ajuste que não couber em mecanismo oficial sobe os degraus de D-23
 (módulo separado → contribuir ao fabricante → remendo mínimo isolado
 inevitável); nunca remendo espalhado ou silencioso.
 
-### M2 — Instalador gráfico
+### M2 — Instalador
 
 Telas guiadas do UC-02: idioma/teclado → disco (com aviso claro e
 confirmação do que será apagado) → **uma conta só** (nome e senha, comum no
@@ -112,7 +112,7 @@ de não retorno. Cancelar antes da escrita no disco não altera nada.
 Interface com o sistema: registro (log) legível do que fez, para
 diagnóstico, sem expor senha.
 
-### M3 — Programas de fábrica (sem loja, D-29)
+### M3 — Programas (sem loja, D-29)
 
 **Não há loja de instalação**: sem catálogo, servidor nem curadoria nossos
 para manter. O M3 é só a **seleção enxuta e versionada** dos poucos
@@ -135,7 +135,7 @@ linguagem clara quando precisa reiniciar e, ao reiniciar, o circuito volta
 pelo boot silencioso. Nunca atualiza "por fora" dos canais oficiais, nunca
 sem ponto de volta, nem substitui binário da base por versão nossa.
 
-### M5 — Guardião da home isolada
+### M5 — Guardião
 
 O módulo mais nosso de todos. Responsabilidades: criar e aposentar a pasta
 isolada de cada programa — no nascimento, povoando-a com a **cópia da
@@ -174,7 +174,7 @@ perfil não pode impedir o usuário de personalizar depois — ele é o ponto de
 partida limpo, não uma gaiola. Captura real do perfil é comparada com a
 imagem conceitual a cada entrega.
 
-### M7 — Linux por VM invisível (D-15/D16)
+### M7 — Linux invisível (D-15/D16)
 
 Mantém a **VM Linux invisível** com uma base compartilhada — **só Debian
 (`.deb`)**, D28; outros formatos de pacote fora do desenho inicial, sem promessa —
@@ -192,7 +192,7 @@ Mantém a **lista
 honesta** versionada (funciona / ressalva / não funciona / não testado).
 Circuito completo: `docs/circuitos/06-linux.md`.
 
-### M8 — Programas .exe/.msi por compatibilidade isolada (D-16/D17)
+### M8 — Compatibilidade isolada (D-16/D17)
 
 Mantém o **Wine escondido na camada, configurado de fábrica**: dois cliques
 num `.exe`/`.msi` instala **isolado no contêiner da aplicação**, cria ícone e
@@ -375,13 +375,13 @@ da home vira fluxo visível e escolhido; nenhum atalho de conveniência fura a
 fronteira; a cópia nunca é atalho/espelho da home real. Detalhe e modelo de ameaça em
 [`docs/conceito/home-isolada.md`](../conceito/home-isolada.md).
 
-**ADR-005 — Linux por VM invisível + lista honesta (atualizado 2026-12-28).**
+**ADR-005 — Linux invisível + lista honesta (atualizado 2026-12-28).**
 Contexto: programas Linux são parte da promessa, mas a camada tem limites
 reais. Decisão: Linuxulator da base ativado/configurado por nós (M7) e lista
 honesta versionada lida na instalação por dois cliques. Consequências: nunca prometer "roda tudo";
 programa que não funciona é barrado na instalação com explicação, não quebra depois.
 
-**ADR-008 — Programas .exe/.msi por compatibilidade isolada + lista honesta (2026-12-28).**
+**ADR-008 — Compatibilidade isolada + lista honesta (2026-12-28).**
 Contexto: programa .exe/.msi é pedido natural de quem só quer usar, mas a
 base oficial não tem compatibilidade .exe/.msi e distribuir sistema proprietário de terceiro é proibido
 juridicamente para nós. Decisão: Wine escondido na camada e configurado de
@@ -400,7 +400,7 @@ volta ZFS antes** de atualizar (UC-09) e atualiza a base por **pkgbase**
 (ADR-010). Consequências: nada de repositório paralelo inventado nem binário
 substituído; volta atrás é requisito, não favor.
 
-**ADR-007 — Instalador gráfico que instala a base oficial e depois a camada.**
+**ADR-007 — Instalador que instala a base oficial e depois a camada.**
 Contexto: instalar tem de ser simples para quem só quer usar (UC-02). Decisão: M2 em
 telas guiadas, em duas fases (base oficial pelo caminho oficial → nossa
 camada). Consequências: a ISO é a base oficial + camada embutida (build na

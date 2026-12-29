@@ -49,14 +49,14 @@ def gerar_mapa(files):
     dirs = sorted({str(Path(f).parent) for f in files})
     # Referência dos módulos (D21): o mapa também nomeia cada M, com links.
     modulos = [
-        ("M1", "Camada de configuração", "ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta", "../src/m1-configuracao/README.md", "circuitos/01-boot-e-login.md"),
-        ("M2", "Instalador gráfico", "telas guiadas que instalam o sistema (base por pkgbase) e criam a conta única comum", "../src/m2-instalador/README.md", "circuitos/02-instalador.md"),
-        ("M3", "Programas de fábrica", "poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial", "../src/m3-programas/README.md", "circuitos/05-atualizacao.md"),
+        ("M1", "Configuração", "ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta", "../src/m1-configuracao/README.md", "circuitos/01-boot-e-login.md"),
+        ("M2", "Instalador", "telas guiadas que instalam o sistema (base por pkgbase) e criam a conta única comum", "../src/m2-instalador/README.md", "circuitos/02-instalador.md"),
+        ("M3", "Programas", "poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial", "../src/m3-programas/README.md", "circuitos/05-atualizacao.md"),
         ("M4", "Atualizador", "atualizar com um clique pelo pkgbase, com ponto de volta ZFS e volta atrás", "../src/m4-atualizador/README.md", "circuitos/05-atualizacao.md"),
-        ("M5", "Guardião da home isolada", "caixa isolada de cada programa e única porta do cofre (sincronização aprovada)", "../src/m5-guardiao/README.md", "circuitos/03-home-isolada-guardiao.md"),
-        ("M6", "Perfil KDE (desktop e login)", "desktop limpo em sessão Wayland (SDDM sob KWin Wayland), login e janela de elevação com frase simples; dois cliques abre", "../src/m6-perfil-kde/README.md", "circuitos/01-boot-e-login.md"),
-        ("M7", "Linux por VM invisível", "programa Linux (.deb) com dois cliques, em contêiner isolado", "../src/m7-linux/README.md", "circuitos/06-linux.md"),
-        ("M8", "Programas .exe/.msi por compatibilidade isolada", "programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; Wayland direto por padrão, Xwayland automático só se o programa exigir", "../src/m8-compatibilidade/README.md", "circuitos/08-compatibilidade.md"),
+        ("M5", "Guardião", "caixa isolada de cada programa e única porta do cofre (sincronização aprovada)", "../src/m5-guardiao/README.md", "circuitos/03-home-isolada-guardiao.md"),
+        ("M6", "Perfil KDE", "desktop limpo em sessão Wayland (SDDM sob KWin Wayland), login e janela de elevação com frase simples; dois cliques abre", "../src/m6-perfil-kde/README.md", "circuitos/01-boot-e-login.md"),
+        ("M7", "Linux invisível", "programa Linux (.deb) com dois cliques, em contêiner isolado", "../src/m7-linux/README.md", "circuitos/06-linux.md"),
+        ("M8", "Compatibilidade isolada", "programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; Wayland direto por padrão, Xwayland automático só se o programa exigir", "../src/m8-compatibilidade/README.md", "circuitos/08-compatibilidade.md"),
     ]
     legenda = " · ".join(f"[{c} — {n.split(' (')[0]}]({s})" for c, n, _, s, _ in modulos)
     L = ["# Mapa completo do projeto P4UOS", "",

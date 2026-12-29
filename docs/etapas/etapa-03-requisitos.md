@@ -28,14 +28,14 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
-| **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
-| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
+| **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
+| **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
+| **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
+| **M8** | **Compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
 
 
 ## 1. Atores
@@ -170,7 +170,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-36 | Atualização do sistema e dos programas é **simples** (aviso visível, poucos cliques, progresso claro) | Essencial | D-05 | Atualizar ISO de teste em VM só pela interface gráfica |
 | RF-37 | Antes de atualizar, o sistema cria **ponto de volta** (snapshot/ambiente de boot); se der errado, **volta atrás** em poucos cliques | Essencial | D-02, D-05 | Simular atualização quebrada em VM e restaurar o estado anterior |
 | RF-38 | Atualização troca a **base oficial** (por pkgbase, RF-67) e reaplica a camada **sem perder dados** da pessoa | Essencial | D-02, D-22 | Arquivos e configurações de teste intactos após atualizar |
-| RF-39 | Programas de fábrica (M3) vêm e atualizam pelos **pacotes oficiais** (`pkg`) por baixo, junto da base por pkgbase; nenhum catálogo/servidor nosso | Essencial | D-03, D-07, D-29 | Programa de fábrica consta como pacote oficial; atualizar não depende de serviço nosso |
+| RF-39 | Programas (M3) vêm e atualizam pelos **pacotes oficiais** (`pkg`) por baixo, junto da base por pkgbase; nenhum catálogo/servidor nosso | Essencial | D-03, D-07, D-29 | Programa de fábrica consta como pacote oficial; atualizar não depende de serviço nosso |
 | RF-40 | Sem internet, o sistema continua usável e a atualização **explica** a situação sem erro técnico | Importante | D-05 | Teste offline em VM: mensagem simples, nenhum travamento |
 
 ### 3.8 Documentação e entrega (D-14, D-19, D-20, D-21)
@@ -367,8 +367,8 @@ flowchart LR
 | D-11/D-12 nome | RN-05, RN-06, RI-10…RI-12 |
 | D-13 aprendizado, não vender | RN-07, RI-13 |
 | D-14 documentação para leigo | RN-10, RF-06, RF-24, RF-41…RF-46, RNF-08, RNF-11, RNF-14, RI-14, RI-15, RI-17 |
-| D-15 Linux por VM invisível | RF-25…RF-28, RF-48…RF-52, RI-05 |
-| D-16 Programas .exe/.msi por compatibilidade isolada | RF-53…RF-57, RI-22, RI-23 |
+| D-15 Linux invisível | RF-25…RF-28, RF-48…RF-52, RI-05 |
+| D-16 Compatibilidade isolada | RF-53…RF-57, RI-22, RI-23 |
 | D-17 leveza e fluxo super leigo | RF-58, RNF-15, RNF-16, RI-24 |
 | D-18 contas e segurança, usuário comum primeiro | RF-59…RF-63, RNF-17, RI-25 |
 | D-19 diagramas para tudo | RF-64 |

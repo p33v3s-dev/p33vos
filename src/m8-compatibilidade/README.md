@@ -1,4 +1,4 @@
-# M8 · Programas .exe/.msi por compatibilidade isolada
+# M8 · Compatibilidade isolada
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](../m1-configuracao/README.md) · [M2 — Instalador](../m2-instalador/README.md) · [M3 — Programas](../m3-programas/README.md) · [M4 — Atualizador](../m4-atualizador/README.md) · [M5 — Guardião](../m5-guardiao/README.md) · [M6 — Perfil KDE](../m6-perfil-kde/README.md) · [M7 — Linux invisível](../m7-linux/README.md) · [M8 — Compatibilidade isolada](README.md). Tabela completa com função e circuito no [índice de circuitos](../../docs/circuitos/README.md).
 
