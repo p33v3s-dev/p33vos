@@ -15,7 +15,9 @@
 
 ## 1. O que é o P4UOS, em uma frase
 
-**P4UOS — *Private for you OS*, “privado para você”**: um sistema de desktop
+**P4UOS — *Private for you OS*, “privado para você”** é o **codinome
+provisório** do projeto: o nome oficial ainda está em aberto e só fecha
+depois da escolha do criador e da checagem de marca. É um sistema de desktop
 simples para quem só quer usar, construído por cima do FreeBSD oficial, em fork suave,
 com cada programa isolado da sua pasta pessoal.
 

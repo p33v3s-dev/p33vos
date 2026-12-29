@@ -14,8 +14,8 @@
 > aprovação explícita do criador, registrada neste arquivo.
 
 Estado atual: **documentação completa para leitura do criador** (etapas 1 a 7, circuitos, manual e mapa; conceitual aprovado em 2026-12-28; decisão do criador: só criar o sistema depois que estiver tudo redondo, após ele ler, analisar e ajudar). Especificação original das etapas 4 a 7 escrita em 2026-12-24; ajuste
- da home isolada registrado em 2026-12-27, decisão D12; nome **P4UOS**
- fechado pelo criador em 2026-12-28, decisão D13). Reorganização de pastas, conceitual e circuitos elevados e MVP "liga e entra" aprovados pelo criador em 2026-12-28.
+ da home isolada registrado em 2026-12-27, decisão D12; codinome **P4UOS**, fechado como codinome em 2026-12-28 (D13) e
+ declarado **provisório** em 2026-12-29 (D37), com nome oficial em aberto). Reorganização de pastas, conceitual e circuitos elevados e MVP "liga e entra" aprovados pelo criador em 2026-12-28.
 
 ---
 
@@ -92,6 +92,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | D34 | **Wine em Wayland direto por padrão; Xwayland automático** | Aprovado pelo criador em 2026-12-29: no **M8 — Compatibilidade isolada**, todo programa .exe/.msi nasce em **Wayland direto** na sessão do **M6 — Perfil KDE**. **Xwayland é só reserva automática quando o programa exigir**: na **primeira abertura**, o sistema detecta por trás se o caminho direto funciona (janela, tela e resposta); se não funcionar ou o programa exigir a ponte, troca sozinho para Xwayland, **guarda a escolha no contêiner da aplicação** e nas próximas aberturas entra direto no caminho certo. Após **atualização do Wine**, retesta em segundo plano e volta ao Wayland direto se ele passar a funcionar. A pessoa comum **nunca vê nem escolhe** Wayland/Xwayland; terminal avançado atrás de confirmação pode mostrar o caminho para suporte. **Lista honesta** registra caminho provado por programa, com testes de **tela, GPU e captura** nos caminhos anunciados. Programa X11 antigo fora do Wine continua via Xwayland. Detalhe: circuito 08, RF-76/RI-34/CU-18, ADR-016, risco R-17. Nada implementado ainda. |
 | D35 | **Sem marca de terceiro como referência de simplicidade** | Ordem do criador em 2026-12-29: nenhuma comparação ou menção a marca de terceiro como vitrine de simplicidade/posicionamento em texto, diagrama, imagem, caminho ou nome de módulo/circuito. Linguagem própria obrigatória: **simples para quem só quer usar, dois cliques e abre**. Compatibilidade descrita só pelo fato técnico genérico **programas .exe/.msi** via compatibilidade isolada (M8, `src/m8-compatibilidade/`, circuito `docs/circuitos/08-compatibilidade.md`); VM de sistema proprietário de terceiro só com licença do usuário, nunca distribuir material do fabricante dele. Artes atuais sem a marca: `circuito-completo-v5.png` e `conceito-p4uos-v3.png`; artes antigas com a marca retiradas da árvore atual por esta ordem expressa. Conferidor reprova a marca em arquivo versionado. |
 | D36 | **Auditoria carácter a carácter sem referência indireta** | Ordem do criador em 2026-12-29: verificar cada carácter, caminho, diagrama e imagem. Referências indiretas removidas da árvore atual; M8 chama-se **Compatibilidade isolada** (`src/m8-compatibilidade/`, circuito `08-compatibilidade.md`), arte antiga retirada, nomes de vizinhos e de programa concreto de terceiro fora. Restam só fatos técnicos indispensáveis nomeados de forma nominativa e sem vitrine: base, desktop, distribuição da VM, tradutor de compatibilidade e extensões de arquivo. Conferidor reprova a lista proibida em qualquer arquivo/caminho. |
+| D37 | **P4UOS é codinome provisório; nome oficial em aberto** | Decisão do criador em 2026-12-29: **P4UOS** passa a ser tratado como **codinome provisório**; o **nome oficial do projeto está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar** (busca limpa não é liberação jurídica). O **desenho não depende do nome**: circuitos, módulos M1–M8, segurança e decisões continuam os mesmos quando o nome definitivo chegar. **Não renomear o repositório agora** nem apresentar P4UOS como nome oficial fechado. D13 fica como registro histórico da escolha do codinome. |
 | D15 | **Plano em partes** | Aprovado pelo criador em 2026-12-28: Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 **bootloader amigável** (cara nossa sobre o oficial: logo animada, silencioso, Esc detalhes/menu simples, passagem limpa ao login; configuração primeiro, peça separada testada se não bastar — D25); Parte 3 kernel configurado/ligando recursos oficiais e módulos separados quando necessário, em fork suave (D24). Sem se prender a dar suporte a nada da base; sistema base completo e oficial; atualização troca a base e reaplica a camada; cada parte é entrega pequena testável com volta atrás. Detalhe na etapa 7, seção 2.1. Não implementar antes de estar tudo redondo e do "pode" do criador. |
 
 ## 3. Proibições (nunca fazer)
@@ -167,10 +168,12 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
     ou caminho; linguagem própria é “simples para quem só quer usar, dois
     cliques e abre” e compatibilidade é só “programas .exe/.msi”.
 
-## 4. Nome fechado: P4UOS
+## 4. Codinome provisório: P4UOS (nome oficial em aberto)
+
+**P4UOS é codinome provisório** (D37): o **nome oficial está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório não é renomeado agora.
 
 **P4UOS** (*Private for you OS* — “privado para você”), pronúncia
-*pee-fór-iu-ós*, fechado pelo criador em 2026-12-28. O nome atende aos
+*pee-fór-iu-ós*, fechado como codinome pelo criador em 2026-12-28. O nome atende aos
 critérios acumulados: curto, super comercial, amigável, bonito de falar e de
 ver escrito, em inglês e estilo código, com **“OS” integrado** ao nome, sem
 “BSD”, sem semelhança com marca de terceiro e com significado em uma frase ligando os
@@ -181,8 +184,9 @@ Checagem feita antes de fechar: nenhum uso exato de P4UOS encontrado em
 sistema operacional ou software; GitHub e domínio `.com` livres na checagem.
 Busca limpa **não** é liberação
 jurídica; registro de marca de verdade pede busca formal própria. A
-apresentação pública usa só o significado acima. Não trocar o nome sem
-aprovação do criador.
+apresentação pública usa só o significado acima enquanto o codinome
+valer. Nome oficial só fecha com escolha do criador e checagem de marca;
+não renomear repositório nem trocar o codinome sem aprovação do criador.
 
 ## 5. Metodologia: as 12 etapas, sem pular sem registrar o porquê
 

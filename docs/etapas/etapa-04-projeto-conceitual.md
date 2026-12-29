@@ -57,7 +57,9 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 ## 1. Sumário executivo: a promessa
 
-O **P4UOS — Private for you OS** é um sistema de desktop para o dia a dia,
+O **P4UOS — Private for you OS** (codinome provisório, D37; nome oficial
+em aberto para escolha futura do criador com checagem de marca) é um
+sistema de desktop para o dia a dia,
 **simples para quem só quer usar para quem usa** e **privado por desenho**: a home
 da pessoa é um cofre, cada programa roda isolado fora dela e arquivo só
 atravessa a fronteira quando a pessoa aprova. Quem só quer usar tem que
@@ -167,7 +169,7 @@ saber onde passa o cano; quem constrói não derruba a estrutura.
 | **Conta única comum** | A conta criada na instalação: uma só para tudo, **comum no dia a dia** e autorizada a aprovar administrador com a própria senha (D-18). |
 | **Elevação** | Liberar poder de administrador **só para uma ação**, com senha em janela do sistema e frase simples; terminou a ação, o poder acaba. |
 | **Root trancado** | O chefe do sistema (`root`) sem login direto no uso normal; ninguém entra como chefe. |
-| **P4UOS** | *Private for you OS* — “privado para você”: o nome do sistema, fechado pelo criador em 2026-12-28. **P**rivate = isolamento, **4U** = facilidade, **OS** integrado. |
+| **P4UOS** | *Private for you OS* — “privado para você”: **codinome provisório** do sistema (D37); nome oficial em aberto, para escolha futura do criador com checagem de marca antes de fechar. O desenho não depende do nome. **P**rivate = isolamento, **4U** = facilidade, **OS** integrado. |
 
 ## 6. Contexto e contêineres (C4)
 

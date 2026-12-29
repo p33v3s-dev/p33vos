@@ -11,6 +11,8 @@ versionamento semântico.
 
 ## [Não lançado]
 
+- **P4UOS é codinome provisório; nome oficial em aberto**, decisão do criador em 2026-12-29 (D37): o nome oficial do projeto fica em aberto para escolha futura do criador, com **checagem de marca antes de fechar**; o desenho não depende do nome e o repositório não é renomeado agora. README, conceitual, AGENTS, manual e etapa 1 atualizados. Nada implementado ainda.
+
 - **Auditoria carácter a carácter**, por ordem do criador em 2026-12-29 (D36): texto, caminhos, diagramas e imagens conferidos um a um; referências indiretas removidas, M8 renomeado para **Compatibilidade isolada**, arte antiga retirada da árvore atual e conferidor com trava ampliada. Restam só fatos técnicos indispensáveis, sem vitrine de marca. Nada implementado ainda.
 
 - **Sem marca de terceiro como referência de simplicidade**, por ordem do criador em 2026-12-29 (D35): removidas da árvore atual as comparações e menções à marca de terceiro como vitrine de simplicidade/posicionamento; linguagem própria passa a ser **simples para quem só quer usar, dois cliques e abre**. Compatibilidade descrita só pelo fato técnico genérico **programas .exe/.msi** via compatibilidade isolada, sem marca como vitrine; VM de sistema proprietário de terceiro só com licença do usuário e nunca distribuir material do fabricante dele. Caminhos renomeados para `docs/circuitos/08-compatibilidade.md` e `src/m8-compatibilidade/`; artes novas `circuito-completo-v5.png` e `conceito-p4uos-v3.png` sem a marca, artes antigas com a marca retiradas da árvore atual; conferidor com trava D35. Nada implementado ainda.

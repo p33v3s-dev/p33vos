@@ -321,11 +321,21 @@ def conferir_referencia_modulos(files):
             if f.endswith(".md")
             and "Referência dos módulos (M1–M8)" not in (R / f).read_text(errors="ignore")]
 
+def conferir_codinome(files):
+    # D37: P4UOS e codinome provisorio; nome oficial em aberto.
+    problemas=[]
+    for f in ("README.md","AGENTS.md","docs/etapas/etapa-04-projeto-conceitual.md","docs/manual/README.md"):
+        texto=" ".join((R/f).read_text(errors="ignore").lower().split())
+        for termo in ("codinome provisório","nome oficial","em aberto","checagem de marca"):
+            if termo not in texto:
+                problemas.append(f"{f}: sem codinome provisório D37 ({termo})")
+    return problemas
+
 if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

@@ -11,7 +11,7 @@
 > 2026-12-28**. Decisão do criador: **só criar o sistema depois que estiver
 > tudo redondo** — primeiro ele lê, analisa e ajuda. MVP "liga e entra"
 > local, boot provado em QEMU, aguardando teste; nenhuma implementação
-> nova antes dessa leitura e aprovação. Nome: **P4UOS**.
+> nova antes dessa leitura e aprovação. **P4UOS é codinome provisório** (D37): o **nome oficial está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório não é renomeado agora.
 
 Um sistema de desktop para o dia a dia, **simples para quem só quer usar**, construído
 como **fork suave (sistema derivado) do FreeBSD oficial**: cópia nossa sempre
@@ -133,7 +133,9 @@ com README próprio — mapa completo em
 - [`assets/conceito/`](assets/conceito/README.md) — imagens conceituais
 - [`scripts/`](scripts/README.md) · [`tests/`](tests/README.md) · [`.github/`](.github/COMUNIDADE.md)
 
-## O nome: P4UOS
+## O codinome provisório: P4UOS
+
+**P4UOS é codinome provisório** (D37): o **nome oficial está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório não é renomeado agora.
 
 **P4UOS** pronuncia-se *pee-fór-iu-ós* e significa **Private for you OS** —
 “privado para você”: a home do usuário é o cofre, cada programa roda isolado
@@ -247,8 +249,9 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   comprometidos, mas **não é antivírus nem cofre**: senha fraca, arquivo
   sincronizado por engano e programa com permissão concedida continuam sendo
   responsabilidade do usuário — a interface precisa deixar isso claro sem assustar.
-- O nome **P4UOS** foi fechado em 2026-12-28; busca limpa de colisão não é
-  liberação jurídica de marca — registro formal pede busca própria.
+- **P4UOS é codinome provisório** (D37); o nome oficial está em aberto e
+  só fecha após escolha do criador e checagem de marca — busca limpa de
+  colisão não é liberação jurídica.
 - A **matriz de viabilidade** (etapa 4, seção 14) separa o que dá só com a
   nossa camada, o que dá com limite e o que não dá sem mexer na base ou sem
   o fabricante — incluindo firmware inicial (fora do nosso controle) e
