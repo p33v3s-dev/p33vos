@@ -13,7 +13,9 @@
 #    camada/módulos separados, remendo mínimo excepcional e teste
 #    automático a cada base nova nos documentos-chave.
 # 7) confere defesa em camadas contra vírus (D30/RF-74/RI-32);
-# 8) confere sem loja (D31/RF-75/RI-33): M3 programas de fábrica,
+# 8) confere o conceitual refeito como centro (D32): seções canônicas
+#    da etapa 4 presentes e sem duplicação;
+# 9) confere sem loja (D31/RF-75/RI-33): M3 programas de fábrica,
 #    usuário do Windows confortável, nenhum promessa de loja/catálogo.
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
@@ -240,6 +242,23 @@ def conferir_sem_loja(files):
                     problemas.append(f"{f}: promessa de loja proibida (D31/RI-33): {linha.strip()[:80]}")
     return problemas
 
+def conferir_conceitual(files):
+    # D32: etapa 4 é o centro do projeto, estrutura canônica sem duplicação.
+    f = "docs/etapas/etapa-04-projeto-conceitual.md"
+    txt = (R / f).read_text(errors="ignore")
+    problemas = []
+    for termo in ("D32", "Sumário executivo", "Princípios que mandam",
+                  "Modelo de domínio", "Defesa em camadas",
+                  "Compatibilidade sem loja", "Matriz de viabilidade honesta",
+                  "Rastreabilidade, entrega e aprovação", "UC-11"):
+        if termo not in txt:
+            problemas.append(f"{f}: sem seção canônica {termo} (D32)")
+    titulos = [l for l in txt.splitlines() if l.startswith("## ")]
+    for titulo in set(titulos):
+        if titulos.count(titulo) > 1 and "Referência dos módulos" not in titulo:
+            problemas.append(f"{f}: seção duplicada {titulo} (D32)")
+    return problemas
+
 def conferir_referencia_modulos(files):
     # D21/RF-65: todo Markdown nomeia os módulos logo após o título.
     return [f"{f}: sem a referência dos módulos M1–M8" for f in files
@@ -250,7 +269,7 @@ if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

@@ -44,10 +44,10 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 ![Imagem conceitual do P4UOS — as 4 telas](assets/conceito/conceito-p4uos-v2.png)
 
 > **📐 Projeto conceitual:** [etapa 4 — projeto conceitual](docs/etapas/etapa-04-projeto-conceitual.md)
-> — domínio, atores, glossário, contexto C4, casos de uso, imagem conceitual
-> e a matriz honesta do que é possível e do que não é possível fazer sem
-> mexer no kernel, no bootloader nem no sistema base oficial. **Aprovado
-> pelo criador em 2026-12-28.**
+> — o **centro do projeto** (refeito em 2026-12-29, D32): sumário executivo,
+> princípios, domínio, atores, glossário, C4, casos de uso, experiência,
+> home isolada/defesa em camadas, compatibilidade sem loja e a matriz
+> honesta de viabilidade. **Aprovado pelo criador em 2026-12-28.**
 >
 > **🧩 Projeto lógico:** [etapa 5 — projeto lógico](docs/etapas/etapa-05-projeto-logico.md)
 > — módulos M1–M8, contratos, fluxos, ADRs e
@@ -257,7 +257,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 |-----------|------------------|
 | [`AGENTS.md`](AGENTS.md) | Regras para qualquer agente de IA replicar o sistema sem ambiguidade: decisões fechadas, proibições, metodologia, publicação. **Comece por aqui se for construir.** |
 | [`docs/etapas/etapa-01-ideia-e-objetivo.md`](docs/etapas/etapa-01-ideia-e-objetivo.md) · [`docs/etapas/etapa-02-pesquisa.md`](docs/etapas/etapa-02-pesquisa.md) · [`docs/etapas/etapa-03-requisitos.md`](docs/etapas/etapa-03-requisitos.md) | Ideia e objetivo, pesquisa com evidência e requisitos — as entradas desta especificação. |
-| [`docs/etapas/etapa-04-projeto-conceitual.md`](docs/etapas/etapa-04-projeto-conceitual.md) | Domínio, atores, glossário, contexto C4, casos de uso, home isolada resumida, imagem conceitual. |
+| [`docs/etapas/etapa-04-projeto-conceitual.md`](docs/etapas/etapa-04-projeto-conceitual.md) | Centro do projeto: sumário executivo, princípios, domínio, atores, glossário, C4, casos de uso, experiência, defesa em camadas, matriz de viabilidade e rastreabilidade. |
 | [`docs/etapas/etapa-05-projeto-logico.md`](docs/etapas/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, programas de fábrica, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux/Windows), fluxos e ADRs. |
 | [`docs/etapas/etapa-06-projeto-fisico.md`](docs/etapas/etapa-06-projeto-fisico.md) | Tecnologias e versões fixadas/a fixar, estrutura de pastas completa, build da ISO sem tocar kernel/bootloader, pacotes selecionados, segurança e plano de testes. |
 | [`docs/etapas/etapa-07-planejamento.md`](docs/etapas/etapa-07-planejamento.md) | Entregas pequenas (MVP em diante), critérios de aceite, publicação (ISO só como asset da release, sem compactar), painel de teste e documentação completa. |
@@ -268,7 +268,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 | [`docs/conceito/home-isolada.md`](docs/conceito/home-isolada.md) | A home isolada em detalhe: o problema, os dois sentidos do isolamento e a sincronização escolhida pelo usuário. |
 | [`assets/conceito/circuito-completo-v4.png`](assets/conceito/circuito-completo-v4.png) | Diagrama atual do circuito inteiro: firmware → bootloader amigável → login → desktop → programas isolados → programas de fábrica/atualização, fork suave (sistema derivado) sobre a base oficial. |
 | [`assets/conceito/bootloader-amigavel-v1.png`](assets/conceito/bootloader-amigavel-v1.png) | Bootloader amigável: logo animada silenciosa, Esc com menu simples e passagem limpa ao login; firmware como limite declarado. |
-| [`assets/conceito/circuito-completo.png`](assets/conceito/circuito-completo.png) | Diagrama histórico anterior, preservado sem substituir; a versão atual é a v2 acima. |
+| [`assets/conceito/circuito-completo.png`](assets/conceito/circuito-completo.png) | Diagrama histórico anterior, preservado sem substituir; a versão atual é a v4 acima. |
 | [`assets/conceito/conceito-sistema.png`](assets/conceito/conceito-sistema.png) | Imagem conceitual das 4 telas: boot, login, desktop KDE limpo e sincronização da home isolada. |
 | [`CHANGELOG.md`](CHANGELOG.md) · [`LICENSE`](LICENSE) | Histórico de mudanças e licença BSD 2-Clause. |
 

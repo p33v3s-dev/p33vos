@@ -11,7 +11,10 @@
 > qualquer desenho técnico (etapa 5) ou tecnologia (etapa 6).
 >
 > **Aprovado pelo criador em 2026-12-28**, incluindo a matriz de
-> viabilidade da seção 14. Aprovação não tranca o documento: ajustes
+> viabilidade da seção 14. **Refação conceitual de 2026-12-29 (D32):**
+> documento reestruturado como centro do projeto, sem seções duplicadas,
+> com casos de uso, experiência, defesa em camadas e rastreabilidade
+> coerentes; nenhuma decisão anterior foi apagada. Aprovação não tranca o documento: ajustes
 > futuros entram registrados, com o que mudou e por quê, varrendo onde
 > mais afetarem (requisitos, circuitos lógicos e README).
 
@@ -30,43 +33,94 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
 | **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
+## Sumário
 
-## 1. Domínio: o problema e o mundo do sistema
+1. [Sumário executivo: a promessa](#1-sumário-executivo-a-promessa)
+2. [Princípios que mandam no desenho](#2-princípios-que-mandam-no-desenho)
+3. [Domínio e não-objetivos](#3-domínio-e-não-objetivos)
+4. [Atores e personas](#4-atores-e-personas)
+5. [Glossário](#5-glossário-as-palavras-do-projeto-sem-ambiguidade)
+6. [Contexto e contêineres (C4)](#6-contexto-e-contêineres-c4)
+7. [Modelo de domínio](#7-modelo-de-domínio-conceitos-e-relações)
+8. [Casos de uso](#8-casos-de-uso)
+9. [Experiência e imagem conceitual](#9-experiência-e-imagem-conceitual)
+10. [Home isolada e defesa em camadas](#10-home-isolada-e-defesa-em-camadas)
+11. [Compatibilidade sem loja](#11-compatibilidade-sem-loja)
+12. [Contas e segurança](#12-contas-e-segurança)
+13. [Atributos de qualidade](#13-atributos-de-qualidade)
+14. [Matriz de viabilidade honesta](#14-matriz-de-viabilidade-honesta)
+15. [Rastreabilidade, entrega e aprovação](#15-rastreabilidade-entrega-e-aprovação)
 
-O FreeBSD é um sistema sólido, mas, do jeito que sai da caixa, ele é feito
-para quem já sabe montar o próprio desktop: instalar é por texto, o ambiente
-gráfico é escolha e montagem do usuário, e programas Linux exigem
-configuração manual. Para o usuário comum — que só quer ligar, entrar, abrir
-o navegador e os documentos, como faz no Windows — isso é uma parede.
+## 1. Sumário executivo: a promessa
 
-O domínio deste projeto é **a experiência de desktop de uso diário por cima
-de uma base oficial**: tudo o que fica entre "o FreeBSD ligou" e "a pessoa
-está trabalhando sem pensar no sistema". Dentro do domínio:
+O **P4UOS — Private for you OS** é um sistema de desktop para o dia a dia,
+**simples como o Windows para quem usa** e **privado por desenho**: a home
+da pessoa é um cofre, cada programa roda isolado fora dela e arquivo só
+atravessa a fronteira quando a pessoa aprova. Quem vem do Windows tem que
+se sentir confortável: quer programa do Windows, baixa da fonte oficial e
+instala por dois cliques no `.exe`/`.msi`; quer programa do Linux Debian,
+baixa da fonte oficial e instala por dois cliques no `.deb` — **sem loja**,
+sem terminal e sem palavra técnica (D31).
 
-- ligar e entrar sem susto (boot silencioso, login simples);
-- instalar por telas gráficas guiadas;
-- usar um desktop limpo e familiar (KDE Plasma, dois cliques);
-- ter poucos programas, selecionados para o dia a dia;
-- instalar e atualizar programas/sistema com um clique, com volta atrás;
-- rodar programas Linux pela compatibilidade nativa já configurada;
-- proteger os arquivos do usuário de cada programa (home isolada);
-- **contas simples e seguras para o usuário comum** (uma conta só, comum
-  no dia a dia, elevação com senha só no momento certo — D-18).
+Por baixo, é um **fork suave simples de implementar** (D27/D28): cópia nossa
+sempre colada no FreeBSD oficial, poucas peças nossas e bem separadas, sem
+mexer no kernel no começo. Correção e versão nova do fabricante são trazidas
+para dentro, nossas peças são reaplicadas e testadas, e só se publica verde.
+Assim o sistema é nosso — nome, cara, experiência e regras — sem virar fork
+divergente nem assumir suporte eterno da base.
 
-Fora do domínio (não-objetivos): alterar kernel/bootloader, manter base
-própria, suportar hardware que o FreeBSD oficial não suporta, prometer que
-"roda tudo de Linux", copiar arte/marca de terceiros, vender produto e
-**começar por empresa** (contas/regras/aprovação remota/cadastro central
-são futuro registrado em D-18; o foco inicial é o usuário comum).
-É aprendizado público: popularizar o FreeBSD mostrando que ele pode ser
-simples, e o criador usar em casa no futuro.
+```mermaid
+flowchart TB
+    P["Pessoa comum<br/>liga · entra · dois cliques"] --> C["P4UOS — nossa camada M1–M8<br/>instalador · desktop KDE Wayland · Guardião<br/>Linux Debian e Wine invisíveis · sem loja"]
+    C --> B["FreeBSD oficial<br/>kernel, bootloader e base do fabricante<br/>pkgbase · atualização oficial reaplica e testa"]
+    C --> H[("Home oficial<br/>o cofre")]
+    C --> I[("Caixa de cada programa<br/>isolada, sem admin, sem ver o cofre")]
+    H -.->|"só o que a pessoa aprovar"| I
+```
 
-**A ideia central, numa imagem:** a base oficial é o prédio (estrutura,
-encanamento, elétrica — do fabricante, nunca fork divergente); a nossa camada
-é o apartamento mobiliado e arrumado por cima dela. Quem mora não precisa
-saber onde passa o cano; quem constrói não mexe na estrutura do prédio.
+**Estado honesto:** isto é o projeto conceitual aprovado e a especificação
+completa para leitura. Nada novo está implementado; a criação espera o
+criador ler, analisar, ajudar e aprovar as etapas 5–7.
 
-## 2. Atores
+## 2. Princípios que mandam no desenho
+
+| # | Princípio | O que ele proíbe |
+|---|---|---|
+| P1 | **A pessoa comum nunca vê a engrenagem** | terminal, log, jargão ou pergunta técnica no caminho feliz |
+| P2 | **O cofre é a home oficial** | programa enxergando arquivo pessoal por padrão ou por conveniência |
+| P3 | **Fork suave colado no oficial** | afastar da base, remendo espalhado, segurar correção do fabricante |
+| P4 | **Simples de implementar primeiro** | começar pelo complexo; kernel intocado no começo (D28) |
+| P5 | **Sem loja para manter** | catálogo, servidor ou curadoria nossos (D31) |
+| P6 | **Defesa em camadas, sem promessa absoluta** | nunca vender “impossível de invadir” ou antivírus milagroso (D30) |
+| P7 | **Honestidade provada** | anunciar compatibilidade/hardware sem teste e lista honesta |
+| P8 | **Excelência absoluta documentada** | documento sem diagrama, sem referência de módulo ou desatualizado (D20/D21/D29) |
+
+## 3. Domínio e não-objetivos
+
+O FreeBSD é sólido, mas sai da caixa feito para quem já sabe montar o
+próprio desktop: instalação por texto, ambiente gráfico por escolha e
+montagem, programas Linux com configuração manual. Para a pessoa comum,
+isso é uma parede. O domínio do P4UOS é **a experiência de desktop de uso
+diário por cima da base oficial**: tudo entre “o sistema ligou” e “a pessoa
+está trabalhando sem pensar no sistema”.
+
+Dentro do domínio: instalar por telas guiadas; ligar e entrar sem susto
+(bootloader amigável, login simples); desktop KDE limpo em sessão Wayland;
+poucos programas selecionados; instalar Windows/Debian por dois cliques, sem loja; atualizar com um clique e volta atrás; home isolada; contas simples e
+seguras para o usuário comum; defesa em camadas mesmo se o leigo instalar
+um vírus.
+
+Fora do domínio: fork divergente ou suporte eterno da base; driver para
+hardware que o FreeBSD oficial não suporta; prometer que roda tudo de Linux
+ou de Windows; distribuir Windows/Microsoft; copiar arte ou marca de
+terceiros; começar por empresa; vender produto. É aprendizado público para
+popularizar o FreeBSD e para o criador usar em casa no futuro.
+
+**A ideia central, numa imagem:** a base oficial é o prédio do fabricante;
+nossa camada é o apartamento mobiliado por cima. Quem mora não precisa
+saber onde passa o cano; quem constrói não derruba a estrutura.
+
+## 4. Atores e personas
 
 | Ator | Quem é | O que espera do sistema |
 |------|--------|-------------------------|
@@ -80,7 +134,7 @@ saber onde passa o cano; quem constrói não mexe na estrutura do prédio.
 | **Projeto FreeBSD (fabricante da base)** | Mantenedor oficial do kernel, bootloader e base | Base usada como entregue; problema da base é reportável a ele |
 | **Agente de IA / contribuidor** | Quem constrói seguindo o `AGENTS.md` | Especificação sem ambiguidade: decisões fechadas, proibições e critérios de aceite |
 
-## 3. Glossário (as palavras do projeto, sem ambiguidade)
+## 5. Glossário (as palavras do projeto, sem ambiguidade)
 
 | Termo | Significado neste projeto |
 |-------|---------------------------|
@@ -111,61 +165,88 @@ saber onde passa o cano; quem constrói não mexe na estrutura do prédio.
 | **Root trancado** | O chefe do sistema (`root`) sem login direto no uso normal; ninguém entra como chefe. |
 | **P4UOS** | *Private for you OS* — “privado para você”: o nome do sistema, fechado pelo criador em 2026-12-28. **P**rivate = isolamento, **4U** = facilidade, **OS** integrado. |
 
-## 4. Contexto (C4, nível 1): o sistema e o mundo ao redor
+## 6. Contexto e contêineres (C4)
+
+### 6.1 Contexto — o sistema e o mundo ao redor
 
 ```mermaid
 flowchart TB
-    usuario["Usuário comum<br/>liga, entra, dois cliques"]
-    criador["O criador<br/>aprova, testa, autoriza publicar"]
-    subgraph sistema["P4UOS"]
-        camada["Nossa camada<br/>configuração · perfil KDE · instalador gráfico<br/>programas de fábrica · atualizador · Guardião da home isolada"]
-        base["Base oficial FreeBSD — em fork suave<br/>kernel e bootloader originais"]
-        camada -->|"configura e usa,<br/>sem alterar"| base
-    end
-    freebsd["Projeto FreeBSD<br/>(fabricante da base)"]
-    programas["Programas<br/>nativos e Linux"]
-    arquivos["Home real do usuário<br/>arquivos pessoais"]
-    usuario -->|"usa todo dia"| camada
-    criador -->|"testa a ISO no painel<br/>antes de publicar"| sistema
-    freebsd -->|"entrega e suporta<br/>a base oficial"| base
-    camada -->|"instala, atualiza e<br/>isola cada um"| programas
-    programas -.->|"NÃO enxerga direto;<br/>só via sincronização escolhida"| arquivos
-    camada -->|"Guardião controla<br/>a fronteira"| arquivos
+    U["Usuário comum<br/>liga, entra, dois cliques"] --> S["P4UOS<br/>desktop simples e privado"]
+    CR["O criador<br/>aprova, testa, autoriza publicar"] --> S
+    S --> F["FreeBSD oficial<br/>kernel, bootloader, pacotes, correções"]
+    S --> HW["Hardware suportado<br/>vídeo, rede, som, disco"]
+    S --> DL["Fontes oficiais de programas<br/>.deb Debian · .exe/.msi Windows"]
+    T["Usuário avançado"] -.->|"Esc e terminais atrás de confirmação"| S
 ```
 
-Leitura do diagrama: o usuário só conversa com a nossa camada; a camada só
-**configura e usa** a base oficial, nunca a altera; programa nenhum tem seta
-direta para a home real — a única passagem é a sincronização que o usuário
-escolhe, vigiada pelo Guardião.
-
-## 5. Casos de uso
-
-### 5.1 Mapa de casos de uso
+### 6.2 Contêineres — nossa camada sobre a base
 
 ```mermaid
 flowchart LR
-    u["Usuário comum"]
-    a["Administrador da casa"]
-    p["Programa"]
-    subgraph s["P4UOS"]
-        uc1["UC-01 Ligar e entrar"]
-        uc2["UC-02 Instalar o sistema"]
-        uc3["UC-03 Abrir programa/arquivo<br/>com dois cliques"]
-        uc4["UC-04 Instalar programa<br/>por dois cliques (sem loja)"]
-        uc5["UC-05 Atualizar com<br/>um clique"]
-        uc6["UC-06 Rodar programa Linux"]
-        uc7["UC-07 Sincronizar arquivos<br/>com a home isolada"]
-        uc8["UC-08 Ver detalhes do boot<br/>(Esc)"]
-        uc9["UC-09 Voltar atrás<br/>após atualização ruim"]
-        uc10["UC-10 Rodar programa Windows<br/>sem ver o Wine"]
-        uc11["UC-11 Aprovar administrador<br/>só no momento certo"]
+    subgraph CAMADA["Nossa camada — o que nós mantemos (M1–M8)"]
+        M1["M1 Configuração"] --- M6["M6 Perfil KDE<br/>Wayland"]
+        M2["M2 Instalador<br/>pkgbase"] --- M3["M3 Programas<br/>de fábrica"]
+        M4["M4 Atualizador<br/>pkgbase + ponto de volta"] --- M5["M5 Guardião<br/>home isolada"]
+        M7["M7 Linux invisível<br/>só Debian"] --- M8["M8 Wine invisível<br/>Xwayland"]
     end
-    u --> uc1 & uc3 & uc4 & uc6 & uc7 & uc8 & uc10 & uc11
-    a --> uc2 & uc5 & uc9 & uc11
-    p --> uc7
+    CAMADA --> B["Base FreeBSD oficial<br/>fork suave colado nela"]
+    M5 --> H[("Home oficial — cofre")]
+    M7 --> CD[("Contêiner .deb")]
+    M8 --> CW[("Contêiner .exe/.msi")]
 ```
 
-### 5.2 Descrição dos casos de uso
+Leitura: a pessoa só conversa com a nossa camada; programa nenhum tem seta
+direta para o cofre; a única passagem é a sincronização aprovada, vigiada
+pelo **M5 — Guardião**.
+
+## 7. Modelo de domínio (conceitos e relações)
+
+```mermaid
+classDiagram
+    class Pessoa
+    class ContaUnica["Conta única comum"]
+    class HomeOficial["Home oficial (cofre)"]
+    class Programa
+    class CaixaIsolada["Caixa isolada"]
+    class Sincronizacao["Sincronização aprovada"]
+    class ListaHonesta["Lista honesta"]
+    class BaseOficial["Base FreeBSD oficial"]
+    Pessoa "1" --> "1" ContaUnica : usa todo dia
+    Pessoa "1" --> "1" HomeOficial : dona
+    Programa "1" --> "1" CaixaIsolada : roda dentro, sem admin
+    CaixaIsolada ..> HomeOficial : nasce cópia sem o sensível
+    Pessoa --> Sincronizacao : aprova item a item
+    Sincronizacao --> HomeOficial : única porta
+    Programa ..> ListaHonesta : estado provado em teste
+    BaseOficial --> Programa : pacotes e correções oficiais
+```
+
+## 8. Casos de uso
+
+### 8.1 Mapa — quem faz o quê
+
+```mermaid
+flowchart LR
+    U["Usuário comum"]
+    A["Administrador da casa"]
+    subgraph S["P4UOS"]
+        UC1["UC-01 Ligar e entrar"]
+        UC2["UC-02 Instalar o sistema"]
+        UC3["UC-03 Abrir com dois cliques"]
+        UC4["UC-04 Instalar por dois cliques<br/>sem loja"]
+        UC5["UC-05 Atualizar com um clique"]
+        UC6["UC-06 Rodar programa Linux<br/>Debian invisível"]
+        UC7["UC-07 Sincronizar arquivos<br/>escolhidos"]
+        UC8["UC-08 Ver detalhes<br/>Esc"]
+        UC9["UC-09 Voltar atrás"]
+        UC10["UC-10 Rodar programa Windows<br/>sem ver o Wine"]
+        UC11["UC-11 Aprovar administrador<br/>só no momento certo"]
+    end
+    U --> UC1 & UC3 & UC4 & UC6 & UC7 & UC8 & UC10 & UC11
+    A --> UC2 & UC5 & UC9 & UC11
+```
+
+### 8.2 Descrição, fluxo e critério de cada caso
 
 **UC-01 — Ligar e entrar.** Pré-condição: sistema instalado. Fluxo: a pessoa
 liga o computador → vê só o logo animado (boot silencioso) → aparece a tela
@@ -198,8 +279,7 @@ linguagem clara e volta pelo boot silencioso. A base continua sendo a oficial
 atualizada pelos canais oficiais; nossa camada se atualiza junto, sem
 reescrever a base.
 
-**UC-06 — Rodar programa Linux.** Fluxo: dois cliques num `.deb` baixado da fonte oficial (sem loja) → o sistema reconhece o pacote, acorda a base Debian
-(Debian) na VM invisível, cria o contêiner isolado da aplicação,
+**UC-06 — Rodar programa Linux.** Fluxo: dois cliques num `.deb` baixado da fonte oficial (sem loja) → o sistema reconhece o pacote, acorda a base Debian na VM invisível, cria o contêiner isolado da aplicação,
 instala dependências (Java etc.) dentro dele, cria o ícone e abre como
 programa comum. A pessoa leiga não precisa saber de nada. Desinstalar remove
 o contêiner, perguntando guardar os arquivos. Usuário avançado pode abrir
@@ -211,7 +291,7 @@ grande **Instalar**; a barra fala como gente (“preparando”, “instalando”
 “quase lá”); no fim, **Pronto!** e **Abrir agora**, com ícone criado —
 nenhuma palavra técnica (dependência, repositório, contêiner, VM) e erro
 só em linguagem simples. **Leveza:** base mínima baixada só no primeiro
-uso de o `.deb`, compartilhada, dormindo e liberando memória,
+uso do `.deb`, compartilhada, dormindo e liberando memória,
 compressão/deduplicação, limpeza automática e desinstalar devolvendo o
 espaço (RNF-15).
 
@@ -261,205 +341,125 @@ sequenceDiagram
     P--xS: sem admin, não pede elevação
 ```
 
-## 6. Home isolada — resumo (detalhe no documento próprio)
-
-A ideia: **cada programa vive na sua própria pasta**, que para ele parece ser
-a home do usuário. Essa pasta **nasce como cópia da estrutura da home real**
-— mesmas pastas, configurações comuns, fontes, tema e idioma, para o
-programa encontrar o ambiente que espera — **sem compartilhar o sensível**:
-documentos, fotos, senhas, chaves, histórico e arquivos pessoais nunca
-copiam por padrão, por uma lista segura de fábrica ajustável pelo usuário
-(ajuste do criador, 27/12/2026). Ele lê, grava, cria configuração e cache
-ali, na cópia — e não enxerga documento, foto nem senha guardados na home
-real. O isolamento vale
-**nos dois sentidos**:
-
-1. **Programa → home real:** o programa não alcança os arquivos do usuário;
-   o que ele produz fica na pasta dele até o usuário trazer, escolhendo.
-2. **Home real → programa:** o usuário não "expõe a home inteira" para usar
-   um programa; ele entrega só os arquivos marcados na janela de sincronização.
-
-Quem vigia a fronteira é o **Guardião**: ele cria a pasta isolada de cada
-programa, apresenta a janela de sincronização (ver a tela 4 da imagem
-conceitual) e registra o que atravessou, quando e por escolha de quem. A
-promessa honesta: isso reduz muito o estrago de programa curioso ou
-comprometido, mas não é antivírus nem cofre — arquivo que o usuário marca e
-sincroniza, ele entregou; a interface tem de deixar isso óbvio sem assustar.
-
-O desenho completo — problema, modelo de ameaça em linguagem simples, regras
-da fronteira, exceções e perguntas em aberto — está em
-[`docs/conceito/home-isolada.md`](../conceito/home-isolada.md), com a arte
-`conceito-home-isolada.png`. Este resumo não substitui aquele documento;
-mudança de conceito na home isolada se faz lá e se reflete aqui.
-
-## 7. Imagem conceitual e circuito completo
-
-![Imagem conceitual — as 4 telas do sistema](../../assets/conceito/conceito-sistema.png)
-
-As quatro telas que definem a cara do sistema (arte própria, roxo/preto,
-desenho limpo, sem copiar marca de ninguém):
-
-1. **Boot silencioso** — fundo preto, só o logo animado e a indicação discreta
-   de carregamento. Nada de texto correndo. Esc mostra os detalhes (UC-08).
-2. **Login** — logo, "Bem-vindo", campo de senha e botão **Entrar**. Só isso.
-3. **Desktop KDE limpo** — papel de parede roxo/preto com o logo, poucos
-   ícones (Arquivos, Navegador), barra embaixo com **Iniciar** e relógio.
-4. **Sincronização da home isolada** — duas colunas ("Pasta do programa
-   (isolada)" × "Sua home real (protegida)"), caixas de marcação por arquivo
-   e botão **Sincronizar**. É a tela que torna o isolamento visível e simples.
-
-![Circuito completo do sistema](../../assets/conceito/circuito-completo.png)
-
-O circuito inteiro, do ligar ao atualizar: **firmware → boot silencioso →
-login → desktop KDE limpo → programas isolados → programas de fábrica/atualização**, e de
-volta ao início ao reiniciar — tudo apoiado sobre a **base oficial FreeBSD
-em fork suave**, com o Linux por VM invisível (Debian, contêiner por aplicação) e a lista
-honesta ao lado. É este circuito que as etapas 5 e 6 detalham sem quebrar
-nenhuma seta dele.
-
-Regra de arte: esta imagem é o conceito aprovado a ser perseguido na
-implementação ("visual idêntico ao conceito": arte real, fonte suave, nada de
-desenho quadrado por código). Arte nova é arquivo novo com nome novo e link
-no README; nunca se substitui arte existente.
-
-## 8. O que esta etapa entrega para a próxima
-
-- Domínio e não-objetivos fechados (seção 1) e atores nomeados (seção 2).
-- Glossário único (seção 3): etapa 5 e 6 usam estas palavras com estes sentidos.
-- Contexto C4 nível 1 (seção 4) e casos de uso UC-01…UC-11 (seção 5), que a
-  etapa 5 transforma em módulos/fluxos e a etapa 7 em critérios de aceite.
-- Home isolada resumida e apontada para o documento próprio (seção 6).
-- Imagem conceitual das 4 telas e diagrama do circuito completo (seção 7).
-
----
-
-## 9. Imagem conceitual atual (v2) e leitura das 4 telas
+## 9. Experiência e imagem conceitual
 
 ![Imagem conceitual do P4UOS — as 4 telas](../../assets/conceito/conceito-p4uos-v2.png)
 
-1. **Liga sem susto** — logo animado em arte própria, sem log na tela; Esc
-   mostra as mensagens reais e Esc volta. É a promessa "simples como o
-   Windows" já no primeiro segundo.
-2. **Entra fácil** — login familiar: avatar, nome, campo de senha com seta,
-   "esqueci minha senha" e opções de entrada. Nada técnico.
-3. **Usa sem pensar** — desktop limpo estilo KDE: barra embaixo, Iniciar,
-   relógio, poucos ícones, dois cliques para abrir.
-4. **Seus arquivos no cofre** — a home oficial no centro, programas fora
-   dela; só entra e sai o que o usuário aprovar na sincronização.
+1. **Liga sem susto** — bootloader amigável: logo animada própria, nenhum
+   log no uso normal; **Esc** mostra detalhes e menu simples (Continuar,
+   Ver detalhes, Voltar à versão anterior, Desligar). A tela do firmware
+   da máquina pode aparecer antes: limite declarado (D25).
+2. **Entra fácil** — login familiar em sessão Wayland: avatar, nome, senha
+   e entrar. Nada técnico.
+3. **Usa sem pensar** — desktop KDE limpo: barra embaixo, iniciar, relógio,
+   poucos ícones, dois cliques para abrir.
+4. **Seus arquivos no cofre** — home oficial no centro, programas fora
+   dela; só entra e sai o que a pessoa aprovar na sincronização.
 
-A imagem antiga continua guardada em `assets/conceito/conceito-sistema.png`
-(arte nunca se substitui); a v2 é a referência visual atual e toda captura
-real de entrega é comparada com ela.
+![Circuito completo do P4UOS](../../assets/conceito/circuito-completo-v4.png)
 
-## 10. Contexto C4 nível 1 e contêineres nível 2
+![Bootloader amigável do P4UOS](../../assets/conceito/bootloader-amigavel-v1.png)
 
-```mermaid
-flowchart TB
-    U["Usuário comum<br/>instala, entra, usa"] --> S["P4UOS<br/>desktop simples e privado"]
-    S --> F["FreeBSD oficial<br/>kernel, bootloader, pacotes, atualizações"]
-    S --> L["Programas Linux<br/>via compatibilidade nativa"]
-    S --> H["Hardware do computador<br/>vídeo, rede, som, disco"]
-    T["Usuário técnico<br/>quer ver os detalhes"] -.->|Esc no boot| S
-```
+Arte é referência do conceito aprovado: arte real, fonte suave, nada de
+desenho quadrado por código. Arte nova é arquivo novo com nome novo e link
+no README; arte existente nunca se substitui — as anteriores ficam como
+histórico em `assets/conceito/`.
 
-```mermaid
-flowchart LR
-    subgraph P4UOS["Nossa camada (o que nós mantemos)"]
-        M1[M1 Configuração] --- M6[M6 Perfil KDE]
-        M2[M2 Instalador] --- M3[M3 Programas]
-        M4[M4 Atualizador] --- M5[M5 Guardião]
-        M7[M7 Linux + lista honesta]
-    end
-    P4UOS --> B["Base oficial do fork suave"]
-```
+## 10. Home isolada e defesa em camadas
 
-## 11. Casos de uso (diagramas)
+Cada programa vive na sua caixa, que para ele parece a home. Ela **nasce
+como cópia da estrutura da home oficial** — pastas, configurações comuns,
+fontes, tema e idioma — **sem o sensível**: documentos, fotos, senhas,
+chaves, histórico e arquivos pessoais nunca copiam por padrão. O isolamento
+vale nos dois sentidos e a única porta é a sincronização aprovada item a
+item, vigiada pelo **M5 — Guardião**. Detalhe completo em
+[`docs/conceito/home-isolada.md`](../conceito/home-isolada.md).
 
 ```mermaid
 flowchart LR
-    U((Usuário)) --> UC1[UC-01 Ligar e entrar]
-    U --> UC2[UC-02 Instalar por telas gráficas]
-    U --> UC3[UC-03 Abrir programa com dois cliques]
-    U --> UC4[UC-04 Instalar por dois cliques]
-    U --> UC5[UC-05 Atualizar com um clique]
-    U --> UC6[UC-06 Abrir programa isolado]
-    U --> UC7[UC-07 Sincronizar arquivos escolhidos]
-    U --> UC8[UC-08 Abrir programa Linux]
-    U --> UC9[UC-09 Voltar atrás se atualizar falhar]
-    UC6 -.->|inclui| UC7
-    UC5 -.->|inclui| UC9
+    V["Programa de fora<br/>inclusive vírus instalado<br/>por engano"] --> C["Caixa isolada<br/>sem cofre · sem admin<br/>sem tocar na base"]
+    C -.->|"não alcança"| H[("Home oficial<br/>cofre")]
+    C --> D["Desinstalar remove<br/>a caixa inteira"]
+    S["Ponto de volta limpo"] --> R["Voltar em um clique<br/>sem perder o cofre"]
 ```
 
-## 12. Modelo de domínio (conceitos e relações)
+**Defesa em camadas (D30):** mesmo que a pessoa leiga instale um vírus, ele
+nasce preso na caixa, sem home oficial, sem administrador e sem tocar na
+base lacrada; desinstalar remove contêiner e vírus junto; elevação só no
+momento certo; ponto de volta limpo; atualização oficial rápida.
+**Impossível absoluto não existe** e isolamento não é antivírus: a promessa
+é vírus preso sem comprometer o sistema.
 
-```mermaid
-classDiagram
-    class Usuario
-    class HomeOficial["Home oficial (cofre)"]
-    class HomeIsolada
-    class Programa
-    class Sincronizacao
-    class ListaHonesta
-    class ContaUnica["Conta única comum"]
-    class Elevacao["Elevação só da ação"]
-    Usuario "1" --> "1" HomeOficial : dona
-    Programa "1" --> "1" HomeIsolada : roda dentro
-    HomeIsolada ..> HomeOficial : nasce cópia sem o sensível
-    Usuario --> Sincronizacao : aprova item a item
-    Sincronizacao --> HomeOficial : única porta
-    Programa ..> ListaHonesta : estado provado
-    Usuario "1" --> "1" ContaUnica : usa todo dia
-    ContaUnica --> Elevacao : aprova com senha
-    Programa ..> Elevacao : nunca pede nem recebe
-```
+## 11. Compatibilidade sem loja
 
-## 13. Atributos de qualidade (o que "grande porte" significa aqui)
+**Não há loja de instalação** (D31): sem catálogo, servidor nem curadoria
+nossos para manter. O **M3 — Programas de fábrica** é só a seleção enxuta
+dos pacotes oficiais. O resto entra do jeito que o usuário do Windows já
+conhece: baixar da fonte oficial e clicar duas vezes.
+
+| A pessoa quer | Ela faz | Por trás, sem ela ver | Limite honesto |
+|---|---|---|---|
+| Programa Linux Debian | dois cliques no `.deb` | **M7** acorda a VM Debian mínima oficial verificada, cria contêiner isolado, instala dependências dentro dele, cria ícone | só Debian; `.rpm`/Rocky fora do desenho inicial, sem promessa; GPU pesada/jogo pode sofrer |
+| Programa Windows | dois cliques no `.exe`/`.msi` | **M8** instala isolado com Wine escondido de fábrica, cria ícone, janela via Xwayland | compatibilidade parcial; lista honesta barra antes; VM Windows só com licença da pessoa |
+| Programa do sistema | já vem de fábrica | **M3** seleção oficial, atualizada com a base pelo **M4** | poucos e selecionados; favorito fora da seleção entra por dois cliques |
+
+A base Debian tem ciclo de vida seguro (D26): origem oficial verificada,
+vigilância de nova versão e correção crítica, reconstrução com ponto de
+volta preservando programas — **nunca VM velha vulnerável esquecida**.
+Desinstalar qualquer programa de fora remove a caixa dele, perguntando só
+se guarda os arquivos aprovados.
+
+## 12. Contas e segurança
+
+Foco inicial no **usuário comum** (D19): uma conta só criada na instalação,
+comum no dia a dia; elevação com senha só no momento certo, em janela do
+sistema com frase simples, poder acabando ao terminar a ação; `root`
+trancado sem login direto; programa isolado sem poder de administrador e
+sem pedir senha. Família opcional com contas e cofres separados; empresa é
+futuro registrado, fora do escopo inicial. Circuito:
+[`docs/circuitos/09-contas-e-seguranca.md`](../circuitos/09-contas-e-seguranca.md).
+
+## 13. Atributos de qualidade
 
 | Atributo | Como se prova |
 |---|---|
-| Simplicidade | usuário comum instala/entras/usa sem terminal (aceite e2e); super leigo instala `.deb` só com Instalar → Pronto!/Abrir agora, zero jargão (RF-58/RNF-16) |
-| Leveza | ISO sem base Linux; base mínima só no 1º uso, compartilhada, dormindo sem gastar memória; desinstalar devolve o espaço — tudo medido (RNF-15) |
-| Privacidade | programa de teste não lê a home oficial (teste do Guardião) |
-| Segurança de conta | dia a dia sem admin; elevação só da ação com frase simples; root sem login direto; programa sem admin (RF-59…RF-62) |
-| Suporte do fabricante | inventário base/camada/módulos/remendos; hash oficial como regra e divergência só inventariada (D-23) |
-| Fork suave (sistema derivado) | mudança complexa classificada por degrau; troca de base com reaplicação e teste automático verde (RF-69/RF-70) |
-| Honestidade | lista Linux só com o provado; limitações no README |
-| Reversibilidade | atualização que falha volta atrás sem perder a home |
-| Aprendizagem | cada peça explicável pelo criador; código e docs didáticos |
+| Simplicidade | pessoa comum instala, entra e usa sem terminal; super leigo instala `.deb`/`.exe` só com Instalar → Pronto!/Abrir agora, zero jargão |
+| Conforto de quem vem do Windows | roteiro: instalar um `.exe` e um `.deb` da fonte oficial só com dois cliques, sem loja (RF-75) |
+| Privacidade | programa de teste não lê a home oficial; sincronização só do aprovado |
+| Defesa em camadas | vírus de teste preso na caixa, sem cofre/admin/base; desinstalar apaga tudo (RF-74) |
+| Suporte do fabricante | inventário base/camada/módulos/remendos; correção oficial reaplica e testa, publica só verde |
+| Leveza | base Debian mínima fora da ISO, só no primeiro uso, compartilhada, dormindo; desinstalar devolve o espaço — medido |
+| Honestidade | lista honesta só com o provado; limitações no README e neste conceitual |
+| Reversibilidade | atualização que falha volta atrás sem perder o cofre |
+| Aprendizagem | cada peça explicável pelo criador; código e documentação didáticos |
 
-## 14. Matriz de viabilidade honesta — o que dá sem virar fork
+## 14. Matriz de viabilidade honesta
 
-> Definida a pedido do criador em 2026-12-28, **antes de implementar mais**:
-> o projeto conceitual só promete o que conseguimos entregar **sem virar
-> fork divergente** do FreeBSD oficial: camada primeiro, módulo separado nas
-> portas oficiais depois, contribuição ao fabricante quando genérico e
-> remendo mínimo isolado só quando inevitável (D-23).
-> Classificação usada em toda a matriz:
+> Definida a pedido do criador em 2026-12-28, antes de implementar mais, e
+> mantida na refação de 2026-12-29 (D32): o conceitual só promete o que dá
+> para entregar no **fork suave simples** — camada primeiro, módulo separado
+> nas portas oficiais depois, contribuição ao fabricante quando genérico e
+> remendo mínimo isolado só quando inevitável (D24/D28).
 >
-> - **✅ Só nossa camada** — possível com configuração oficial, pacotes
->   oficiais e programa nosso por cima. Não exige tocar na base.
-> - **⚠️ Possível com limite** — dá para fazer a experiência, mas existe um
->   teto real (hardware, firmware, compatibilidade ou desempenho) que tem
->   de ser dito ao usuário, nunca escondido.
-> - **⛔ Não possível sem o fabricante / sem virar fork** — fora do nosso
->   alcance; alternativa honesta é avisar, contornar pela camada/módulo,
->   contribuir ao FreeBSD ou, só se inevitável, remendo mínimo isolado e
->   inventariado (RN-04/RN-12), nunca remendo espalhado por conta própria.
+> - **✅ Só nossa camada** — configuração, pacotes oficiais e programa
+>   nosso por cima; não exige tocar na base.
+> - **⚠️ Possível com limite** — a experiência dá, mas existe teto real que
+>   tem de ser dito, nunca escondido.
+> - **⛔ Não possível sem o fabricante** — fora do nosso alcance; avisar,
+>   contornar pela camada/módulo ou contribuir ao FreeBSD.
 
 ### 14.1 A fronteira no tempo: quem manda em cada segundo
 
 ```mermaid
 flowchart LR
-    A["Firmware da máquina<br/>logo do fabricante<br/>⛔ fora do nosso controle"] --> B["Bootloader oficial<br/>configuração nossa<br/>⚠️ janela curta"]
-    B --> C["Kernel + base oficiais<br/>logs silenciados por configuração<br/>✅ nossa camada assume a tela"]
+    A["Firmware da máquina<br/>logo do fabricante<br/>⛔ fora do nosso controle"] --> B["Bootloader oficial<br/>cara nossa por cima<br/>⚠️ janela curta"]
+    B --> C["Kernel e base oficiais<br/>logs silenciados por configuração<br/>✅ nossa camada assume a tela"]
     C --> D["Login, desktop, programas<br/>✅ tudo nossa camada"]
 ```
 
-Leitura: a promessa "simples como o Windows" vale **do momento em que o
-sistema assume em diante**. Antes disso manda o firmware do fabricante —
-nem o Windows esconde essa parte. A janela do bootloader oficial é curta e
-configurável (menu desligado, espera mínima, console mudo), mas não é zero
-absoluto e não vira animação nossa sem trocar o bootloader, o que D1 proíbe.
+A promessa “simples como o Windows” vale **do momento em que o sistema
+assume em diante**. Antes disso manda o firmware da máquina — nem o
+Windows esconde essa parte.
 
 ### 14.2 Matriz por recurso
 
@@ -494,6 +494,8 @@ absoluto e não vira animação nossa sem trocar o bootloader, o que D1 proíbe.
 > oficiais → bootloader amigável sobre o oficial → kernel configurado/módulos separados,
 > base completa e oficial, sem suporte nosso à base — detalhe na
 > [etapa 7, seção 2.1](etapa-07-planejamento.md).
+
+| **Defesa em camadas contra vírus (D30)** | ⚠️ Possível com limite | Caixa isolada sem cofre/admin, base lacrada, desinstalar removendo a caixa, elevação curta, ponto de volta e atualização oficial rápida prendem o vírus mesmo instalado por engano. | **Impossível absoluto não existe**; isolamento não é antivírus e arquivo aprovado na sincronização é decisão da pessoa. | Promessa exata: vírus preso sem comprometer o sistema (RF-74); nunca “impossível de invadir”. |
 
 ### 14.3 Decisões recomendadas que saem da matriz
 
@@ -553,15 +555,23 @@ Fontes oficiais já registradas na etapa 2 (Handbook, manuais `linux(4)`,
 
 Antes de implementar cada linha, reconferir a fonte na versão fixada da
 base (`versoes.md`), como manda a etapa 2.
-> D24: matriz e decisões acima seguem o modelo de fork suave (sistema derivado).
 
-> **Bootloader amigável (D-24):** firmware pode aparecer primeiro; depois
-> logo animada silenciosa, Esc com detalhes/menu simples, recuperação
-> visível e passagem limpa ao login. Arte atual:
-> `assets/conceito/bootloader-amigavel-v1.png`; circuito atual:
-> `assets/conceito/circuito-completo-v4.png`. Artes anteriores ficam
-> preservadas como histórico, nunca substituídas.
+## 15. Rastreabilidade, entrega e aprovação
 
-> **Base Linux vivas e seguras (D-25):** ISO/base correta Debian de origem oficial verificada, vigilância de nova versão/correção crítica, reconstrução com ponto de volta e contêineres preservados/migrados; nunca VM velha vulnerável esquecida.
+| Decisão do criador | Onde vive neste conceitual | Prova prevista |
+|---|---|---|
+| Fork suave simples, suporte oficial (D24/D27/D28) | §1, §2, §14 | troca de base reaplica, testa e publica só verde |
+| Bootloader amigável (D25) | §9, §14 | boot gravado em VM; Esc alcança recuperação |
+| Só Debian, ciclo seguro (D26/D28) | §11, §14 | origem verificada; reconstrução crítica com volta |
+| Defesa em camadas (D30) | §10, §13, §14 | vírus de teste preso; desinstalar apaga a caixa |
+| Sem loja, Windows confortável (D31) | §1, §11 | roteiro `.exe` + `.deb` só com dois cliques |
+| Diagramas e referência M1–M8 (D20/D21) | documento inteiro | conferidor reprova ausência |
+| Excelência absoluta (D29/D32) | documento inteiro | auditoria arquivo a arquivo antes de publicar |
 
-**Defesa em camadas contra vírus (D30/RF-74):** mesmo com o leigo instalando, o vírus nasce preso na caixa isolada, sem cofre/admin/base lacrada; desinstalar remove contêiner e vírus junto; elevação só no momento certo; ponto de volta limpo; atualização oficial rápida. Limite honesto na matriz: **impossível absoluto não existe**, isolamento não é antivírus.
+Este documento é o **centro do projeto**: etapas 5–7, circuitos 00–09,
+governança, manual e README derivam dele sem reinterpretar. Mudança de
+conceito entra aqui primeiro, registrada com o que mudou e por quê, e é
+varrida em tudo que afetar. **Aprovado pelo criador em 2026-12-28**;
+refação estrutural de 2026-12-29 (D32) sem apagar decisão nenhuma. A
+criação do sistema continua esperando leitura, análise, ajuda do criador e
+o “pode” sobre as etapas 5–7.
