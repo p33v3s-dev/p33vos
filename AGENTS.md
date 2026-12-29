@@ -93,6 +93,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | D35 | **Sem marca de terceiro como referência de simplicidade** | Ordem do criador em 2026-12-29: nenhuma comparação ou menção a marca de terceiro como vitrine de simplicidade/posicionamento em texto, diagrama, imagem, caminho ou nome de módulo/circuito. Linguagem própria obrigatória: **simples para quem só quer usar, dois cliques e abre**. Compatibilidade descrita só pelo fato técnico genérico **programas .exe/.msi** via compatibilidade isolada (M8, `src/m8-compatibilidade/`, circuito `docs/circuitos/08-compatibilidade.md`); VM de sistema proprietário de terceiro só com licença do usuário, nunca distribuir material do fabricante dele. Artes atuais sem a marca: `circuito-completo-v5.png` e `conceito-p4uos-v3.png`; artes antigas com a marca retiradas da árvore atual por esta ordem expressa. Conferidor reprova a marca em arquivo versionado. |
 | D36 | **Auditoria carácter a carácter sem referência indireta** | Ordem do criador em 2026-12-29: verificar cada carácter, caminho, diagrama e imagem. Referências indiretas removidas da árvore atual; M8 chama-se **Compatibilidade isolada** (`src/m8-compatibilidade/`, circuito `08-compatibilidade.md`), arte antiga retirada, nomes de vizinhos e de programa concreto de terceiro fora. Restam só fatos técnicos indispensáveis nomeados de forma nominativa e sem vitrine: base, desktop, distribuição da VM, tradutor de compatibilidade e extensões de arquivo. Conferidor reprova a lista proibida em qualquer arquivo/caminho. |
 | D37 | **P4UOS é codinome provisório; nome oficial em aberto** | Decisão do criador em 2026-12-29: **P4UOS** passa a ser tratado como **codinome provisório**; o **nome oficial do projeto está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar** (busca limpa não é liberação jurídica). O **desenho não depende do nome**: circuitos, módulos M1–M8, segurança e decisões continuam os mesmos quando o nome definitivo chegar. **Não renomear o repositório agora** nem apresentar P4UOS como nome oficial fechado. D13 fica como registro histórico da escolha do codinome. |
+| D38 | **Porta do especialista: base é casca lacrada** | Aprovado pelo criador em 2026-12-29: a base FreeBSD oficial é **apenas a casca do sistema, lacrada**; o **usuário comum não instala nada nela** — tudo que ele usa roda **isolado por cima** (programa de fábrica em caixa própria, `.deb` na VM Debian do M7, `.exe`/`.msi` na compatibilidade isolada do M8), então vírus instalado por engano fica preso e nunca toca a casca (D30). Instalar na base só é possível para **pessoa experiente**, por **caminho técnico deliberado** que **nenhum programa ou vírus explora sozinho**: exige **ação humana consciente** de quem entende o sistema e onde fica a brecha — o usuário comum só colocaria algo na casca se pesquisasse de propósito como forçar. Antes de qualquer instalação na base, o sistema mostra **mensagem clara** do que vai acontecer e do risco, com **cancelar visível**; **sem confirmação expressa, nada entra**. Registro do que entrou na casca e ponto de volta antes são obrigatórios; atualização oficial continua trocando a casca e reaplicando peças testadas (D24). Detalhe: circuito 09, RF-77/RI-35/CU-19, ADR-017, R-18. Nada implementado ainda. |
 | D15 | **Plano em partes** | Aprovado pelo criador em 2026-12-28: Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 **bootloader amigável** (cara nossa sobre o oficial: logo animada, silencioso, Esc detalhes/menu simples, passagem limpa ao login; configuração primeiro, peça separada testada se não bastar — D25); Parte 3 kernel configurado/ligando recursos oficiais e módulos separados quando necessário, em fork suave (D24). Sem se prender a dar suporte a nada da base; sistema base completo e oficial; atualização troca a base e reaplica a camada; cada parte é entrega pequena testável com volta atrás. Detalhe na etapa 7, seção 2.1. Não implementar antes de estar tudo redondo e do "pode" do criador. |
 
 ## 3. Proibições (nunca fazer)
@@ -162,6 +163,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
    nossos (D31). Programa novo entra por dois cliques no arquivo da fonte
    oficial (`.deb`/`.exe`/`.msi`), isolado e sem palavra técnica; M3 é só
    a seleção de fábrica dos pacotes oficiais.
+
+21. **Não instalar nada na casca pelo caminho comum** (D38): usuário comum
+    não instala na base FreeBSD; tudo isolado por cima. Instalação na base
+    só pela porta do especialista — caminho técnico deliberado, ação humana
+    consciente, mensagem clara com risco e cancelar visível, confirmação
+    expressa, registro e ponto de volta. Programa/vírus nunca explora essa
+    porta sozinho; sem confirmação expressa, nada entra.
 
 20. **Não usar marca de terceiro como referência de simplicidade** (D35):
     nada de comparação/posicionamento pela marca em texto, diagrama, imagem
@@ -327,7 +335,7 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
 
 1. Ler `README.md`, este arquivo, etapas 1–7, `docs/circuitos/README.md` e
    **todos** os circuitos `00`–`09`, `docs/conceito/home-isolada.md` e o mapa.
-2. Conferir as decisões D1–D35 acima; em conflito entre documentos, vale a
+2. Conferir as decisões D1–D38 acima; em conflito entre documentos, vale a
    decisão mais recente do criador registrada aqui, e o documento desatualizado
    deve ser corrigido na mesma entrega (nada fica desatualizado).
 3. Base FreeBSD oficial fixada em `versoes.md`; inventário separa base,
@@ -393,7 +401,14 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
     Fork suave simples (D28): poucas peças separadas, sem mexer no kernel
     no começo; VM Linux só com Debian — outros formatos de pacote fora do desenho
     inicial, sem promessa.
-15. Antes de publicar: inventário, links internos, mapa com cobertura total,
+15. Porta do especialista (D38/RF-77) exatamente como circuito 09: base
+    FreeBSD é casca lacrada; usuário comum não instala nada nela, tudo
+    isolado por cima; pessoa experiente só por caminho técnico deliberado
+    com ação humana consciente que nenhum programa/vírus explora sozinho,
+    mensagem clara com risco e cancelar visível antes, confirmação
+    expressa, registro do que entrou e ponto de volta. Sem confirmação
+    expressa, nada entra na casca.
+16. Antes de publicar: inventário, links internos, mapa com cobertura total,
    vazamento (nome do criador só onde autorizado), diferença zero local/remoto
    e relatório listando código, documentação e artefato.
 

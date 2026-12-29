@@ -580,3 +580,13 @@ varrida em tudo que afetar. **Aprovado pelo criador em 2026-12-28**;
 refação estrutural de 2026-12-29 (D32) sem apagar decisão nenhuma. A
 criação do sistema continua esperando leitura, análise, ajuda do criador e
 o “pode” sobre as etapas 5–7.
+
+**Porta do especialista (D38/RF-77):** a base FreeBSD oficial é apenas a
+**casca lacrada** do sistema. O usuário comum **não instala nada nela** —
+tudo roda isolado por cima —, então vírus instalado por engano nunca toca a
+casca. Pessoa experiente pode instalar na base só por **caminho técnico
+deliberado**, com **ação humana consciente** que nenhum programa ou vírus
+explora sozinho; antes, **mensagem clara** com o risco e **cancelar
+visível**, e **sem confirmação expressa nada entra**, com registro e ponto
+de volta. Na matriz de viabilidade: possível com limite — a porta é humana
+e deliberada por desenho, nunca automática nem escondida.

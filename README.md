@@ -41,6 +41,11 @@ protege os arquivos do usuário de cada programa.
 > [circuito 09](docs/circuitos/09-contas-e-seguranca.md) e em
 > [segurança e privacidade](docs/governanca-e-qualidade/seguranca-e-privacidade.md).
 
+> **🔐 Porta do especialista (D38):** a base FreeBSD é só a casca lacrada do sistema — o usuário comum **não instala nada nela** (tudo
+> isolado por cima); pessoa experiente só por caminho técnico deliberado,
+> com **mensagem clara**, risco, **cancelar visível** e confirmação expressa: sem ela, nada entra. Detalhe no
+> [circuito 09](docs/circuitos/09-contas-e-seguranca.md).
+
 O propósito é duplo: **aprender** (é um projeto de aprendizado, não um produto
 para vender) e **popularizar o FreeBSD** com um sistema que qualquer pessoa
 consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.

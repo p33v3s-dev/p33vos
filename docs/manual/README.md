@@ -170,3 +170,7 @@ cofre, não manda no sistema e não altera a base. Desinstalar apaga a caixa
 inteira, com o vírus junto. Se algo estranho acontecer, dá para voltar ao
 ponto limpo sem perder seus arquivos. Sendo sincero: impossível absoluto não existe e isso não é antivírus — é o vírus preso, sem comprometer o
 sistema (D30/RF-74).
+
+## Posso instalar algo direto no sistema? (porta do especialista, D38)
+
+No uso comum, não — e isso protege você: a base é a casca lacrada e tudo roda isolado por cima. Só pessoa experiente, por caminho técnico deliberado, instala na base, e antes o sistema mostra mensagem clara com o risco e cancelar visível. Sem confirmação expressa, nada entra (D38/RF-77).

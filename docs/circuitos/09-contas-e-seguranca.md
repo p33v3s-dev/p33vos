@@ -184,3 +184,40 @@ flowchart TB
 Rastreabilidade D30: RF-74, RNF-21, RI-32, CU-17, ADR-015, R-16; prova com
 programa malicioso simulado contido, removido inteiro e volta ao ponto
 limpo preservando o cofre.
+
+## Porta do especialista: base é casca lacrada (D38/RF-77)
+
+A base FreeBSD oficial é **apenas a casca do sistema, lacrada**. O
+**usuário comum não instala nada nela**: programa de fábrica, `.deb` e
+`.exe`/`.msi` rodam **isolados por cima** (M3 — Programas de fábrica,
+M5 — Guardião, M7 — Linux invisível, M8 — Compatibilidade isolada), então
+vírus instalado por engano fica preso na caixa e **nunca toca a casca**.
+
+Instalar na base é possível só para **pessoa experiente**, pela **porta do
+especialista**: caminho **técnico e deliberado**, de quem sabe o que está
+fazendo e entende onde fica a brecha, exigindo **ação humana consciente**
+que **nenhum programa ou vírus explora sozinho**. O usuário comum só
+colocaria algo na casca se pesquisasse de propósito como forçar essa porta.
+
+Antes de qualquer instalação na base, o sistema mostra **mensagem clara**
+dizendo o que vai acontecer e o risco, com **cancelar visível**. **Sem
+confirmação expressa, nada entra.** O que entrar fica **registrado**, com
+**ponto de volta** criado antes; atualização oficial continua trocando a
+casca e reaplicando peças testadas (D24).
+
+```mermaid
+flowchart TB
+    U["Usuário comum"] --> I["Tudo isolado por cima<br/>M3/M5 · M7 Debian · M8 compatibilidade"]
+    I -.->|"não instala, não toca"| B["Base FreeBSD<br/>casca lacrada"]
+    E["Pessoa experiente"] --> P["Porta do especialista<br/>caminho técnico deliberado"]
+    P --> M{"Mensagem clara do sistema<br/>risco + cancelar visível"}
+    M -->|"cancelar"| N["Nada entra<br/>nada muda"]
+    M -->|"confirmação expressa"| R["Registro + ponto de volta"]
+    R --> B
+    V["Programa / vírus"] -.->|"não explora sozinho"| P
+```
+
+Rastreabilidade D38: RF-77, RI-35, CU-19, ADR-017, R-18; prova com roteiro
+comum sem escrita na casca, roteiro especialista com cancelar sem efeito e
+confirmar com registro/ponto de volta, e programa de teste incapaz de
+disparar a porta sozinho.

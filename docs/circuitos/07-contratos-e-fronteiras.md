@@ -93,3 +93,5 @@ sequenceDiagram
 > D24: remendo mínimo isolado só quando inevitável; teste automático a cada base nova.
 
 Contrato D30/RF-74/RI-32: nunca prometer impossível absoluto/antivírus; programa de fora isolado, base lacrada, remoção inteira, elevação só no momento certo, ponto de volta limpo e atualização oficial rápida.
+
+Contrato da casca (D38/RF-77): nenhum caminho comum escreve na base FreeBSD; instalação na casca só pela porta do especialista, técnica e deliberada, com ação humana consciente, mensagem clara com risco e cancelar visível, confirmação expressa, registro e ponto de volta. Programa/vírus nunca dispara essa porta sozinho.

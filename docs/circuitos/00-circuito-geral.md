@@ -127,3 +127,5 @@ sequenceDiagram
 ```
 
 Defesa em camadas (D30/RF-74): vírus instalado pelo leigo nasce preso na caixa isolada, sem cofre/admin/base; remover o contêiner remove o vírus; ponto de volta limpo e atualização oficial rápida completam a defesa. Impossível absoluto não existe.
+
+Porta do especialista (D38/RF-77): a base FreeBSD é casca lacrada; usuário comum não instala nada nela (tudo isolado por cima) e pessoa experiente só por caminho técnico deliberado, com mensagem clara, cancelar visível e confirmação expressa — sem ela, nada entra. Detalhe no circuito 09.

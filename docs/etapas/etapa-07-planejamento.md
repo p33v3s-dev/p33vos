@@ -273,3 +273,5 @@ separada testada se não bastar. Não implementar antes do “pode” das etapas
 Entrega Linux inclui ciclo de vida D-25: origem oficial verificada, monitoramento de versão/correção crítica, reconstrução segura, migração e aviso simples; nunca VM velha vulnerável esquecida.
 
 Defesa em camadas contra vírus (D30/RF-74) entra como critério de aceite das entregas de isolamento/contas/atualização: contenção, remoção inteira, volta ao ponto limpo e correção oficial rápida provados antes de publicar; sem promessa absoluta.
+
+Porta do especialista (D38/RF-77) entra como critério de aceite das entregas de contas/segurança: usuário comum sem instalar na casca, mensagem clara com risco e cancelar visível, confirmação expressa, registro e ponto de volta provados antes de publicar; risco R-18 acompanhado.

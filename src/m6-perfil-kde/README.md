@@ -16,3 +16,5 @@ flowchart LR
 ```
 
 Passagem do bootloader amigável ao login deve ser limpa, sem texto técnico nem quebra da sessão Wayland (D25/RF-71).
+
+Porta do especialista (D38/RF-77): este módulo cumpre sua parte da casca lacrada — usuário comum não instala na base, tudo isolado por cima; pessoa experiente só por caminho técnico deliberado, com mensagem clara, cancelar visível, confirmação expressa, registro e ponto de volta. Sem confirmação expressa, nada entra.

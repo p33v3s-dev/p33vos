@@ -44,3 +44,7 @@ flowchart LR
     C --> R["Remover contêiner<br/>= remover vírus"]
     B --> A["Atualização oficial rápida"]
 ```
+
+## Porta do especialista: base é casca lacrada (D38/RF-77)
+
+Usuário comum não instala nada na base FreeBSD (casca lacrada; tudo isolado por cima). Pessoa experiente só por caminho técnico deliberado, com ação humana consciente que nenhum programa/vírus explora sozinho, mensagem clara com risco e cancelar visível, confirmação expressa, registro e ponto de volta. Sem confirmação expressa, nada entra.

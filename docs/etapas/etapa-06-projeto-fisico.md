@@ -284,3 +284,5 @@ captura real comparada à arte `bootloader-amigavel-v1.png`.
 Base Linux: imagens oficiais verificadas por assinatura/hash, inventário de versão/suporte, monitoramento de correções, reconstrução com snapshot/ponto de volta, migração de contêineres e teste antes da troca (D-25/RF-72).
 
 Defesa em camadas (D30/RF-74) no físico: mecanismos oficiais de isolamento, base lacrada, snapshots/ponto de volta limpo, remoção inteira do contêiner e atualização oficial rápida; prova com programa malicioso simulado. Não é antivírus; impossível absoluto não existe.
+
+Porta do especialista (D38/RF-77) no físico: base/casca lacrada por mecanismos oficiais de somente leitura e menor poder; caminho comum sem escrita na base; caminho especialista técnico e deliberado atrás da mensagem clara do sistema, com registro, ponto de volta ZFS antes e prova de que programa de teste não dispara a porta sozinho e de que cancelar não altera nada.

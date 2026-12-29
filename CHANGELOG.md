@@ -11,6 +11,8 @@ versionamento semântico.
 
 ## [Não lançado]
 
+- **Porta do especialista: base é casca lacrada**, aprovada pelo criador em 2026-12-29 (D38/D-32): a base FreeBSD oficial é apenas a casca do sistema; **usuário comum não instala nada nela** (tudo isolado por cima) e pessoa experiente só instala na base por **caminho técnico deliberado**, com **ação humana consciente** que nenhum programa/vírus explora sozinho, **mensagem clara** com risco e **cancelar visível** antes, **confirmação expressa**, registro e ponto de volta — sem confirmação, nada entra. Requisitos RF-77/RI-35/CU-19, ADR-017, risco R-18; varredura do projeto inteiro e conferidor com trava D38. Nada implementado ainda.
+
 - **P4UOS é codinome provisório; nome oficial em aberto**, decisão do criador em 2026-12-29 (D37): o nome oficial do projeto fica em aberto para escolha futura do criador, com **checagem de marca antes de fechar**; o desenho não depende do nome e o repositório não é renomeado agora. README, conceitual, AGENTS, manual e etapa 1 atualizados. Nada implementado ainda.
 
 - **Auditoria carácter a carácter**, por ordem do criador em 2026-12-29 (D36): texto, caminhos, diagramas e imagens conferidos um a um; referências indiretas removidas, M8 renomeado para **Compatibilidade isolada**, arte antiga retirada da árvore atual e conferidor com trava ampliada. Restam só fatos técnicos indispensáveis, sem vitrine de marca. Nada implementado ainda.

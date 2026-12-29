@@ -20,7 +20,9 @@
 # 10) confere abertura simples em cada Markdown (D33): “Em uma frase” +
 #    “Como ler” — simples para usar, fácil de entender, profundo p/ replicar;
 # 11) confere sem marca de terceiro (D35) e Wine em Wayland direto por padrão (D34/RF-76/RI-34):
-#    Xwayland automático só se exigir, escolha no contêiner, reteste.
+#    Xwayland automático só se exigir, escolha no contêiner, reteste;
+# 12) confere porta do especialista (D38/RF-77/RI-35): casca lacrada,
+#    usuário comum sem instalar na base, mensagem clara/cancelar/confirmação.
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
 from pathlib import Path
@@ -321,6 +323,20 @@ def conferir_referencia_modulos(files):
             if f.endswith(".md")
             and "Referência dos módulos (M1–M8)" not in (R / f).read_text(errors="ignore")]
 
+
+def conferir_porta_especialista(files):
+    # D38: base e casca lacrada; porta tecnica deliberada do especialista.
+    problemas=[]
+    chave=("AGENTS.md","README.md","docs/circuitos/09-contas-e-seguranca.md",
+           "docs/etapas/etapa-03-requisitos.md","docs/etapas/etapa-04-projeto-conceitual.md",
+           "docs/manual/README.md","docs/governanca-e-qualidade/seguranca-e-privacidade.md")
+    for f in chave:
+        texto=" ".join((R/f).read_text(errors="ignore").lower().split())
+        for termo in ("porta do especialista","casca lacrada","cancelar visível","confirmação expressa"):
+            if termo not in texto:
+                problemas.append(f"{f}: sem porta do especialista D38 ({termo})")
+    return problemas
+
 def conferir_codinome(files):
     # D37: P4UOS e codinome provisorio; nome oficial em aberto.
     problemas=[]
@@ -335,7 +351,7 @@ if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

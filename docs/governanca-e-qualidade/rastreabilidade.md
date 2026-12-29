@@ -37,3 +37,5 @@ D25/RF-71/RI-29/ADR-013/R-14 rastreiam o bootloader amigável do requisito à ar
 D26/RF-72/RI-30/ADR-014/R-15 rastreiam o ciclo de vida da base Linux do requisito ao circuito 06, teste e risco.
 
 D30/RF-74/RNF-21/RI-32/CU-17/ADR-015/R-16 rastreiam a defesa em camadas contra vírus do requisito aos circuitos 03/05/06/08/09, módulos M1/M4/M5/M7/M8 e prova de contenção/remoção/volta ao ponto limpo. Limite: impossível absoluto não existe; isolamento não é antivírus.
+
+D38/RF-77/RI-35/CU-19/ADR-017/R-18 rastreiam a porta do especialista do requisito ao circuito 09, módulos M1/M4/M5/M6 e prova de casca sem escrita pelo caminho comum, cancelar sem efeito e programa incapaz de disparar a porta.
