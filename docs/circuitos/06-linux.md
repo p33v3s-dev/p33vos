@@ -1,6 +1,6 @@
 # Circuito Linux — VM invisível, .deb com dois cliques — M7, Linux por VM invisível
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
 
 > [!TIP]
 > **Em uma frase:** programa Linux Debian instala com dois cliques, isolado, sem você ver a máquina virtual por trás.
@@ -17,7 +17,7 @@
 Programa Linux roda sem a pessoa configurar nada e sem depender só do
 Linuxulator: uma **máquina virtual invisível** guarda **uma base compartilhada** — **só com Debian, para `.deb`** (D28), sem mexer no kernel no começo — dormindo até
 ser chamada. **Cada aplicação vive em contêiner isolado** dentro dela.
-`.rpm`/Rocky estão **fora do desenho inicial**, sem promessa: pacote `.rpm`
+outros formatos de pacote estão **fora do desenho inicial**, sem promessa: pacote outro formato de pacote
 recebe explicação simples, nunca instalação fingida. Para quem não sabe informática: dois cliques no pacote, o sistema
 resolve tudo por trás. Para usuário avançado: terminais específicos atrás de
 confirmação. Kernel, bootloader e base são oficiais do fabricante, nunca fork divergente (D24). A
@@ -49,7 +49,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](08-exe-msi.md) |
+| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](08-compatibilidade.md) |
 
 
 ## Diagrama
@@ -59,7 +59,7 @@ flowchart TB
     A["Dois cliques num .deb<br/>da fonte oficial (sem loja)"] --> A2["Janela simples: nome e desenho<br/>do programa + botão Instalar"]
     A2 --> C["Acorda a base Debian<br/>na VM invisível (só Debian, D28)"]
     C --> E["Cria contêiner isolado<br/>da aplicação"]
-    E --> F["Instala dependências dentro<br/>do contêiner (Java etc.)"]
+    E --> F["Instala dependências dentro<br/>do contêiner (ambiente de execução etc.)"]
     F --> G["Pronto! + botão Abrir agora<br/>ícone criado, abre como comum"]
     G --> H["Desinstalar = remover<br/>o contêiner"]
     H --> I{"Guardar arquivos<br/>salvos?"}
@@ -77,7 +77,7 @@ flowchart TB
    o pacote e acorda a base Debian. Se é a **primeira vez**, a base mínima desce e
    se prepara nessa mesma barrinha amigável. A VM nunca aparece como VM.
 3. Cria o contêiner isolado da aplicação e instala dentro dele tudo que ela
-   pedir — Java, bibliotecas, o que for — sem sujar o resto do sistema.
+   pedir — ambiente de execução, bibliotecas, o que for — sem sujar o resto do sistema.
 4. No fim: **Pronto!**, com botão **Abrir agora**; o ícone já está na área de
    trabalho/menu e o programa abre como qualquer outro. **Não há loja**
    (D-29): o `.deb` vem da fonte oficial do programa; descobrir programa

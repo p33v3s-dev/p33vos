@@ -1,6 +1,6 @@
 # Circuitos do P4UOS — parte dedicada
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
 
 > [!TIP]
 > **Em uma frase:** cada circuito mostra, em desenho e passo a passo, como uma parte do sistema conversa com a outra.
@@ -29,7 +29,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](08-exe-msi.md) |
+| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](08-compatibilidade.md) |
 
 
 ## Índice dos circuitos
@@ -44,7 +44,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | 05 | [Atualização](05-atualizacao.md) | um clique pelo pkgbase, ponto de volta ZFS antes, base oficial nova + peças com teste automático verde, volta atrás se não subir |
 | 06 | [Linux](06-linux.md) | VM invisível leve (base mínima sob demanda), contêiner por aplicação, fluxo super leigo Instalar→Pronto!, sem loja, terminais avançados |
 | 07 | [Contratos e fronteiras](07-contratos-e-fronteiras.md) | contratos entre módulos, o que nunca pode, fronteiras de viabilidade |
-| 08 | [programas .exe/.msi](08-exe-msi.md) | Wine invisível configurado de fábrica em Wayland direto por padrão, com Xwayland automático só se o programa exigir, dois cliques em .exe/.msi, contêiner isolado, lista honesta com teste de Wayland direto/Xwayland automático, VM só com licença do usuário |
+| 08 | [programas .exe/.msi](08-compatibilidade.md) | compatibilidade isolada configurado de fábrica em Wayland direto por padrão, com Xwayland automático só se o programa exigir, dois cliques em .exe/.msi, contêiner isolado, lista honesta com teste de Wayland direto/Xwayland automático, VM só com licença do usuário |
 | 09 | [Contas e segurança](09-contas-e-seguranca.md) | usuário comum primeiro: uma conta só comum no dia a dia, elevação com senha só no momento certo, root trancado, programa sem admin; família opcional, empresa futuro |
 
 ```mermaid
@@ -54,7 +54,7 @@ flowchart TB
     G --> H["03 Home isolada"] --> S["04 Sincronização"]
     G --> A["05 Atualização"]
     G --> L["06 Linux"] --> S
-    G --> W["08 .exe/.msi"] --> S
+    G --> W["08 compatibilidade"] --> S
     G --> K["07 Contratos e fronteiras"]
 ```
 

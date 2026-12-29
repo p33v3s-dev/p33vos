@@ -1,6 +1,6 @@
 # docs/arquitetura — arquitetura
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** aqui está como as peças se encaixam sem virar uma bagunça impossível de manter.
@@ -16,7 +16,7 @@ como apontamento para o caminho antigo. A etapa 5 é o documento-mãe.
 
 **Fork suave (sistema derivado) com suporte oficial (D24):**
 [`modelo-sistema-proprio.md`](modelo-sistema-proprio.md) — mudanças complexas
-na camada **M1 — Configuração** a **M8 — Wine invisível** ou em módulos
+na camada **M1 — Configuração** a **M8 — Compatibilidade isolada** ou em módulos
 separados nas portas oficiais do kernel; remendo mínimo isolado só quando
 inevitável; correção oficial trocando a base, com teste automático e
 publicação só verde, em fork suave, nunca fork divergente nem suporte eterno.

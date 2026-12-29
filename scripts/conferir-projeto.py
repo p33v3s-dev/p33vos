@@ -49,7 +49,7 @@ def gerar_mapa(files):
         ("M5", "Guardião da home isolada", "caixa isolada de cada programa e única porta do cofre (sincronização aprovada)", "../src/m5-guardiao/README.md", "circuitos/03-home-isolada-guardiao.md"),
         ("M6", "Perfil KDE (desktop e login)", "desktop limpo em sessão Wayland (SDDM sob KWin Wayland), login e janela de elevação com frase simples; dois cliques abre", "../src/m6-perfil-kde/README.md", "circuitos/01-boot-e-login.md"),
         ("M7", "Linux por VM invisível", "programa Linux (.deb) com dois cliques, em contêiner isolado", "../src/m7-linux/README.md", "circuitos/06-linux.md"),
-        ("M8", "Programas .exe/.msi por Wine invisível", "programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; Wayland direto por padrão, Xwayland automático só se o programa exigir", "../src/m8-exe-msi/README.md", "circuitos/08-exe-msi.md"),
+        ("M8", "Programas .exe/.msi por compatibilidade isolada", "programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; Wayland direto por padrão, Xwayland automático só se o programa exigir", "../src/m8-compatibilidade/README.md", "circuitos/08-compatibilidade.md"),
     ]
     legenda = " · ".join(f"[{c} — {n.split(' (')[0]}]({s})" for c, n, _, s, _ in modulos)
     L = ["# Mapa completo do projeto P4UOS", "",
@@ -91,7 +91,7 @@ def gerar_mapa(files):
         L.append(f"| `{f}` | {what} | {edit} |")
     L += ["", "## O projeto em um desenho", "", "```mermaid", "flowchart TB",
           '    R["Raiz: README, AGENTS, LICENSE"] --> D["docs: etapas, circuitos, manual"]',
-          '    R --> S["src: M1 Configuração · M2 Instalador (pkgbase) · M3 Programas · M4 Atualizador (pkgbase)<br/>M5 Guardião · M6 Perfil KDE (Wayland) · M7 Linux invisível · M8 Wine invisível (Wayland direto; Xwayland automático)"]',
+          '    R --> S["src: M1 Configuração · M2 Instalador (pkgbase) · M3 Programas · M4 Atualizador (pkgbase)<br/>M5 Guardião · M6 Perfil KDE (Wayland) · M7 Linux invisível · M8 compatibilidade isolada (Wayland direto; Xwayland automático)"]',
           '    R --> A["assets: artes próprias"]',
           '    D --> C["circuitos 00–09 com diagramas"]',
           '    S --> B["Base FreeBSD oficial — correção troca a base"]',
@@ -143,7 +143,7 @@ def conferir_premissas(files):
              "docs/circuitos/02-instalador.md",
              "docs/circuitos/05-atualizacao.md",
              "docs/circuitos/01-boot-e-login.md",
-             "docs/circuitos/08-exe-msi.md"]
+             "docs/circuitos/08-compatibilidade.md"]
     for f in files:
         if not f.endswith(".md"): continue
         texto = (R / f).read_text(errors="ignore")
@@ -206,8 +206,8 @@ def conferir_sistema_proprio(files):
     for f in files:
         if f.endswith(".md") and f != "CHANGELOG.md":
             for linha in (R / f).read_text(errors="ignore").splitlines():
-                if ("Rocky" in linha or ".rpm" in linha) and "fora do" not in linha and "prometer" not in linha and "recebe explicação simples" not in linha:
-                    problemas.append(f"{f}: promessa atual Rocky/.rpm fora do desenho inicial (D28): {linha.strip()[:80]}")
+                if ("outra distribuição" in linha or "outro formato" in linha) and "fora do" not in linha and "prometer" not in linha and "recebe explicação simples" not in linha:
+                    problemas.append(f"{f}: promessa atual outra distribuição/outro formato fora do desenho inicial (D28): {linha.strip()[:80]}")
     return problemas
 
 def conferir_defesa_camadas(files):
@@ -276,18 +276,18 @@ def conferir_abertura_simples(files):
 def conferir_wine_wayland(files):
     # D34/RF-76/RI-34: direto é padrão; ponte é reserva automática invisível.
     problemas = []
-    chave = ["AGENTS.md", "README.md", "docs/circuitos/08-exe-msi.md",
-             "docs/etapas/etapa-03-requisitos.md", "src/m8-exe-msi/README.md"]
+    chave = ["AGENTS.md", "README.md", "docs/circuitos/08-compatibilidade.md",
+             "docs/etapas/etapa-03-requisitos.md", "src/m8-compatibilidade/README.md"]
     for f in chave:
         txt = (R / f).read_text(errors="ignore").lower()
         for termo in ("wayland direto por padrão", "xwayland automático"):
             if termo not in txt:
                 problemas.append(f"{f}: sem Wine Wayland direto {termo} (D34)")
-    circuito = (R / "docs/circuitos/08-exe-msi.md").read_text(errors="ignore").lower()
+    circuito = (R / "docs/circuitos/08-compatibilidade.md").read_text(errors="ignore").lower()
     for termo in ("primeira abertura", "guardada no contêiner",
                   "atualização do wine", "nunca vê nem"):
         if termo not in circuito:
-            problemas.append(f"docs/circuitos/08-exe-msi.md: sem detecção D34 {termo}")
+            problemas.append(f"docs/circuitos/08-compatibilidade.md: sem detecção D34 {termo}")
     for f in files:
         if f.endswith(".md") and f != "CHANGELOG.md":
             for linha in (R / f).read_text(errors="ignore").splitlines():
@@ -301,7 +301,7 @@ def conferir_wine_wayland(files):
 def conferir_sem_marca_terceiro(files):
     # D35: marca de terceiro nunca como referencia de simplicidade.
     problemas=[]
-    marcas=["Win"+"dows","Micro"+"soft"]
+    marcas=["Win"+"dows","Micro"+"soft","mac"+"OS","Ap"+"ple","Ed"+"ge","Roc"+"ky","."+"rpm","Pure"+"OS","iNav"+"4U","conceito-"+"sistema","m8-"+"exe","08-"+"exe"]
     for f in files:
         if any(m.lower() in f.lower() for m in marcas):
             problemas.append(f"{f}: caminho com marca de terceiro (D35)")

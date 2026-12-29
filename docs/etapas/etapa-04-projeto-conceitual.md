@@ -1,6 +1,6 @@
 # Etapa 4 — Projeto conceitual
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** o centro do projeto: o que o P4UOS é, para quem é e o que ele promete — e o que não promete.
@@ -35,7 +35,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](../circuitos/08-exe-msi.md) |
+| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
 
 ## Sumário
 
@@ -145,7 +145,7 @@ saber onde passa o cano; quem constrói não derruba a estrutura.
 | **Base oficial** | O FreeBSD como o projeto FreeBSD entrega: kernel, bootloader e sistema-base do fabricante; divergência só inventariada pela exceção D24. |
 | **Nossa camada** | Tudo o que é nosso e fica por cima da base: configuração, perfil KDE, instalador gráfico, programas de fábrica, atualizador, Guardião e seleção de pacotes. |
 | **Boot silencioso** | Ligar mostrando só o logo animado (arte própria). **Esc** mostra as mensagens reais de boot; Esc de novo volta ao logo. |
-| **Desktop limpo** | KDE Plasma com perfil nosso em **sessão Wayland** (única do Plasma 6.8; D-22): barra embaixo, iniciar, relógio, poucos ícones e poucos programas. Programa X11 antigo roda via **Xwayland**. |
+| **Desktop limpo** | KDE Plasma com perfil nosso em **sessão Wayland** (única do Plasma 6.8; D-22): barra embaixo, menu de programas, relógio, poucos ícones e poucos programas. Programa X11 antigo roda via **Xwayland**. |
 | **pkgbase** | Sistema base empacotado: base instalada/atualizada pelo mesmo gerenciador `pkg` dos programas. É o **método recomendado** do fabricante na 15.2 e o caminho principal de M2/M4 (D-22); `freebsd-update` é só transição. |
 | **Wayland / Xwayland** | **Wayland** é a sessão gráfica do desktop (login SDDM sob KWin Wayland); **Xwayland** é a ponte que roda programa X11 antigo dentro da sessão Wayland; o Wine do M8 usa **Wayland direto por padrão** e só cai para esta ponte **automaticamente se o programa exigir**, com teste na lista honesta. |
 | **Dois cliques** | Abrir programa/arquivo com dois cliques, como o usuário já conhece. |
@@ -191,7 +191,7 @@ flowchart LR
         M1["M1 Configuração"] --- M6["M6 Perfil KDE<br/>Wayland"]
         M2["M2 Instalador<br/>pkgbase"] --- M3["M3 Programas<br/>de fábrica"]
         M4["M4 Atualizador<br/>pkgbase + ponto de volta"] --- M5["M5 Guardião<br/>home isolada"]
-        M7["M7 Linux invisível<br/>só Debian"] --- M8["M8 Wine invisível<br/>Wayland direto"]
+        M7["M7 Linux invisível<br/>só Debian"] --- M8["M8 compatibilidade isolada<br/>Wayland direto"]
     end
     CAMADA --> B["Base FreeBSD oficial<br/>fork suave colado nela"]
     M5 --> H[("Home oficial — cofre")]
@@ -284,7 +284,7 @@ atualizada pelos canais oficiais; nossa camada se atualiza junto, sem
 reescrever a base.
 
 **UC-06 — Rodar programa Linux.** Fluxo: dois cliques num `.deb` baixado da fonte oficial (sem loja) → o sistema reconhece o pacote, acorda a base Debian na VM invisível, cria o contêiner isolado da aplicação,
-instala dependências (Java etc.) dentro dele, cria o ícone e abre como
+instala dependências e ambiente de execução dentro dele, cria o ícone e abre como
 programa comum. A pessoa leiga não precisa saber de nada. Desinstalar remove
 o contêiner, perguntando guardar os arquivos. Usuário avançado pode abrir
 terminais específicos (FreeBSD/Debian/contêiner) atrás de confirmação,
@@ -355,7 +355,7 @@ sequenceDiagram
    da máquina pode aparecer antes: limite declarado (D25).
 2. **Entra fácil** — login familiar em sessão Wayland: avatar, nome, senha
    e entrar. Nada técnico.
-3. **Usa sem pensar** — desktop KDE limpo: barra embaixo, iniciar, relógio,
+3. **Usa sem pensar** — desktop KDE limpo: barra embaixo, menu de programas, relógio,
    poucos ícones, dois cliques para abrir.
 4. **Seus arquivos no cofre** — home oficial no centro, programas fora
    dela; só entra e sai o que a pessoa aprovar na sincronização.
@@ -403,7 +403,7 @@ conhece: baixar da fonte oficial e clicar duas vezes.
 
 | A pessoa quer | Ela faz | Por trás, sem ela ver | Limite honesto |
 |---|---|---|---|
-| Programa Linux Debian | dois cliques no `.deb` | **M7** acorda a VM Debian mínima oficial verificada, cria contêiner isolado, instala dependências dentro dele, cria ícone | só Debian; `.rpm`/Rocky fora do desenho inicial, sem promessa; GPU pesada/jogo pode sofrer |
+| Programa Linux Debian | dois cliques no `.deb` | **M7** acorda a VM Debian mínima oficial verificada, cria contêiner isolado, instala dependências dentro dele, cria ícone | só Debian; outros formatos de pacote fora do desenho inicial, sem promessa; GPU pesada/jogo pode sofrer |
 | Programa .exe/.msi | dois cliques no `.exe`/`.msi` | **M8** instala isolado com Wine escondido de fábrica, cria ícone, janela em Wayland direto por padrão (Xwayland automático se exigir) | compatibilidade parcial; lista honesta barra antes; VM de sistema proprietário de terceiro só com licença da pessoa |
 | Programa do sistema | já vem de fábrica | **M3** seleção oficial, atualizada com a base pelo **M4** | poucos e selecionados; favorito fora da seleção entra por dois cliques |
 
@@ -490,8 +490,8 @@ assume em diante**. Antes disso manda o firmware da máquina — nenhum sistema 
 | **Atualizar sem nunca reiniciar / sem nunca quebrar** | ⛔ Não possível prometer | Troca de kernel/base exige reiniciar para valer; qualquer atualização pode falhar. O que existe oficialmente é o ponto de volta (ambientes de boot). | — | Prometer o que dá: aviso simples, ponto de volta antes, volta atrás em poucos cliques (RF-36/RF-37). Nunca "nunca quebra". |
 | **Contas do usuário comum (uma conta, elevação curta, root trancado)** | ✅ Só nossa camada | Conta comum, grupos/permissões e elevação com senha são mecanismos oficiais da base configurados pela camada (M1/M2/M6); janela de frase simples é nossa. Programa isolado sem admin sai do isolamento (Guardião/contêiner). | Senha fraca e aprovação sem ler continuam risco; recuperação de senha esquecida é guiada e limitada, sem atalho milagroso. | Foco inicial no usuário comum (D-18): uma conta, elevação só da ação, `root` sem login direto, família opcional com cofres separados (RF-59…RF-63, circuito 09). |
 | **Empresa (regras, aprovação remota, cadastro central)** | ⚠️ Possível com limite — **futuro, fora do escopo inicial** | Peças oficiais de contas/permissões existem, mas regra central, aprovação remota e cadastro único são produto próprio a desenhar e provar. | Pesaria no desenho simples do usuário comum se entrasse agora. | Registrado no circuito 09; só entra como decisão/entrega próprias aprovadas pelo criador, sem complicar a conta única. |
-| **Mudança complexa própria em fork suave** | ⚠️ Possível com limite | Camada **M1 — Configuração** a **M8 — Wine invisível** e módulos separados nas portas oficiais permitem identidade/complexidade próprias mantendo kernel/base do fabricante; correção oficial troca a base e reaplica as peças. | Módulo precisa ser recompilado/testado a cada base; remendo excepcional cria manutenção enquanto existir. | Ordem obrigatória camada → módulo separado → contribuir ao fabricante → remendo mínimo isolado inevitável com dono/teste/revisão/plano de saída; teste automático a cada base e publicação só verde (RF-69/RF-70, modelo em `docs/arquitetura/modelo-sistema-proprio.md`). |
-| **Programa Programas .exe/.msi por Wine invisível (.exe/.msi, dois cliques)** | ⚠️ Possível com limite | Wine escondido na camada, configurado de fábrica: instala isolado no contêiner da aplicação, cria ícone, nenhuma tela/erro do Wine para leigo; a janela roda em **Wayland direto por padrão** na sessão Wayland do M6 — Perfil KDE, com **Xwayland automático só se o programa exigir**. VM de sistema proprietário de terceiro daria compatibilidade quase total, mas **só com licença do próprio usuário**. | Compatibilidade do Wine é parcial (jogo pesado, driver/serviço interno, anticópia tendem a falhar); **nunca distribuir sistema proprietário de terceiro nem material do fabricante dele**; compartilhamento de tela, GPU e captura são pontos sensíveis nos dois caminhos (direto e ponte). | Dois cliques instala e abre; lista honesta barra antes com mensagem simples e inclui o **teste de Wayland direto/Xwayland automático** (tela/GPU/captura); terminal avançado atrás de confirmação (RF-53…RF-57, RF-68, RF-76, RI-22/RI-23/RI-27/RI-34). |
+| **Mudança complexa própria em fork suave** | ⚠️ Possível com limite | Camada **M1 — Configuração** a **M8 — Compatibilidade isolada** e módulos separados nas portas oficiais permitem identidade/complexidade próprias mantendo kernel/base do fabricante; correção oficial troca a base e reaplica as peças. | Módulo precisa ser recompilado/testado a cada base; remendo excepcional cria manutenção enquanto existir. | Ordem obrigatória camada → módulo separado → contribuir ao fabricante → remendo mínimo isolado inevitável com dono/teste/revisão/plano de saída; teste automático a cada base e publicação só verde (RF-69/RF-70, modelo em `docs/arquitetura/modelo-sistema-proprio.md`). |
+| **Programa Programas .exe/.msi por compatibilidade isolada (.exe/.msi, dois cliques)** | ⚠️ Possível com limite | Wine escondido na camada, configurado de fábrica: instala isolado no contêiner da aplicação, cria ícone, nenhuma tela/erro do Wine para leigo; a janela roda em **Wayland direto por padrão** na sessão Wayland do M6 — Perfil KDE, com **Xwayland automático só se o programa exigir**. VM de sistema proprietário de terceiro daria compatibilidade quase total, mas **só com licença do próprio usuário**. | Compatibilidade do Wine é parcial (jogo pesado, driver/serviço interno, anticópia tendem a falhar); **nunca distribuir sistema proprietário de terceiro nem material do fabricante dele**; compartilhamento de tela, GPU e captura são pontos sensíveis nos dois caminhos (direto e ponte). | Dois cliques instala e abre; lista honesta barra antes com mensagem simples e inclui o **teste de Wayland direto/Xwayland automático** (tela/GPU/captura); terminal avançado atrás de confirmação (RF-53…RF-57, RF-68, RF-76, RI-22/RI-23/RI-27/RI-34). |
 
 > **Plano em partes (2026-12-28):** instalador nosso sobre ferramentas
 > oficiais → bootloader amigável sobre o oficial → kernel configurado/módulos separados,

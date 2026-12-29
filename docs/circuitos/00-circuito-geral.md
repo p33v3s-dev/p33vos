@@ -1,6 +1,6 @@
 # Circuito geral do P4UOS
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
 
 > [!TIP]
 > **Em uma frase:** o sistema inteiro em um desenho: base oficial, nossa camada e cada programa na sua caixa.
@@ -16,7 +16,7 @@
 
 Mostrar, em um único desenho, como o usuário, os módulos da nossa camada
 (M1 configuração, M2 instalador, M3 programas de fábrica, M4 atualizador, M5 Guardião,
-M6 perfil KDE, M7 Linux, M8 .exe/.msi/Wine invisível) e a base FreeBSD oficial se relacionam — e onde
+M6 perfil KDE, M7 Linux, M8 .exe/.msi/compatibilidade isolada) e a base FreeBSD oficial se relacionam — e onde
 ficam as duas fronteiras sagradas: a **home oficial (o cofre)** e a
 **base oficial do fork suave divergente**.
 
@@ -33,7 +33,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](08-exe-msi.md) |
+| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](08-compatibilidade.md) |
 
 
 ## Diagrama
@@ -51,7 +51,7 @@ flowchart TB
     M6 --> M5["M5 Guardião"]
     M3 --> M5
     M3 --> M7["M7 Linux VM invisível<br/>Debian + contêineres"]
-    M6 --> M8["M8 programas .exe/.msi Wine invisível<br/>contêiner por aplicação · Wayland direto"]
+    M6 --> M8["M8 programas .exe/.msi compatibilidade isolada<br/>contêiner por aplicação · Wayland direto"]
     M5 --> H[("Home oficial — o cofre")]
     M5 --> C[("Homes isoladas<br/>cópia sem o sensível")]
     M7 --> B
@@ -75,7 +75,7 @@ flowchart TB
    Debian (baixada só no 1º uso) na VM invisível e instala
    no contêiner isolado; Pronto!/Abrir agora, zero jargão; lista honesta
    avisa limite antes.
-5. Programa .exe/.msi: dois cliques no .exe/.msi e o Wine invisível (M8),
+5. Programa .exe/.msi: dois cliques no .exe/.msi e o compatibilidade isolada (M8),
    configurado de fábrica, instala isolado no contêiner e cria ícone, com a
    janela em **Wayland direto por padrão** na sessão Wayland do M6 — Perfil KDE, com Xwayland automático só se o programa exigir — sem nenhuma tela/erro
    do Wine para leigo; lista honesta (com teste de Wayland direto/Xwayland automático: tela/GPU/
@@ -103,7 +103,7 @@ exceção inventariada de D24. Detalhe em
 [Boot e login](01-boot-e-login.md) · [Instalador](02-instalador.md) ·
 [Home isolada / Guardião](03-home-isolada-guardiao.md) ·
 [Sincronização](04-sincronizacao.md) · [Atualização](05-atualizacao.md) ·
-[Linux](06-linux.md) · [programas .exe/.msi](08-exe-msi.md) · [Contas e segurança](09-contas-e-seguranca.md)
+[Linux](06-linux.md) · [programas .exe/.msi](08-compatibilidade.md) · [Contas e segurança](09-contas-e-seguranca.md)
 
 ## Rastreabilidade
 

@@ -1,6 +1,6 @@
 # Etapa 5 — Projeto lógico
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** como as peças se organizam por dentro, antes de escolher qualquer tecnologia.
@@ -38,7 +38,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](../circuitos/08-exe-msi.md) |
+| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
 
 
 ## 1. Módulos
@@ -53,7 +53,7 @@ flowchart TB
         guardiao["M5 · Guardião da home isolada"]
         perfil["M6 · Perfil KDE<br/>desktop limpo · sessão Wayland"]
         linux["M7 · Linux por VM invisível<br/>Debian + contêineres"]
-        M8["M8 · Programas .exe/.msi por Wine invisível<br/>contêiner por aplicação · Wayland direto"]
+        M8["M8 · Programas .exe/.msi por compatibilidade isolada<br/>contêiner por aplicação · Wayland direto"]
     end
     base["Base oficial FreeBSD<br/>kernel · bootloader · sistema-base · pacotes oficiais"]
     modsep["Módulos separados nossos<br/>portas oficiais do kernel"]
@@ -65,7 +65,7 @@ flowchart TB
     guardiao -->|"cria pastas isoladas e<br/>controla a fronteira"| base
     perfil -->|"perfil do KDE Plasma Wayland<br/>SDDM sob KWin Wayland"| base
     linux -->|"VM invisível Debian<br/>contêiner por aplicação"| base
-    M8 -->|"Wine invisível configurado<br/>contêiner por aplicação"| base
+    M8 -->|"compatibilidade isolada configurado<br/>contêiner por aplicação"| base
 ```
 
 ### M1 — Camada de configuração
@@ -163,7 +163,7 @@ O desktop limpo como **perfil versionado** do KDE Plasma, em **sessão
 Wayland desde o nascimento** (D-22/RF-68): o Plasma 6.8.4 dos pacotes
 oficiais é exclusivo Wayland (6.7 foi o último com sessão X11), então o
 login é **SDDM sob KWin Wayland** e nunca se promete sessão X11. Barra
-embaixo com Iniciar e relógio, poucos ícones, papel de parede e tema
+embaixo com menu de programas e relógio, poucos ícones, papel de parede e tema
 roxo/preto em arte própria, dois cliques para abrir, login simples (tela 2
 do conceito) e atalhos sensatos. Programa X11 antigo aparece via
 **Xwayland**, provado na lista honesta. Também é a cara da **elevação** (D-18): janela do sistema
@@ -177,10 +177,10 @@ imagem conceitual a cada entrega.
 ### M7 — Linux por VM invisível (D-15/D16)
 
 Mantém a **VM Linux invisível** com uma base compartilhada — **só Debian
-(`.deb`)**, D28; `.rpm`/Rocky fora do desenho inicial, sem promessa —
+(`.deb`)**, D28; outros formatos de pacote fora do desenho inicial, sem promessa —
 dormindo até ser chamada, e um **contêiner isolado por aplicação** dentro dela. Dois cliques num
 pacote: reconhece o pacote, acorda a base, cria o contêiner, instala
-dependências (Java etc.) dentro dele, cria ícone e abre. **Sem loja** (D-29): o arquivo vem da fonte oficial. Desinstalar remove o contêiner, perguntando guardar arquivos.
+dependências e ambiente de execução dentro dele, cria ícone e abre. **Sem loja** (D-29): o arquivo vem da fonte oficial. Desinstalar remove o contêiner, perguntando guardar arquivos.
 Terminais específicos (FreeBSD/Debian/contêiner) atrás de confirmação,
 sem alcançar a home oficial, com ponto de volta. Linuxulator oficial pode
 ser caminho leve complementar, nunca a única promessa. **Leveza e fluxo
@@ -192,7 +192,7 @@ Mantém a **lista
 honesta** versionada (funciona / ressalva / não funciona / não testado).
 Circuito completo: `docs/circuitos/06-linux.md`.
 
-### M8 — Programas .exe/.msi por Wine invisível (D-16/D17)
+### M8 — Programas .exe/.msi por compatibilidade isolada (D-16/D17)
 
 Mantém o **Wine escondido na camada, configurado de fábrica**: dois cliques
 num `.exe`/`.msi` instala **isolado no contêiner da aplicação**, cria ícone e
@@ -207,7 +207,7 @@ detecção automática na primeira abertura, escolha guardada no contêiner e
 reteste após atualização do Wine, sem a pessoa ver a escolha (D-31/RF-76).
 **Teste próprio na lista honesta** — compartilhamento de tela, GPU e captura
 são os pontos sensíveis dos dois caminhos. Circuito
-completo: `docs/circuitos/08-exe-msi.md`.
+completo: `docs/circuitos/08-compatibilidade.md`.
 
 ## 2. Interfaces entre módulos (contratos)
 
@@ -217,7 +217,7 @@ completo: `docs/circuitos/08-exe-msi.md`.
 | M3 Programas → M5 Guardião | "Crie a home isolada do programa X" / "aposente a pasta de X (com ou sem apagar)". |
 | M3 Programas → M7 Lista honesta | "Qual o estado deste programa Linux?" → funciona / ressalva / não funciona / não testado. |
 | Desktop/arquivos → M7 | "Dois cliques neste .deb": instala no contêiner e cria ícone, ou explica antes por que não dá. |
-| Desktop/arquivos → M8 | "Dois cliques neste .exe/.msi": Wine invisível instala no contêiner e cria ícone, ou explica antes em linguagem simples. |
+| Desktop/arquivos → M8 | "Dois cliques neste .exe/.msi": compatibilidade isolada instala no contêiner e cria ícone, ou explica antes em linguagem simples. |
 | M8 → M5 Guardião | Sincronização de arquivos do contêiner .exe/.msi só pela porta oficial aprovada. |
 | M7 → M5 Guardião | Sincronização de arquivos do contêiner só pela porta oficial aprovada. |
 | M6 Perfil KDE → M5 Guardião | "Abra o programa X isolado" / "entregue este arquivo da home real ao programa X" (vira sincronização escolhida). |
@@ -381,7 +381,7 @@ reais. Decisão: Linuxulator da base ativado/configurado por nós (M7) e lista
 honesta versionada lida na instalação por dois cliques. Consequências: nunca prometer "roda tudo";
 programa que não funciona é barrado na instalação com explicação, não quebra depois.
 
-**ADR-008 — Programas .exe/.msi por Wine invisível + lista honesta (2026-12-28).**
+**ADR-008 — Programas .exe/.msi por compatibilidade isolada + lista honesta (2026-12-28).**
 Contexto: programa .exe/.msi é pedido natural de quem só quer usar, mas a
 base oficial não tem compatibilidade .exe/.msi e distribuir sistema proprietário de terceiro é proibido
 juridicamente para nós. Decisão: Wine escondido na camada e configurado de
@@ -450,7 +450,7 @@ para trás.
 **ADR-012 — Fork suave (sistema derivado) com suporte do FreeBSD oficial (2026-12-29,
 D-23).** Contexto: o criador quer mudanças complexas e identidade própria
 sem perder correções oficiais nem assumir suporte eterno. Decisão: ordem
-obrigatória camada **M1 — Configuração** a **M8 — Wine invisível** → módulo
+obrigatória camada **M1 — Configuração** a **M8 — Compatibilidade isolada** → módulo
 separado nas portas oficiais → pacote oficial/contribuição ao fabricante →
 remendo mínimo isolado só quando inevitável, com inventário, dono, motivo,
 teste, revisão e plano de saída. A cada base/correção oficial, montar a

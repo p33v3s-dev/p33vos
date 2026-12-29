@@ -1,12 +1,12 @@
 # src — código da nossa camada (por módulo)
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](m1-configuracao/README.md) · [M2 — Instalador](m2-instalador/README.md) · [M3 — Programas](m3-programas/README.md) · [M4 — Atualizador](m4-atualizador/README.md) · [M5 — Guardião](m5-guardiao/README.md) · [M6 — Perfil KDE](m6-perfil-kde/README.md) · [M7 — Linux invisível](m7-linux/README.md) · [M8 — Wine invisível](m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../docs/circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](m1-configuracao/README.md) · [M2 — Instalador](m2-instalador/README.md) · [M3 — Programas](m3-programas/README.md) · [M4 — Atualizador](m4-atualizador/README.md) · [M5 — Guardião](m5-guardiao/README.md) · [M6 — Perfil KDE](m6-perfil-kde/README.md) · [M7 — Linux invisível](m7-linux/README.md) · [M8 — Compatibilidade isolada](m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](../docs/circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** aqui mora a nossa camada, dividida nos módulos M1 a M8, cada um com um trabalho só.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-Um módulo por pasta, espelhando a etapa 5: M1 configuração · M2 instalador (base por **pkgbase**) · M3 programas de fábrica · M4 atualizador (**pkgbase** + ponto de volta ZFS) · M5 Guardião · M6 perfil KDE (**sessão Wayland**, SDDM sob KWin Wayland) · M7 Linux · M8 programas .exe/.msi (Wine invisível em **Wayland direto por padrão** (Xwayland automático só se o programa exigir)). Código comentado didaticamente em português. Kernel/bootloader oficiais nunca entram aqui.
+Um módulo por pasta, espelhando a etapa 5: M1 configuração · M2 instalador (base por **pkgbase**) · M3 programas de fábrica · M4 atualizador (**pkgbase** + ponto de volta ZFS) · M5 Guardião · M6 perfil KDE (**sessão Wayland**, SDDM sob KWin Wayland) · M7 Linux · M8 programas .exe/.msi (compatibilidade isolada em **Wayland direto por padrão** (Xwayland automático só se o programa exigir)). Código comentado didaticamente em português. Kernel/bootloader oficiais nunca entram aqui.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
@@ -21,7 +21,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](m5-guardiao/README.md) | [03 home isolada](../docs/circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../docs/circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](m6-perfil-kde/README.md) | [01 boot e login](../docs/circuitos/01-boot-e-login.md) · [09 contas](../docs/circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](m7-linux/README.md) | [06 Linux](../docs/circuitos/06-linux.md) |
-| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](m8-exe-msi/README.md) | [08 .exe/.msi](../docs/circuitos/08-exe-msi.md) |
+| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](m8-compatibilidade/README.md) | [08 compatibilidade](../docs/circuitos/08-compatibilidade.md) |
 
 
 ```mermaid
@@ -32,5 +32,5 @@ flowchart TB
     M4["M4 Atualizador · pkgbase"] --> M1
     M6["M6 KDE Wayland e elevação"] --> M5
     M7["M7 Linux invisível"] --> M5
-    M8["M8 Wine invisível · Wayland direto<br/>Xwayland automático se exigir"] --> M5
+    M8["M8 compatibilidade isolada · Wayland direto<br/>Xwayland automático se exigir"] --> M5
 ```

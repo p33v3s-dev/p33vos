@@ -1,6 +1,6 @@
 # Etapa 2 — Pesquisa com evidência
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** o que as fontes oficiais dizem hoje, para o desenho não nascer desatualizado.
@@ -34,7 +34,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](../circuitos/08-exe-msi.md) |
+| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
 
 
 ## 1. Pergunta da pesquisa
@@ -113,7 +113,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 - **Conclusão:** KDE Plasma não exige compilar nem remendar nada, mas a
   sessão do **M6 — Perfil KDE** é **Wayland desde o nascimento** (login SDDM
   sob KWin Wayland) — prometer sessão X11 seria prometer o que o pacote
-  oficial não entrega mais (RI-27). O **M8 — Wine invisível** e programas X11
+  oficial não entrega mais (RI-27). O **M8 — Compatibilidade isolada** e programas X11
   antigos rodam via **Xwayland**, com **teste próprio na lista honesta**
   (compartilhamento de tela, GPU e captura são os pontos sensíveis
   conhecidos desse caminho). Para “bem limpo, um de cada” (D-07), o caminho
@@ -148,7 +148,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 
 ### 2.4 Suporte Linux de fábrica — Linuxulator oficial (D-04)
 
-> **Atualização de 2026-12-28 (D-16/D17):** programa .exe/.msi entra por **Wine invisível** configurado de fábrica (dois cliques em `.exe`/`.msi`, contêiner isolado, lista honesta, nenhuma tela/erro do Wine para leigo); VM de sistema proprietário de terceiro só com licença do usuário, nunca distribuir material de fabricante de terceiro. Circuito vigente: `docs/circuitos/08-exe-msi.md`.
+> **Atualização de 2026-12-28 (D-16/D17):** programa .exe/.msi entra por **compatibilidade isolada** configurado de fábrica (dois cliques em `.exe`/`.msi`, contêiner isolado, lista honesta, nenhuma tela/erro do Wine para leigo); VM de sistema proprietário de terceiro só com licença do usuário, nunca distribuir material de fabricante de terceiro. Circuito vigente: `docs/circuitos/08-compatibilidade.md`.
 >
 > **Atualização de 2026-12-28 (D-15/D16):** o caminho principal passou a ser **VM Linux invisível** com base Debian (`.deb`) compartilhada dormindo e contêiner isolado por aplicação, dois cliques no pacote, sem loja, terminais avançados atrás de confirmação. O Linuxulator pesquisado abaixo fica como caminho leve complementar. Circuito vigente: `docs/circuitos/06-linux.md`. **Leveza/fluxo super leigo (D-17/D18):** base mínima baixada só no primeiro uso, compartilhada, dormindo e liberando memória, compressão/deduplicação, limpeza automática; janela Instalar → frases de gente → Pronto!/Abrir agora, zero jargão (RF-58, RNF-15/RNF-16).
 
@@ -170,13 +170,13 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
   wiki oficial do Linuxulator para o estado atual.
 - **Leitura para o projeto:** ligar de fábrica é fácil (configuração +
   pacote de base Linux). O difícil — e foi o sofrimento do criador com o
-  Edge — é cada programa concreto: bibliotecas faltando, recursos de kernel
+  o problema — é cada programa concreto: bibliotecas faltando, recursos de kernel
   Linux que não existem aqui (ex.: certos mecanismos de sandbox/contêiner
   de navegadores), aceleração gráfica, DRM de vídeo, etc. Por isso D-04
   exige **lista honesta de compatibilidade**: cada programa Linux anunciado
   foi testado, com versão e resultado (funciona / funciona com ressalva /
   não funciona). Navegador principal do sistema deve ser um que roda bem
-  nativamente; Edge, se entrar, entra como item testado da lista — nunca
+  nativamente; Programa concreto, se entrar, entra como item testado da lista — nunca
   como promessa genérica “roda tudo de Linux”.
 
 ### 2.5 Home isolada por programa — jails/contêineres + ZFS (D-09)
@@ -281,7 +281,7 @@ flowchart TB
 | Risco | Impacto | Mitigação prevista |
 |---|---|---|
 | Wi-Fi/GPU sem driver no PC da pessoa | Sistema “não funciona” para ela | Lista de hardware suportado; instalador detecta e avisa antes; modo gráfico de reserva quando houver |
-| Programa Linux importante não roda (ex. Edge) | Frustração; promessa quebrada | Lista honesta testada (D-04); navegador nativo como principal; nunca anunciar sem testar |
+| Programa Linux importante não roda (programa concreto) | Frustração; promessa quebrada | Lista honesta testada (D-04); navegador nativo como principal; nunca anunciar sem testar |
 | ISO grande demais (> 2 GiB da release) | Não dá para publicar a ISO como asset único | Estratégias na etapa física: imagem mínima + baixar pacotes na instalação, enxugar a seleção, ou canal aprovado pelo criador (D-10) — ISO sempre sem compactar, como asset da release |
 | Atualização quebra tela/módulo gráfico | Pessoa fica sem sistema | Atualizar base+pacotes juntos pelo pkgbase; ambiente de boot ZFS/snapshot antes; voltar atrás em poucos cliques |
 | Programa .exe/.msi estranha Wayland direto ou exige Xwayland (tela/GPU/captura) | Compartilhar tela, jogo ou captura falha sem aviso | Detecção automática na primeira abertura, escolha guardada no contêiner, reteste após atualizar o Wine e teste próprio na lista honesta do M8 antes de anunciar; limite dito antes (D-22/D-31) |

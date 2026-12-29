@@ -1,6 +1,6 @@
 # Etapa 6 — Projeto físico
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** as tecnologias, pastas e caminhos concretos que transformam o desenho em sistema.
@@ -35,7 +35,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](../circuitos/08-exe-msi.md) |
+| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
 
 
 ## 1. Tecnologias e versões a fixar
@@ -49,12 +49,12 @@ e com volta atrás — nunca "pega a mais nova e torce".
 |------|---------|--------|
 | Base | FreeBSD oficial, ramo estável de produção (release), arquitetura x86-64 (amd64) primeiro; instalada/atualizada por **pkgbase** (método recomendado do fabricante; `freebsd-update` só transição — D-22/RF-67) | **Fixada: 15.2-RELEASE amd64** em `versoes.md`, fonte oficial e SHA256 conferidos no MVP; suporte até **30/09/2027**, série 15 até **31/12/2029** |
 | Boot | Bootloader oficial da base + tela de boot silenciosa por configuração oficial (M1); Esc alterna detalhes | A da base fixada; alteração só pela exceção mínima inventariada de D-23 |
-| Mudanças complexas próprias | Camada **M1 — Configuração** a **M8 — Wine invisível**, módulos separados nas portas oficiais e contribuição ao fabricante; remendo mínimo isolado só quando inevitável (D-23) | Inventário por release; módulo/remendo recompilado e testado a cada base |
+| Mudanças complexas próprias | Camada **M1 — Configuração** a **M8 — Compatibilidade isolada**, módulos separados nas portas oficiais e contribuição ao fabricante; remendo mínimo isolado só quando inevitável (D-23) | Inventário por release; módulo/remendo recompilado e testado a cada base |
 | Desktop | KDE Plasma pelos pacotes oficiais da base + perfil nosso (M6), **sessão Wayland exclusiva** (D-22/RF-68) | **Plasma 6.8.4** nos ports desde 01/12/2026; registrada em `versoes.md` |
 | Login gráfico | **SDDM sob KWin Wayland** (pacotes oficiais), com tema nosso; nunca sessão X11 | Idem |
 | Programas X11 antigos / Wine (M8) | X11 antigo via **Xwayland**; Wine em **Wayland direto por padrão**, com **Xwayland automático só se o programa exigir**, detecção na primeira abertura, escolha no contêiner e reteste após atualizar o Wine; teste próprio na lista honesta (tela/GPU/captura) | Provado na entrega do M8; item fora da lista não é anunciado |
 | Pacotes/programas | Canais oficiais de pacotes da base — **o mesmo `pkg` da base (pkgbase) e dos programas** (programas de fábrica M3 e atualizador M4 sobre eles; sem loja, D-29; ponto de volta ZFS antes de atualizar) | Conjunto registrado por entrega (lista de pacotes versionada) |
-| Compatibilidade .exe/.msi | **Wine invisível** (M8) configurado de fábrica, contêiner isolado por aplicação, lista honesta; VM de sistema proprietário de terceiro só com licença do usuário, **nunca distribuir material de fabricante de terceiro** | Versão do Wine fixada em `versoes.md` na entrega; lista honesta provada nessa versão |
+| Compatibilidade .exe/.msi | **compatibilidade isolada** (M8) configurado de fábrica, contêiner isolado por aplicação, lista honesta; VM de sistema proprietário de terceiro só com licença do usuário, **nunca distribuir material de fabricante de terceiro** | Versão do Wine fixada em `versoes.md` na entrega; lista honesta provada nessa versão |
 | Compatibilidade Linux | **VM invisível** (M7) com base **Debian mínima** compartilhada dormindo e contêiner isolado por aplicação; Linuxulator oficial como caminho leve complementar. **Leveza (D-17/RNF-15):** base fora da ISO, baixada só no primeiro uso, compartilhada, dormindo e liberando memória, compressão/deduplicação, limpeza automática, desinstalar devolve o espaço; medições disco/memória por release | Versão da base fixada em `versoes.md` na entrega; lista honesta provada nessa versão |
 | Contas e elevação | Conta única comum criada pelo instalador (M2), política declarativa no M1 e janela de elevação do M6 sobre mecanismos oficiais de contas/permissões da base; `root` trancado sem login direto; família opcional com cofres separados; empresa futuro registrado (D-18) | Mecanismo oficial da base fixada; prova RF-59…RF-63 na entrega correspondente |
 | Isolamento da home | Mecanismo oficial da base a escolher entre os candidatos avaliados na entrega do Guardião (ex.: jail, Capsicum, permissões/usuários dedicados — decisão registrada em ADR novo, com prova) | A da base fixada |
@@ -74,7 +74,7 @@ flowchart TB
         M3["M3 Programas opcional"] --> M5["M5 Guardião"]
         M4["M4 Atualizador · pkgbase"] --> M1
         M7["M7 Linux invisível"] --> M5
-        M8["M8 Wine invisível · Wayland direto<br/>Xwayland automático se exigir"] --> M5
+        M8["M8 compatibilidade isolada · Wayland direto<br/>Xwayland automático se exigir"] --> M5
     end
     camada --> B["Base FreeBSD oficial"]
     camada --> MOD["Módulos separados<br/>portas oficiais"] --> B
@@ -124,7 +124,7 @@ parte do próprio build:
    como entregues. Exceção só remendo mínimo isolado inevitável de D-23,
    separado, inventariado e reaplicado/testado; remendo espalhado para e reporta.
 3. **Embutir a nossa camada**: arquivos de `src/m1-configuracao/camada/` (M1), perfil
-   `src/m6-perfil-kde/` (M6), compatibilidade `src/m7-linux/` (M7) e `src/m8-exe-msi/` (M8),
+   `src/m6-perfil-kde/` (M6), compatibilidade `src/m7-linux/` (M7) e `src/m8-compatibilidade/` (M8),
    programas nossos (M2–M5), lista de pacotes selecionados e artes
    (`assets/`), nos lugares oficiais que a base prevê para configuração e
    programas.
@@ -170,7 +170,7 @@ lista viva versionada junto do projeto; o desenho inicial é:
 | Mídia | Um reprodutor de áudio/vídeo e um visualizador de imagens/PDF | Foto, vídeo e PDF sem instalar nada |
 | Programas de fábrica/atualização | M3 (seleção) + M4 nossos | Fábrica dos pacotes oficiais; atualizar com um clique; sem loja |
 | Proteção | M5 Guardião (home isolada) | A fronteira dos programas |
-| Compatibilidade | M7 Linux + M8 Wine invisível configurados | Programa Linux ou .exe/.msi pronto para usar, sem ver a engrenagem |
+| Compatibilidade | M7 Linux + M8 compatibilidade isolada configurados | Programa Linux ou .exe/.msi pronto para usar, sem ver a engrenagem |
 | Utilidades mínimas | Editor de texto simples, calculadora, captura de tela, descompactador | O básico que todo mundo procura |
 
 Fora da lista inicial, de propósito: ferramentas de desenvolvimento, servidores,

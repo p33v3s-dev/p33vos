@@ -1,6 +1,6 @@
 # Fork suave (sistema derivado) com suporte do FreeBSD oficial
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** o P4UOS é nosso, mas anda colado no FreeBSD oficial para a correção de segurança nunca ficar presa.
@@ -27,7 +27,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](../circuitos/08-exe-msi.md) |
+| **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
 
 ## A ideia em linguagem simples
 
@@ -74,7 +74,7 @@ Atualização oficial entra, as peças reaplicam, o teste automático roda e só
 publica verde. Mudanças complexas entram depois, peça por peça, sem afastar
 da base. A VM Linux do **M7 — Linux invisível** usa **só com Debian** (base
 mínima oficial verificada, contêiner por programa `.deb`, dorme sem uso,
-reconstrução crítica com ponto de volta); **`.rpm`/Rocky estão fora do
+reconstrução crítica com ponto de volta); **outros formatos de pacote estão fora do
 desenho inicial, sem promessa** (RF-73/RI-31).
 
 ## Como uma correção oficial chega
@@ -148,7 +148,7 @@ flowchart TD
 | Peça | Dono do suporte | Como atualiza |
 |---|---|---|
 | Kernel, bootloader e base oficiais | Fabricante FreeBSD | Trocar a base oficial e reaplicar nossas peças |
-| Camada **M1 — Configuração** a **M8 — Wine invisível** | Projeto P4UOS | Release nossa, testada sobre a base fixada |
+| Camada **M1 — Configuração** a **M8 — Compatibilidade isolada** | Projeto P4UOS | Release nossa, testada sobre a base fixada |
 | Módulo separado nosso | Projeto P4UOS, até virar oficial | Recompilar/testar a cada base; contribuir quando genérico |
 | Remendo excepcional | Projeto P4UOS, com prazo de revisão | Reaplicar/testar a cada base; remover ou contribuir |
 | Programa de terceiros | Quem fez o programa | Canal oficial do programa, isolado pelo P4UOS |
