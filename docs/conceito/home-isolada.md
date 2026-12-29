@@ -1,6 +1,6 @@
 # Home isolada por programa — o circuito completo
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** seus arquivos moram num cofre; cada programa recebe uma cópia da estrutura, sem o sensível.
@@ -14,8 +14,7 @@
 > home principal sem o sensível** (seções 1.2, 3.1 e 11), ideia do criador
 > aprovada para registro nesta data.
 >
-> **Onde se encaixa:** no próximo sistema baseado em FreeBSD, simples como o
-> Windows para quem usa. Este documento desenha **um recurso** desse sistema:
+> **Onde se encaixa:** no próximo sistema baseado em FreeBSD, simples para quem só quer usar. Este documento desenha **um recurso** desse sistema:
 > a **home isolada por programa**. Ele não desenha o sistema inteiro.
 
 ![Circuito da home isolada por programa: você e o programa só se encontram pela porta oficial do Guardião](../../assets/conceito/conceito-home-isolada.png)
@@ -245,7 +244,7 @@ Regras que valem para todas as permissões:
 
 ### 3.4. Trabalhar (o programa dentro da caixa)
 
-Durante o uso, a experiência tem que ser **simples como o Windows**: você abre,
+Durante o uso, a experiência tem que ser **simples para quem só quer usar**: você abre,
 usa, salva, sem pensar em caixa nenhuma. Por baixo:
 
 - Tudo o que o programa salva vai para dentro da caixa — inclusive arquivos
@@ -636,7 +635,7 @@ parede. Pense em camadas: se uma falhar, a próxima ainda segura.
 
 ## 7. Permissões em detalhe: o modelo de decisão
 
-Para a interface ser simples como o Windows, cada pergunta do Guardião segue o
+Para a interface ser simples para quem só quer usar, cada pergunta do Guardião segue o
 mesmo molde:
 
 1. **Quem** está pedindo (nome e ícone do programa);
@@ -783,7 +782,7 @@ requisito → critério de aceite → teste.
 | ID | Requisito |
 |---|---|
 | HI-RNF-01 | **Base oficial do fork suave:** bootloader e kernel do fabricante, em fork suave; mecanismos oficiais primeiro e remendo só pela exceção D24. |
-| HI-RNF-02 | **Simples como o Windows:** abrir, usar e fechar programa sem terminal, sem jargão e sem perguntas durante o uso; perguntas só ao abrir (permissão) e ao fechar (sincronização). |
+| HI-RNF-02 | **Simples para quem só quer usar:** abrir, usar e fechar programa sem terminal, sem jargão e sem perguntas durante o uso; perguntas só ao abrir (permissão) e ao fechar (sincronização). |
 | HI-RNF-03 | **Desempenho em máquina comum:** abrir e fechar programa com caixa não pode ser perceptivelmente lento a ponto de incentivar desligar o recurso (medir e registrar os tempos). |
 | HI-RNF-04 | **Contenção de recursos:** cada caixa tem quota de disco e limites de recursos; um programa não enche o disco nem trava os outros. |
 | HI-RNF-05 | **Falha segura:** qualquer falha para num estado lacrado e chama você para decidir; nunca destrói, sincroniza ou abre atalho em silêncio. |

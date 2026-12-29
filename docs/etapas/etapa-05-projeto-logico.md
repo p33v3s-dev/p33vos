@@ -1,6 +1,6 @@
 # Etapa 5 — Projeto lógico
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** como as peças se organizam por dentro, antes de escolher qualquer tecnologia.
@@ -38,7 +38,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](../circuitos/08-exe-msi.md) |
 
 
 ## 1. Módulos
@@ -53,7 +53,7 @@ flowchart TB
         guardiao["M5 · Guardião da home isolada"]
         perfil["M6 · Perfil KDE<br/>desktop limpo · sessão Wayland"]
         linux["M7 · Linux por VM invisível<br/>Debian + contêineres"]
-        windows["M8 · Windows por Wine invisível<br/>contêiner por aplicação · Wayland direto"]
+        M8["M8 · Programas .exe/.msi por Wine invisível<br/>contêiner por aplicação · Wayland direto"]
     end
     base["Base oficial FreeBSD<br/>kernel · bootloader · sistema-base · pacotes oficiais"]
     modsep["Módulos separados nossos<br/>portas oficiais do kernel"]
@@ -65,7 +65,7 @@ flowchart TB
     guardiao -->|"cria pastas isoladas e<br/>controla a fronteira"| base
     perfil -->|"perfil do KDE Plasma Wayland<br/>SDDM sob KWin Wayland"| base
     linux -->|"VM invisível Debian<br/>contêiner por aplicação"| base
-    windows -->|"Wine invisível configurado<br/>contêiner por aplicação"| base
+    M8 -->|"Wine invisível configurado<br/>contêiner por aplicação"| base
 ```
 
 ### M1 — Camada de configuração
@@ -93,7 +93,7 @@ confirmação do que será apagado) → **uma conta só** (nome e senha, comum n
 dia a dia e autorizada a aprovar administrador — D-18) → progresso → reiniciar no
 sistema instalado. **Não é do zero inteiro: são duas camadas.** A cara é
 nossa, do zero — janela gráfica em tela cheia, logo, textos simples,
-passo a passo tipo Windows, barra de progresso e erro em linguagem de
+passo a passo simples e guiado, barra de progresso e erro em linguagem de
 gente (detalhe técnico no registro, visível com Esc). O motor é oficial:
 particionar, formatar, copiar o sistema, criar o usuário e configurar o
 boot são operações delicadas que as ferramentas oficiais da base já sabem
@@ -192,14 +192,14 @@ Mantém a **lista
 honesta** versionada (funciona / ressalva / não funciona / não testado).
 Circuito completo: `docs/circuitos/06-linux.md`.
 
-### M8 — Windows por Wine invisível (D-16/D17)
+### M8 — Programas .exe/.msi por Wine invisível (D-16/D17)
 
 Mantém o **Wine escondido na camada, configurado de fábrica**: dois cliques
 num `.exe`/`.msi` instala **isolado no contêiner da aplicação**, cria ícone e
 abre como programa comum, sem nenhuma tela, nome ou erro do Wine para a
-pessoa comum. Mantém a **lista honesta** Windows e barra antes, com mensagem
-simples, o que não funciona. **VM Windows invisível só com licença do
-próprio usuário — nunca distribuir Windows/Microsoft.** Terminal avançado do
+pessoa comum. Mantém a **lista honesta** programas .exe/.msi e barra antes, com mensagem
+simples, o que não funciona. **VM de sistema proprietário de terceiro só com licença do
+próprio usuário — nunca distribuir sistema proprietário de terceiro nem material do fabricante dele.** Terminal avançado do
 contêiner atrás de confirmação, sem alcançar a home oficial, com ponto de
 volta. A janela do programa roda em **Wayland direto por padrão** na sessão
 Wayland do M6 — Perfil KDE; **Xwayland só quando o programa exigir**, com
@@ -207,7 +207,7 @@ detecção automática na primeira abertura, escolha guardada no contêiner e
 reteste após atualização do Wine, sem a pessoa ver a escolha (D-31/RF-76).
 **Teste próprio na lista honesta** — compartilhamento de tela, GPU e captura
 são os pontos sensíveis dos dois caminhos. Circuito
-completo: `docs/circuitos/08-windows.md`.
+completo: `docs/circuitos/08-exe-msi.md`.
 
 ## 2. Interfaces entre módulos (contratos)
 
@@ -218,7 +218,7 @@ completo: `docs/circuitos/08-windows.md`.
 | M3 Programas → M7 Lista honesta | "Qual o estado deste programa Linux?" → funciona / ressalva / não funciona / não testado. |
 | Desktop/arquivos → M7 | "Dois cliques neste .deb": instala no contêiner e cria ícone, ou explica antes por que não dá. |
 | Desktop/arquivos → M8 | "Dois cliques neste .exe/.msi": Wine invisível instala no contêiner e cria ícone, ou explica antes em linguagem simples. |
-| M8 → M5 Guardião | Sincronização de arquivos do contêiner Windows só pela porta oficial aprovada. |
+| M8 → M5 Guardião | Sincronização de arquivos do contêiner .exe/.msi só pela porta oficial aprovada. |
 | M7 → M5 Guardião | Sincronização de arquivos do contêiner só pela porta oficial aprovada. |
 | M6 Perfil KDE → M5 Guardião | "Abra o programa X isolado" / "entregue este arquivo da home real ao programa X" (vira sincronização escolhida). |
 | M4 Atualizador → M1/M6/M7 | "Reaplique a camada na versão nova" — sem tocar na home real nem nas pastas isoladas. |
@@ -283,7 +283,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    a["Dois cliques no arquivo<br/>da fonte oficial (sem loja)"] --> b{"Programa Linux/Windows?"}
+    a["Dois cliques no arquivo<br/>da fonte oficial (sem loja)"] --> b{"Programa Linux ou .exe/.msi?"}
     b -->|"de fábrica"| c["Já vem instalado<br/>do pacote oficial"]
     b -->|"sim"| d{"Lista honesta (M7)"}
     d -->|"funciona / ressalva"| c
@@ -381,14 +381,14 @@ reais. Decisão: Linuxulator da base ativado/configurado por nós (M7) e lista
 honesta versionada lida na instalação por dois cliques. Consequências: nunca prometer "roda tudo";
 programa que não funciona é barrado na instalação com explicação, não quebra depois.
 
-**ADR-008 — Windows por Wine invisível + lista honesta (2026-12-28).**
-Contexto: programa Windows é pedido natural de quem vem do Windows, mas a
-base oficial não tem compatibilidade Windows e distribuir Windows é proibido
+**ADR-008 — Programas .exe/.msi por Wine invisível + lista honesta (2026-12-28).**
+Contexto: programa .exe/.msi é pedido natural de quem só quer usar, mas a
+base oficial não tem compatibilidade .exe/.msi e distribuir sistema proprietário de terceiro é proibido
 juridicamente para nós. Decisão: Wine escondido na camada e configurado de
 fábrica (M8), contêiner isolado por aplicação, lista honesta barrando antes
-com mensagem simples; VM Windows invisível só com licença do próprio
+com mensagem simples; VM de sistema proprietário de terceiro só com licença do próprio
 usuário. Consequências: nenhuma tela/erro do Wine para leigo; nunca prometer
-"todo programa Windows"; nenhum material Microsoft no sistema.
+"todo programa .exe/.msi"; nenhum material do fabricante de terceiro no sistema.
 
 **ADR-006 — Sem loja: programas de fábrica e atualizador sobre os canais oficiais, com volta atrás (D-29).**
 Contexto: instalar e atualizar precisam ser simples e seguros, sem loja/
@@ -401,13 +401,13 @@ volta ZFS antes** de atualizar (UC-09) e atualiza a base por **pkgbase**
 substituído; volta atrás é requisito, não favor.
 
 **ADR-007 — Instalador gráfico que instala a base oficial e depois a camada.**
-Contexto: instalar tem de ser simples como o Windows (UC-02). Decisão: M2 em
+Contexto: instalar tem de ser simples para quem só quer usar (UC-02). Decisão: M2 em
 telas guiadas, em duas fases (base oficial pelo caminho oficial → nossa
 camada). Consequências: a ISO é a base oficial + camada embutida (build na
 etapa 6), sem kernel/bootloader alterados em nenhum momento.
 
 **ADR-009 — Contas: usuário comum primeiro (2026-12-28).** Contexto: quem
-vem do Windows usa uma conta só para tudo, mas viver como administrador
+vem do a pessoa comum usa uma conta só para tudo, mas viver como administrador
 expõe o sistema a qualquer programa. Decisão: uma conta criada na
 instalação, comum no dia a dia e autorizada a aprovar administrador;
 elevação com senha só no momento certo, em janela do sistema com frase
@@ -482,7 +482,7 @@ continuam exigindo prova a cada base. Detalhe:
 A visão de circuitos ganhou **parte dedicada** a pedido do criador em
 2026-12-28: [`docs/circuitos/`](../circuitos/README.md), um documento por
 circuito — geral, boot/login, instalador, estados da home isolada,
-sincronização, atualização com volta atrás, Linux, contratos/fronteiras, Windows e contas/segurança —
+sincronização, atualização com volta atrás, Linux, contratos/fronteiras, programas .exe/.msi e contas/segurança —
 cada um com diagrama Mermaid, passo a passo, falhas e rastreabilidade.
 O caminho antigo `docs/arquitetura/circuitos-logicos.md` fica como
 apontamento. Regras que os
@@ -514,7 +514,7 @@ circuitos garantem:
 | Home isolada | UC-07; RF-47, HI-RF-13 | leitura negada + HI-CA-14 (zero sensível) |
 | Sincronização | UC-07 | e2e marcar/aprovar/histórico nos dois sentidos |
 | Linux | UC-06; D10/D11/D16/D18; RF-58, RNF-15/RNF-16 | fluxo leigo Instalar→Pronto! sem jargão; medições de leveza; programa da lista abre; barrado explica simples |
-| Windows | UC-10; D17/D34; RF-53…RF-57, RF-68, RF-76 | .exe/.msi da lista abre sem ver Wine, em Wayland direto por padrão e Xwayland automático se exigir (tela/GPU/captura na lista honesta); fora da lista barra antes; sem material Microsoft |
+| programas .exe/.msi | UC-10; D17/D34; RF-53…RF-57, RF-68, RF-76 | .exe/.msi da lista abre sem ver Wine, em Wayland direto por padrão e Xwayland automático se exigir (tela/GPU/captura na lista honesta); fora da lista barra antes; sem material do fabricante de terceiro |
 | Contas e segurança | UC-11; D19; RF-59…RF-63, RNF-17, RI-25 | conta única comum; elevação só da ação; root recusado; programa sem admin; família/cofres; sem empresa no escopo inicial |
 | Base oficial | RN-01, RN-02; ADR-001/ADR-012 | hash oficial como regra; divergência só inventariada e testada |
 
@@ -535,4 +535,4 @@ não publica base nova sem repetir o teste de boot/menu/recuperação.
 
 **ADR-015 — Defesa em camadas contra vírus (D30):** contenção por contêiner/caixa do M5 — Guardião (e M7/M8 nos seus mundos), base lacrada, menor poder do M1/M6, remoção inteira, ponto de volta e atualização rápida do M4 — Atualizador. Alternativa rejeitada: prometer antivírus/impossível absoluto (RI-32). Requisitos RF-74/RNF-21/CU-17, risco R-16.
 
-**ADR-016 — Wine em Wayland direto por padrão; Xwayland automático (2026-12-29, D-31):** M8 nasce todo programa Windows em Wayland direto; detecção automática na primeira abertura, troca para Xwayland só se o programa exigir, escolha guardada no contêiner, reteste após atualização do Wine e pessoa comum sem ver/escolher o caminho. Alternativa rejeitada: Xwayland como padrão para tudo. Requisitos RF-76/RI-34/CU-18, risco R-17, circuito 08.
+**ADR-016 — Wine em Wayland direto por padrão; Xwayland automático (2026-12-29, D-31):** M8 nasce todo programa .exe/.msi em Wayland direto; detecção automática na primeira abertura, troca para Xwayland só se o programa exigir, escolha guardada no contêiner, reteste após atualização do Wine e pessoa comum sem ver/escolher o caminho. Alternativa rejeitada: Xwayland como padrão para tudo. Requisitos RF-76/RI-34/CU-18, risco R-17, circuito 08.

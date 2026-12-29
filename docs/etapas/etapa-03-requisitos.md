@@ -1,6 +1,6 @@
 # Etapa 3 — Requisitos
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** tudo que o sistema tem que fazer, não pode fazer e como provar que fez.
@@ -35,14 +35,14 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](../circuitos/08-exe-msi.md) |
 
 
 ## 1. Atores
 
 | Ator | Quem é | O que precisa |
 |---|---|---|
-| Pessoa usuária | Pessoa comum, leiga, acostumada ao Windows | Instalar, ligar, abrir programas, atualizar — sem terminal |
+| Pessoa usuária | Pessoa comum, leiga, acostumada aos programas .exe/.msi | Instalar, ligar, abrir programas, atualizar — sem terminal |
 | Família (opcional) | Outras pessoas da casa, cada uma com sua conta | Cofre próprio, sem enxergar o dos outros; só a conta designada aprova administrador |
 | Empresa (futuro) | Funcionários e setor de informática | Registrado para depois: contas, regras, aprovação remota, cadastro central — fora do escopo inicial (D-18) |
 | Criador | Quem projeta, testa e aprova | Testar a ISO real antes de publicar; aprender explicando de volta |
@@ -59,7 +59,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RN-03 | Atualizar = **trocar a base oficial** + reaplicar a camada | D-02 | Teste de atualização em VM: base nova + camada reaplicada + dados intactos |
 | RN-11 | **Caminho oficial recomendado manda:** base instalada/atualizada por **pkgbase** (método recomendado do fabricante na 15.2) e desktop em **sessão Wayland** (única do Plasma 6.8); `freebsd-update` só transição e sessão X11 nunca prometida | D-22 | RF-67/RF-68 provados; varredura da documentação sem premissa velha (conferidor) |
 | RN-04 | Recurso novo sobe os **degraus**: camada → módulo separado nas portas oficiais → pacote oficial/contribuir ao fabricante → remendo mínimo isolado inevitável; **fork divergente proibido** | D-03, D-23 | Cada recurso registra degrau, alternativa descartada e prova |
-| RN-05 | O nome é **P4UOS** (*Private for you OS*): amigável, curto, super comercial, bonito de falar/ver, inglês estilo código, **OS integrado**, **sem BSD**, sem semelhança com Windows, significado ligando facilidade e isolamento | D-11, D-12 | Checagem de colisão registrada (2026-12-28); busca limpa não é liberação jurídica |
+| RN-05 | O nome é **P4UOS** (*Private for you OS*): amigável, curto, super comercial, bonito de falar/ver, inglês estilo código, **OS integrado**, **sem BSD**, sem semelhança com marca de terceiro, significado ligando facilidade e isolamento | D-11, D-12 | Checagem de colisão registrada (2026-12-28); busca limpa não é liberação jurídica |
 | RN-06 | **P4UOS** é o único nome oficial do sistema; candidatos antigos não são usados como nome | D-12 | Documentos e artefatos usam só P4UOS |
 | RN-07 | Projeto de **aprendizado, não vender** | D-13 | README/manual declaram o propósito; nenhum canal de venda |
 | RN-08 | Publicar só com aprovação do criador, mostrando antes; ISO como asset de release **sem compactar**, com SHA256 e guia de teste | D-10, D-14 | Checklist de publicação conferido item a item |
@@ -81,7 +81,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-67 | **Base por pkgbase como caminho principal:** o instalador (M2) instala a base empacotada e o atualizador (M4) atualiza **base e programas pelo mesmo gerenciador `pkg`**, com **ponto de volta ZFS criado antes**; `freebsd-update` existe só como **caminho de transição registrado**, nunca o principal nem promessa ao usuário comum | Essencial | D-22 | Instalar e atualizar em VM pelo caminho pkgbase; inventário mostra base como pacotes oficiais; falha forçada volta ao ponto ZFS; nenhum fluxo principal chama `freebsd-update` |
 | RF-06 | Existe **login/senha de demonstração** documentados no README para testar sem criar conta (deixando claro que é demonstração) | Importante | D-14 | README traz acesso de teste; login de demonstração funciona na ISO de teste |
 
-### 3.2 Ligar, entrar e usar (simples como o Windows)
+### 3.2 Ligar, entrar e usar (simples para quem só quer usar)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
 |---|---|---|---|---|
@@ -130,15 +130,15 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-58 | **Fluxo super amigável para usuário super leigo:** dois cliques num `.deb` abre janela simples com **nome e desenho do programa e botão grande Instalar**; barra de progresso com **frases de gente** (“preparando”, “instalando”, “quase lá”); fim com **Pronto!** e botão **Abrir agora**, ícone criado; **nenhuma palavra técnica** na tela (dependência, repositório, contêiner, VM) e erro só em **linguagem simples**, dizendo o que fazer, sem código de erro | Essencial | D-17, D-05 | Roteiro com pessoa leiga de teste: instalar `.deb` só clicando; captura das telas sem jargão; falha forçada mostra frase simples e saída clara |
 | RF-52 | Usuário avançado tem **terminais específicos** — sistema FreeBSD, Debian e contêiner da aplicação — atrás de confirmação, sem alcançar a home oficial e com **ponto de volta** | Importante | D-15 | Abrir cada terminal pede confirmação; dentro do contêiner não se alcança a home oficial; restaurar ponto de volta desfaz mexida de teste |
 
-### 3.5.1 Programas Windows com Wine invisível (D-16)
+### 3.5.1 Programas .exe/.msi com Wine invisível (D-16)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
 |---|---|---|---|---|
 | RF-53 | **Wine escondido na camada, configurado de fábrica**: a pessoa comum nunca vê tela, nome ou erro do Wine | Essencial | D-16, D-05 | Instalar/abrir programa de teste: nenhuma tela ou mensagem menciona Wine |
 | RF-54 | **Dois cliques** num `.exe`/`.msi` instala **isolado no contêiner da aplicação**, cria ícone e abre como programa comum; desinstalar remove o contêiner perguntando guardar arquivos | Essencial | D-16, D-09 | Pacote de teste instala e abre só com dois cliques; contêiner não vê home oficial nem vizinho; desinstalar sem resto |
-| RF-55 | **Lista honesta Windows** (funciona/ressalva/não funciona/não testado, versão e data); fora dela, **mensagem simples antes**, sem erro técnico cru | Essencial | D-16 | Programa fora da lista é barrado antes com mensagem leiga; lista confere com testes |
-| RF-56 | **VM Windows invisível só com licença do próprio usuário**; o P4UOS nunca distribui Windows, chave ou material da Microsoft | Essencial | D-16 | Inventário da ISO/repositório sem material Microsoft; fluxo de VM pede a licença da pessoa |
-| RF-57 | Terminal avançado do contêiner Windows atrás de confirmação, sem alcançar a home oficial e com **ponto de volta** | Importante | D-16 | Abrir pede confirmação; dentro não se alcança a home oficial; restaurar desfaz mexida de teste |
+| RF-55 | **Lista honesta de programas .exe/.msi** (funciona/ressalva/não funciona/não testado, versão e data); fora dela, **mensagem simples antes**, sem erro técnico cru | Essencial | D-16 | Programa fora da lista é barrado antes com mensagem leiga; lista confere com testes |
+| RF-56 | **VM de sistema proprietário de terceiro só com licença do próprio usuário**; o P4UOS nunca distribui sistema proprietário de terceiro, chave ou material do fabricante de terceiro | Essencial | D-16 | Inventário da ISO/repositório sem material do fabricante de terceiro; fluxo de VM pede a licença da pessoa |
+| RF-57 | Terminal avançado do contêiner .exe/.msi atrás de confirmação, sem alcançar a home oficial e com **ponto de volta** | Importante | D-16 | Abrir pede confirmação; dentro não se alcança a home oficial; restaurar desfaz mexida de teste |
 
 ### 3.6 Home isolada por programa (D-09)
 
@@ -191,8 +191,8 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-73 | **Fork suave simples + VM Linux só com Debian:** poucas peças nossas separadas, **sem mexer no kernel no começo**; atualização oficial reaplica/testa/publica só verde. **M7 — Linux invisível** usa **só base Debian mínima oficial verificada**, contêiner isolado por programa `.deb` com dois cliques, dorme sem uso e reconstrói em correção crítica com ponto de volta | Essencial | D-27 | Inventário das peças do fork sem remendo de kernel inicial; `.deb` de teste instala/abre isolado; base dormindo sem uso; reconstrução crítica simulada com volta atrás |
 | RF-71 | **Bootloader amigável:** cara nossa sobre o bootloader oficial, logo animada própria, abertura silenciosa sem logs, **Esc** com detalhes e menu simples por teclado (Continuar, Ver detalhes, Voltar à versão anterior, Desligar), passagem limpa ao login; configuração oficial primeiro e peça separada testada a cada base se não bastar | Essencial | D-24, D-23 | Boot gravado em VM/hardware: sem log normal, Esc/menu funcionam, voltar versão alcançável, login sem texto técnico; firmware declarado como limite |
 | RF-74 | **Defesa em camadas contra vírus:** programa de fora (baixado, `.deb`, `.exe`/`.msi`) nasce **isolado** no contêiner/caixa dele, sem enxergar a home oficial, sem poder de administrador e sem alterar kernel/bootloader/base lacrada; **desinstalar remove o contêiner e o vírus junto** sem resto; elevação só no momento certo em janela do sistema; **ponto de volta limpo** automático com volta em um clique sem perder o cofre; **atualização oficial rápida** sem segurar correção. Limite honesto: **impossível absoluto não existe**, isolamento não é antivírus | Essencial | D-28 | Instalar programa de teste malicioso simulado: não lê home oficial/outra caixa, não eleva, não altera base; desinstalar apaga contêiner inteiro; volta ao ponto limpo preserva cofre; correção oficial simulada entra sem esperar peça nossa |
-| RF-75 | **Sem loja; usuário do Windows confortável (critério central):** não existe loja/catálogo/servidor/curadoria nossos; quer programa Windows, a pessoa baixa da **fonte oficial** e instala por **dois cliques** no `.exe`/`.msi` (M8); quer programa Linux Debian, baixa da fonte oficial e instala por **dois cliques** no `.deb` (M7); sempre **isolado**, **sem palavra técnica**, sem terminal. M3 é só a seleção de fábrica dos pacotes oficiais | Essencial | D-29, D-05 | Roteiro com pessoa que vem do Windows: instalar um `.exe` e um `.deb` de teste só com dois cliques, sem loja/terminal/jargão, ambos isolados e com ícone; inventário sem catálogo/servidor nosso |
-| RF-76 | **Wine em Wayland direto por padrão; Xwayland automático:** todo programa Windows do M8 nasce em **Wayland direto**; na **primeira abertura**, o sistema detecta por trás se janela/tela/resposta funcionam e, se o programa exigir a ponte, troca sozinho para **Xwayland**, **guarda a escolha no contêiner da aplicação** e reusa nas próximas aberturas; após **atualização do Wine**, retesta e volta ao direto se passar. A pessoa comum **nunca vê nem escolhe** o caminho; lista honesta registra caminho provado, com testes de **tela, GPU e captura** | Essencial | D-31, D-16, D-22 | Programa de teste abre em Wayland direto; programa que exige ponte é detectado na primeira abertura e reabre em Xwayland sem pergunta; escolha consta do contêiner; após atualizar o Wine há reteste registrado; nenhum texto/tela para leigo menciona Wayland/Xwayland; lista honesta traz caminho e tela/GPU/captura por programa |
+| RF-75 | **Sem loja; pessoa comum confortável (critério central):** não existe loja/catálogo/servidor/curadoria nossos; quer programa .exe/.msi, a pessoa baixa da **fonte oficial** e instala por **dois cliques** no `.exe`/`.msi` (M8); quer programa Linux Debian, baixa da fonte oficial e instala por **dois cliques** no `.deb` (M7); sempre **isolado**, **sem palavra técnica**, sem terminal. M3 é só a seleção de fábrica dos pacotes oficiais | Essencial | D-29, D-05 | Roteiro com pessoa comum: instalar um `.exe` e um `.deb` de teste só com dois cliques, sem loja/terminal/jargão, ambos isolados e com ícone; inventário sem catálogo/servidor nosso |
+| RF-76 | **Wine em Wayland direto por padrão; Xwayland automático:** todo programa .exe/.msi do M8 nasce em **Wayland direto**; na **primeira abertura**, o sistema detecta por trás se janela/tela/resposta funcionam e, se o programa exigir a ponte, troca sozinho para **Xwayland**, **guarda a escolha no contêiner da aplicação** e reusa nas próximas aberturas; após **atualização do Wine**, retesta e volta ao direto se passar. A pessoa comum **nunca vê nem escolhe** o caminho; lista honesta registra caminho provado, com testes de **tela, GPU e captura** | Essencial | D-31, D-16, D-22 | Programa de teste abre em Wayland direto; programa que exige ponte é detectado na primeira abertura e reabre em Xwayland sem pergunta; escolha consta do contêiner; após atualizar o Wine há reteste registrado; nenhum texto/tela para leigo menciona Wayland/Xwayland; lista honesta traz caminho e tela/GPU/captura por programa |
 | RF-65 | **Referência dos módulos em tudo:** todo arquivo de documentação traz, logo após o título, a legenda **M1–M8 com nome e link** de cada módulo; documentos principais (README, AGENTS, etapas, índice e cada circuito, manual, `src/`) trazem a **tabela completa** (código, nome, função em linguagem simples, pasta em `src/`, circuito); primeira citação de cada módulo vem **com o nome junto** | Essencial | D-20 | Conferidor reprova qualquer Markdown sem a referência; varredura de títulos/citações só com código (M solto) |
 
 ## 4. Requisitos não funcionais (RNF)
@@ -235,8 +235,8 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RI-08 | …dar a qualquer programa acesso à home real por padrão, atalho ou “conveniência” | D-09 | RF-29/RF-30/RF-34 |
 | RI-09 | …destruir home temporária sem oferecer sincronizar tudo/parte antes | D-09 | RF-33 |
 | RI-18 | …copiar o sensível (documentos, fotos, senhas, chaves, histórico, arquivos pessoais) para a home isolada por padrão, ou fazer a cópia da estrutura virar atalho/espelho vivo da home principal | D-09 (ajuste de 27/12/2026) | RF-47 |
-| RI-10 | …copiar arte, ícone, nome ou marca do Windows/Microsoft (nem de terceiros) | D-05, D-11 | Revisão visual e de nomes antes de publicar |
-| RI-11 | …usar nome com “BSD”, parecido com Windows, ou P33V3S como nome do sistema | D-11 | RN-05/RN-06 |
+| RI-10 | …copiar arte, ícone, nome ou marca do sistema proprietário de terceiro (nem de terceiros) | D-05, D-11 | Revisão visual e de nomes antes de publicar |
+| RI-11 | …usar nome com “BSD”, parecido com marca de terceiro, ou P33V3S como nome do sistema | D-11 | RN-05/RN-06 |
 | RI-12 | …trocar o nome **P4UOS** ou tratar candidato antigo como nome oficial sem aprovação do criador | D-12 | RN-06 |
 | RI-13 | …ser vendido como produto | D-13 | RN-07 |
 | RI-14 | …publicar nome/dado pessoal do criador fora da exceção aprovada | D-14 | RN-10 |
@@ -245,18 +245,18 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RI-17 | …esconder limitação conhecida (Linux, hardware, tamanho) da documentação | D-04, D-14 | RF-44/RF-46 |
 | RI-19 | …prometer esconder a tela inicial do firmware da máquina, ou logo animado desde o botão de ligar | Matriz de viabilidade (etapa 4, §14) | README/manual declaram a fronteira; RF-07 vale da abertura da camada em diante |
 | RI-20 | …prometer Secure Boot de fábrica ou assinatura reconhecida sem caminho oficial pronto; nem vender SHA256 como assinatura de Secure Boot | Matriz de viabilidade (etapa 4, §14) | Guia de instalação/teste declara o limite e o passo a passo |
-| RI-21 | …prometer atualização que nunca reinicia, nunca quebra, ou desempenho igual/melhor que Windows em tudo | Matriz de viabilidade (etapa 4, §14) | RF-36/RF-37 (ponto de volta) e RNF-12 (só o medido) |
-| RI-22 | …prometer rodar **todo** programa Windows, ou driver para hardware que a base oficial não suporta | Matriz de viabilidade (etapa 4, §14) | RF-55: fora da lista honesta, não anuncia; RF-04/RF-24 avisam antes |
-| RI-23 | …distribuir Windows, chave ou qualquer material da Microsoft, ou mostrar tela/erro do Wine para a pessoa comum | D-16 | RF-53/RF-56: inventário sem material Microsoft; nenhuma tela menciona Wine |
+| RI-21 | …prometer atualização que nunca reinicia, nunca quebra, ou desempenho igual/melhor que sistema de terceiro em tudo | Matriz de viabilidade (etapa 4, §14) | RF-36/RF-37 (ponto de volta) e RNF-12 (só o medido) |
+| RI-22 | …prometer rodar **todo** programa .exe/.msi, ou driver para hardware que a base oficial não suporta | Matriz de viabilidade (etapa 4, §14) | RF-55: fora da lista honesta, não anuncia; RF-04/RF-24 avisam antes |
+| RI-23 | …distribuir sistema proprietário de terceiro, chave ou qualquer material do fabricante de terceiro, ou mostrar tela/erro do Wine para a pessoa comum | D-16 | RF-53/RF-56: inventário sem material do fabricante de terceiro; nenhuma tela menciona Wine |
 | RI-25 | …rodar o dia a dia como administrador, elevar em silêncio ou de forma permanente, permitir login direto como `root`, dar poder admin a programa isolado, ou trazer empresa (regras/aprovação remota/cadastro central) para o escopo inicial | D-18 | RF-59…RF-63: elevação só no momento certo com frase simples; root recusado; programa sem admin; escopo inicial só usuário comum/família opcional |
 | RI-26 | …declarar qualidade/profissionalismo sem prova, esconder risco conhecido, ou deixar decisão/requisito órfão sem circuito, módulo e teste | D-21 | Registro de riscos e rastreabilidade conferidos; conferidor verde |
-| RI-27 | …prometer **sessão X11**, tratar `freebsd-update` como caminho principal, descrever pkgbase como “ainda em evolução”, ou anunciar programa X11 antigo ou Windows sem o teste de Wayland direto/Xwayland automático (tela/GPU/captura) na lista honesta | D-22 | RF-67/RF-68; varredura da documentação e conferidor sem premissa velha |
+| RI-27 | …prometer **sessão X11**, tratar `freebsd-update` como caminho principal, descrever pkgbase como “ainda em evolução”, ou anunciar programa X11 antigo ou .exe/.msi sem o teste de Wayland direto/Xwayland automático (tela/GPU/captura) na lista honesta | D-22 | RF-67/RF-68; varredura da documentação e conferidor sem premissa velha |
 | RI-28 | …segurar correção de segurança oficial porque peça nossa quebrou, publicar base nova sem teste automático verde, ou manter remendo sem dono/teste/revisão/plano de saída | D-23 | RF-70/RNF-20: portão automático e inventário por release |
 | RI-30 | …deixar VM/base Linux velha, sem suporte ou com correção crítica pendente esquecida, usar ISO/base de origem não verificada, ou refazer VM apagando contêiner/arquivo sem migração e ponto de volta | D-25 | RF-72: inventário de versão/suporte/correções, origem verificada e migração provada |
 | RI-31 | …prometer `.rpm`/Rocky no desenho inicial, fingir instalação de pacote fora do desenho, ou complicar o fork suave mexendo no kernel antes da hora | D-27 | RF-73: `.rpm` de teste recebe explicação simples; inventário do fork sem remendo inicial de kernel |
 | RI-29 | …prometer apagar a tela do firmware, esconder recuperação/voltar versão atrás do boot bonito, ou trocar o bootloader por fork divergente sem passar pelos degraus D-23 | D-24 | RF-71: Esc/menu/recuperação provados; guia declara firmware e Secure Boot |
 | RI-32 | …prometer sistema **impossível de invadir**, antivírus milagroso ou proteção absoluta; rodar programa de fora solto/com admin/enxergando a home oficial; deixar resto ao desinstalar; ou segurar correção oficial | D-28 | RF-74/RNF-21: varredura de promessa absoluta; teste de contenção, remoção inteira e volta ao ponto limpo |
-| RI-33 | …prometer ou construir **loja de instalação**, catálogo, servidor ou curadoria nossos; exigir conta/loja/terminal/palavra técnica para instalar programa Windows ou Linux Debian da fonte oficial | D-29 | RF-18/RF-75: inventário sem loja/catálogo/servidor nosso; roteiro Windows+Debian só com dois cliques |
+| RI-33 | …prometer ou construir **loja de instalação**, catálogo, servidor ou curadoria nossos; exigir conta/loja/terminal/palavra técnica para instalar programa .exe/.msi ou Linux Debian da fonte oficial | D-29 | RF-18/RF-75: inventário sem loja/catálogo/servidor nosso; roteiros .exe/.msi e Debian só com dois cliques |
 | RI-34 | …colocar Xwayland como padrão do Wine, mostrar/pedir escolha Wayland/Xwayland à pessoa comum, esquecer a escolha fora do contêiner, não retestar após atualizar o Wine, ou anunciar programa sem caminho e testes de tela/GPU/captura na lista honesta | D-31 | RF-76: roteiro de primeira abertura/reabertura/atualização do Wine e lista honesta conferidos |
 | RI-24 | …encher a ISO/disco com base Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
@@ -276,18 +276,18 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | CU-10 | Atualizar o sistema (e voltar atrás se quebrar) | Pessoa usuária | RF-19, RF-36…RF-38, RF-67 |
 | CU-11 | Testar a ISO antes de publicar | Criador | RF-06, RF-45, RN-08 |
 | CU-12 | Conferir o que funciona (Linux/hardware) | Pessoa usuária/criador | RF-24, RF-27, RF-46 |
-| CU-13 | Usar programa Windows da lista (dois cliques no .exe/.msi, sem ver o Wine) | Pessoa usuária | RF-53…RF-57, RF-68, RF-76 (Wayland direto/Xwayland automático) |
+| CU-13 | Usar programa .exe/.msi da lista (dois cliques no .exe/.msi, sem ver o Wine) | Pessoa usuária | RF-53…RF-57, RF-68, RF-76 (Wayland direto/Xwayland automático) |
 | CU-14 | Aprovar ação de administrador com a senha, só naquele momento | Pessoa usuária | RF-59…RF-62, RNF-17, RI-25 |
 | CU-15 | Usar conta de família com cofre próprio (opcional) | Família | RF-63 |
 | CU-16 | Integrar base/correção oficial nova no fork suave | Mantenedor/criador | RN-12, RF-69, RF-70, RNF-20, RI-28 |
 | CU-17 | Instalar sem querer um programa malicioso e removê-lo sem comprometer o sistema | Pessoa usuária | RF-74, RNF-21, RI-32 |
-| CU-18 | Abrir programa Windows que exige a ponte, sem saber que ela existe | Pessoa usuária | RF-53…RF-57, RF-68, RF-76, RI-34 |
+| CU-18 | Abrir programa .exe/.msi que exige a ponte, sem saber que ela existe | Pessoa usuária | RF-53…RF-57, RF-68, RF-76, RI-34 |
 
 ```mermaid
 flowchart LR
     U["Pessoa usuária"] --> CU1["Instalar e entrar<br/>CU-01, CU-02"]
     U --> CU2["Usar com dois cliques<br/>CU-04…CU-09"]
-    U --> CU3["Linux/Windows isolados<br/>CU-06, CU-13"]
+    U --> CU3["Linux e programas .exe/.msi isolados<br/>CU-06, CU-13"]
     U --> CU4["Aprovar admin só<br/>no momento certo · CU-14"]
     F["Família opcional"] --> CU5["Conta com cofre próprio<br/>CU-15"]
     E["Empresa — futuro"] -.-> CU6["Regras e cadastro central<br/>fora do escopo inicial"]
@@ -315,7 +315,7 @@ flowchart LR
 | D-01/D-02 base oficial, sem suporte ao kernel | RN-01…RN-03, RF-37, RF-38, RNF-06, RI-01, RI-02 |
 | D-03 degraus até fork | RN-04, RF-39, RI-02 |
 | D-04 Linux de fábrica + lista honesta | RF-04, RF-24…RF-28, RF-46, RNF-08, RI-05, RI-06, RI-17 |
-| D-05 simples como Windows | RF-01…RF-13, RF-19, RF-21…RF-23, RF-35, RF-36, RF-40, RNF-01, RNF-02, RI-03, RI-04 |
+| D-05 simples para quem só quer usar | RF-01…RF-13, RF-19, RF-21…RF-23, RF-35, RF-36, RF-40, RNF-01, RNF-02, RI-03, RI-04 |
 | D-06 sem mexer em bootloader/kernel | RN-01, RI-01 |
 | D-07 limpo, um de cada | RF-10, RF-14…RF-20, RNF-03, RI-07 |
 | D-08 KDE Plasma | RF-05, RF-09, RF-10, RF-15 |
@@ -325,7 +325,7 @@ flowchart LR
 | D-13 aprendizado, não vender | RN-07, RI-13 |
 | D-14 documentação para leigo | RN-10, RF-06, RF-24, RF-41…RF-46, RNF-08, RNF-11, RNF-14, RI-14, RI-15, RI-17 |
 | D-15 Linux por VM invisível | RF-25…RF-28, RF-48…RF-52, RI-05 |
-| D-16 Windows por Wine invisível | RF-53…RF-57, RI-22, RI-23 |
+| D-16 Programas .exe/.msi por Wine invisível | RF-53…RF-57, RI-22, RI-23 |
 | D-17 leveza e fluxo super leigo | RF-58, RNF-15, RNF-16, RI-24 |
 | D-18 contas e segurança, usuário comum primeiro | RF-59…RF-63, RNF-17, RI-25 |
 | D-19 diagramas para tudo | RF-64 |
@@ -347,8 +347,8 @@ sempre mostrando ao criador e só implementando depois do “pode”.
 > D26: nunca VM velha vulnerável esquecida.
 
 | D-28 defesa em camadas contra vírus | RF-74, RNF-21, RI-32, CU-17 |
-| D-29 sem loja; usuário do Windows confortável | RF-18, RF-39, RF-75, RI-33, CU-09 |
+| D-29 sem loja; pessoa comum confortável | RF-18, RF-39, RF-75, RI-33, CU-09 |
 
 > D30: defesa em camadas contra vírus — RF-74/RNF-21/RI-32/CU-17; impossível absoluto não existe, a promessa é vírus preso sem comprometer o sistema.
 
-> D31: sem loja de instalação — RF-75/RI-33; critério central é o usuário do Windows confortável instalando Windows ou Linux Debian por dois cliques da fonte oficial, isolado e sem palavra técnica.
+> D31: sem loja de instalação — RF-75/RI-33; critério central é o pessoa comum confortável instalando programa .exe/.msi ou Linux Debian por dois cliques da fonte oficial, isolado e sem palavra técnica.

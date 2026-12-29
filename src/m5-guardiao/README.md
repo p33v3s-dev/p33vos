@@ -1,6 +1,6 @@
 # M5 · Guardião da home isolada
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../m1-configuracao/README.md) · [M2 — Instalador](../m2-instalador/README.md) · [M3 — Programas](../m3-programas/README.md) · [M4 — Atualizador](../m4-atualizador/README.md) · [M5 — Guardião](README.md) · [M6 — Perfil KDE](../m6-perfil-kde/README.md) · [M7 — Linux invisível](../m7-linux/README.md) · [M8 — Wine invisível](../m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../../docs/circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../m1-configuracao/README.md) · [M2 — Instalador](../m2-instalador/README.md) · [M3 — Programas](../m3-programas/README.md) · [M4 — Atualizador](../m4-atualizador/README.md) · [M5 — Guardião](README.md) · [M6 — Perfil KDE](../m6-perfil-kde/README.md) · [M7 — Linux invisível](../m7-linux/README.md) · [M8 — Wine invisível](../m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../../docs/circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** o Guardião cria a caixa de cada programa e é a única porta do cofre.

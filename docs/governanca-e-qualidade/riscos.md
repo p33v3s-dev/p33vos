@@ -1,6 +1,6 @@
 # Registro de riscos
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** o que pode dar errado, quem é dono de cada risco e qual é a resposta decidida.
@@ -12,11 +12,11 @@ Risco registrado não é medo: é plano. Cada risco tem dono (módulo), sinal de
 |---|---|---|---|---|
 | R-01 | Base oficial nova quebra a camada | Alto | Ponto de volta antes de atualizar; reaplicar camada em VM e só publicar verde; rollback em poucos cliques | M4 — Atualizador |
 | R-02 | Hardware sem driver oficial | Alto | Lista honesta, aviso antes de instalar, nunca promessa universal | M2 — Instalador |
-| R-03 | Pacote Linux/Windows não roda isolado | Médio | Lista honesta, mensagem simples antes, contêiner removível sem resto | M7 — Linux invisível · M8 — Wine invisível |
+| R-03 | Pacote Linux ou .exe/.msi não roda isolado | Médio | Lista honesta, mensagem simples antes, contêiner removível sem resto | M7 — Linux invisível · M8 — Wine invisível |
 | R-04 | Programa malicioso tenta sair da caixa | Alto | Home isolada nos dois sentidos, sem admin, sincronização só aprovada | M5 — Guardião |
 | R-05 | Cópia da estrutura vaza o sensível | Alto | Lista segura de fábrica, “na dúvida, não copia”, teste dedicado | M5 — Guardião |
 | R-06 | Atualização quebra e pessoa fica sem sistema | Alto | Ponto de volta ZFS/ambiente de boot anterior preservado, atualização pelo pkgbase e volta atrás provada em VM | M4 — Atualizador |
-| R-11 | Programa X11 antigo estranha o Xwayland ou programa Windows estranha Wayland direto/exige a ponte (tela, GPU, captura) | Médio | Wine em Wayland direto por padrão, detecção automática na primeira abertura, escolha guardada no contêiner, reteste após atualizar o Wine e teste próprio na lista honesta do M8 antes de anunciar; limite dito antes; nunca prometer sessão X11 (D23/D34, RF-68/RF-76) | M6 — Perfil KDE · M8 — Wine invisível |
+| R-11 | Programa X11 antigo estranha o Xwayland ou programa .exe/.msi estranha Wayland direto/exige a ponte (tela, GPU, captura) | Médio | Wine em Wayland direto por padrão, detecção automática na primeira abertura, escolha guardada no contêiner, reteste após atualizar o Wine e teste próprio na lista honesta do M8 antes de anunciar; limite dito antes; nunca prometer sessão X11 (D23/D34, RF-68/RF-76) | M6 — Perfil KDE · M8 — Wine invisível |
 | R-12 | Base fixada sai de suporte ou premissa oficial muda (método/sessão) | Alto | Reconferir fontes oficiais a cada troca de base (RNF-19); 15.2 até 30/09/2027, série 15 até 31/12/2029; trocar a base pelo pkgbase com ponto de volta | M2 — Instalador · M4 — Atualizador |
 | R-07 | Disco enche com bases/contêineres | Médio | Base mínima sob demanda, limpeza automática, desinstalar devolve espaço, medição por release | M7 — Linux invisível |
 | R-08 | Nome/marca de terceiro em arte ou texto | Médio | Arte própria, revisão visual e de nomes antes de publicar | M6 — Perfil KDE |

@@ -1,6 +1,6 @@
 # Etapa 4 — Projeto conceitual
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** o centro do projeto: o que o P4UOS é, para quem é e o que ele promete — e o que não promete.
@@ -35,7 +35,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](../circuitos/08-exe-msi.md) |
 
 ## Sumário
 
@@ -58,10 +58,10 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 ## 1. Sumário executivo: a promessa
 
 O **P4UOS — Private for you OS** é um sistema de desktop para o dia a dia,
-**simples como o Windows para quem usa** e **privado por desenho**: a home
+**simples para quem só quer usar para quem usa** e **privado por desenho**: a home
 da pessoa é um cofre, cada programa roda isolado fora dela e arquivo só
-atravessa a fronteira quando a pessoa aprova. Quem vem do Windows tem que
-se sentir confortável: quer programa do Windows, baixa da fonte oficial e
+atravessa a fronteira quando a pessoa aprova. Quem só quer usar tem que
+se sentir confortável: quer programa .exe/.msi, baixa da fonte oficial e
 instala por dois cliques no `.exe`/`.msi`; quer programa do Linux Debian,
 baixa da fonte oficial e instala por dois cliques no `.deb` — **sem loja**,
 sem terminal e sem palavra técnica (D31).
@@ -110,13 +110,13 @@ está trabalhando sem pensar no sistema”.
 
 Dentro do domínio: instalar por telas guiadas; ligar e entrar sem susto
 (bootloader amigável, login simples); desktop KDE limpo em sessão Wayland;
-poucos programas selecionados; instalar Windows/Debian por dois cliques, sem loja; atualizar com um clique e volta atrás; home isolada; contas simples e
+poucos programas selecionados; instalar programas .exe/.msi e Debian por dois cliques, sem loja; atualizar com um clique e volta atrás; home isolada; contas simples e
 seguras para o usuário comum; defesa em camadas mesmo se o leigo instalar
 um vírus.
 
 Fora do domínio: fork divergente ou suporte eterno da base; driver para
 hardware que o FreeBSD oficial não suporta; prometer que roda tudo de Linux
-ou de Windows; distribuir Windows/Microsoft; copiar arte ou marca de
+ou de programas .exe/.msi; distribuir sistema proprietário de terceiro nem material do fabricante dele; copiar arte ou marca de
 terceiros; começar por empresa; vender produto. É aprendizado público para
 popularizar o FreeBSD e para o criador usar em casa no futuro.
 
@@ -128,7 +128,7 @@ saber onde passa o cano; quem constrói não derruba a estrutura.
 
 | Ator | Quem é | O que espera do sistema |
 |------|--------|-------------------------|
-| **Usuário comum** | Pessoa que usa computador no dia a dia e conhece o jeito Windows de usar | Ligar, entrar, dois cliques, tudo funcionando; nunca ver terminal nem mensagem assustadora |
+| **Usuário comum** | Pessoa que usa computador no dia a dia e só quer usar sem complicação | Ligar, entrar, dois cliques, tudo funcionando; nunca ver terminal nem mensagem assustadora |
 | **O criador** | Dono do projeto; aprova escopo, testa artefato e autoriza publicar | Ver funcionando de verdade antes de publicar; aprender construindo; usar em casa no futuro |
 | **Administrador da casa** | Quem instala e cuida do computador da família (pode ser o próprio usuário, na mesma conta única) | Instalador gráfico claro, atualização com um clique e volta atrás, senha definida na instalação; aprova administrador só no momento certo |
 | **Família (opcional)** | Outras pessoas da casa, cada uma com sua conta | Cofre próprio sem enxergar o dos outros; só a conta designada aprova administrador |
@@ -179,7 +179,7 @@ flowchart TB
     CR["O criador<br/>aprova, testa, autoriza publicar"] --> S
     S --> F["FreeBSD oficial<br/>kernel, bootloader, pacotes, correções"]
     S --> HW["Hardware suportado<br/>vídeo, rede, som, disco"]
-    S --> DL["Fontes oficiais de programas<br/>.deb Debian · .exe/.msi Windows"]
+    S --> DL["Fontes oficiais de programas<br/>.deb Debian · .exe/.msi"]
     T["Usuário avançado"] -.->|"Esc e terminais atrás de confirmação"| S
 ```
 
@@ -243,7 +243,7 @@ flowchart LR
         UC7["UC-07 Sincronizar arquivos<br/>escolhidos"]
         UC8["UC-08 Ver detalhes<br/>Esc"]
         UC9["UC-09 Voltar atrás"]
-        UC10["UC-10 Rodar programa Windows<br/>sem ver o Wine"]
+        UC10["UC-10 Rodar programa .exe/.msi<br/>sem ver o Wine"]
         UC11["UC-11 Aprovar administrador<br/>só no momento certo"]
     end
     U --> UC1 & UC3 & UC4 & UC6 & UC7 & UC8 & UC10 & UC11
@@ -317,10 +317,10 @@ apertar nada.
 algo, o administrador volta ao estado anterior pelo mecanismo de volta atrás
 do atualizador (desenho na etapa 5), sem reinstalar e sem perder a home real.
 
-**UC-10 — Rodar programa Windows sem ver o Wine.** Dois cliques num
+**UC-10 — Rodar programa .exe/.msi sem ver o Wine.** Dois cliques num
 `.exe`/`.msi` instala isolado no contêiner e cria ícone, com o Wine
 escondido e configurado de fábrica; lista honesta barra antes, com
-mensagem simples, o que não funciona; VM Windows só com licença do usuário.
+mensagem simples, o que não funciona; VM de sistema proprietário de terceiro só com licença do usuário.
 
 **UC-11 — Aprovar administrador só no momento certo (D-18).** Pré-condição:
 conta única criada na instalação, comum no dia a dia. Fluxo: ação que
@@ -347,7 +347,7 @@ sequenceDiagram
 
 ## 9. Experiência e imagem conceitual
 
-![Imagem conceitual do P4UOS — as 4 telas](../../assets/conceito/conceito-p4uos-v2.png)
+![Imagem conceitual do P4UOS — as 4 telas](../../assets/conceito/conceito-p4uos-v3.png)
 
 1. **Liga sem susto** — bootloader amigável: logo animada própria, nenhum
    log no uso normal; **Esc** mostra detalhes e menu simples (Continuar,
@@ -360,7 +360,7 @@ sequenceDiagram
 4. **Seus arquivos no cofre** — home oficial no centro, programas fora
    dela; só entra e sai o que a pessoa aprovar na sincronização.
 
-![Circuito completo do P4UOS](../../assets/conceito/circuito-completo-v4.png)
+![Circuito completo do P4UOS](../../assets/conceito/circuito-completo-v5.png)
 
 ![Bootloader amigável do P4UOS](../../assets/conceito/bootloader-amigavel-v1.png)
 
@@ -398,13 +398,13 @@ momento certo; ponto de volta limpo; atualização oficial rápida.
 
 **Não há loja de instalação** (D31): sem catálogo, servidor nem curadoria
 nossos para manter. O **M3 — Programas de fábrica** é só a seleção enxuta
-dos pacotes oficiais. O resto entra do jeito que o usuário do Windows já
+dos pacotes oficiais. O resto entra do jeito que o pessoa comum já
 conhece: baixar da fonte oficial e clicar duas vezes.
 
 | A pessoa quer | Ela faz | Por trás, sem ela ver | Limite honesto |
 |---|---|---|---|
 | Programa Linux Debian | dois cliques no `.deb` | **M7** acorda a VM Debian mínima oficial verificada, cria contêiner isolado, instala dependências dentro dele, cria ícone | só Debian; `.rpm`/Rocky fora do desenho inicial, sem promessa; GPU pesada/jogo pode sofrer |
-| Programa Windows | dois cliques no `.exe`/`.msi` | **M8** instala isolado com Wine escondido de fábrica, cria ícone, janela em Wayland direto por padrão (Xwayland automático se exigir) | compatibilidade parcial; lista honesta barra antes; VM Windows só com licença da pessoa |
+| Programa .exe/.msi | dois cliques no `.exe`/`.msi` | **M8** instala isolado com Wine escondido de fábrica, cria ícone, janela em Wayland direto por padrão (Xwayland automático se exigir) | compatibilidade parcial; lista honesta barra antes; VM de sistema proprietário de terceiro só com licença da pessoa |
 | Programa do sistema | já vem de fábrica | **M3** seleção oficial, atualizada com a base pelo **M4** | poucos e selecionados; favorito fora da seleção entra por dois cliques |
 
 A base Debian tem ciclo de vida seguro (D26): origem oficial verificada,
@@ -428,7 +428,7 @@ futuro registrado, fora do escopo inicial. Circuito:
 | Atributo | Como se prova |
 |---|---|
 | Simplicidade | pessoa comum instala, entra e usa sem terminal; super leigo instala `.deb`/`.exe` só com Instalar → Pronto!/Abrir agora, zero jargão |
-| Conforto de quem vem do Windows | roteiro: instalar um `.exe` e um `.deb` da fonte oficial só com dois cliques, sem loja (RF-75) |
+| Conforto de quem só quer usar | roteiro: instalar um `.exe` e um `.deb` da fonte oficial só com dois cliques, sem loja (RF-75) |
 | Privacidade | programa de teste não lê a home oficial; sincronização só do aprovado |
 | Defesa em camadas | vírus de teste preso na caixa, sem cofre/admin/base; desinstalar apaga tudo (RF-74) |
 | Suporte do fabricante | inventário base/camada/módulos/remendos; correção oficial reaplica e testa, publica só verde |
@@ -461,17 +461,16 @@ flowchart LR
     C --> D["Login, desktop, programas<br/>✅ tudo nossa camada"]
 ```
 
-A promessa “simples como o Windows” vale **do momento em que o sistema
-assume em diante**. Antes disso manda o firmware da máquina — nem o
-Windows esconde essa parte.
+A promessa “simples para quem só quer usar” vale **do momento em que o sistema
+assume em diante**. Antes disso manda o firmware da máquina — nenhum sistema esconde essa parte.
 
 ### 14.2 Matriz por recurso
 
 | Recurso | Classe | Como / por quê (evidência) | Limite honesto | Alternativa / decisão recomendada |
 |---|---|---|---|---|
-| **Instalador gráfico tipo Windows** (próximo, próximo, concluir) | ✅ Só nossa camada | O instalador oficial `bsdinstall` é em modo texto e roteirizável por alvos separados (etapa 2, §2.7); o nosso é um programa gráfico da camada sobre as ferramentas oficiais de particionamento/instalação. Não alteramos o instalador do fabricante: simplesmente não o usamos como interface. | Precisa de vídeo/teclado/mouse funcionando no ambiente de instalação; em hardware sem driver gráfico, a tela pode cair para modo básico. | Instalador nosso em tela cheia; se o gráfico falhar, caminho de reserva simples e aviso claro — nunca terminal para o usuário comum (RI-03). |
+| **Instalador gráfico simples e guiado** (próximo, próximo, concluir) | ✅ Só nossa camada | O instalador oficial `bsdinstall` é em modo texto e roteirizável por alvos separados (etapa 2, §2.7); o nosso é um programa gráfico da camada sobre as ferramentas oficiais de particionamento/instalação. Não alteramos o instalador do fabricante: simplesmente não o usamos como interface. | Precisa de vídeo/teclado/mouse funcionando no ambiente de instalação; em hardware sem driver gráfico, a tela pode cair para modo básico. | Instalador nosso em tela cheia; se o gráfico falhar, caminho de reserva simples e aviso claro — nunca terminal para o usuário comum (RI-03). |
 | **Boot silencioso** (nenhum log visível) | ✅ Só nossa camada | `boot_mute` suprime a saída do console do kernel e é variável oficial do carregador (etapa 2, §2.3); `rc_startmsgs`/`rc_info` calam os serviços; menu e espera são configuração do `loader`. | Silenciar não é o mesmo que animar: a abertura bonita começa quando a nossa camada assume a tela. | Configuração oficial + tela própria assim que possível; critério RF-07 gravado em VM. |
-| **Logo animado na abertura** | ⚠️ Possível com limite | A animação é arte e programa nossos, exibidos pela camada depois que a base sobe o suficiente para desenhar. O carregador oficial não tem animação estilo Windows de fábrica (etapa 2, §2.3). | Os primeiros instantes (firmware + janela do carregador) não têm a nossa animação. Prometer "logo desde o botão de ligar" seria falso. | Logo animado da nossa camada o mais cedo que a base permitir; medir e registrar esse tempo em hardware de referência. |
+| **Logo animado na abertura** | ⚠️ Possível com limite | A animação é arte e programa nossos, exibidos pela camada depois que a base sobe o suficiente para desenhar. O carregador oficial não tem animação simples e familiar de fábrica (etapa 2, §2.3). | Os primeiros instantes (firmware + janela do carregador) não têm a nossa animação. Prometer "logo desde o botão de ligar" seria falso. | Logo animado da nossa camada o mais cedo que a base permitir; medir e registrar esse tempo em hardware de referência. |
 | **Esc mostra detalhes / Esc volta** | ⚠️ Possível com limite | Durante a nossa tela de abertura, a tecla é nossa: alternamos logo ↔ mensagens reais registradas. Antes disso, quem lê o teclado é o firmware/carregador oficial. | Esc nos primeiríssimos instantes pode abrir menu do firmware ou do carregador, fora do nosso controle. | Esc vale na abertura da camada (UC-08/RF-08); documentar que Esc muito cedo é da máquina, não do P4UOS. |
 | **Login gráfico simples** | ✅ Só nossa camada | O Handbook instrui pacotes oficiais; o gerenciador de login preferido do KDE é o SDDM, instalado por `pkg` e ligado no `rc.conf` (etapa 2, §2.2), já com correções para iniciar **sob KWin Wayland**. Tema e textos são nossos. | Depende do driver gráfico suportado; sem ele, modo básico. Login em sessão X11 não existe mais no Plasma 6.8. | SDDM sob KWin Wayland com tema próprio roxo/preto, arte nossa, sem copiar tela de terceiros (RI-10, RF-68). |
 | **Desktop KDE limpo** | ✅ Só nossa camada | KDE Plasma é ambiente suportado por pacote oficial, inclusive instalação mínima (etapa 2, §2.2); o **Plasma 6.8.4 é exclusivo Wayland** (6.7 foi o último com sessão X11). Perfil, barra, ícones e programas são seleção e configuração nossas. | KDE é pesado para máquina muito fraca; efeitos dependem da GPU suportada. **Sessão X11 não é entregável** pelo pacote oficial — programa X11 roda via Xwayland. | Instalação mínima + perfil nosso em **sessão Wayland desde o nascimento**; efeitos desligados por padrão em hardware fraco; Wayland direto/Xwayland automático testados na lista honesta (tela/GPU/captura). |
@@ -485,14 +484,14 @@ Windows esconde essa parte.
 | **Driver para hardware não suportado** | ⛔ Não possível sem o fabricante | Driver é código de kernel; escrevê-lo ou remendar o kernel quebra D1/D2 e nos torna mantenedores. | — | Contribuir ao projeto FreeBSD ou esperar o suporte oficial (degraus RN-04); enquanto isso, avisar e, quando houver, modo de reserva (ex.: rede cabeada, vídeo básico). |
 | **Secure Boot ligado, como sai da fábrica** | ⛔ Não possível só com a camada (hoje) | A Fundação FreeBSD documenta que, no processo regular (`boot1.efi` → `loader.efi` → kernel), não há verificação criptográfica entre as etapas; o método descrito combina carregador+kernel num objeto único assinado com chaves próprias, o que altera a forma da base e exige cadastrar chaves na máquina. Isso não é "só configuração" nem vem pronto para o usuário comum. | Máquina com Secure Boot ligado pode recusar a ISO/instalação não assinada por autoridade reconhecida. | Decisão recomendada: declarar o limite no guia de teste/instalação (desligar o Secure Boot ou cadastrar chave, com passo a passo), acompanhar o suporte oficial e só prometer quando o fabricante entregar caminho pronto. Nunca esconder (RI-17). |
 | **Assinatura reconhecida de fábrica** (ISO que qualquer PC aceita sem mexer na BIOS) | ⛔ Não possível sem processo externo | Assinatura reconhecida depende de autoridade de certificação/programa de assinatura e de chaves cadastradas nos firmwares — não é algo que a camada produza sozinha. | Custo, processo e manutenção de chaves fora do escopo de aprendizado atual. | SHA256 publicado para conferir a ISO (integridade), sem fingir que isso é assinatura de Secure Boot. Reavaliar só se o projeto mudar de natureza, com aprovação do criador. |
-| **Esconder a tela inicial do firmware** (logo do fabricante, mensagens da máquina) | ⛔ Não possível sem o fabricante da máquina | Quem desenha antes do sistema é o firmware do computador; nenhum sistema operacional controla isso, nem o Windows. | Algumas máquinas permitem trocar/ocultar o logo nas opções do firmware, uma a uma, manualmente. | Não prometer; documentar como parte da máquina, fora do P4UOS (RI-19). |
-| **Desempenho igual ou melhor que Windows em tudo** | ⚠️ Possível com limite | Base enxuta, poucos programas e perfil limpo ajudam; KDE e home isolada têm custo, e driver gráfico/Wi-Fi mandam no resultado real. | Emulação de teste sem aceleração e hardware fraco distorcem qualquer número; programa Linux/isolado pode ser mais lento. | Medir em hardware de referência suportado e publicar os tempos (RNF-12); prometer só o medido. |
-| **Suspender, bateria, impressora, Bluetooth, câmera** | ⚠️ Possível com limite | São serviços e drivers oficiais configuráveis pela camada quando o hardware é suportado. | Cada modelo é um caso: suspensão e Bluetooth em notebook recente são historicamente os pontos fracos fora do Windows. | Entrar na lista honesta de hardware, testados modelo a modelo; botão visível só para o que foi provado (RF-13/RF-23). |
+| **Esconder a tela inicial do firmware** (logo do fabricante, mensagens da máquina) | ⛔ Não possível sem o fabricante da máquina | Quem desenha antes do sistema é o firmware do computador; nenhum sistema operacional controla isso, nem sistema de terceiro. | Algumas máquinas permitem trocar/ocultar o logo nas opções do firmware, uma a uma, manualmente. | Não prometer; documentar como parte da máquina, fora do P4UOS (RI-19). |
+| **Desempenho igual ou melhor que sistema de terceiro em tudo** | ⚠️ Possível com limite | Base enxuta, poucos programas e perfil limpo ajudam; KDE e home isolada têm custo, e driver gráfico/Wi-Fi mandam no resultado real. | Emulação de teste sem aceleração e hardware fraco distorcem qualquer número; programa Linux/isolado pode ser mais lento. | Medir em hardware de referência suportado e publicar os tempos (RNF-12); prometer só o medido. |
+| **Suspender, bateria, impressora, Bluetooth, câmera** | ⚠️ Possível com limite | São serviços e drivers oficiais configuráveis pela camada quando o hardware é suportado. | Cada modelo é um caso: suspensão e Bluetooth em notebook recente são historicamente os pontos fracos fora do sistema proprietário de terceiro. | Entrar na lista honesta de hardware, testados modelo a modelo; botão visível só para o que foi provado (RF-13/RF-23). |
 | **Atualizar sem nunca reiniciar / sem nunca quebrar** | ⛔ Não possível prometer | Troca de kernel/base exige reiniciar para valer; qualquer atualização pode falhar. O que existe oficialmente é o ponto de volta (ambientes de boot). | — | Prometer o que dá: aviso simples, ponto de volta antes, volta atrás em poucos cliques (RF-36/RF-37). Nunca "nunca quebra". |
 | **Contas do usuário comum (uma conta, elevação curta, root trancado)** | ✅ Só nossa camada | Conta comum, grupos/permissões e elevação com senha são mecanismos oficiais da base configurados pela camada (M1/M2/M6); janela de frase simples é nossa. Programa isolado sem admin sai do isolamento (Guardião/contêiner). | Senha fraca e aprovação sem ler continuam risco; recuperação de senha esquecida é guiada e limitada, sem atalho milagroso. | Foco inicial no usuário comum (D-18): uma conta, elevação só da ação, `root` sem login direto, família opcional com cofres separados (RF-59…RF-63, circuito 09). |
 | **Empresa (regras, aprovação remota, cadastro central)** | ⚠️ Possível com limite — **futuro, fora do escopo inicial** | Peças oficiais de contas/permissões existem, mas regra central, aprovação remota e cadastro único são produto próprio a desenhar e provar. | Pesaria no desenho simples do usuário comum se entrasse agora. | Registrado no circuito 09; só entra como decisão/entrega próprias aprovadas pelo criador, sem complicar a conta única. |
 | **Mudança complexa própria em fork suave** | ⚠️ Possível com limite | Camada **M1 — Configuração** a **M8 — Wine invisível** e módulos separados nas portas oficiais permitem identidade/complexidade próprias mantendo kernel/base do fabricante; correção oficial troca a base e reaplica as peças. | Módulo precisa ser recompilado/testado a cada base; remendo excepcional cria manutenção enquanto existir. | Ordem obrigatória camada → módulo separado → contribuir ao fabricante → remendo mínimo isolado inevitável com dono/teste/revisão/plano de saída; teste automático a cada base e publicação só verde (RF-69/RF-70, modelo em `docs/arquitetura/modelo-sistema-proprio.md`). |
-| **Programa Windows por Wine invisível (.exe/.msi, dois cliques)** | ⚠️ Possível com limite | Wine escondido na camada, configurado de fábrica: instala isolado no contêiner da aplicação, cria ícone, nenhuma tela/erro do Wine para leigo; a janela roda em **Wayland direto por padrão** na sessão Wayland do M6 — Perfil KDE, com **Xwayland automático só se o programa exigir**. VM Windows invisível daria compatibilidade quase total, mas **só com licença do próprio usuário**. | Compatibilidade do Wine é parcial (jogo pesado, driver/serviço interno, anticópia tendem a falhar); **nunca distribuir Windows/Microsoft**; compartilhamento de tela, GPU e captura são pontos sensíveis nos dois caminhos (direto e ponte). | Dois cliques instala e abre; lista honesta barra antes com mensagem simples e inclui o **teste de Wayland direto/Xwayland automático** (tela/GPU/captura); terminal avançado atrás de confirmação (RF-53…RF-57, RF-68, RF-76, RI-22/RI-23/RI-27/RI-34). |
+| **Programa Programas .exe/.msi por Wine invisível (.exe/.msi, dois cliques)** | ⚠️ Possível com limite | Wine escondido na camada, configurado de fábrica: instala isolado no contêiner da aplicação, cria ícone, nenhuma tela/erro do Wine para leigo; a janela roda em **Wayland direto por padrão** na sessão Wayland do M6 — Perfil KDE, com **Xwayland automático só se o programa exigir**. VM de sistema proprietário de terceiro daria compatibilidade quase total, mas **só com licença do próprio usuário**. | Compatibilidade do Wine é parcial (jogo pesado, driver/serviço interno, anticópia tendem a falhar); **nunca distribuir sistema proprietário de terceiro nem material do fabricante dele**; compartilhamento de tela, GPU e captura são pontos sensíveis nos dois caminhos (direto e ponte). | Dois cliques instala e abre; lista honesta barra antes com mensagem simples e inclui o **teste de Wayland direto/Xwayland automático** (tela/GPU/captura); terminal avançado atrás de confirmação (RF-53…RF-57, RF-68, RF-76, RI-22/RI-23/RI-27/RI-34). |
 
 > **Plano em partes (2026-12-28):** instalador nosso sobre ferramentas
 > oficiais → bootloader amigável sobre o oficial → kernel configurado/módulos separados,
@@ -504,7 +503,7 @@ Windows esconde essa parte.
 ### 14.3 Decisões recomendadas que saem da matriz
 
 1. **A promessa pública é a da fronteira:** "da tela do instalador e do
-   login em diante, simples como o Windows" — firmware e primeiros
+   login em diante, simples para quem só quer usar" — firmware e primeiros
    instantes são da máquina e ficam declarados, não escondidos.
 2. **Secure Boot é limite declarado**, com passo a passo no guia, até o
    fabricante entregar caminho pronto. SHA256 confere integridade da ISO;
@@ -568,7 +567,7 @@ base (`versoes.md`), como manda a etapa 2.
 | Bootloader amigável (D25) | §9, §14 | boot gravado em VM; Esc alcança recuperação |
 | Só Debian, ciclo seguro (D26/D28) | §11, §14 | origem verificada; reconstrução crítica com volta |
 | Defesa em camadas (D30) | §10, §13, §14 | vírus de teste preso; desinstalar apaga a caixa |
-| Sem loja, Windows confortável (D31) | §1, §11 | roteiro `.exe` + `.deb` só com dois cliques |
+| Sem loja, pessoa comum confortável (D31) | §1, §11 | roteiro `.exe` + `.deb` só com dois cliques |
 | Diagramas e referência M1–M8 (D20/D21) | documento inteiro | conferidor reprova ausência |
 | Excelência absoluta (D29/D32) | documento inteiro | auditoria arquivo a arquivo antes de publicar |
 

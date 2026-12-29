@@ -1,6 +1,6 @@
 # Etapa 2 — Pesquisa com evidência
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** o que as fontes oficiais dizem hoje, para o desenho não nascer desatualizado.
@@ -10,7 +10,7 @@
 > nome fechado pelo criador em 2026-12-28.
 > **Estado:** especificação publicada; nada implementado ainda.
 > **Decisões de referência:** D-01…D-14 da etapa 1 (24/12/2026), com
-> atualizações registradas de 2026-12-28 (Linux/Windows, leveza, contas do
+> atualizações registradas de 2026-12-28 (Linux e programas .exe/.msi, leveza, contas do
 > usuário comum D-18 e diagramas para tudo D-19) e a **conferência de
 > premissas de 2026-12-29 (D-22)**: pkgbase caminho principal e sessão
 > Wayland, contra as fontes oficiais citadas em §2.1/§2.2.
@@ -34,7 +34,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](../circuitos/08-exe-msi.md) |
 
 
 ## 1. Pergunta da pesquisa
@@ -136,7 +136,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
   curto/zero para não mostrar contagem. Isso é **configuração**, não
   alteração do bootloader — dentro de D-06.
 - **Ressalva honesta:** o FreeBSD não traz, de fábrica, uma animação de
-  abertura estilo Windows nem um “Esc alterna detalhes” pronto como no
+  abertura simples e familiar nem um “Esc alterna detalhes” pronto como no
   4UOS. Silenciar logs é configuração; a **abertura bonita** (logo/animação)
   e o **Esc para detalhes** são trabalho da nossa camada (tela gráfica
   própria assim que possível + comportamento de tecla definido por nós),
@@ -148,7 +148,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 
 ### 2.4 Suporte Linux de fábrica — Linuxulator oficial (D-04)
 
-> **Atualização de 2026-12-28 (D-16/D17):** programa Windows entra por **Wine invisível** configurado de fábrica (dois cliques em `.exe`/`.msi`, contêiner isolado, lista honesta, nenhuma tela/erro do Wine para leigo); VM Windows só com licença do usuário, nunca distribuir Microsoft. Circuito vigente: `docs/circuitos/08-windows.md`.
+> **Atualização de 2026-12-28 (D-16/D17):** programa .exe/.msi entra por **Wine invisível** configurado de fábrica (dois cliques em `.exe`/`.msi`, contêiner isolado, lista honesta, nenhuma tela/erro do Wine para leigo); VM de sistema proprietário de terceiro só com licença do usuário, nunca distribuir material de fabricante de terceiro. Circuito vigente: `docs/circuitos/08-exe-msi.md`.
 >
 > **Atualização de 2026-12-28 (D-15/D16):** o caminho principal passou a ser **VM Linux invisível** com base Debian (`.deb`) compartilhada dormindo e contêiner isolado por aplicação, dois cliques no pacote, sem loja, terminais avançados atrás de confirmação. O Linuxulator pesquisado abaixo fica como caminho leve complementar. Circuito vigente: `docs/circuitos/06-linux.md`. **Leveza/fluxo super leigo (D-17/D18):** base mínima baixada só no primeiro uso, compartilhada, dormindo e liberando memória, compressão/deduplicação, limpeza automática; janela Instalar → frases de gente → Pronto!/Abrir agora, zero jargão (RF-58, RNF-15/RNF-16).
 
@@ -284,7 +284,7 @@ flowchart TB
 | Programa Linux importante não roda (ex. Edge) | Frustração; promessa quebrada | Lista honesta testada (D-04); navegador nativo como principal; nunca anunciar sem testar |
 | ISO grande demais (> 2 GiB da release) | Não dá para publicar a ISO como asset único | Estratégias na etapa física: imagem mínima + baixar pacotes na instalação, enxugar a seleção, ou canal aprovado pelo criador (D-10) — ISO sempre sem compactar, como asset da release |
 | Atualização quebra tela/módulo gráfico | Pessoa fica sem sistema | Atualizar base+pacotes juntos pelo pkgbase; ambiente de boot ZFS/snapshot antes; voltar atrás em poucos cliques |
-| Programa Windows estranha Wayland direto ou exige Xwayland (tela/GPU/captura) | Compartilhar tela, jogo ou captura falha sem aviso | Detecção automática na primeira abertura, escolha guardada no contêiner, reteste após atualizar o Wine e teste próprio na lista honesta do M8 antes de anunciar; limite dito antes (D-22/D-31) |
+| Programa .exe/.msi estranha Wayland direto ou exige Xwayland (tela/GPU/captura) | Compartilhar tela, jogo ou captura falha sem aviso | Detecção automática na primeira abertura, escolha guardada no contêiner, reteste após atualizar o Wine e teste próprio na lista honesta do M8 antes de anunciar; limite dito antes (D-22/D-31) |
 | Base fixada sai de suporte (15.2 até 30/09/2027) | Sistema sem correção do fabricante | Acompanhar a série 15 (até 31/12/2029), trocar a base registrada em `versoes.md` com volta atrás |
 | Nossa camada/módulos/remendos “grudam” na base e impedem trocar a base | Viramos mantenedores de fork sem querer | Camada e módulos separados/reaplicáveis; remendo mínimo inventariado com plano de saída; teste automático “base nova + peças” a cada versão e publicação só verde (D-03/D-23) |
 | Home isolada vaza ou perde dados | Segurança/confiança | Isolamento dois sentidos; sincronizar tudo/parte antes de destruir; recuperação só pela porta oficial; testes de vazamento/perda |

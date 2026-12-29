@@ -1,12 +1,12 @@
 # Circuitos do P4UOS — parte dedicada
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
 
 > [!TIP]
 > **Em uma frase:** cada circuito mostra, em desenho e passo a passo, como uma parte do sistema conversa com a outra.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-![Circuito completo do P4UOS](../../assets/conceito/circuito-completo-v4.png)
+![Circuito completo do P4UOS](../../assets/conceito/circuito-completo-v5.png)
 
 > Pedido do criador em 2026-12-28: **uma parte só para os circuitos do
 > projeto**. Aqui fica cada circuito em documento próprio — quem fala com
@@ -29,7 +29,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](08-exe-msi.md) |
 
 
 ## Índice dos circuitos
@@ -38,13 +38,13 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 |---|----------|-------------------|
 | 00 | [Circuito geral](00-circuito-geral.md) | o sistema inteiro em um desenho; regra de ouro do cofre |
 | 01 | [Boot e login](01-boot-e-login.md) | liga e entra: logo sem log, Esc mostra detalhes, login SDDM sob KWin Wayland, desktop Wayland |
-| 02 | [Instalador](02-instalador.md) | telas guiadas tipo Windows; cara nossa, motor oficial, base por pkgbase; aviso antes de apagar |
+| 02 | [Instalador](02-instalador.md) | telas guiadas simples e guiado; cara nossa, motor oficial, base por pkgbase; aviso antes de apagar |
 | 03 | [Home isolada / Guardião](03-home-isolada-guardiao.md) | estados da caixa: nasce cópia sem o sensível, roda isolada, temporária ou permanente |
 | 04 | [Sincronização](04-sincronizacao.md) | a única porta do cofre: só atravessa o que o usuário aprovar, com histórico |
 | 05 | [Atualização](05-atualizacao.md) | um clique pelo pkgbase, ponto de volta ZFS antes, base oficial nova + peças com teste automático verde, volta atrás se não subir |
 | 06 | [Linux](06-linux.md) | VM invisível leve (base mínima sob demanda), contêiner por aplicação, fluxo super leigo Instalar→Pronto!, sem loja, terminais avançados |
 | 07 | [Contratos e fronteiras](07-contratos-e-fronteiras.md) | contratos entre módulos, o que nunca pode, fronteiras de viabilidade |
-| 08 | [Windows](08-windows.md) | Wine invisível configurado de fábrica em Wayland direto por padrão, com Xwayland automático só se o programa exigir, dois cliques em .exe/.msi, contêiner isolado, lista honesta com teste de Wayland direto/Xwayland automático, VM só com licença do usuário |
+| 08 | [programas .exe/.msi](08-exe-msi.md) | Wine invisível configurado de fábrica em Wayland direto por padrão, com Xwayland automático só se o programa exigir, dois cliques em .exe/.msi, contêiner isolado, lista honesta com teste de Wayland direto/Xwayland automático, VM só com licença do usuário |
 | 09 | [Contas e segurança](09-contas-e-seguranca.md) | usuário comum primeiro: uma conta só comum no dia a dia, elevação com senha só no momento certo, root trancado, programa sem admin; família opcional, empresa futuro |
 
 ```mermaid
@@ -54,7 +54,7 @@ flowchart TB
     G --> H["03 Home isolada"] --> S["04 Sincronização"]
     G --> A["05 Atualização"]
     G --> L["06 Linux"] --> S
-    G --> W["08 Windows"] --> S
+    G --> W["08 .exe/.msi"] --> S
     G --> K["07 Contratos e fronteiras"]
 ```
 
@@ -68,7 +68,7 @@ flowchart TB
    mínimo isolado inevitável/inventariado. Correção oficial troca a base,
    reaplica as peças e só publica com teste automático verde
    (D23/D24/RF-67/RF-68/RF-69/RF-70).
-3. **Falha segura:** atualização que não sobe volta atrás; programa Linux/Windows
+3. **Falha segura:** atualização que não sobe volta atrás; programa Linux e programas .exe/.msi
    que não funciona é barrado antes, com explicação simples; caixa destruída sem
    aprovação não leva nada para o cofre.
 4. **Idempotência:** aplicar a camada duas vezes dá o mesmo resultado
@@ -90,7 +90,7 @@ circuito → requisito/caso → prova. Requisitos e critérios de aceite na
 [etapa 3](../etapas/etapa-03-requisitos.md); detalhe da home isolada em
 [`docs/conceito/home-isolada.md`](../conceito/home-isolada.md); imagem do
 circuito completo em
-[`assets/conceito/circuito-completo.png`](../../assets/conceito/circuito-completo.png).
+[`assets/conceito/circuito-completo-v5.png`](../../assets/conceito/circuito-completo-v5.png).
 
 Qualidade, riscos, suporte, releases e rastreabilidade do projeto inteiro: [governança e qualidade](../governanca-e-qualidade/README.md). Fork suave (sistema derivado): [modelo de fork suave (sistema derivado)](../arquitetura/modelo-sistema-proprio.md).
 

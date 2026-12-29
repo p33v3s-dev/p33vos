@@ -1,9 +1,9 @@
-# Circuito Windows — Wine invisível, .exe/.msi com dois cliques — M8, Windows por Wine invisível
+# Circuito .exe/.msi — Wine invisível, .exe/.msi com dois cliques — M8, Programas .exe/.msi por Wine invisível
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
 
 > [!TIP]
-> **Em uma frase:** programa do Windows instala com dois cliques, isolado, sem você nunca ver o Wine.
+> **Em uma frase:** programa .exe/.msi instala com dois cliques, isolado, sem você nunca ver o Wine.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
 > Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
@@ -16,7 +16,7 @@ D-16 na etapa 1); caminho gráfico aprovado em 2026-12-29 (D34/D-31):
 
 ## Propósito
 
-Programa Windows roda sem a pessoa saber que existe tradutor: o **Wine fica
+Programa .exe/.msi roda sem a pessoa saber que existe tradutor: o **Wine fica
 escondido na nossa camada, configurado de fábrica**, e nunca aparece para
 quem só quer usar. Dois cliques num `.exe` ou `.msi` instala **isolado no
 contêiner da aplicação**, cria ícone e abre como programa comum, com a
@@ -38,7 +38,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](08-exe-msi.md) |
 
 
 ## Diagrama
@@ -56,9 +56,9 @@ flowchart TB
     L --> N["Abre como programa comum<br/>pessoa nunca vê a escolha"]
     M --> N
     N --> G["Desinstalar = remover<br/>o contêiner"]
-    D -.-> H{"Usuário tem licença<br/>do Windows?"}
-    H -->|sim| I["VM Windows invisível<br/>com a licença dele"]
-    H -->|não| J["Não distribui Windows<br/>nem nada da Microsoft"]
+    D -.-> H{"Usuário tem licença<br/>do sistema de terceiro?"}
+    H -->|sim| I["VM de sistema proprietário de terceiro<br/>com a licença dele"]
+    H -->|não| J["Não distribui sistema de terceiro<br/>nem material do fabricante dele"]
 ```
 
 ## Passo a passo (pessoa leiga)
@@ -84,7 +84,7 @@ flowchart TB
 
 ## Caminho gráfico: direto primeiro, ponte só se exigir (D34/RF-76)
 
-- **Padrão:** Wayland direto, sem ponte, para todo programa Windows novo.
+- **Padrão:** Wayland direto, sem ponte, para todo programa .exe/.msi novo.
 - **Detecção automática:** só na primeira abertura (e no reteste após
   atualizar o Wine), conferindo janela visível, tela/resposta e ausência de
   erro do caminho direto; nada disso aparece para a pessoa comum.
@@ -100,19 +100,19 @@ flowchart TB
   suporte, atrás de confirmação.
 
 
-## VM Windows: só com licença do usuário
+## VM de sistema proprietário de terceiro: só com licença do usuário
 
 
-Compatibilidade quase total pede Windows de verdade em VM invisível, igual
-ao circuito Linux — mas o Windows é pago e licenciado pela Microsoft.
-**Nunca distribuímos Windows nem nada da Microsoft** dentro do P4UOS. Quem
+Compatibilidade quase total pede esse sistema de verdade em VM invisível, igual
+ao circuito Linux — mas esse sistema é pago e licenciado pelo fabricante dele.
+**Nunca distribuímos sistema proprietário de terceiro nem material do fabricante dele** dentro do P4UOS. Quem
 tiver a própria licença pode usá-la nesse caminho, com o sistema ajudando a
 instalar; sem licença, vale o Wine invisível com a lista honesta.
 
 ## Usuário avançado: terminal específico
 
 Atrás de confirmação explícita, nunca por acidente: terminal do contêiner
-da aplicação Windows (e, havendo VM licenciada, dela), para suporte e
+da aplicação .exe/.msi (e, havendo VM licenciada, dela), para suporte e
 curiosidade. Não alcança a home oficial e tem **ponto de volta** para
 desfazer mexida de suporte sem reinstalar nada. Só aqui o Wine pode aparecer
 pelo nome.
@@ -124,16 +124,16 @@ pelo nome.
 - Instalação interrompida: contêiner incompleto é removido ou restaurado do
   ponto de volta; o sistema continua usável.
 - Limites honestos: compatibilidade do Wine é parcial por natureza — jogo
-  pesado, programa que exige driver/serviço interno do Windows e proteção
+  pesado, programa que exige driver/serviço interno do sistema de terceiro e proteção
   anticópia tendem a não funcionar. **Lista honesta** obrigatória, com
   **teste próprio de Wayland direto/Xwayland automático** (compartilhamento de tela, GPU e captura
   são os pontos sensíveis desse caminho); nunca prometer "todo programa
-  Windows" nem sessão X11.
+  programas .exe/.msi" nem sessão X11.
 
 ## Contratos e o que nunca pode
 
 - Nunca mostrar tela, nome ou erro do Wine para a pessoa comum.
-- Nunca distribuir Windows, chave ou qualquer material da Microsoft.
+- Nunca distribuir sistema proprietário de terceiro, chave ou qualquer material do fabricante de terceiro.
 - Nunca furar o cofre: contêiner e terminal não alcançam a home oficial.
 - Nunca mexer em kernel/bootloader/base para "fazer caber" um programa.
 - Nunca anunciar programa sem o teste de Wayland direto/Xwayland automático na lista honesta (RI-27).
@@ -143,9 +143,9 @@ pelo nome.
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RF-53…RF-57, RF-68, RF-76; RI-22, RI-23, RI-27, RI-34; CU-13/CU-18 | `.exe`/`.msi` de teste da lista instala e abre só com dois cliques, sem nenhuma tela do Wine; programa fora da lista é barrado antes com mensagem simples; contêiner não vê home oficial nem vizinho; desinstalar remove sem resto perguntando guardar arquivos; terminal pede confirmação e ponto de volta restaura; nenhum material Microsoft no repositório/ISO; lista honesta confere com testes, incluindo primeira abertura em Wayland direto, detecção/troca automática para Xwayland quando exigido, escolha guardada no contêiner, reteste após atualizar o Wine e tela/GPU/captura por caminho |
+| RF-53…RF-57, RF-68, RF-76; RI-22, RI-23, RI-27, RI-34; CU-13/CU-18 | `.exe`/`.msi` de teste da lista instala e abre só com dois cliques, sem nenhuma tela do Wine; programa fora da lista é barrado antes com mensagem simples; contêiner não vê home oficial nem vizinho; desinstalar remove sem resto perguntando guardar arquivos; terminal pede confirmação e ponto de volta restaura; nenhum material do fabricante de terceiro no repositório/ISO; lista honesta confere com testes, incluindo primeira abertura em Wayland direto, detecção/troca automática para Xwayland quando exigido, escolha guardada no contêiner, reteste após atualizar o Wine e tela/GPU/captura por caminho |
 
-## Estados do programa Windows
+## Estados do programa .exe/.msi
 
 ```mermaid
 stateDiagram-v2

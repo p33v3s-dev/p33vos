@@ -1,12 +1,12 @@
 # Manual do P4UOS — para pessoa leiga
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** o manual para quem não sabe informática: o que é, como vai funcionar e o que não promete.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-![Imagem conceitual do P4UOS — as 4 telas](../../assets/conceito/conceito-p4uos-v2.png)
+![Imagem conceitual do P4UOS — as 4 telas](../../assets/conceito/conceito-p4uos-v3.png)
 
 > Este manual explica o P4UOS em linguagem simples: o que ele é, como vai
 > funcionar e o que ele **não** promete. É documento de especificação:
@@ -16,7 +16,7 @@
 ## 1. O que é o P4UOS, em uma frase
 
 **P4UOS — *Private for you OS*, “privado para você”**: um sistema de desktop
-simples como o Windows, construído por cima do FreeBSD oficial, em fork suave,
+simples para quem só quer usar, construído por cima do FreeBSD oficial, em fork suave,
 com cada programa isolado da sua pasta pessoal.
 
 Analogia: o FreeBSD oficial é o motor, feito e mantido pelo fabricante.
@@ -44,14 +44,14 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](../circuitos/08-exe-msi.md) |
 
 
 ## 2. Como vai ser usar (o desenho aprovado)
 
 1. **Ligar**: aparece só o logo animado. Sem letras assustadoras.
    Apertando **Esc**, quem quiser vê as mensagens reais; Esc de novo volta.
-2. **Instalar**: telas gráficas, próximo/próximo/concluir, como no Windows.
+2. **Instalar**: telas gráficas, próximo/próximo/concluir, do jeito familiar.
    A cara é nossa; por baixo, quem particiona e copia o sistema são as
    ferramentas oficiais — não reinventamos a parte perigosa.
 3. **Entrar**: tela de login simples, com a **conta única** que você criou
@@ -63,10 +63,10 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 4. **Usar**: desktop KDE limpo (sessão Wayland, a atual do KDE), barra
    embaixo, relógio, dois cliques abre. Programa antigo que espera a sessão
    anterior roda por uma ponte automática, testada antes de anunciar.
-   Programa do Windows nasce no caminho gráfico atual e, se precisar da
+   Programa .exe/.msi nasce no caminho gráfico atual e, se precisar da
    ponte, o sistema troca sozinho e lembra da escolha — você nunca precisa
    saber nem escolher nada disso.
-5. **Instalar programa (sem loja)**: você não precisa de loja nenhuma. Quer um programa do Windows? Baixe do site oficial dele e clique duas vezes no `.exe`. Quer um do Linux Debian? Baixe do site oficial e clique duas vezes no `.deb`. O sistema instala isolado, sem palavra técnica — para o **usuário do Windows confortável** (D31), igual ao conforto que você já conhece. No detalhe: dois cliques num `.deb` e aparece só o nome e o desenho do programa com um botão grande **Instalar**; barrinha com frases simples (“preparando”, “instalando”, “quase lá”), **Pronto!** e **Abrir agora**, com ícone criado (sem loja, sem terminal e sem palavra técnica). O sistema é leve: a base de o `.deb` é mínima, só desce na primeira vez que você usa programa Linux, é compartilhada e dorme sem gastar memória. Desinstalar remove o contêiner do programa devolvendo o espaço, perguntando guardar os arquivos.
+5. **Instalar programa (sem loja)**: você não precisa de loja nenhuma. Quer um programa .exe/.msi? Baixe do site oficial dele e clique duas vezes no `.exe`. Quer um do Linux Debian? Baixe do site oficial e clique duas vezes no `.deb`. O sistema instala isolado, sem palavra técnica — para a **pessoa comum confortável** (D31), igual ao conforto que você já conhece. No detalhe: dois cliques num `.deb` e aparece só o nome e o desenho do programa com um botão grande **Instalar**; barrinha com frases simples (“preparando”, “instalando”, “quase lá”), **Pronto!** e **Abrir agora**, com ícone criado (sem loja, sem terminal e sem palavra técnica). O sistema é leve: a base do `.deb` é mínima, só desce na primeira vez que você usa programa Linux, é compartilhada e dorme sem gastar memória. Desinstalar remove o contêiner do programa devolvendo o espaço, perguntando guardar os arquivos.
 6. **Atualizar**: um clique — sistema e programas juntos, com a correção
    oficial do fabricante e teste automático antes de entregar, pelo caminho
    recomendado do fabricante (pkgbase), com **ponto de volta criado antes**
@@ -74,9 +74,9 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
    suporte do fabricante até 30/09/2027; trocar para a próxima antes disso
    faz parte do plano, sem você precisar acompanhar datas.
 7. **Programas Linux**: já configurados, com lista honesta do que funciona.
-8. **Programas Windows**: dois cliques no `.exe`/`.msi` e o sistema instala
+8. **Programas .exe/.msi**: dois cliques no `.exe`/`.msi` e o sistema instala
    isolado por trás — você nunca vê o Wine. Lista honesta do que funciona;
-   Windows de verdade em VM só com a sua licença.
+   esse sistema de verdade em VM só com a sua licença.
 
 ```mermaid
 flowchart LR
@@ -112,13 +112,13 @@ agora e não complica a vida de quem só quer usar em casa.
 
 - Não altera kernel nem bootloader: hardware sem driver oficial continua
   sem driver — a gente avisa antes, não promete milagre.
-- Não roda “tudo de Linux” nem “tudo de Windows”: existem listas honestas,
+- Não roda “tudo de Linux” nem “tudo em .exe/.msi”: existem listas honestas,
   programa a programa — incluindo o teste do caminho direto e da ponte automática
-  (compartilhar tela, GPU e captura). O P4UOS nunca distribui Windows.
+  (compartilhar tela, GPU e captura). O P4UOS nunca distribui sistema proprietário de terceiro.
 - Não promete a sessão gráfica antiga (X11): o KDE atual é só Wayland, e é
   assim que o P4UOS nasce.
 - Não esconde a tela inicial da máquina (firmware): isso é do hardware,
-  nem o Windows esconde. Nossa promessa vale da tela do instalador em diante.
+  nem sistema de terceiro esconde. Nossa promessa vale da tela do instalador em diante.
 - Secure Boot de fábrica é limite declarado, com passo a passo.
 - Home isolada reduz estrago, mas não é antivírus.
 

@@ -16,10 +16,10 @@
 # 8) confere o conceitual refeito como centro (D32): seções canônicas
 #    da etapa 4 presentes e sem duplicação;
 # 9) confere sem loja (D31/RF-75/RI-33): M3 programas de fábrica,
-#    usuário do Windows confortável, nenhum promessa de loja/catálogo;
+#    pessoa comum confortável, nenhum promessa de loja/catálogo;
 # 10) confere abertura simples em cada Markdown (D33): “Em uma frase” +
 #    “Como ler” — simples para usar, fácil de entender, profundo p/ replicar;
-# 11) confere Wine em Wayland direto por padrão (D34/RF-76/RI-34):
+# 11) confere sem marca de terceiro (D35) e Wine em Wayland direto por padrão (D34/RF-76/RI-34):
 #    Xwayland automático só se exigir, escolha no contêiner, reteste.
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
@@ -49,7 +49,7 @@ def gerar_mapa(files):
         ("M5", "Guardião da home isolada", "caixa isolada de cada programa e única porta do cofre (sincronização aprovada)", "../src/m5-guardiao/README.md", "circuitos/03-home-isolada-guardiao.md"),
         ("M6", "Perfil KDE (desktop e login)", "desktop limpo em sessão Wayland (SDDM sob KWin Wayland), login e janela de elevação com frase simples; dois cliques abre", "../src/m6-perfil-kde/README.md", "circuitos/01-boot-e-login.md"),
         ("M7", "Linux por VM invisível", "programa Linux (.deb) com dois cliques, em contêiner isolado", "../src/m7-linux/README.md", "circuitos/06-linux.md"),
-        ("M8", "Windows por Wine invisível", "programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; Wayland direto por padrão, Xwayland automático só se o programa exigir", "../src/m8-windows/README.md", "circuitos/08-windows.md"),
+        ("M8", "Programas .exe/.msi por Wine invisível", "programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; Wayland direto por padrão, Xwayland automático só se o programa exigir", "../src/m8-exe-msi/README.md", "circuitos/08-exe-msi.md"),
     ]
     legenda = " · ".join(f"[{c} — {n.split(' (')[0]}]({s})" for c, n, _, s, _ in modulos)
     L = ["# Mapa completo do projeto P4UOS", "",
@@ -143,7 +143,7 @@ def conferir_premissas(files):
              "docs/circuitos/02-instalador.md",
              "docs/circuitos/05-atualizacao.md",
              "docs/circuitos/01-boot-e-login.md",
-             "docs/circuitos/08-windows.md"]
+             "docs/circuitos/08-exe-msi.md"]
     for f in files:
         if not f.endswith(".md"): continue
         texto = (R / f).read_text(errors="ignore")
@@ -183,7 +183,7 @@ def conferir_sistema_proprio(files):
         for termo in ("bootloader amigável", "Esc", "menu simples"):
             if termo not in txt:
                 problemas.append(f"{f}: sem bootloader amigável {termo} (D25)")
-    for arte in ("assets/conceito/circuito-completo-v4.png",
+    for arte in ("assets/conceito/circuito-completo-v5.png",
                  "assets/conceito/bootloader-amigavel-v1.png"):
         if not (R / arte).exists() or arte not in (R / "README.md").read_text(errors="ignore"):
             problemas.append(f"{arte}: arte atual ausente ou sem link no README")
@@ -238,7 +238,7 @@ def conferir_sem_loja(files):
              "docs/manual/README.md", "src/m3-programas/README.md"]
     for f in chave:
         txt = (R / f).read_text(errors="ignore")
-        for termo in ("D31", "sem loja", "usuário do Windows confortável"):
+        for termo in ("D31", "sem loja", "pessoa comum confortável"):
             if termo.lower() not in txt.lower() and not (f.endswith("m3-programas/README.md") and "confortável" in termo):
                 problemas.append(f"{f}: sem decisão sem loja {termo} (D31)")
     for f in files:
@@ -276,18 +276,18 @@ def conferir_abertura_simples(files):
 def conferir_wine_wayland(files):
     # D34/RF-76/RI-34: direto é padrão; ponte é reserva automática invisível.
     problemas = []
-    chave = ["AGENTS.md", "README.md", "docs/circuitos/08-windows.md",
-             "docs/etapas/etapa-03-requisitos.md", "src/m8-windows/README.md"]
+    chave = ["AGENTS.md", "README.md", "docs/circuitos/08-exe-msi.md",
+             "docs/etapas/etapa-03-requisitos.md", "src/m8-exe-msi/README.md"]
     for f in chave:
         txt = (R / f).read_text(errors="ignore").lower()
         for termo in ("wayland direto por padrão", "xwayland automático"):
             if termo not in txt:
                 problemas.append(f"{f}: sem Wine Wayland direto {termo} (D34)")
-    circuito = (R / "docs/circuitos/08-windows.md").read_text(errors="ignore").lower()
+    circuito = (R / "docs/circuitos/08-exe-msi.md").read_text(errors="ignore").lower()
     for termo in ("primeira abertura", "guardada no contêiner",
                   "atualização do wine", "nunca vê nem"):
         if termo not in circuito:
-            problemas.append(f"docs/circuitos/08-windows.md: sem detecção D34 {termo}")
+            problemas.append(f"docs/circuitos/08-exe-msi.md: sem detecção D34 {termo}")
     for f in files:
         if f.endswith(".md") and f != "CHANGELOG.md":
             for linha in (R / f).read_text(errors="ignore").splitlines():
@@ -296,6 +296,23 @@ def conferir_wine_wayland(files):
                         or "xwayland como padrão" in low and "nunca" not in low
                         and "não" not in low and "rejeitada" not in low):
                     problemas.append(f"{f}: padrão Xwayland proibido (D34/RI-34): {linha.strip()[:80]}")
+    return problemas
+
+def conferir_sem_marca_terceiro(files):
+    # D35: marca de terceiro nunca como referencia de simplicidade.
+    problemas=[]
+    marcas=["Win"+"dows","Micro"+"soft"]
+    for f in files:
+        if any(m.lower() in f.lower() for m in marcas):
+            problemas.append(f"{f}: caminho com marca de terceiro (D35)")
+        if f.endswith(".png"): continue
+        texto=(R/f).read_text(errors="ignore")
+        for m in marcas:
+            if m.lower() in texto.lower():
+                problemas.append(f"{f}: marca de terceiro como referencia (D35)")
+    for arte in ("assets/conceito/circuito-completo-v5.png","assets/conceito/conceito-p4uos-v3.png"):
+        if arte not in files:
+            problemas.append(f"{arte}: arte atual sem marca ausente (D35)")
     return problemas
 
 def conferir_referencia_modulos(files):
@@ -308,7 +325,7 @@ if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

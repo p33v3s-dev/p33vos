@@ -1,6 +1,6 @@
 # Qualidade e testes
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** nada publica sem passar nos testes; quebrou, volta atrás.
@@ -15,7 +15,7 @@ Qualidade aqui é prova, não adjetivo: nada publica sem teste registrado e volt
 | Teste de circuito | Fluxo inteiro: instalar, entrar, dois cliques, sincronizar, atualizar e voltar | Toda entrega que toca o circuito |
 | Teste em VM | ISO real liga e entra; atualização quebrada volta atrás | Toda release |
 | Roteiro leigo | Pessoa sem informática instala/abre/desinstala sem ajuda técnica | Toda tela nova ou mudada |
-| Lista honesta | Linux/Windows/hardware: só entra o provado, incluindo Wayland direto e Xwayland automático (tela/GPU/captura) | Toda release |
+| Lista honesta | Linux, .exe/.msi e hardware: só entra o provado, incluindo Wayland direto e Xwayland automático (tela/GPU/captura) | Toda release |
 | Premissas oficiais | Método da base (pkgbase), sessão gráfica (Wayland) e datas de suporte reconferidos nas fontes oficiais | Toda troca de base (RNF-19) |
 | Troca de base do fork suave | Base oficial nova + camada + módulos separados + remendos ainda justificados; boot, circuitos e regressão automáticos; inventário sem divergência silenciosa | Toda base/correção oficial (RF-69/RF-70) |
 

@@ -1,6 +1,6 @@
 # Contratos e fronteiras dos circuitos
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
 
 > [!TIP]
 > **Em uma frase:** aqui estão as promessas entre as peças e as fronteiras que nenhuma delas pode atravessar.
@@ -25,7 +25,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](08-exe-msi.md) |
 
 
 ## Contratos entre módulos (resumo; detalhe na etapa 5)
@@ -39,7 +39,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | M6/M8 → sessão | **Wayland** (SDDM sob KWin Wayland); Wine em **Wayland direto por padrão**, Xwayland automático só se o programa exigir; X11 antigo via **Xwayland**, tudo testado | prometer sessão X11; mostrar a escolha à pessoa comum; anunciar sem teste de Wayland direto/Xwayland automático |
 | M3 → M7 | estado na lista honesta | prometer o que não foi provado |
 | Desktop → M7 | dois cliques .deb; janela leiga Instalar→Pronto!; base mínima sob demanda/compartilhada/dormindo | mostrar jargão/código de erro a leigo; duplicar base por aplicação; manter base acordada sem uso |
-| Desktop → M8 | dois cliques .exe/.msi; estado na lista honesta Windows | mostrar tela/erro do Wine a leigo; distribuir Windows/Microsoft |
+| Desktop → M8 | dois cliques .exe/.msi; estado na lista honesta de programas .exe/.msi | mostrar tela/erro do Wine a leigo; distribuir sistema proprietário de terceiro nem material do fabricante dele |
 | M2/M1/M6 → contas | conta única comum; elevação só da ação com frase simples; root trancado | sessão admin aberta; login direto como root; programa pedindo senha |
 | Qualquer → base | mecanismo oficial ou módulo separado nas portas oficiais | remendo espalhado/sem inventário; fork divergente |
 | Build/testes → publicação | base oficial nova + camada + módulos + remendos justificados, teste automático verde | publicar vermelho; segurar correção oficial |
@@ -51,12 +51,12 @@ flowchart LR
     FW["Firmware da máquina<br/>⛔ não controlamos"] --> BL["Bootloader oficial<br/>⚠️ só configuração"]
     BL --> BASE["Kernel + base oficiais<br/>fabricante manda"]
     BASE --> CAMADA["Nossa camada M1–M8<br/>✅ instalador, login, KDE,<br/>sem programas de fábrica, Guardião, Linux VM invisível, Wine invisível"]
-    CAMADA -.->|"limite declarado:<br/>hardware, Linux/Windows parcial,<br/>Secure Boot, Wayland/Xwayland tela/GPU/captura"| AVISO["Aviso honesto ao usuário<br/>antes, nunca depois"]
+    CAMADA -.->|"limite declarado:<br/>hardware, Linux e .exe/.msi parcial,<br/>Secure Boot, Wayland/Xwayland tela/GPU/captura"| AVISO["Aviso honesto ao usuário<br/>antes, nunca depois"]
 ```
 
 Contrato que sai da matriz de viabilidade: **toda linha ⚠️/⛔ tem um aviso
 correspondente antes do ponto de não retorno** (instalador avisa
-hardware/Secure Boot antes de apagar disco; instalação por dois cliques avisa Linux/Windows antes de
+hardware/Secure Boot antes de apagar disco; instalação por dois cliques avisa Linux e programas .exe/.msi antes de
 instalar; atualizador cria ponto de volta ZFS antes de atualizar pelo
 pkgbase; lista honesta registra o teste de Wayland direto/Xwayland automático antes de anunciar). Limite que
 só aparece depois é defeito do circuito, não do usuário.
@@ -66,7 +66,7 @@ só aparece depois é defeito do circuito, não do usuário.
 Parte 1 instalador nosso sobre ferramentas oficiais →
 [circuito do instalador](02-instalador.md); Parte 2 bootloader amigável sobre o oficial → [boot e login](01-boot-e-login.md); Parte 3 kernel configurado/ligando recursos oficiais e módulos separados
 nas portas oficiais → [Linux](06-linux.md), [home isolada](03-home-isolada-guardiao.md)
-e [Windows/Wine invisível](08-windows.md). Base completa e oficial, sem
+e [programas .exe/.msi por Wine invisível](08-exe-msi.md). Base completa e oficial, sem
 suporte eterno nosso; remendo só mínimo isolado inevitável (D24). Detalhe
 na etapa 7, seção 2.1 e no [modelo de fork suave (sistema derivado)](../arquitetura/modelo-sistema-proprio.md).
 

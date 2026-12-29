@@ -1,9 +1,9 @@
 # P4UOS — Private for you OS
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](src/m1-configuracao/README.md) · [M2 — Instalador](src/m2-instalador/README.md) · [M3 — Programas](src/m3-programas/README.md) · [M4 — Atualizador](src/m4-atualizador/README.md) · [M5 — Guardião](src/m5-guardiao/README.md) · [M6 — Perfil KDE](src/m6-perfil-kde/README.md) · [M7 — Linux invisível](src/m7-linux/README.md) · [M8 — Wine invisível](src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](docs/circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](src/m1-configuracao/README.md) · [M2 — Instalador](src/m2-instalador/README.md) · [M3 — Programas](src/m3-programas/README.md) · [M4 — Atualizador](src/m4-atualizador/README.md) · [M5 — Guardião](src/m5-guardiao/README.md) · [M6 — Perfil KDE](src/m6-perfil-kde/README.md) · [M7 — Linux invisível](src/m7-linux/README.md) · [M8 — Wine invisível](src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](docs/circuitos/README.md).
 
 > [!TIP]
-> **Em uma frase:** o P4UOS é um sistema simples como o Windows, privado por desenho e nosso sem perder o suporte do FreeBSD oficial.
+> **Em uma frase:** o P4UOS é um sistema simples para quem só quer usar, privado por desenho e nosso sem perder o suporte do FreeBSD oficial.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
 > **Estado: documentação completa para leitura.** Etapas 1 a 7 escritas e
@@ -13,7 +13,7 @@
 > local, boot provado em QEMU, aguardando teste; nenhuma implementação
 > nova antes dessa leitura e aprovação. Nome: **P4UOS**.
 
-Um sistema de desktop para o dia a dia, **simples como o Windows**, construído
+Um sistema de desktop para o dia a dia, **simples para quem só quer usar**, construído
 como **fork suave (sistema derivado) do FreeBSD oficial**: cópia nossa sempre
 colada na base oficial — kernel, bootloader e base do fabricante — assim o
 suporte do fabricante continua valendo e correção/versão nova dele é trazida
@@ -45,7 +45,7 @@ O propósito é duplo: **aprender** (é um projeto de aprendizado, não um produ
 para vender) e **popularizar o FreeBSD** com um sistema que qualquer pessoa
 consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 
-![Imagem conceitual do P4UOS — as 4 telas](assets/conceito/conceito-p4uos-v2.png)
+![Imagem conceitual do P4UOS — as 4 telas](assets/conceito/conceito-p4uos-v3.png)
 
 > **📐 Projeto conceitual:** [etapa 4 — projeto conceitual](docs/etapas/etapa-04-projeto-conceitual.md)
 > — o **centro do projeto** (refeito em 2026-12-29, D32): sumário executivo,
@@ -60,7 +60,7 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 >
 > **🔌 Circuitos do projeto:** [docs/circuitos/](docs/circuitos/README.md)
 > — parte dedicada só para os circuitos: geral, boot/login, instalador,
-> home isolada/Guardião, sincronização, atualização, Linux, contratos, Windows
+> home isolada/Guardião, sincronização, atualização, Linux, contratos, programas .exe/.msi
 > e contas/segurança,
 > cada um com diagrama, passo a passo e rastreabilidade.
 >
@@ -84,7 +84,7 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 > **📖 Manual para leigo:** [manual do P4UOS](docs/manual/README.md) —
 > o sistema explicado em linguagem simples, com ordem de leitura.
 
-![Circuito completo do P4UOS](assets/conceito/circuito-completo-v4.png)
+![Circuito completo do P4UOS](assets/conceito/circuito-completo-v5.png)
 
 ![Bootloader amigável do P4UOS](assets/conceito/bootloader-amigavel-v1.png)
 
@@ -92,7 +92,7 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 
 ```mermaid
 flowchart TB
-    U["Usuário comum<br/>uma conta só, dois cliques"] --> C["Nossa camada<br/>instalador pkgbase · KDE Wayland · sem loja<br/>Guardião · Linux/Windows invisíveis (Wine em Wayland direto)"]
+    U["Usuário comum<br/>uma conta só, dois cliques"] --> C["Nossa camada<br/>instalador pkgbase · KDE Wayland · sem loja<br/>Guardião · Linux e programas .exe/.msi invisíveis (Wine em Wayland direto)"]
     C --> B["Base FreeBSD oficial<br/>kernel/bootloader originais · pkgbase<br/>correção oficial troca a base"]
     C --> H[("Home oficial — o cofre")]
     C --> I[("Programas isolados<br/>sem admin, sem ver o cofre")]
@@ -115,7 +115,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](src/m5-guardiao/README.md) | [03 home isolada](docs/circuitos/03-home-isolada-guardiao.md) · [04 sincronização](docs/circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](src/m7-linux/README.md) | [06 Linux](docs/circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](src/m8-windows/README.md) | [08 Windows](docs/circuitos/08-windows.md) |
+| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](src/m8-exe-msi/README.md) | [08 .exe/.msi](docs/circuitos/08-exe-msi.md) |
 
 
 ## Estrutura do projeto
@@ -140,7 +140,7 @@ com README próprio — mapa completo em
 fora dele, e para a pessoa é só clicar e usar. O **P** de *Private* diz o
 isolamento; o **4U** (*for you*) diz a facilidade; o **OS** fecha como
 sistema, integrado ao nome. É nome curto, comercial, em inglês e estilo
-código, sem “BSD” e sem semelhança com Windows, escolhido pelo criador em
+código, sem “BSD” e sem semelhança com marca de terceiro, escolhido pelo criador em
 2026-12-28 depois de checagem de colisão (nenhum uso exato encontrado em
 sistema operacional ou software; busca limpa não é liberação jurídica).
 Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
@@ -161,7 +161,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   provado na lista honesta.
 - **Poucos programas, selecionados a dedo** para o dia a dia (navegador,
   arquivos, documentos, mídia etc. — sem loja), sem entulho pré-instalado.
-- **Usuário do Windows confortável, sem loja (D31)**: quer programa do Windows, baixa da fonte oficial e instala por dois cliques no `.exe`/`.msi`; quer programa do Linux Debian, baixa da fonte oficial e instala por dois cliques no `.deb` — sempre isolado, sem palavra técnica, sem catálogo/servidor/curadoria nossos para manter.
+- **Pessoa comum confortável, sem loja (D31)**: quer programa .exe/.msi, baixa da fonte oficial e instala por dois cliques no `.exe`/`.msi`; quer programa do Linux Debian, baixa da fonte oficial e instala por dois cliques no `.deb` — sempre isolado, sem palavra técnica, sem catálogo/servidor/curadoria nossos para manter.
 - **Sem loja; atualização com um clique**: base e programas atualizam juntos
   pelo **pkgbase** (o método recomendado do fabricante), com **ponto de
   volta ZFS antes** e volta atrás se algo der errado. Correção de segurança
@@ -184,13 +184,13 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   vigia **nova versão/correção crítica** e refaz a VM com **ponto de volta**
   quando necessário, preservando os programas — **nunca VM velha
   vulnerável esquecida**.
-- **Programas Windows com dois cliques**: baixou um `.exe` ou `.msi`, clicou
+- **Programas .exe/.msi com dois cliques**: baixou um `.exe` ou `.msi`, clicou
   duas vezes e o sistema instala isolado e cria o ícone — o **Wine fica
   escondido, configurado de fábrica**, e você nunca vê tela ou erro dele.
-  Acompanha **lista honesta**; VM Windows só com a sua própria licença, o
-  P4UOS nunca distribui Windows. A janela roda em **Wayland direto por padrão**, com Xwayland automático só se o programa exigir (D34), com teste
+  Acompanha **lista honesta**; VM de sistema proprietário de terceiro só com a sua própria licença, o
+  P4UOS nunca distribui sistema proprietário de terceiro. A janela roda em **Wayland direto por padrão**, com Xwayland automático só se o programa exigir (D34), com teste
   próprio na lista honesta (compartilhamento de tela, GPU e captura).
-  Detalhe no [circuito Windows](docs/circuitos/08-windows.md).
+  Detalhe no [circuito .exe/.msi](docs/circuitos/08-exe-msi.md).
 - **Uma conta só, segura sem complicar**: você cria nome e senha na
   instalação e usa o dia a dia como usuário comum, sem poder de
   administrador aberto. Quando algo precisa desse poder, o sistema pede
@@ -216,9 +216,9 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   paralelo nem suporte eterno. Mudança complexa mora na camada ou em
   módulo separado nas portas oficiais; remendo só mínimo, isolado,
   inevitável, inventariado, testado a cada base e com plano de saída.
-- **Não roda "tudo de Linux" nem "tudo de Windows"**: as camadas de
+- **Não roda "tudo de Linux" nem "tudo em .exe/.msi"**: as camadas de
   compatibilidade têm limites reais, declarados nas listas honestas — sem
-  promessa milagrosa, e sem distribuir Windows/Microsoft.
+  promessa milagrosa, e sem distribuir sistema proprietário de terceiro nem material do fabricante dele.
 - **Não promete sessão X11 nem caminho de atualização aposentado**: a
   sessão é Wayland e a base instala/atualiza por pkgbase, os caminhos
   oficiais atuais (conferência de premissas de 2026-12-29, etapa 2).
@@ -227,7 +227,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 - **Não começa por empresa**: regras, aprovação remota e cadastro central
   são futuro registrado; o escopo inicial é o usuário comum (e família
   opcional), sem essa complicação.
-- **Não copia arte, ícone, nome ou marca** de Windows, macOS ou de qualquer
+- **Não copia arte, ícone, nome ou marca** de qualquer
   terceiro: a inspiração é a *simplicidade*, a arte é própria (roxo/preto).
 - **Não é produto comercial**: é aprendizado público, para quem quiser aproveitar.
 
@@ -240,7 +240,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   **30/09/2027** (série 15 até **31/12/2029**): trocar a base antes do fim
   do suporte, registrado em [`versoes.md`](versoes.md), faz parte do plano
   — nunca ficar sem correção oficial em silêncio.
-- Programas Linux/Windows dependem das camadas de compatibilidade: alguns
+- Programas Linux e programas .exe/.msi dependem das camadas de compatibilidade: alguns
   funcionam bem, outros com ressalva, outros não funcionam (listas honestas,
   sempre).
 - A home isolada protege os arquivos do usuário de programas curiosos ou
@@ -262,17 +262,16 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 | [`AGENTS.md`](AGENTS.md) | Regras para qualquer agente de IA replicar o sistema sem ambiguidade: decisões fechadas, proibições, metodologia, publicação. **Comece por aqui se for construir.** |
 | [`docs/etapas/etapa-01-ideia-e-objetivo.md`](docs/etapas/etapa-01-ideia-e-objetivo.md) · [`docs/etapas/etapa-02-pesquisa.md`](docs/etapas/etapa-02-pesquisa.md) · [`docs/etapas/etapa-03-requisitos.md`](docs/etapas/etapa-03-requisitos.md) | Ideia e objetivo, pesquisa com evidência e requisitos — as entradas desta especificação. |
 | [`docs/etapas/etapa-04-projeto-conceitual.md`](docs/etapas/etapa-04-projeto-conceitual.md) | Centro do projeto: sumário executivo, princípios, domínio, atores, glossário, C4, casos de uso, experiência, defesa em camadas, matriz de viabilidade e rastreabilidade. |
-| [`docs/etapas/etapa-05-projeto-logico.md`](docs/etapas/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, programas de fábrica, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux/Windows), fluxos e ADRs. |
+| [`docs/etapas/etapa-05-projeto-logico.md`](docs/etapas/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, programas de fábrica, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux e programas .exe/.msi), fluxos e ADRs. |
 | [`docs/etapas/etapa-06-projeto-fisico.md`](docs/etapas/etapa-06-projeto-fisico.md) | Tecnologias e versões fixadas/a fixar, estrutura de pastas completa, build da ISO sem tocar kernel/bootloader, pacotes selecionados, segurança e plano de testes. |
 | [`docs/etapas/etapa-07-planejamento.md`](docs/etapas/etapa-07-planejamento.md) | Entregas pequenas (MVP em diante), critérios de aceite, publicação (ISO só como asset da release, sem compactar), painel de teste e documentação completa. |
 | [`docs/arquitetura/modelo-sistema-proprio.md`](docs/arquitetura/modelo-sistema-proprio.md) | **Fork suave (sistema derivado) com suporte oficial:** onde mudanças complexas moram, remendo mínimo excepcional, teste automático a cada base e contribuição ao fabricante, em fork suave, sem suporte eterno. |
-| [`docs/circuitos/README.md`](docs/circuitos/README.md) | Parte dedicada de circuitos: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos/fronteiras, Windows e contas/segurança — diagrama, passo a passo e rastreabilidade por circuito. |
+| [`docs/circuitos/README.md`](docs/circuitos/README.md) | Parte dedicada de circuitos: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos/fronteiras, programas .exe/.msi e contas/segurança — diagrama, passo a passo e rastreabilidade por circuito. |
 | [`docs/governanca-e-qualidade/README.md`](docs/governanca-e-qualidade/README.md) | **Super profissional e super completo:** riscos com dono/resposta, qualidade e testes com portões, segurança e privacidade, acessibilidade e idiomas, suporte e manutenção, versionamento/releases/rollback e rastreabilidade completa. |
 | [`docs/manual/README.md`](docs/manual/README.md) | Manual completo para leigo: o que é, como vai ser usar, home isolada simples, o que não faz e ordem de leitura. |
 | [`docs/conceito/home-isolada.md`](docs/conceito/home-isolada.md) | A home isolada em detalhe: o problema, os dois sentidos do isolamento e a sincronização escolhida pelo usuário. |
-| [`assets/conceito/circuito-completo-v4.png`](assets/conceito/circuito-completo-v4.png) | Diagrama atual do circuito inteiro: firmware → bootloader amigável → login → desktop → programas isolados → programas de fábrica/atualização, fork suave (sistema derivado) sobre a base oficial. |
+| [`assets/conceito/circuito-completo-v5.png`](assets/conceito/circuito-completo-v5.png) | Diagrama atual do circuito inteiro: firmware → bootloader amigável → login → desktop → programas isolados → programas de fábrica/atualização, fork suave (sistema derivado) sobre a base oficial. |
 | [`assets/conceito/bootloader-amigavel-v1.png`](assets/conceito/bootloader-amigavel-v1.png) | Bootloader amigável: logo animada silenciosa, Esc com menu simples e passagem limpa ao login; firmware como limite declarado. |
-| [`assets/conceito/circuito-completo.png`](assets/conceito/circuito-completo.png) | Diagrama histórico anterior, preservado sem substituir; a versão atual é a v4 acima. |
 | [`assets/conceito/conceito-sistema.png`](assets/conceito/conceito-sistema.png) | Imagem conceitual das 4 telas: boot, login, desktop KDE limpo e sincronização da home isolada. |
 | [`CHANGELOG.md`](CHANGELOG.md) · [`LICENSE`](LICENSE) | Histórico de mudanças e licença BSD 2-Clause. |
 

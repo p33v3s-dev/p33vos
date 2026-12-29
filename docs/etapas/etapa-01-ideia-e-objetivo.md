@@ -1,6 +1,6 @@
 # Etapa 1 — Ideia e objetivo
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** a ideia, o objetivo e cada decisão do criador, na ordem em que nasceram.
@@ -28,13 +28,12 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (login SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../../src/m8-exe-msi/README.md) | [08 .exe/.msi](../circuitos/08-exe-msi.md) |
 
 
 ## 1. A ideia em uma frase
 
-Criar um **sistema completo para o dia a dia**, tão simples de usar quanto o
-Windows para uma pessoa comum, **usando o kernel e a base oficiais de outro
+Criar um **sistema completo para o dia a dia**, simples para quem só quer usar, **usando o kernel e a base oficiais de outro
 sistema — o FreeBSD — sem alterar esse kernel**, e colocando por cima apenas
 a **nossa camada**: configuração, escolha de poucos programas, visual,
 instalador gráfico, atualizações simples e proteções pensadas para leigo.
@@ -109,16 +108,16 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-02 | **Não dar suporte ao kernel.** Manter o **suporte do fabricante**: FreeBSD oficial como base, nossa camada por cima. Atualizar = **trocar a base** oficial e reaplicar nossas peças. **Ajuste D-23/D-26:** fork suave colado no oficial; remendo só mínimo isolado quando inevitável, nunca fork divergente. |
 | D-03 | Recurso novo pode vir **nativo em degraus**, nesta ordem: (1) camada; (2) módulo separado nas portas oficiais; (3) pacote oficial/contribuir ao fabricante; (4) remendo mínimo isolado inevitável (D-23). **Fork divergente proibido.** |
 | D-04 | **Suporte Linux configurado de fábrica**, com **lista honesta de compatibilidade**. Motivo vivido: o criador sofreu tentando usar o Edge; não foi simples. Não prometer o que não funciona. **Caminho atualizado em 2026-12-28 (D-15): VM invisível Debian + contêiner por aplicação; Linuxulator só complementar.** |
-| D-05 | **Tão simples como o Windows:** nenhum log de inicialização visível (**Esc** mostra detalhes); **dois cliques abre**; instalador **só interface gráfica**, próximo/próximo/concluir; atualização simples; **hardware se resolve sozinho**. |
+| D-05 | **Tão simples para quem só quer usar:** nenhum log de inicialização visível (**Esc** mostra detalhes); **dois cliques abre**; instalador **só interface gráfica**, próximo/próximo/concluir; atualização simples; **hardware se resolve sozinho**. |
 | D-06 | **Fork suave de bootloader/kernel, sem virar fork divergente** — configuração, nossa camada e módulos separados nas portas oficiais; remendo só pela exceção mínima isolada de D-23. |
 | D-07 | **Bem limpo, poucos programas selecionados — um de cada:** navegador; arquivos/fotos/música/vídeo do KDE; documentos; PDF; atualizações/configurações — **sem loja** (D-29). |
 | D-08 | Ambiente gráfico: **KDE Plasma**, em **sessão Wayland desde o nascimento** (ajuste de 2026-12-29, D-22: Plasma 6.8 é só Wayland). |
 | D-09 | **Home isolada por programa:** temporária por padrão, permanente opcional; isolamento **nos dois sentidos**; **sincronizar tudo ou parte antes de destruir**; recuperação **pela porta oficial** (nunca por atalho que fure o isolamento). **Ajuste de 27/12/2026:** a home isolada nasce como **cópia da estrutura da home principal** (pastas, configurações comuns, fontes, tema, idioma) **sem compartilhar o sensível** — documentos, fotos, senhas, chaves, histórico e arquivos pessoais nunca copiam por padrão, por lista segura de fábrica ajustável pelo usuário; escrita fica na cópia até a sincronização aprovada. |
 | D-10 | **Disco cabe:** 147 GB livres medidos no ambiente de trabalho; projeto estimado em 30–50 GB. No GitHub vai **só o trabalho próprio (< 1 GB)**; a ISO da release tem **limite de 2 GiB por arquivo** a resolver na etapa física/publicação (imagem menor, baixar pacotes na instalação ou outro canal aprovado — decisão futura; ISO sempre sem compactar, como asset da release). |
-| D-11 | **Critérios do nome:** amigável para pessoa comum; curto; super comercial; bonito de falar, pronunciar e ver escrito; inglês ou letras e números estilo código; **“OS” integrado** ao nome (estilo macOS); **sem “BSD”** no nome; **sem semelhança com Windows**; significado em uma frase ligando facilidade e isolamento. |
+| D-11 | **Critérios do nome:** amigável para pessoa comum; curto; super comercial; bonito de falar, pronunciar e ver escrito; inglês ou letras e números estilo código; **“OS” integrado** ao nome; **sem “BSD”** no nome; **sem semelhança com marca de terceiro**; significado em uma frase ligando facilidade e isolamento. |
 | D-12 | **Nome fechado: P4UOS** (*Private for you OS*), escolhido pelo criador em 2026-12-28 após checagem de colisão (nenhum uso exato em SO/software; busca limpa não é liberação jurídica). **P**rivate = isolamento, **4U** (*for you*) = facilidade, **OS** integrado. |
 | D-13 | **Aprendizado, não vender.** Aprendizado pessoal do criador e público para quem quiser aproveitar. |
-| D-16 | **Windows por Wine invisível (2026-12-28):** dois cliques num `.exe`/`.msi` instala isolado no contêiner da aplicação e cria ícone, com o **Wine escondido na camada e configurado de fábrica** — a pessoa comum nunca vê tela, nome ou erro dele; se não funcionar, mensagem simples antes. **Lista honesta** obrigatória. **VM Windows invisível só com licença do próprio usuário; nunca distribuir Windows nem nada da Microsoft.** Terminal avançado atrás de confirmação, sem alcançar a home oficial, com ponto de volta. |
+| D-16 | **Programas .exe/.msi por Wine invisível (2026-12-28):** dois cliques num `.exe`/`.msi` instala isolado no contêiner da aplicação e cria ícone, com o **Wine escondido na camada e configurado de fábrica** — a pessoa comum nunca vê tela, nome ou erro dele; se não funcionar, mensagem simples antes. **Lista honesta** obrigatória. **VM de sistema proprietário de terceiro só com licença do próprio usuário; nunca distribuir sistema proprietário de terceiro nem material do fabricante dele.** Terminal avançado atrás de confirmação, sem alcançar a home oficial, com ponto de volta. |
 | D-15 | **Linux por máquina virtual invisível (2026-12-28):** em vez de depender só do Linuxulator, uma base compartilhada — **Debian para `.deb`** — dormindo até ser chamada, **cada aplicação em contêiner isolado** dentro da base. Dois cliques no pacote instala tudo sozinho (dependências/Java dentro do contêiner), cria ícone, **sem loja** (D-29); desinstalar = remover o contêiner perguntando guardar arquivos. **Terminais específicos** para usuário avançado (FreeBSD, Debian e contêiner) atrás de confirmação, sem alcançar a home oficial, com ponto de volta. |
 | D-17 | **Leveza e fluxo super leigo (2026-12-28):** base Debian **mínima**, baixadas **só no primeiro uso**, **compartilhada** entre contêineres, dormindo e **liberando memória**, com **compressão/deduplicação**, **limpeza automática** e desinstalar **devolvendo o espaço**. Para quem não sabe nada de informática: dois cliques no `.deb` abre janela simples com nome/desenho do programa e botão grande **Instalar**, barra com frases de gente, **Pronto!**/**Abrir agora** e ícone; **nenhuma palavra técnica**, erro em linguagem simples. |
 | D-18 | **Contas e segurança — usuário comum primeiro (2026-12-28):** foco inicial no **usuário comum**. Uma **conta só** criada na instalação, **comum no dia a dia**; poder de administrador só com **senha no momento certo**, em janela do sistema com **frase simples**, e o poder **acaba ao terminar a ação**. **`root` trancado, sem login direto**; **programa isolado sem poder admin** e sem pedir senha. **Família opcional** com contas/cofres separados, só a designada aprova administrador. **Empresa registrada só como futuro** (contas, regras, aprovação remota, cadastro central, suporte registrado), fora do escopo inicial. |
@@ -132,9 +131,9 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-26 | **Nome do modelo: fork suave (sistema derivado) (2026-12-29):** o desenho de D-23 passa a se chamar **fork suave (sistema derivado) com suporte do FreeBSD oficial mantido** — cópia nossa colada na base oficial, correções/versões do fabricante trazidas para dentro, peças reaplicadas e testadas, mudanças pequenas separadas e documentadas, contribuir de volta e nunca afastar até virar suporte eterno. Muda o nome, não o desenho. |
 | D-27 | **Fork suave simples + só Debian (2026-12-29):** o fork suave nasce simples de implementar — cópia nossa colada na base oficial, poucas peças separadas, sem mexer no kernel no começo; atualização oficial reaplica/testa/publica só verde. VM Linux **só com Debian** (base mínima oficial verificada, contêiner por programa `.deb`, dorme sem uso, reconstrução crítica com ponto de volta); **`.rpm`/Rocky fora do desenho inicial, sem promessa**. |
 | D-28 | **Defesa em camadas contra vírus (2026-12-29):** mesmo que o usuário leigo instale um vírus, ele nasce **preso na caixa isolada**, sem home oficial, sem admin e sem tocar no sistema; base lacrada, desinstalar remove o contêiner e o vírus junto, elevação só no momento certo, ponto de volta limpo e atualização oficial rápida. **Impossível absoluto não existe**: a promessa é vírus preso sem comprometer o sistema, não antivírus milagroso. |
-| D-29 | **Sem loja de instalação; usuário do Windows confortável (2026-12-29):** o criador não terá tempo de manter loja, então **não há loja, catálogo, servidor nem curadoria nossos**. Vêm poucos programas selecionados de fábrica dos pacotes oficiais. **Critério central:** quem vem do Windows se sente confortável — quer algo do Windows, baixa da fonte oficial e instala por dois cliques no `.exe`/`.msi`; quer algo do Linux Debian, baixa da fonte oficial e instala por dois cliques no `.deb`; sempre isolado, sem palavra técnica. |
+| D-29 | **Sem loja de instalação; pessoa comum confortável (2026-12-29):** o criador não terá tempo de manter loja, então **não há loja, catálogo, servidor nem curadoria nossos**. Vêm poucos programas selecionados de fábrica dos pacotes oficiais. **Critério central:** quem só quer usar se sente confortável — quer um programa .exe/.msi, baixa da fonte oficial e instala por dois cliques no `.exe`/`.msi`; quer algo do Linux Debian, baixa da fonte oficial e instala por dois cliques no `.deb`; sempre isolado, sem palavra técnica. |
 | D-30 | **Projeto conceitual refeito como centro (2026-12-29):** etapa 4 reestruturada sem duplicações, casos de uso coerentes e rastreabilidade; etapas 5–7, circuitos, governança, manual e README derivam dela sem reinterpretar (D32 no AGENTS). |
-| D-31 | **Wine em Wayland direto por padrão; Xwayland automático (2026-12-29):** programa Windows nasce em **Wayland direto**; Xwayland é só reserva quando o programa exigir, com **detecção automática na primeira abertura**, **escolha guardada no contêiner**, **reteste após atualização do Wine** e pessoa comum nunca vendo nem escolhendo o caminho. Lista honesta registra caminho provado e testes de tela/GPU/captura. |
+| D-31 | **Wine em Wayland direto por padrão; Xwayland automático (2026-12-29):** programa .exe/.msi nasce em **Wayland direto**; Xwayland é só reserva quando o programa exigir, com **detecção automática na primeira abertura**, **escolha guardada no contêiner**, **reteste após atualização do Wine** e pessoa comum nunca vendo nem escolhendo o caminho. Lista honesta registra caminho provado e testes de tela/GPU/captura. |
 | D-14 | **Documentação completa para leigo:** manual fora do código, **mapa de pastas/arquivos**, código comentado passo a passo, **telas no README**, **login/senha de teste** (demonstração) no README, **limitações e requisitos** também no README. |
 
 > Observação de privacidade: documentos públicos falam apenas “o criador”,
@@ -145,15 +144,15 @@ etapa 3 aponta para uma ou mais decisões daqui.
 
 **É para:** pessoa comum que usa o computador para navegar, ver fotos,
 ouvir música, assistir a vídeo, abrir documentos e PDF — e que hoje só
-conhece o Windows. Ela não deve precisar saber o que é kernel, terminal,
+só quer usar o computador. Ela não deve precisar saber o que é kernel, terminal,
 pacote ou driver.
 
 **Não é, neste projeto:**
 
 - um sistema para servidor (o FreeBSD já faz isso muito bem sozinho);
 - um sistema para especialista que quer montar tudo na mão;
-- uma cópia do Windows: a **facilidade** é a referência, não as artes,
-  ícones, marcas ou o nome da Microsoft;
+- uma cópia de sistema de terceiro: a **facilidade** é a referência, não as artes,
+  ícones, marcas ou nomes de terceiros;
 - um produto comercial (D-13).
 
 ## 7. Como o sistema se organiza (visão de leigo)
@@ -195,7 +194,7 @@ flowchart TB
 - **Não** encher o sistema de programas: um de cada tipo (D-07).
 - **Não** prometer compatibilidade Linux total nem hardware universal:
   lista honesta do que funciona (D-04) e do hardware suportado.
-- **Não** usar nome com “BSD”, nem parecido com Windows, nem P33V3S (D-11).
+- **Não** usar nome com “BSD”, nem parecido com marca de terceiro, nem P33V3S (D-11).
 - **Não** vender (D-13).
 - **Não** prometer sessão X11 nem tratar `freebsd-update` como caminho
   principal: sessão é Wayland e base é pkgbase (D-22).

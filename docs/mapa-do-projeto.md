@@ -1,6 +1,6 @@
 # Mapa completo do projeto P4UOS
 
-> **Referência dos módulos (M1–M8):** [M1 — Camada de configuração](../src/m1-configuracao/README.md) · [M2 — Instalador gráfico](../src/m2-instalador/README.md) · [M3 — Programas de fábrica](../src/m3-programas/README.md) · [M4 — Atualizador](../src/m4-atualizador/README.md) · [M5 — Guardião da home isolada](../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../src/m6-perfil-kde/README.md) · [M7 — Linux por VM invisível](../src/m7-linux/README.md) · [M8 — Windows por Wine invisível](../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Camada de configuração](../src/m1-configuracao/README.md) · [M2 — Instalador gráfico](../src/m2-instalador/README.md) · [M3 — Programas de fábrica](../src/m3-programas/README.md) · [M4 — Atualizador](../src/m4-atualizador/README.md) · [M5 — Guardião da home isolada](../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../src/m6-perfil-kde/README.md) · [M7 — Linux por VM invisível](../src/m7-linux/README.md) · [M8 — Programas .exe/.msi por Wine invisível](../src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** cada pasta e cada arquivo do projeto, o que é e para que serve, sem nada escondido.
@@ -19,7 +19,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | **M5** | **Guardião da home isolada** | caixa isolada de cada programa e única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../src/m5-guardiao/README.md) | [circuitos/03-home-isolada-guardiao.md](circuitos/03-home-isolada-guardiao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em sessão Wayland (SDDM sob KWin Wayland), login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../src/m6-perfil-kde/README.md) | [circuitos/01-boot-e-login.md](circuitos/01-boot-e-login.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado | [`src/m7-linux/`](../src/m7-linux/README.md) | [circuitos/06-linux.md](circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; Wayland direto por padrão, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../src/m8-windows/README.md) | [circuitos/08-windows.md](circuitos/08-windows.md) |
+| **M8** | **Programas .exe/.msi por Wine invisível** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; Wayland direto por padrão, Xwayland automático só se o programa exigir | [`src/m8-exe-msi/`](../src/m8-exe-msi/README.md) | [circuitos/08-exe-msi.md](circuitos/08-exe-msi.md) |
 
 ## Pastas
 
@@ -47,7 +47,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 - `src/m6-perfil-kde/` — ver README da pasta
 - `src/m6-perfil-kde/perfil/` — ver README da pasta
 - `src/m7-linux/` — ver README da pasta
-- `src/m8-windows/` — ver README da pasta
+- `src/m8-exe-msi/` — ver README da pasta
 - `tests/` — ver README da pasta
 
 ## Arquivos
@@ -65,12 +65,9 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `assets/README.md` | guia da pasta | sim |
 | `assets/conceito/README.md` | guia da pasta | sim |
 | `assets/conceito/bootloader-amigavel-v1.png` | arte conceitual própria (nunca substituir) | sim |
-| `assets/conceito/circuito-completo-v2.png` | arte conceitual própria (nunca substituir) | sim |
-| `assets/conceito/circuito-completo-v3.png` | arte conceitual própria (nunca substituir) | sim |
-| `assets/conceito/circuito-completo-v4.png` | arte conceitual própria (nunca substituir) | sim |
-| `assets/conceito/circuito-completo.png` | arte conceitual própria (nunca substituir) | sim |
+| `assets/conceito/circuito-completo-v5.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/conceito-home-isolada.png` | arte conceitual própria (nunca substituir) | sim |
-| `assets/conceito/conceito-p4uos-v2.png` | arte conceitual própria (nunca substituir) | sim |
+| `assets/conceito/conceito-p4uos-v3.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/conceito-sistema.png` | arte conceitual própria (nunca substituir) | sim |
 | `docs/README.md` | guia da pasta | sim |
 | `docs/arquitetura/README.md` | guia da pasta | sim |
@@ -84,7 +81,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `docs/circuitos/05-atualizacao.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/06-linux.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/07-contratos-e-fronteiras.md` | circuito do projeto (parte dedicada) | sim |
-| `docs/circuitos/08-windows.md` | circuito do projeto (parte dedicada) | sim |
+| `docs/circuitos/08-exe-msi.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/09-contas-e-seguranca.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/README.md` | guia da pasta | sim |
 | `docs/conceito/README.md` | guia da pasta | sim |
@@ -124,7 +121,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `src/m6-perfil-kde/README.md` | guia da pasta | sim |
 | `src/m6-perfil-kde/perfil/README.md` | guia da pasta | sim |
 | `src/m7-linux/README.md` | guia da pasta | sim |
-| `src/m8-windows/README.md` | guia da pasta | sim |
+| `src/m8-exe-msi/README.md` | guia da pasta | sim |
 | `tests/README.md` | guia da pasta | sim |
 | `versoes.md` | versões fixadas com fonte e hash | sim |
 
@@ -139,4 +136,4 @@ flowchart TB
     S --> B["Base FreeBSD oficial — correção troca a base"]
 ```
 
-Total: 73 arquivos, 26 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
+Total: 70 arquivos, 26 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).

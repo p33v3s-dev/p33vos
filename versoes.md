@@ -1,6 +1,6 @@
 # Versões fixadas
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](src/m1-configuracao/README.md) · [M2 — Instalador](src/m2-instalador/README.md) · [M3 — Programas](src/m3-programas/README.md) · [M4 — Atualizador](src/m4-atualizador/README.md) · [M5 — Guardião](src/m5-guardiao/README.md) · [M6 — Perfil KDE](src/m6-perfil-kde/README.md) · [M7 — Linux invisível](src/m7-linux/README.md) · [M8 — Wine invisível](src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](docs/circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](src/m1-configuracao/README.md) · [M2 — Instalador](src/m2-instalador/README.md) · [M3 — Programas](src/m3-programas/README.md) · [M4 — Atualizador](src/m4-atualizador/README.md) · [M5 — Guardião](src/m5-guardiao/README.md) · [M6 — Perfil KDE](src/m6-perfil-kde/README.md) · [M7 — Linux invisível](src/m7-linux/README.md) · [M8 — Wine invisível](src/m8-exe-msi/README.md). Tabela completa com função e circuito no [índice de circuitos](docs/circuitos/README.md).
 
 > [!TIP]
 > **Em uma frase:** aqui ficam as versões exatas da base e das peças, com fonte oficial, para atualizar sem adivinhar.
@@ -18,7 +18,7 @@
 
 Kernel e bootloader são os oficiais dessa base; cara do bootloader é nossa
 sobre o oficial (D25), em fork suave e com remendo só pela exceção D24. Nunca
-distribuir Windows/Microsoft: VM Windows só com licença do usuário. Atualizar a
+distribuir sistema proprietário de terceiro nem material do fabricante dele: VM de sistema proprietário de terceiro só com licença do usuário. Atualizar a
 base é mudança registrada aqui e no CHANGELOG, testada, com volta atrás —
 incluindo reconferir método recomendado (pkgbase), sessão gráfica (Wayland)
 e datas de suporte nas fontes oficiais (RNF-19). Conferência de premissas

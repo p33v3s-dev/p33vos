@@ -52,7 +52,7 @@ P4UOS — Private for you OS (MVP liga e entra)
 Base: FreeBSD 15.2-RELEASE oficial, nunca fork divergente (D24).
 Camada: M1 configuração + M6 perfil KDE (demonstração).
 EOF
-cp "$RAIZ/assets/conceito/conceito-p4uos-v2.png" arvore/usr/local/etc/p4uos/conceito-p4uos-v2.png
+cp "$RAIZ/assets/conceito/conceito-p4uos-v3.png" arvore/usr/local/etc/p4uos/conceito-p4uos-v3.png
 
 # 6) neste MVP, kernel/bootloader continuam idênticos aos oficiais?
 hash_base > hashes-base-depois.txt
