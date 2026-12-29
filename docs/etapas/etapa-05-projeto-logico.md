@@ -522,4 +522,4 @@ declarado. Consequência: **M1 — Configuração** guarda a abertura,
 **M6 — Perfil KDE** recebe passagem limpa ao login e **M4 — Atualizador**
 não publica base nova sem repetir o teste de boot/menu/recuperação.
 
-**ADR-014 — Ciclo de vida das base Linux (2026-12-29, D-25):** **M7 — Linux invisível** inventaria versão/suporte/correções de Debian, usa só origem oficial verificada, atualiza no lugar quando seguro e refaz VM/base com ponto de volta/migração/teste quando houver nova versão, correção crítica ou fim de suporte. Base velha vulnerável nunca fica esquecida.
+**ADR-014 — Ciclo de vida da base Linux (2026-12-29, D-25):** **M7 — Linux invisível** inventaria versão/suporte/correções de Debian, usa só origem oficial verificada, atualiza no lugar quando seguro e refaz VM/base com ponto de volta/migração/teste quando houver nova versão, correção crítica ou fim de suporte. Base velha vulnerável nunca fica esquecida.

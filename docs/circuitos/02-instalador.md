@@ -57,7 +57,7 @@ flowchart LR
    guardada por nós): comum no dia a dia e autorizada a aprovar
    administrador só no momento certo; `root` nasce trancado, sem login
    direto (circuito [09](09-contas-e-seguranca.md)).
-5. Base oficial instalada **por pkgbase** (caminho principal; 
+5. Base oficial instalada **por pkgbase** (caminho principal;
    `freebsd-update` não é caminho de instalação nova), com ZFS e ambientes
    de boot por padrão para o ponto de volta das atualizações; depois a
    camada aplicada de forma idempotente (M1 + M6 + M7 + programas).

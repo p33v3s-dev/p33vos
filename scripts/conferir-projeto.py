@@ -171,7 +171,7 @@ def conferir_sistema_proprio(files):
         for termo in ("bootloader amigável", "Esc", "menu simples"):
             if termo not in txt:
                 problemas.append(f"{f}: sem bootloader amigável {termo} (D25)")
-    for arte in ("assets/conceito/circuito-completo-v2.png",
+    for arte in ("assets/conceito/circuito-completo-v3.png",
                  "assets/conceito/bootloader-amigavel-v1.png"):
         if not (R / arte).exists() or arte not in (R / "README.md").read_text(errors="ignore"):
             problemas.append(f"{arte}: arte atual ausente ou sem link no README")

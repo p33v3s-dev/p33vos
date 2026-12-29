@@ -62,6 +62,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `assets/conceito/README.md` | guia da pasta | sim |
 | `assets/conceito/bootloader-amigavel-v1.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/circuito-completo-v2.png` | arte conceitual própria (nunca substituir) | sim |
+| `assets/conceito/circuito-completo-v3.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/circuito-completo.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/conceito-home-isolada.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/conceito-p4uos-v2.png` | arte conceitual própria (nunca substituir) | sim |
@@ -133,4 +134,4 @@ flowchart TB
     S --> B["Base FreeBSD oficial — correção troca a base"]
 ```
 
-Total: 71 arquivos, 26 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
+Total: 72 arquivos, 26 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).

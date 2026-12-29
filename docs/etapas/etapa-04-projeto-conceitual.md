@@ -558,7 +558,7 @@ base (`versoes.md`), como manda a etapa 2.
 > logo animada silenciosa, Esc com detalhes/menu simples, recuperação
 > visível e passagem limpa ao login. Arte atual:
 > `assets/conceito/bootloader-amigavel-v1.png`; circuito atual:
-> `assets/conceito/circuito-completo-v2.png`. Artes anteriores ficam
+> `assets/conceito/circuito-completo-v3.png`. Artes anteriores ficam
 > preservadas como histórico, nunca substituídas.
 
 > **Base Linux vivas e seguras (D-25):** ISO/base correta Debian de origem oficial verificada, vigilância de nova versão/correção crítica, reconstrução com ponto de volta e contêineres preservados/migrados; nunca VM velha vulnerável esquecida.

@@ -24,6 +24,10 @@ mesmo caminho, programas selecionados,
 compatibilidade com programas Linux já configurada e a **home isolada**, que
 protege os arquivos do usuário de cada programa.
 
+> **Produto principal em qualidade (D29):** nível de excelência absoluto
+> em desenho e documentação, com auditoria completa arquivo a arquivo —
+> sem promessa comercial inventada e sem apagar limites honestos.
+
 O propósito é duplo: **aprender** (é um projeto de aprendizado, não um produto
 para vender) e **popularizar o FreeBSD** com um sistema que qualquer pessoa
 consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
@@ -67,7 +71,7 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 > **📖 Manual para leigo:** [manual do P4UOS](docs/manual/README.md) —
 > o sistema explicado em linguagem simples, com ordem de leitura.
 
-![Circuito completo do P4UOS](assets/conceito/circuito-completo-v2.png)
+![Circuito completo do P4UOS](assets/conceito/circuito-completo-v3.png)
 
 ![Bootloader amigável do P4UOS](assets/conceito/bootloader-amigavel-v1.png)
 
@@ -252,7 +256,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 | [`docs/governanca-e-qualidade/README.md`](docs/governanca-e-qualidade/README.md) | **Super profissional e super completo:** riscos com dono/resposta, qualidade e testes com portões, segurança e privacidade, acessibilidade e idiomas, suporte e manutenção, versionamento/releases/rollback e rastreabilidade completa. |
 | [`docs/manual/README.md`](docs/manual/README.md) | Manual completo para leigo: o que é, como vai ser usar, home isolada simples, o que não faz e ordem de leitura. |
 | [`docs/conceito/home-isolada.md`](docs/conceito/home-isolada.md) | A home isolada em detalhe: o problema, os dois sentidos do isolamento e a sincronização escolhida pelo usuário. |
-| [`assets/conceito/circuito-completo-v2.png`](assets/conceito/circuito-completo-v2.png) | Diagrama atual do circuito inteiro: firmware → bootloader amigável → login → desktop → programas isolados → loja/atualização, fork suave (sistema derivado) sobre a base oficial. |
+| [`assets/conceito/circuito-completo-v3.png`](assets/conceito/circuito-completo-v3.png) | Diagrama atual do circuito inteiro: firmware → bootloader amigável → login → desktop → programas isolados → loja/atualização, fork suave (sistema derivado) sobre a base oficial. |
 | [`assets/conceito/bootloader-amigavel-v1.png`](assets/conceito/bootloader-amigavel-v1.png) | Bootloader amigável: logo animada silenciosa, Esc com menu simples e passagem limpa ao login; firmware como limite declarado. |
 | [`assets/conceito/circuito-completo.png`](assets/conceito/circuito-completo.png) | Diagrama histórico anterior, preservado sem substituir; a versão atual é a v2 acima. |
 | [`assets/conceito/conceito-sistema.png`](assets/conceito/conceito-sistema.png) | Imagem conceitual das 4 telas: boot, login, desktop KDE limpo e sincronização da home isolada. |

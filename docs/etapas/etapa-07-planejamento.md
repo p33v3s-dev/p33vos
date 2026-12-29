@@ -119,8 +119,8 @@ confere com `docs/conceito/home-isolada.md`.
 
 ### Entrega 5 — Linux por VM invisível + lista honesta (M7)
 
-VM invisível com base Debian (`.deb`) **mínimas**,
-**baixada só no primeiro uso** e **compartilhadas**
+VM invisível com base Debian (`.deb`) **mínima**,
+**baixada só no primeiro uso** e **compartilhada**
 dormindo, contêiner isolado por aplicação, fluxo **super leigo** (janela
 nome/desenho/botão **Instalar** → barra com frases de gente → **Pronto!**/
 **Abrir agora**, ícone, zero jargão), desinstalar removendo o contêiner

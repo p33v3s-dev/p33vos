@@ -29,4 +29,4 @@ flowchart LR
 
 D25/RF-71/RI-29/ADR-013/R-14 rastreiam o bootloader amigável do requisito à arte, circuito 01, teste de boot e risco.
 
-D26/RF-72/RI-30/ADR-014/R-15 rastreiam o ciclo de vida das base Linux do requisito ao circuito 06, teste e risco.
+D26/RF-72/RI-30/ADR-014/R-15 rastreiam o ciclo de vida da base Linux do requisito ao circuito 06, teste e risco.

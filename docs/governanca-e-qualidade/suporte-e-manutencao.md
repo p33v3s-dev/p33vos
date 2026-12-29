@@ -30,4 +30,4 @@ sequenceDiagram
     end
 ```
 
-Manutenção das base Debian: vigiar versão/correção crítica/fim de suporte, reconstruir com ponto de volta e migrar contêineres; nunca VM velha vulnerável esquecida.
+Manutenção da base Debian: vigiar versão/correção crítica/fim de suporte, reconstruir com ponto de volta e migrar contêineres; nunca VM velha vulnerável esquecida.
