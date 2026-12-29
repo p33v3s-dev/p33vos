@@ -10,3 +10,5 @@ flowchart LR
     N1 --> N2["Wine invisível"]
     N2 --> N3["Contêiner isolado e ícone<br/>janela via Xwayland"]
 ```
+
+Wine invisível é camada nossa; não exige fork do kernel/base (D24).

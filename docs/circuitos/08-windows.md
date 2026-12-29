@@ -17,11 +17,11 @@ contêiner da aplicação**, cria ícone e abre como programa comum, com a
 janela via **Xwayland** na sessão Wayland do M6 — Perfil KDE (o Plasma 6.8
 não tem sessão X11; D23/RF-68). Nenhuma tela, pergunta técnica ou erro do
 Wine chega à pessoa leiga. Kernel,
-bootloader e base FreeBSD oficiais intocados.
+bootloader e base são oficiais do fabricante, sem fork divergente (D24).
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|

@@ -778,7 +778,7 @@ requisito → critério de aceite → teste.
 
 | ID | Requisito |
 |---|---|
-| HI-RNF-01 | **Base oficial intocada:** bootloader e kernel do FreeBSD sem alteração; apenas mecanismos oficiais documentados pelo fabricante. |
+| HI-RNF-01 | **Base oficial sem fork:** bootloader e kernel do fabricante, sem fork; mecanismos oficiais primeiro e remendo só pela exceção D24. |
 | HI-RNF-02 | **Simples como o Windows:** abrir, usar e fechar programa sem terminal, sem jargão e sem perguntas durante o uso; perguntas só ao abrir (permissão) e ao fechar (sincronização). |
 | HI-RNF-03 | **Desempenho em máquina comum:** abrir e fechar programa com caixa não pode ser perceptivelmente lento a ponto de incentivar desligar o recurso (medir e registrar os tempos). |
 | HI-RNF-04 | **Contenção de recursos:** cada caixa tem quota de disco e limites de recursos; um programa não enche o disco nem trava os outros. |
@@ -838,7 +838,7 @@ critério. Sem teste verde, o recurso não está pronto — está só desenhado.
 | HI-CA-08 | Matar o programa à força / desligar a máquina com caixa aberta: na volta, a caixa é oferecida lacrada para decisão, nada destruído sozinho. | HI-RF-10, HI-RNF-05 |
 | HI-CA-09 | Sincronizar arquivo com cara de executável e link apontando para fora: chega sem permissão de execução, com aviso; o link não é seguido para fora do destino. | HI-RI-05, HI-RI-06 |
 | HI-CA-10 | Programa de teste que tenta encher o disco e travar a máquina: bate no limite da própria caixa, os outros programas seguem normais. | HI-RNF-04 |
-| HI-CA-11 | Conferir a base: bootloader e kernel são os oficiais da versão adotada, sem alteração nossa; só mecanismos oficiais em uso. | HI-RNF-01, HI-RI-04 |
+| HI-CA-11 | Conferir a base: bootloader e kernel são os oficiais da versão adotada; qualquer divergência está inventariada/testada (D24). | HI-RNF-01, HI-RI-04 |
 | HI-CA-12 | Derrubar o Guardião de propósito: nenhum programa abre sem isolamento; o sistema avisa em linguagem simples. | HI-RI-07, HI-RNF-05 |
 | HI-CA-13 | Medir abrir/fechar programa com caixa em máquina comum e registrar os tempos; uso diário sem perguntas durante o trabalho. | HI-RNF-02, HI-RNF-03 |
 | HI-CA-14 | Com documento, foto, senha/chave e histórico de teste na home principal e tema/idioma/fonte configurados: abrir programa em caixa nova e conferir de dentro que pastas, configurações comuns, fontes, tema e idioma estão lá — e que **nenhum** item sensível de teste está. Alterar a cópia de dentro não altera a home principal. Ajustar a lista de sensíveis e abrir caixa nova: o ajuste vale nela, sem mudar a caixa anterior. | HI-RF-13, HI-RI-09 |

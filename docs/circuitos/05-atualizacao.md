@@ -14,7 +14,9 @@ Atualizar sistema e programas com aviso visível, poucos cliques e
 progresso claro — pelo **pkgbase**, o método recomendado do fabricante na
 15.2 (D23/RF-67): **base e programas juntos pelo mesmo gerenciador `pkg`**,
 trocando a **base oficial** pela versão nova e reaplicando a nossa camada,
-sem perder dados da pessoa e sem suporte nosso à base. `freebsd-update`
+sem perder dados da pessoa e sem suporte eterno nosso à base. Mudanças
+complexas próprias moram na camada/módulos separados; remendo só mínimo
+isolado inevitável e inventariado (D24). `freebsd-update`
 fica só como **caminho de transição registrado**, nunca o principal. Loja
 (M3) instala/remove pelos pacotes oficiais por baixo — o mesmo `pkg`; sem
 internet, explica sem erro técnico e o sistema continua usável. Suporte da
@@ -23,7 +25,7 @@ base acompanhado em `versoes.md` (15.2 até 30/09/2027, série 15 até
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -43,7 +45,8 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 flowchart TB
     A["Atualização disponível"] --> B["Cria ponto de volta ZFS<br/>(ambiente de boot)"]
     B --> C["Atualiza base e programas<br/>pelo pkgbase (mesmo pkg)<br/>e reaplica a camada"]
-    C --> D{"Subiu e entrou?"}
+    C --> T["Teste automático<br/>boot, circuitos e regressão"]
+    T --> D{"Tudo verde, subiu<br/>e entrou?"}
     D -->|sim| E["Confirma e limpa o ponto antigo"]
     D -->|não| F["Volta atrás sozinho<br/>home oficial intacta"]
     F --> G["Avisa em linguagem simples<br/>e registra o motivo"]
@@ -55,10 +58,13 @@ flowchart TB
 2. **Antes** de atualizar, cria o **ponto de volta ZFS** (ambiente de
    boot/snapshot) — sem ele, não atualiza.
 3. Base e programas atualizam juntos pelo **pkgbase** (mesmo `pkg`, módulo
-   gráfico casando com o kernel) e a camada é reaplicada de forma
-   idempotente.
-4. Se subiu e entrou, confirma e limpa o ponto antigo.
-5. Se não subiu, volta atrás sozinho com a home oficial intacta, avisa em
+   gráfico casando com o kernel); camada, módulos separados e remendos
+   excepcionais ainda justificados são reaplicados de forma idempotente.
+4. **Teste automático** de boot, circuitos e regressão roda na combinação
+   nova; publicar/entregar só verde. Peça nossa incompatível é corrigida,
+   desligada com aviso ou removida — nunca segura correção oficial.
+5. Se subiu e entrou, confirma e limpa o ponto antigo.
+6. Se não subiu, volta atrás sozinho com a home oficial intacta, avisa em
    linguagem simples e registra o motivo.
 
 ## Falhas e volta atrás
@@ -73,13 +79,15 @@ ou nunca quebra (RI-21) — a promessa é o ponto de volta funcionando.
 - Nunca tratar `freebsd-update` como caminho principal nem pkgbase como
   “ainda em evolução” (RI-27); transição, quando usada, é registrada.
 - Nunca perder dados da pessoa ao trocar a base e reaplicar a camada.
-- Nunca repositório paralelo inventado nem binário da base substituído.
+- Nunca repositório paralelo inventado nem divergência silenciosa da base.
+- Nunca publicar base nova sem teste automático verde (RF-70).
+- Nunca segurar correção de segurança oficial por peça nossa incompatível.
 
 ## Rastreabilidade
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RF-18, RF-19, RF-36…RF-40, RF-67; UC-04, UC-05, UC-09; CU-09, CU-10 | atualizar em VM só pela interface, pelo pkgbase com ponto de volta ZFS; falha forçada e volta atrás sem perder home; offline explica sem travar |
+| RF-18, RF-19, RF-36…RF-40, RF-67, RF-69, RF-70; UC-04, UC-05, UC-09; CU-09, CU-10, CU-16 | atualizar em VM pelo pkgbase com ponto de volta ZFS; base nova + peças reaplicadas e teste automático verde/vermelho; falha forçada volta atrás sem perder home; offline explica sem travar |
 
 ## Estados da atualização
 
@@ -87,8 +95,11 @@ ou nunca quebra (RI-21) — a promessa é o ponto de volta funcionando.
 stateDiagram-v2
     [*] --> Atual: sistema funcionando
     Atual --> PontoDeVolta: um clique em atualizar
-    PontoDeVolta --> Atualizando: base nova pelo pkgbase + camada
-    Atualizando --> Atual: subiu e conferiu
+    PontoDeVolta --> Atualizando: base nova pelo pkgbase + peças
+    Atualizando --> Testando: teste automático
+    Testando --> Atual: verde, subiu e conferiu
+    Testando --> VoltouAtras: vermelho ou não subiu
     Atualizando --> VoltouAtras: não subiu ou quebrou
     VoltouAtras --> Atual: estado anterior restaurado
 ```
+> D24: remendo mínimo isolado só quando inevitável; teste automático a cada base nova.

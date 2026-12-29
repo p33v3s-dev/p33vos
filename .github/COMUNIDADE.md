@@ -9,3 +9,5 @@ flowchart LR
     N0["Contribuição"] --> N1["Conferências automáticas"]
     N1 --> N2["Links, mapa e vazamento"]
 ```
+
+Conferências incluem D24 (sem fork/teste automático) e D25 (bootloader amigável/Esc/menu simples).

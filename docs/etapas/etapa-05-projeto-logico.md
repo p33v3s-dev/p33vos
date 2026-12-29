@@ -14,15 +14,16 @@
 > interfaces entre eles, os fluxos principais e as decisões de arquitetura
 > (ADRs) — ainda sem amarrar tecnologia/versão, que é a etapa 6.
 
-Princípio que governa tudo aqui: **a nossa camada configura e usa a base
-oficial; nunca a altera.** Todo módulo abaixo ou é configuração declarativa
-sobre mecanismos oficiais, ou é programa nosso rodando como qualquer outro
-programa sobre a base. Se um desenho exigir remendo em kernel/bootloader,
-ele está errado por definição e volta para a prancheta (ver ADR-001).
+Princípio que governa tudo aqui: **sistema próprio sem fork divergente
+(D-23).** Mudança complexa mora primeiro na camada, depois em módulo
+separado nas portas oficiais do kernel, depois em contribuição ao
+fabricante; remendo só mínimo isolado quando inevitável, inventariado e
+testado a cada base nova. Desenho que exige remendo espalhado está errado e
+volta para a prancheta (ADR-001/ADR-012).
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -50,7 +51,9 @@ flowchart TB
         linux["M7 · Linux por VM invisível<br/>Debian/Rocky + contêineres"]
         windows["M8 · Windows por Wine invisível<br/>contêiner por aplicação · Xwayland"]
     end
-    base["Base oficial FreeBSD — intocada<br/>kernel · bootloader · sistema-base · pacotes oficiais"]
+    base["Base oficial FreeBSD<br/>kernel · bootloader · sistema-base · pacotes oficiais"]
+    modsep["Módulos separados nossos<br/>portas oficiais do kernel"]
+    camada --> modsep --> base
     config -->|"aplica ajustes por<br/>arquivos oficiais"| base
     instalador -->|"instala a base oficial<br/>+ a nossa camada"| base
     loja -->|"instala/remove pacotes<br/>pelos canais oficiais"| base
@@ -75,8 +78,9 @@ comum no dia a dia, elevação com senha só para a ação aprovada, `root`
 trancado sem login direto; família opcional com cofres separados; empresa
 só futuro registrado). Interface: é **dado**, não programa — quem aplica é o
 instalador (M2) na instalação e o atualizador (M4) quando a camada muda.
-Regra: ajuste que não couber em mecanismo oficial não entra; vira pergunta ao
-criador, nunca remendo.
+Regra: ajuste que não couber em mecanismo oficial sobe os degraus de D-23
+(módulo separado → contribuir ao fabricante → remendo mínimo isolado
+inevitável); nunca remendo espalhado ou silencioso.
 
 ### M2 — Instalador gráfico
 
@@ -215,7 +219,8 @@ completo: `docs/circuitos/08-windows.md`.
 | M6 Perfil KDE → M5 Guardião | "Abra o programa X isolado" / "entregue este arquivo da home real ao programa X" (vira sincronização escolhida). |
 | M4 Atualizador → M1/M6/M7 | "Reaplique a camada na versão nova" — sem tocar na home real nem nas pastas isoladas. |
 | M5 Guardião → usuário | Janela de sincronização: listar, marcar, sincronizar, ver histórico do que atravessou. |
-| Qualquer módulo → base oficial | Só por mecanismo oficial (configuração, pacote, canal de atualização). Nunca binário alterado. |
+| Qualquer módulo → base oficial | Configuração, pacote, canal oficial ou módulo separado nas portas oficiais. Remendo só mínimo isolado/inventariado de D-23; nunca divergência silenciosa. |
+| Build/testes → base nova | Montar base oficial nova + camada + módulos + remendos ainda justificados; teste automático de boot/circuitos/regressão; publicar só verde (RF-70). |
 | M2/M4 → base oficial | Instalar/atualizar a base por **pkgbase** (caminho principal); `freebsd-update` só transição registrada; M4 cria **ponto de volta ZFS antes** (RF-67). |
 | M6/M8 → sessão gráfica | Sessão **Wayland** (SDDM sob KWin Wayland); M8/X11 só via **Xwayland** testado na lista honesta; nunca sessão X11 (RF-68). |
 | M2/M1/M6 → contas (D-18) | M2 cria a conta única comum; M1 fixa a política (elevação curta, `root` trancado); M6 desenha login e janela de elevação com frase simples. Programa isolado não tem canal de elevação. |
@@ -334,13 +339,12 @@ stateDiagram-v2
 
 ## 5. Decisões de arquitetura (ADRs)
 
-**ADR-001 — Base oficial intocada, camada por cima.** Contexto: queremos
-simplicidade de desktop sem virar mantenedores de kernel. Decisão: kernel e
-bootloader originais; tudo nosso é configuração oficial ou programa sobre a
-base. Consequências: suporte do fabricante preservado; atualização da base
-pelos canais oficiais; o que não couber em mecanismo oficial não entra sem
-decisão nova do criador. Alternativa descartada: fork da base (custo de
-manutenção e perda do suporte).
+**ADR-001 — Base oficial, camada por cima.** Contexto: queremos sistema
+próprio sem virar mantenedores de kernel. Decisão: kernel/bootloader/base
+originais; tudo nosso é configuração, programa da camada ou módulo separado
+nas portas oficiais, com remendo só pela exceção mínima de ADR-012.
+Consequências: suporte do fabricante preservado e correção oficial entra
+trocando a base. Alternativa descartada: fork divergente (suporte eterno).
 
 **ADR-002 — KDE Plasma como desktop, perfil nosso versionado.** Contexto:
 desktop familiar, barra embaixo, dois cliques. Decisão: KDE Plasma da base +
@@ -416,7 +420,7 @@ com **pkgbase como caminho principal** — base e programas pelo mesmo `pkg`,
 **ponto de volta ZFS antes** de atualizar — e `freebsd-update` só como
 caminho de transição registrado. Consequências: um só gerenciador para base
 e programas (módulo gráfico casa com o kernel na mesma operação); suporte
-do fabricante reforçado, base continua intocada; datas de suporte da base
+do fabricante reforçado, base continua do fabricante, sem fork; datas de suporte da base
 (15.2 até 30/09/2027, série 15 até 31/12/2029) acompanhadas em `versoes.md`
 (RNF-19). Alternativa descartada: nascer com `freebsd-update` principal e
 migrar depois — seria nascer no caminho que o fabricante já aposentou como
@@ -435,8 +439,21 @@ viram item provado, não surpresa. Alternativa descartada: fixar Plasma 6.7
 para manter X11 — seria nascer numa versão que o pacote oficial já deixou
 para trás.
 
+**ADR-012 — Sistema próprio mantendo atualizações oficiais (2026-12-29,
+D-23).** Contexto: o criador quer mudanças complexas e identidade própria
+sem perder correções oficiais nem assumir suporte eterno. Decisão: ordem
+obrigatória camada **M1 — Configuração** a **M8 — Wine invisível** → módulo
+separado nas portas oficiais → pacote oficial/contribuição ao fabricante →
+remendo mínimo isolado só quando inevitável, com inventário, dono, motivo,
+teste, revisão e plano de saída. A cada base/correção oficial, montar a
+combinação nova, reaplicar as peças, rodar teste automático e publicar só
+verde; peça incompatível é corrigida/desligada/removida, nunca segura a
+correção. Consequências: complexidade própria sem fork; módulo/remendo
+continuam exigindo prova a cada base. Detalhe:
+[`docs/arquitetura/modelo-sistema-proprio.md`](../arquitetura/modelo-sistema-proprio.md).
+
 > **Plano em partes (2026-12-28):** instalador nosso sobre ferramentas
-> oficiais → bootloader apenas configurado → kernel apenas configurado,
+> oficiais → bootloader amigável sobre o oficial → kernel configurado/módulos separados,
 > base completa e oficial, sem suporte nosso à base — detalhe na
 > [etapa 7, seção 2.1](etapa-07-planejamento.md).
 
@@ -447,7 +464,7 @@ para trás.
 - Fluxos de ligar/entrar, abrir/sincronizar e instalar/atualizar (seção 3),
   rastreáveis aos UC da etapa 4.
 - Dados lógicos e seus donos (seção 4).
-- ADRs 001–011 (seção 5): a etapa 6 fixa tecnologia/versão **dentro** destas
+- ADRs 001–012 (seção 5): a etapa 6 fixa tecnologia/versão **dentro** destas
   decisões; mudar um ADR é decisão nova, registrada e aprovada pelo criador.
 
 ---
@@ -465,9 +482,9 @@ circuitos garantem:
 
 1. **Único caminho para a home oficial:** M5 Guardião, com aprovação do
    usuário item a item e histórico de cada travessia.
-2. **Único caminho para a base:** mecanismo oficial (configuração, pacote,
-   canal de atualização) — base por **pkgbase** como caminho principal
-   (D-22), sessão gráfica **Wayland**; nenhum módulo altera binário da base.
+2. **Caminho para a base sem fork:** configuração, pacote, canal oficial ou
+   módulo separado nas portas oficiais — base por **pkgbase** (D-22), sessão
+   **Wayland**; remendo só mínimo isolado/inventariado de D-23.
 3. **Falha segura:** atualização que não sobe volta atrás; programa Linux
    que não funciona é barrado antes, com explicação; caixa destruída sem
    aprovação não leva nada para o cofre.
@@ -484,14 +501,26 @@ circuitos garantem:
 | Instalador | UC-02; RF-01…RF-06, RF-67; avisos RI-19…RI-22 | instalar em disco virtual por pkgbase; cancelar não altera disco |
 | Desktop/dois cliques | UC-03; perfil KDE M6; RF-68 | e2e abrir programa/arquivo em sessão Wayland; login SDDM/KWin Wayland; captura real |
 | Loja | UC-04, UC-06 | instalar/remover sem terminal |
-| Atualização | UC-05, UC-09; RF-67 | atualizar pelo pkgbase com ponto de volta ZFS; falha forçada e volta atrás sem perder home |
+| Atualização | UC-05, UC-09; RF-67, RF-70 | atualizar pelo pkgbase com ponto de volta ZFS; base nova + peças com teste automático verde; falha bloqueia/volta atrás sem perder home |
+| Sistema próprio sem fork | RN-12, RF-69, RF-70, RNF-20, RI-28; ADR-012 | inventário sem divergência silenciosa; degrau de cada mudança registrado; remendo com ciclo de vida |
 | Home isolada | UC-07; RF-47, HI-RF-13 | leitura negada + HI-CA-14 (zero sensível) |
 | Sincronização | UC-07 | e2e marcar/aprovar/histórico nos dois sentidos |
 | Linux | UC-06; D10/D11/D16/D18; RF-58, RNF-15/RNF-16 | fluxo leigo Instalar→Pronto! sem jargão; medições de leveza; programa da lista abre; barrado explica simples |
 | Windows | UC-10; D17; RF-53…RF-57, RF-68 | .exe/.msi da lista abre sem ver Wine, via Xwayland (tela/GPU/captura na lista honesta); fora da lista barra antes; sem material Microsoft |
 | Contas e segurança | UC-11; D19; RF-59…RF-63, RNF-17, RI-25 | conta única comum; elevação só da ação; root recusado; programa sem admin; família/cofres; sem empresa no escopo inicial |
-| Base intocada | RN-01, RN-02; ADR-001 | hash kernel/bootloader igual ao oficial |
+| Base oficial | RN-01, RN-02; ADR-001/ADR-012 | hash oficial como regra; divergência só inventariada e testada |
 
 Requisitos completos e critérios de aceite na
 [etapa 3](etapa-03-requisitos.md); fronteiras do possível na matriz da
 [etapa 4, §14](etapa-04-projeto-conceitual.md).
+> D24: ADR-012 registra o modelo de sistema próprio sem fork.
+
+**ADR-013 — Bootloader amigável sobre o oficial (2026-12-29, D-24):**
+cara nossa por configuração/tema oficiais primeiro; peça separada testada a
+cada base se não bastar; remendo só pela exceção ADR-012. Esc sempre alcança
+detalhes, menu simples e voltar à versão anterior; firmware é limite
+declarado. Consequência: **M1 — Configuração** guarda a abertura,
+**M6 — Perfil KDE** recebe passagem limpa ao login e **M4 — Atualizador**
+não publica base nova sem repetir o teste de boot/menu/recuperação.
+
+**ADR-014 — Ciclo de vida das bases Linux (2026-12-29, D-25):** **M7 — Linux invisível** inventaria versão/suporte/correções de Debian/Rocky, usa só origem oficial verificada, atualiza no lugar quando seguro e refaz VM/base com ponto de volta/migração/teste quando houver nova versão, correção crítica ou fim de suporte. Base velha vulnerável nunca fica esquecida.

@@ -60,13 +60,16 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `README.md` | visão geral, telas, faz/não faz, limitações | sim |
 | `assets/README.md` | guia da pasta | sim |
 | `assets/conceito/README.md` | guia da pasta | sim |
+| `assets/conceito/bootloader-amigavel-v1.png` | arte conceitual própria (nunca substituir) | sim |
+| `assets/conceito/circuito-completo-v2.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/circuito-completo.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/conceito-home-isolada.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/conceito-p4uos-v2.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/conceito-sistema.png` | arte conceitual própria (nunca substituir) | sim |
 | `docs/README.md` | guia da pasta | sim |
 | `docs/arquitetura/README.md` | guia da pasta | sim |
-| `docs/arquitetura/circuitos-logicos.md` | documentação do projeto | sim |
+| `docs/arquitetura/circuitos-logicos.md` | arquitetura e modelo de sistema próprio sem fork | sim |
+| `docs/arquitetura/modelo-sistema-proprio.md` | sistema próprio sem fork, atualizações oficiais (D24) | sim |
 | `docs/circuitos/00-circuito-geral.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/01-boot-e-login.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/02-instalador.md` | circuito do projeto (parte dedicada) | sim |
@@ -127,7 +130,7 @@ flowchart TB
     R --> S["src: M1 Configuração · M2 Instalador (pkgbase) · M3 Loja · M4 Atualizador (pkgbase)<br/>M5 Guardião · M6 Perfil KDE (Wayland) · M7 Linux invisível · M8 Wine invisível (Xwayland)"]
     R --> A["assets: artes próprias"]
     D --> C["circuitos 00–09 com diagramas"]
-    S --> B["Base FreeBSD oficial intocada"]
+    S --> B["Base FreeBSD oficial — correção troca a base"]
 ```
 
-Total: 68 arquivos, 26 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
+Total: 71 arquivos, 26 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).

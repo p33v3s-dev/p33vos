@@ -8,7 +8,7 @@ Versionamento semântico, changelog Keep a Changelog, tag e release só com arte
 - **Release:** ISO bootável sem compactar como asset da release com tag, SHA256 e guia de teste; nunca ISO dentro do repositório nem pasta de releases.
 - **Antes de publicar:** conferidor verde, ISO provada em VM, captura real, lista honesta e medições atualizadas, aprovação do criador sobre o artefato testado.
 - **Rollback:** ponto de volta ZFS no sistema da pessoa e, no projeto, voltar à última tag boa; nunca reescrever histórico publicado.
-- **Base nova:** trocar a base oficial fixada em `versoes.md` **pelo pkgbase** (caminho principal; `freebsd-update` só transição), reconferir método recomendado, sessão gráfica e datas de suporte nas fontes oficiais (RNF-19), reaplicar a camada, repetir a pirâmide de testes inteira.
+- **Base nova:** trocar a base oficial fixada em `versoes.md` **pelo pkgbase** (caminho principal; `freebsd-update` só transição), reconferir método recomendado, sessão gráfica e datas de suporte nas fontes oficiais (RNF-19), reaplicar camada/módulos/remendos ainda justificados, inventariar divergências e repetir teste automático + pirâmide inteira; publicar só verde (D24/RF-70).
 
 ```mermaid
 flowchart LR

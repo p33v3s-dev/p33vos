@@ -10,3 +10,5 @@ flowchart LR
     N1 --> N2["Caixa de cada programa"]
     N2 --> N3["Sincronização aprovada"]
 ```
+
+Conceito segue D24/D25: sistema próprio sem fork e bootloader amigável sobre o oficial.

@@ -6,7 +6,7 @@ Um módulo por pasta, espelhando a etapa 5: M1 configuração · M2 instalador (
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 ```mermaid
 flowchart TB
-    M1["M1 Configuração e contas"] --> B["Base oficial intocada"]
+    M1["M1 Configuração e contas"] --> B["Base oficial sem fork"]
     M2["M2 Instalador · pkgbase"] --> M1
     M3["M3 Loja"] --> M5["M5 Guardião"]
     M4["M4 Atualizador · pkgbase"] --> M1

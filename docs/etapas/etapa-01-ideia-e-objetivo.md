@@ -13,7 +13,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -103,11 +103,11 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | ID | Decisão |
 |---|---|
 | D-01 | Sistema **completo**, usando **kernel de outro sistema** (FreeBSD). |
-| D-02 | **Não dar suporte ao kernel.** Manter o **suporte do fabricante**: FreeBSD oficial **intocado**, nossa camada por cima. Atualizar = **trocar a base** oficial, não remendar o kernel. |
-| D-03 | Recurso novo pode vir **nativo em degraus**, nesta ordem de preferência: (1) nativo na nossa distribuição/camada; (2) pacote oficial; (3) módulo separado; (4) contribuir ao fabricante (upstream); (5) **fork só em último caso**, com justificativa registrada. |
+| D-02 | **Não dar suporte ao kernel.** Manter o **suporte do fabricante**: FreeBSD oficial como base, nossa camada por cima. Atualizar = **trocar a base** oficial e reaplicar nossas peças. **Ajuste D-23:** remendo só mínimo isolado quando inevitável, nunca fork. |
+| D-03 | Recurso novo pode vir **nativo em degraus**, nesta ordem: (1) camada; (2) módulo separado nas portas oficiais; (3) pacote oficial/contribuir ao fabricante; (4) remendo mínimo isolado inevitável (D-23). **Fork divergente proibido.** |
 | D-04 | **Suporte Linux configurado de fábrica**, com **lista honesta de compatibilidade**. Motivo vivido: o criador sofreu tentando usar o Edge; não foi simples. Não prometer o que não funciona. **Caminho atualizado em 2026-12-28 (D-15): VM invisível Debian/Rocky + contêiner por aplicação; Linuxulator só complementar.** |
 | D-05 | **Tão simples como o Windows:** nenhum log de inicialização visível (**Esc** mostra detalhes); **dois cliques abre**; instalador **só interface gráfica**, próximo/próximo/concluir; atualização simples; **hardware se resolve sozinho**. |
-| D-06 | **Sem mexer em bootloader nem kernel** — só **configuração** e a **nossa camada**. |
+| D-06 | **Sem virar fork de bootloader/kernel** — configuração, nossa camada e módulos separados nas portas oficiais; remendo só pela exceção mínima isolada de D-23. |
 | D-07 | **Bem limpo, poucos programas selecionados — um de cada:** navegador; arquivos/fotos/música/vídeo do KDE; documentos; PDF; loja; atualizações/configurações. |
 | D-08 | Ambiente gráfico: **KDE Plasma**, em **sessão Wayland desde o nascimento** (ajuste de 2026-12-29, D-22: Plasma 6.8 é só Wayland). |
 | D-09 | **Home isolada por programa:** temporária por padrão, permanente opcional; isolamento **nos dois sentidos**; **sincronizar tudo ou parte antes de destruir**; recuperação **pela porta oficial** (nunca por atalho que fure o isolamento). **Ajuste de 27/12/2026:** a home isolada nasce como **cópia da estrutura da home principal** (pastas, configurações comuns, fontes, tema, idioma) **sem compartilhar o sensível** — documentos, fotos, senhas, chaves, histórico e arquivos pessoais nunca copiam por padrão, por lista segura de fábrica ajustável pelo usuário; escrita fica na cópia até a sincronização aprovada. |
@@ -123,6 +123,9 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-20 | **Referência dos módulos em tudo (2026-12-28):** M1, M2 … M8 nunca sem referência — legenda com nome e link de cada módulo logo após o título de **todo arquivo de documentação**, tabela completa (código, nome, função simples, `src/`, circuito) nos documentos principais e primeira citação sempre com o nome junto (ex.: M5 — Guardião), para entender sem caçar o que é cada M. |
 | D-21 | **Super profissional e super completo (2026-12-28):** padrão de grande empresa em todo o projeto — governança e qualidade em `docs/governanca-e-qualidade/` (riscos com dono/resposta, pirâmide de testes e portões, segurança/privacidade, acessibilidade/idiomas, suporte/manutenção, versionamento/releases/rollback, rastreabilidade decisão → requisito → circuito → módulo → prova), coerência total entre etapas/circuitos/requisitos/módulos, nada inventado e limites honestos. |
 | D-22 | **Premissas conferidas nas fontes oficiais (2026-12-29):** o **pkgbase** (sistema base empacotado) é o **método de instalação recomendado** do FreeBSD 15.2 — **M2 — Instalador** e **M4 — Atualizador** nascem com pkgbase como caminho principal (base e programas pelo mesmo gerenciador, ponto de volta ZFS antes) e `freebsd-update` só como transição. O **KDE Plasma 6.8 é exclusivo Wayland** (6.7 foi o último com sessão X11; ports em 6.8.4 desde 01/12/2026) — **M6 — Perfil KDE** nasce em sessão Wayland, login **SDDM sob KWin Wayland**, e **M8 — Wine invisível**/programas X11 rodam via **Xwayland** com teste na lista honesta; nunca prometer sessão X11. Base 15.2 com suporte até **30/09/2027**, série 15 até **31/12/2029**. Fontes oficiais na etapa 2 (§2.1/§2.2). |
+| D-23 | **Sistema próprio mantendo atualizações oficiais (2026-12-29):** identidade e mudanças complexas próprias sem fork divergente nem suporte eterno. Ordem: camada **M1 — Configuração** a **M8 — Wine invisível** → módulo separado nas portas oficiais do kernel → pacote oficial/contribuição ao fabricante → remendo mínimo isolado só quando inevitável, inventariado com dono, teste, revisão e plano de saída. Correção oficial chega trocando a base, reaplicando as peças e passando em teste automático; publicar só verde. Detalhe em `docs/arquitetura/modelo-sistema-proprio.md`. |
+| D-25 | **Ciclo de vida das bases Linux (2026-12-29):** VM criada com ISO/base correta Debian/Rocky de origem oficial verificada; monitoramento de nova versão e correção crítica; reconstrução segura com ponto de volta quando atualizar no lugar não bastar; contêineres preservados/migrados; aviso simples; nunca VM velha vulnerável esquecida. |
+| D-24 | **Bootloader amigável (2026-12-29):** cara nossa sobre o bootloader oficial — logo animada, silencioso, **Esc** com detalhes e menu simples (Continuar, Ver detalhes, Voltar à versão anterior, Desligar), teclado e passagem limpa ao login. Firmware pode aparecer antes, limite declarado. Configuração oficial primeiro; peça separada testada se não bastar; remendo só pela exceção D-23. |
 | D-14 | **Documentação completa para leigo:** manual fora do código, **mapa de pastas/arquivos**, código comentado passo a passo, **telas no README**, **login/senha de teste** (demonstração) no README, **limitações e requisitos** também no README. |
 
 > Observação de privacidade: documentos públicos falam apenas “o criador”,
@@ -148,14 +151,14 @@ pacote ou driver.
 
 Pense em camadas, como um bolo:
 
-1. **Base oficial FreeBSD (intocada)** — kernel + sistema base do fabricante,
+1. **Base oficial FreeBSD sem fork** — kernel + sistema base do fabricante,
    instalada e atualizada por **pkgbase** (base empacotada, método
    recomendado do fabricante na 15.2; D-22). É quem recebe correções e
    suporte do fabricante (D-02) — 15.2 até 30/09/2027, série 15 até 31/12/2029.
 2. **Pacotes oficiais** — KDE Plasma (sessão **Wayland**, D-22) e os poucos
    programas escolhidos, instalados pelo mesmo gerenciador oficial `pkg`
    (D-07, D-08).
-3. **Nossa camada** — configurações prontas (boot silencioso, Linuxulator
+3. **Nossa camada** — configurações prontas (bootloader amigável, VM Linux invisível
    ligado, hardware detectado), instalador gráfico, loja/atualizações
    simples, home isolada por programa e o visual próprio.
 4. **Dados da pessoa** — documentos e a home (isolada por programa, D-09),
@@ -167,7 +170,7 @@ reaplica a nossa camada — em vez de manter um kernel remendado por nós.
 ```mermaid
 flowchart TB
     U["Pessoa comum<br/>só quer usar"] --> P["P4UOS<br/>nossa camada simples e privada"]
-    P --> F["FreeBSD oficial intocado<br/>suporte do fabricante"]
+    P --> F["FreeBSD oficial sem fork<br/>suporte do fabricante"]
     P --> H[("Home oficial — cofre")]
     P --> I[("Cada programa isolado<br/>sem admin")]
     CR["O criador<br/>aprova e testa"] --> P
@@ -177,9 +180,10 @@ flowchart TB
 
 - **Não** escrever nem manter kernel próprio neste projeto (isso é o 4UOS,
   projeto separado, do zero).
-- **Não** fazer fork do FreeBSD como caminho normal (D-03: só último caso).
-- **Não** mexer no código do bootloader nem do kernel (D-06) — só
-  configuração oficial deles.
+- **Não** fazer fork divergente do FreeBSD nem manter kernel/base próprios
+  em paralelo (D-03/D-23).
+- **Não** espalhar remendo no bootloader/kernel: configuração, camada e
+  módulo separado primeiro; exceção mínima isolada só quando inevitável.
 - **Não** encher o sistema de programas: um de cada tipo (D-07).
 - **Não** prometer compatibilidade Linux total nem hardware universal:
   lista honesta do que funciona (D-04) e do hardware suportado.

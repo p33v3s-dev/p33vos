@@ -10,3 +10,5 @@ flowchart LR
     N1 --> N2["Caixa sem o sensível"]
     N2 --> N3["Sincronização aprovada"]
 ```
+
+Guardião usa mecanismos oficiais primeiro; mudança complexa segue os degraus D24.

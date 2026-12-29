@@ -10,9 +10,10 @@
 | ISO base (disc1) | FreeBSD-15.2-RELEASE-amd64-disc1.iso | https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/15.2/ | `ca434b4ab155ac8d68938ef19bcbbda18041dd7b67e3c9ce2ffa5ac2d5185b7a` |
 
 | Wine (M8) | a fixar na entrega 5.1 | fonte oficial do Wine/FreeBSD ports | lista honesta provada nessa versão |
-| Bases Debian/Rocky (M7) | a fixar na entrega 5 | fontes oficiais Debian/Rocky | lista honesta provada nessas versões |
+| Bases Debian/Rocky (M7) | ISO/base correta a fixar na entrega 5; vigiar nova versão/correção crítica/fim de suporte (D26/RF-72) | origens oficiais Debian/Rocky, assinatura/hash verificados | lista honesta + reconstrução/migração/volta atrás provadas; nunca VM velha vulnerável esquecida |
 
-Kernel e bootloader são os oficiais dessa base, sem alteração. Nunca
+Kernel e bootloader são os oficiais dessa base; cara do bootloader é nossa
+sobre o oficial (D25), sem fork e com remendo só pela exceção D24. Nunca
 distribuir Windows/Microsoft: VM Windows só com licença do usuário. Atualizar a
 base é mudança registrada aqui e no CHANGELOG, testada, com volta atrás —
 incluindo reconferir método recomendado (pkgbase), sessão gráfica (Wayland)

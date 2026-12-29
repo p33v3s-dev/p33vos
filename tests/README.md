@@ -12,3 +12,7 @@ flowchart TB
 ```
 
 Qualidade, riscos, suporte, releases e rastreabilidade do projeto inteiro: [governança e qualidade](../docs/governanca-e-qualidade/qualidade-e-testes.md).
+
+Bootloader amigável (D25/RF-71): boot gravado sem log normal, Esc/menu simples por teclado, voltar à versão anterior alcançável, passagem limpa ao login e firmware declarado; repetir a cada base nova.
+
+Bases Linux (D26/RF-72): simular nova versão, correção crítica e fim de suporte; provar origem verificada, reconstrução com volta atrás, migração de contêiner e aviso simples.

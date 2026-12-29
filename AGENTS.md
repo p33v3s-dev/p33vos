@@ -18,7 +18,7 @@ Estado atual: **documentação completa para leitura do criador** (etapas 1 a 7,
 ## 1. O que é o sistema (em uma frase)
 
 Um sistema de desktop para o dia a dia, simples como o Windows, construído
-**por cima do FreeBSD oficial intocado** — a nossa parte é só uma camada de
+**por cima do FreeBSD oficial sem fork** — a nossa parte é só uma camada de
 configuração, seleção de programas e experiência de uso — para popularizar o
 FreeBSD e para o criador usar em casa no futuro. É projeto de **aprendizado**,
 não produto para vender.
@@ -30,13 +30,13 @@ Documentos irmãos (ler nesta ordem):
 3. `docs/etapas/etapa-05-projeto-logico.md` — módulos, interfaces, fluxos, ADRs.
 4. `docs/etapas/etapa-06-projeto-fisico.md` — tecnologias, pastas, build da ISO, testes.
 5. `docs/etapas/etapa-07-planejamento.md` — entregas pequenas, critérios de aceite.
-6. `docs/circuitos/` — parte dedicada de circuitos (um documento por circuito: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos/fronteiras, Windows), a pedido do criador em 2026-12-28.
+6. `docs/circuitos/` — parte dedicada de circuitos (um documento por circuito: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos/fronteiras, Windows, contas/segurança), a pedido do criador em 2026-12-28; e `docs/arquitetura/modelo-sistema-proprio.md` — sistema próprio com atualizações oficiais (D24).
 7. `docs/conceito/home-isolada.md` — a home isolada em detalhe (resumo na etapa 4).
 8. `assets/conceito/circuito-completo.png` e `assets/conceito/conceito-sistema.png` — diagramas/imagem conceitual.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -54,9 +54,9 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 | # | Decisão | O que significa na prática |
 |---|---------|----------------------------|
-| D1 | **FreeBSD oficial intocado** | Kernel e bootloader são os originais do projeto FreeBSD, sem nenhum remendo nosso. |
+| D1 | **FreeBSD oficial como base** | Kernel, bootloader e base são os originais do projeto FreeBSD. Padrão: **sem remendo nosso**; a única exceção é o remendo mínimo isolado e inventariado de D24, quando inevitável. |
 | D2 | **Suporte do fabricante** | Como a base é oficial, problema da base é problema reportável ao FreeBSD; nós não viramos mantenedores de um kernel próprio. |
-| D3 | **A nossa parte é uma camada** | Configuração, perfil de desktop, instalador gráfico, loja/atualizador, Guardião da home isolada e seleção de pacotes. Nada além disso sem aprovação. |
+| D3 | **A nossa parte é uma camada** | Configuração, perfil de desktop, instalador gráfico, loja/atualizador, Guardião da home isolada, seleção de pacotes e, quando necessário, **módulos separados nas portas oficiais do kernel** (D24). Nada além disso sem aprovação. |
 | D4 | **Desktop KDE Plasma** | Ambiente gráfico é o KDE Plasma, com perfil nosso limpo (barra embaixo, relógio, poucos ícones), em **sessão Wayland desde o nascimento** (D23). |
 | D5 | **Simples como o Windows** | Usuário comum instala, entra e usa sem terminal, sem manual e sem susto. |
 | D6 | **Boot silencioso, Esc mostra detalhes** | Ligar mostra só o logo animado (arte própria). Apertar **Esc** mostra as mensagens reais de boot; Esc de novo volta ao logo. Nunca Ctrl+Alt+Del para isso (o firmware intercepta). |
@@ -68,7 +68,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | D12 | **Home isolada nos dois sentidos** | Programa roda sem enxergar a home real do usuário; e o usuário só leva arquivo da home para o programa (e vice-versa) escolhendo explicitamente, pela janela de sincronização. **Ajuste de 2026-12-27:** a home isolada nasce como **cópia da estrutura da home principal** (pastas, configurações comuns, fontes, tema, idioma) **sem compartilhar o sensível** — documentos, fotos, senhas, chaves, histórico e arquivos pessoais nunca copiam por padrão, por lista segura de fábrica ajustável pelo usuário (ajuste registrado, vale para nascimentos seguintes); cópia de verdade, não atalho/espelho, e escrita fica na cópia até a sincronização aprovada. Detalhe em `docs/conceito/home-isolada.md` (seções 1.2, 3.1.1 e HI-RF-13) e RF-47 da etapa 3. |
 | D13 | **Nome: P4UOS** (*Private for you OS*) | Fechado pelo criador em 2026-12-28, depois de checagem de colisão (nenhum uso exato em SO/software; GitHub e domínio livres na checagem; busca limpa não é liberação jurídica). Significado: **P**rivate = isolamento, **4U** (*for you*) = facilidade, **OS** integrado. Não trocar o nome sem aprovação do criador. |
 | D14 | **Arte própria** | Visual roxo/preto próprio. Inspirar-se na *simplicidade* do Windows/macOS é o objetivo; copiar arte, ícone, nome ou marca de terceiros é proibido. |
-| D16 | **Linux por VM invisível, dois cliques no .deb/.rpm** | Aprovado pelo criador em 2026-12-28: compatibilidade Linux por **máquina virtual invisível** em vez de depender só do Linuxulator. **Duas bases compartilhadas** — Debian para `.deb`, Rocky para `.rpm` — dormindo até serem chamadas; **cada aplicação em contêiner isolado** dentro da sua base. Dois cliques num `.deb`/`.rpm` instala tudo sozinho (dependências, Java etc. **dentro do contêiner**), cria ícone e abre como programa comum; pessoa leiga não precisa saber de nada e a **loja é opcional** (descoberta, não requisito). Desinstalar = **remover o contêiner**, perguntando antes se guarda os arquivos salvos. **Terminais específicos** para usuário avançado (sistema FreeBSD, Debian, Rocky, contêiner da aplicação) atrás de confirmação, sem alcançar a home oficial, com ponto de volta. Kernel/bootloader/base oficiais intocados. Detalhe: `docs/circuitos/06-linux.md`, etapa 4 §14, RF-48…RF-52; leveza/fluxo leigo em D18. |
+| D16 | **Linux por VM invisível, dois cliques no .deb/.rpm** | Aprovado pelo criador em 2026-12-28: compatibilidade Linux por **máquina virtual invisível** em vez de depender só do Linuxulator. **Duas bases compartilhadas** — Debian para `.deb`, Rocky para `.rpm` — dormindo até serem chamadas; **cada aplicação em contêiner isolado** dentro da sua base. Dois cliques num `.deb`/`.rpm` instala tudo sozinho (dependências, Java etc. **dentro do contêiner**), cria ícone e abre como programa comum; pessoa leiga não precisa saber de nada e a **loja é opcional** (descoberta, não requisito). Desinstalar = **remover o contêiner**, perguntando antes se guarda os arquivos salvos. **Terminais específicos** para usuário avançado (sistema FreeBSD, Debian, Rocky, contêiner da aplicação) atrás de confirmação, sem alcançar a home oficial, com ponto de volta. Kernel/bootloader/base oficiais, sem fork divergente (D24). Detalhe: `docs/circuitos/06-linux.md`, etapa 4 §14, RF-48…RF-52; leveza/fluxo leigo em D18. |
 | D17 | **Windows por Wine invisível, dois cliques no .exe/.msi** | Aprovado pelo criador em 2026-12-28: o **Wine fica escondido na camada, configurado de fábrica**, e a pessoa comum nunca vê tela, nome ou erro dele. Dois cliques num `.exe`/`.msi` instala **isolado no contêiner da aplicação**, cria ícone e abre como programa comum; se não funcionar, **mensagem simples antes**, sem erro técnico cru. **Lista honesta** obrigatória (funciona/ressalva/não funciona/não testado). **VM Windows invisível só com licença do próprio usuário — nunca distribuir Windows nem nada da Microsoft.** Terminal avançado do contêiner atrás de confirmação, sem alcançar a home oficial, com ponto de volta. Detalhe: `docs/circuitos/08-windows.md`, etapa 4 §14, RF-53…RF-57. |
 | D18 | **Leveza Linux e fluxo super leigo** | Aprovado pelo criador em 2026-12-28: bases Debian/Rocky **mínimas** (só o essencial, sem desktop/programas repetidos delas), **baixadas só no primeiro uso de cada família** (`.deb` traz Debian, `.rpm` traz Rocky; quem nunca usa pacote Linux não paga o peso), **base compartilhada** entre todos os contêineres da família (cada aplicação guarda só o que é dela), base **dorme liberando memória** ao fechar o último programa dela, **compressão/deduplicação** do que é igual, **limpeza automática** de cache/temporários e **desinstalar devolve o espaço inteiro**. Fluxo para **usuário super leigo**: dois cliques no `.deb`/`.rpm` abre janela simples com **nome e desenho do programa e botão grande Instalar**; barra com **frases de gente** (“preparando”, “instalando”, “quase lá”); fim com **Pronto!** e botão **Abrir agora**, ícone criado; **nenhuma palavra técnica** na tela (nada de dependência, repositório, contêiner ou VM) e erro só em **linguagem simples**, dizendo o que fazer, sem código. Detalhe: `docs/circuitos/06-linux.md`, etapa 4 §14, RF-58, RNF-15/RNF-16. |
 | D19 | **Contas e segurança: usuário comum primeiro** | Aprovado pelo criador em 2026-12-28: **foco inicial no usuário comum**. Na instalação a pessoa cria **uma conta só** (nome e senha), **comum no dia a dia** e autorizada a aprovar administrador; elevação **só no momento certo**, em janela do sistema com **frase simples** dizendo o que vai acontecer, e o poder **acaba ao terminar a ação** (nada de sessão admin aberta, nada silencioso). **`root` trancado, sem login direto** no uso normal. **Programa isolado sem poder de administrador**, sem desenhar pedido de senha nem pedir elevação. **Família opcional:** contas separadas, cada uma com seu cofre, só a designada aprova administrador. **Empresa é futuro registrado** (contas, regras, aprovação remota pelo setor de informática, cadastro central, suporte registrado sem abrir cofre pessoal), **fora do escopo inicial** e sem complicar a conta única. Detalhe: `docs/circuitos/09-contas-e-seguranca.md`, etapa 4 §14, RF-59…RF-63. |
@@ -76,13 +76,17 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | D21 | **Referência dos módulos em tudo** | Pedido do criador em 2026-12-28: M1, M2 … M8 nunca aparecem sem referência. **Todo arquivo de documentação** traz, logo após o título, a legenda **“Referência dos módulos (M1–M8)”** com o nome de cada módulo e link para o código; documentos principais (README, AGENTS, etapas 1–7, índice e cada circuito, manual, `src/`) trazem ainda a **tabela completa** — código, nome, função em linguagem simples, pasta em `src/` e circuito correspondente. A **primeira citação** de um módulo em cada documento vem com o nome junto (ex.: **M5 — Guardião**); título de circuito também nomeia o módulo. O conferidor (`scripts/conferir-projeto.py`) falha se algum Markdown ficar sem a referência. |
 | D22 | **Super profissional e super completo** | Pedido do criador em 2026-12-28: padrão de grande empresa em todo o projeto. Governança e qualidade vivem em `docs/governanca-e-qualidade/` — registro de riscos com dono e resposta, pirâmide de testes com portões (publicar só verde, com rollback conhecido), segurança/privacidade, acessibilidade/idiomas, suporte/manutenção com dono por peça, versionamento/releases e rastreabilidade completa decisão → requisito → circuito → módulo → prova. Coerência total entre etapas, circuitos, requisitos e módulos M1–M8; lacuna vira documento/requisito registrado, nunca prática inventada nem promessa sem prova. Detalhe: RF-66, RNF-18, RI-26. |
 | D23 | **Premissas conferidas nas fontes oficiais: pkgbase caminho principal + sessão Wayland** | Aprovado pelo criador em 2026-12-29, após conferência contra as fontes oficiais. **pkgbase:** o anúncio do FreeBSD 15.2-RELEASE (15/12/2026) diz que o sistema base empacotado é o **método de instalação recomendado**; o **M2 — Instalador** e o **M4 — Atualizador** nascem com pkgbase como caminho principal (base e programas pelo mesmo gerenciador de pacotes `pkg`, **ponto de volta ZFS antes** de atualizar) e `freebsd-update` só como **caminho de transição**, nunca o contrário. **Wayland:** o Plasma 6.7 é a última versão com sessão X11 e o **6.8 é exclusivo Wayland** (ports já em **6.8.4 desde 01/12/2026**); o **M6 — Perfil KDE** nasce em **sessão Wayland**, com login **SDDM sob KWin Wayland**, e o **M8 — Wine invisível** e programas X11 antigos rodam via **Xwayland**, com **teste próprio na lista honesta** (compartilhamento de tela, GPU e captura são os pontos sensíveis). Prometer sessão X11 é proibido: o pacote oficial não entrega mais. **Suporte da base:** 15.2 até **30/09/2027**, série 15 até **31/12/2029** (registrado em `versoes.md`). Nada disso mexe em kernel/bootloader/base: são os caminhos oficiais, nossa camada só configura por cima (M1 — Configuração). Fontes: anúncio da 15.2, relatório KDE on FreeBSD 2026Q3 e commit da árvore de ports (etapa 2, §2.1/§2.2). Detalhe: RF-67/RF-68, RI-27, ADR-010/ADR-011, circuitos 01/02/05/08. Nada implementado ainda. |
-| D15 | **Plano em partes** | Aprovado pelo criador em 2026-12-28: Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 bootloader apenas **configurado** (boot silencioso/logo/Esc), sem modificar; Parte 3 kernel apenas **configurado**/ligando recursos oficiais (Linux, isolamento, drivers), sem modificar. Sem se prender a dar suporte a nada da base; sistema base completo e oficial; atualização troca a base e reaplica a camada; cada parte é entrega pequena testável com volta atrás. Detalhe na etapa 7, seção 2.1. Não implementar antes de estar tudo redondo e do "pode" do criador. |
+| D24 | **Sistema próprio mantendo atualizações oficiais** | Aprovado pelo criador em 2026-12-29: o P4UOS pode ter identidade e **mudanças complexas próprias sem virar fork divergente nem assumir suporte eterno**. Ordem obrigatória de onde a mudança mora: (1) **camada por cima** (**M1 — Configuração** a **M8 — Wine invisível**); (2) **módulo separado nosso nas portas oficiais do kernel**, recompilado/testado a cada base nova; (3) **pacote oficial/contribuição ao fabricante** quando genérico; (4) **remendo mínimo isolado só quando inevitável**, separado da base, inventariado com dono, motivo, teste, revisão e plano de saída. Correção de segurança oficial chega **trocando a base**, reaplicando camada/módulos e só os remendos ainda justificados, com **teste automático a cada atualização oficial e publicação só verde**. Se remendo crescer, se espalhar ou segurar atualização oficial, o modelo foi violado: parar e reportar. Detalhe: `docs/arquitetura/modelo-sistema-proprio.md`, RN-12/RF-69/RF-70/RNF-20/RI-28, ADR-012, circuitos 05/07. Nada implementado ainda. |
+| D26 | **Ciclo de vida seguro das bases Linux** | Aprovado pelo criador em 2026-12-29: **M7 — Linux invisível** cria a VM com a **ISO/base correta** de cada família (Debian para `.deb`, Rocky para `.rpm`), somente de **origem oficial verificada** (assinatura/hash e versão fixada em `versoes.md`). O sistema **identifica nova versão do Linux e correção crítica**, decide quando atualizar no lugar ou **refazer a VM/base** para não deixar vulnerabilidade conhecida, reconstrói com **ponto de volta**, preserva/migra contêineres e arquivos aprovados, testa antes de trocar e avisa em frase simples. **Nunca VM velha vulnerável esquecida**: base sem suporte, correção crítica pendente ou origem não verificada bloqueia uso novo e vira aviso/ação, nunca silêncio. Detalhe: circuito 06, RF-72/RI-30, ADR-014, R-15. Nada implementado ainda. |
+| D25 | **Bootloader amigável** | Aprovado pelo criador em 2026-12-29: **cara nossa sobre o bootloader oficial** — logo animada própria, abertura silenciosa sem logs, **Esc** mostra detalhes e menu simples em frases de gente (Continuar, Ver detalhes, Voltar à versão anterior, Desligar), navegação por teclado e passagem limpa ao login, sem piscar para texto técnico. Firmware da máquina pode aparecer antes e é limite declarado. Ordem de construção: configuração/tema oficiais primeiro; se não bastarem, **peça separada testada** a cada base nova; remendo só mínimo isolado inevitável pela exceção D24. Recuperação/voltar versão nunca some atrás da beleza. Detalhe: circuito 01, RF-71/RI-29, ADR-013, arte `assets/conceito/bootloader-amigavel-v1.png`. Nada implementado ainda. |
+| D15 | **Plano em partes** | Aprovado pelo criador em 2026-12-28: Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 **bootloader amigável** (cara nossa sobre o oficial: logo animada, silencioso, Esc detalhes/menu simples, passagem limpa ao login; configuração primeiro, peça separada testada se não bastar — D25); Parte 3 kernel configurado/ligando recursos oficiais e módulos separados quando necessário, sem fork (D24). Sem se prender a dar suporte a nada da base; sistema base completo e oficial; atualização troca a base e reaplica a camada; cada parte é entrega pequena testável com volta atrás. Detalhe na etapa 7, seção 2.1. Não implementar antes de estar tudo redondo e do "pode" do criador. |
 
 ## 3. Proibições (nunca fazer)
 
-1. **Não mexer no kernel nem no bootloader** do FreeBSD: sem patch, sem
-   recompilar com alteração, sem trocar por versão nossa. Configurar por
-   arquivos de configuração oficiais é permitido; alterar o binário/código, não.
+1. **Não transformar kernel/bootloader em fork**: padrão é não alterar
+   código/binário oficial. Configuração oficial e módulo separado nas portas
+   oficiais são o caminho; remendo só o mínimo isolado, inevitável e
+   inventariado de D24, reaplicado/testado a cada base e com plano de saída.
 2. **Não quebrar o suporte do fabricante**: nada que transforme a base em
    "fork" disfarçado. Se uma ideia exige fork, parar e reportar ao criador.
 3. **Não complicar**: nada que exija terminal do usuário comum para instalar,
@@ -119,7 +123,14 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
    "ainda em evolução"**: pkgbase é o método recomendado do fabricante na
    base 15.2 e o caminho principal de M2/M4; `freebsd-update` é só transição
    registrada (D23). Atualizar sem ponto de volta ZFS criado antes, nunca.
-15. **Não prometer sessão X11**: o Plasma 6.8 dos pacotes oficiais é só
+15. **Não segurar atualização oficial por peça nossa**: correção do fabricante
+    entra trocando a base e reaplicando camada/módulos/remendos excepcionais
+    com teste automático; publicar só verde. Remendo sem inventário, dono,
+    teste, revisão ou plano de saída é proibido (D24).
+16. **Não esconder recuperação atrás do boot bonito**: Esc sempre alcança
+    detalhes/menu simples e voltar à versão anterior; firmware é limite
+    declarado e logo animada nunca promete apagar a tela da máquina (D25).
+17. **Não prometer sessão X11**: o Plasma 6.8 dos pacotes oficiais é só
    Wayland; sessão do M6 é Wayland desde o nascimento (SDDM sob KWin
    Wayland) e programa X11/Wine roda via Xwayland, provado na lista honesta
    antes de anunciar (D23).
@@ -258,14 +269,15 @@ quando for publicado, tem repositório próprio.
 
 1. Ler este arquivo + README + etapas 4–7 + `docs/conceito/home-isolada.md`.
 2. Confirmar com o criador o plano da entrega da vez (etapa 7) e esperar o "pode".
-3. Pegar a base **oficial** do FreeBSD na versão fixada na etapa 6, sem tocar
-   kernel/bootloader.
+3. Pegar a base **oficial** do FreeBSD na versão fixada na etapa 6. Mudança
+   complexa mora na camada ou em módulo separado nas portas oficiais;
+   remendo só mínimo isolado/inevitável/inventariado (D24).
 4. Aplicar só a nossa camada: configuração, perfil KDE, instalador gráfico,
    loja opcional/atualizador, Guardião da home isolada, **VM Linux invisível
    (bases Debian/Rocky dormindo, contêiner isolado por aplicação, dois cliques
    em .deb/.rpm instala dependências dentro do contêiner, desinstalar remove o
    contêiner, terminais avançados atrás de confirmação)** e programas
-   selecionados e **Wine invisível configurado de fábrica (dois cliques em .exe/.msi instala isolado no contêiner, sem tela/erro do Wine para leigo; VM Windows só com licença do usuário, nunca distribuir Microsoft)** e **contas do usuário comum primeiro (uma conta criada na instalação, comum no dia a dia, elevação com senha só no momento certo e frase simples, poder acabando ao terminar, `root` trancado sem login direto, programa isolado sem admin; família opcional com cofres separados; empresa só futuro registrado, fora do escopo inicial)** e **premissas oficiais conferidas (D23): base instalada/atualizada por pkgbase como caminho principal (`freebsd-update` só transição), ponto de volta ZFS antes de atualizar, sessão KDE Wayland desde o nascimento com login SDDM sob KWin Wayland e Wine/programas X11 via Xwayland com teste na lista honesta; suporte da base 15.2 até 30/09/2027 e da série 15 até 31/12/2029** (módulos da etapa 5, circuitos em `docs/circuitos/06-linux.md`, `docs/circuitos/08-windows.md` e `docs/circuitos/09-contas-e-seguranca.md`).
+   selecionados e **Wine invisível configurado de fábrica (dois cliques em .exe/.msi instala isolado no contêiner, sem tela/erro do Wine para leigo; VM Windows só com licença do usuário, nunca distribuir Microsoft)** e **contas do usuário comum primeiro (uma conta criada na instalação, comum no dia a dia, elevação com senha só no momento certo e frase simples, poder acabando ao terminar, `root` trancado sem login direto, programa isolado sem admin; família opcional com cofres separados; empresa só futuro registrado, fora do escopo inicial)** e **premissas oficiais conferidas (D23): base instalada/atualizada por pkgbase como caminho principal (`freebsd-update` só transição), ponto de volta ZFS antes de atualizar, sessão KDE Wayland desde o nascimento com login SDDM sob KWin Wayland e Wine/programas X11 via Xwayland com teste na lista honesta; suporte da base 15.2 até 30/09/2027 e da série 15 até 31/12/2029** (módulos da etapa 5, circuitos em `docs/circuitos/06-linux.md`, `docs/circuitos/08-windows.md` e `docs/circuitos/09-contas-e-seguranca.md`) e **sistema próprio com atualizações oficiais (D24): camada M1–M8 primeiro, módulo separado nas portas oficiais depois, contribuição ao fabricante quando genérico e remendo mínimo isolado só quando inevitável; correção oficial troca a base, reaplica as peças, testa automaticamente e só publica verde — sem fork divergente nem suporte eterno** (`docs/arquitetura/modelo-sistema-proprio.md`).
 5. Gerar a ISO pelo build da etapa 6, testar no painel e com os testes da
    etapa 6, mostrar captura real e o artefato ao criador.
 6. Publicar só com aprovação: código + documentação + ISO (asset da release,
@@ -280,11 +292,12 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
 
 1. Ler `README.md`, este arquivo, etapas 1–7, `docs/circuitos/README.md` e
    **todos** os circuitos `00`–`09`, `docs/conceito/home-isolada.md` e o mapa.
-2. Conferir as decisões D1–D23 acima; em conflito entre documentos, vale a
+2. Conferir as decisões D1–D26 acima; em conflito entre documentos, vale a
    decisão mais recente do criador registrada aqui, e o documento desatualizado
    deve ser corrigido na mesma entrega (nada fica desatualizado).
-3. Base FreeBSD oficial fixada em `versoes.md`, kernel/bootloader intocados
-   (prova por hash antes/depois da camada); nossa parte é só a camada M1–M8.
+3. Base FreeBSD oficial fixada em `versoes.md`; inventário separa base,
+   camada M1–M8, módulos separados e remendos excepcionais. Hash oficial é a
+   regra; divergência só inventariada por D24, nunca silenciosa.
 4. Implementar por entregas pequenas da etapa 7, na ordem, cada uma com
    critério de aceite, teste correspondente e volta atrás; só após o "pode".
 5. Circuito Linux (D16) exatamente como `docs/circuitos/06-linux.md`: duas
@@ -320,6 +333,24 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
 9. Referência dos módulos (D21) em **todos** os arquivos de documentação: legenda M1–M8 com nomes e links logo após o título, tabela completa nos documentos principais e primeira citação sempre com o nome junto; o conferidor reprova Markdown sem a referência.
 10. Governança e qualidade (D22): riscos, testes/portões, segurança/privacidade, acessibilidade/idiomas, suporte/manutenção, versionamento/releases/rollback e rastreabilidade em `docs/governanca-e-qualidade/`, coerentes com requisitos e circuitos; nada inventado, limite honesto declarado.
 11. Premissas oficiais (D23) exatamente como circuitos 01/02/05/08: M2 instala e M4 atualiza com **pkgbase como caminho principal** (base e programas pelo mesmo `pkg`), `freebsd-update` só como transição registrada, **ponto de volta ZFS antes** de atualizar e volta atrás provada; M6 em **sessão Wayland desde o nascimento**, login **SDDM sob KWin Wayland**, nunca sessão X11 prometida; M8/Wine e programas X11 via **Xwayland**, com teste próprio na lista honesta (compartilhamento de tela, GPU e captura); datas de suporte da base (15.2 até 30/09/2027, série 15 até 31/12/2029) conferidas em `versoes.md` a cada troca de base.
-12. Antes de publicar: inventário, links internos, mapa com cobertura total,
+12. Sistema próprio com atualizações oficiais (D24) exatamente como
+    `docs/arquitetura/modelo-sistema-proprio.md` e circuitos 05/07: mudança
+    complexa primeiro na camada, depois em módulo separado nas portas
+    oficiais, contribuição ao fabricante quando genérico e remendo mínimo
+    isolado só quando inevitável (dono, motivo, teste, revisão, plano de
+    saída). A cada base/correção oficial: trocar a base, reaplicar as peças,
+    teste automático de boot/circuitos/regressão e publicar só verde; peça
+    incompatível é corrigida/desligada/removida, nunca segura a correção.
+13. Bootloader amigável (D25) exatamente como circuito 01: cara nossa sobre
+    o oficial, logo animada, silencioso, Esc detalhes/menu simples
+    (Continuar, Ver detalhes, Voltar à versão anterior, Desligar), teclado,
+    passagem limpa ao login e firmware como limite declarado; configuração
+    oficial primeiro, peça separada testada a cada base se não bastar,
+    remendo só pela exceção D24.
+14. Bases Linux (D26): ISO/base correta por família, origem oficial
+    verificada, monitoramento de nova versão/correção crítica, reconstrução
+    segura com ponto de volta, contêineres preservados/migrados, aviso
+    simples e nunca VM velha vulnerável esquecida.
+15. Antes de publicar: inventário, links internos, mapa com cobertura total,
    vazamento (nome do criador só onde autorizado), diferença zero local/remoto
    e relatório listando código, documentação e artefato.

@@ -10,3 +10,5 @@ flowchart LR
     N1 --> N2["Comparar captura real"]
     N2 --> N3["Versões antigas guardadas"]
 ```
+
+Artes atuais: `conceito-p4uos-v2.png`, `circuito-completo-v2.png` e `bootloader-amigavel-v1.png`. `circuito-completo.png` e `conceito-sistema.png` são históricos preservados, com linguagem anterior à decisão D24/D25; nunca substituir arte antiga.

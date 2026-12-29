@@ -14,13 +14,14 @@ Ligar mostra só o logo animado em arte própria; **Esc** mostra as
 mensagens reais de boot e Esc de novo volta ao logo; depois, login gráfico
 simples (**SDDM sob KWin Wayland**) e desktop KDE limpo em **sessão
 Wayland** — o Plasma 6.8.4 dos pacotes oficiais é exclusivo Wayland
-(D23/RF-68); programa X11 antigo roda via Xwayland. Bootloader e kernel
-são os oficiais, apenas
-**configurados** (plano em partes, etapa 7 §2.1) — nunca modificados.
+(D23/RF-68); programa X11 antigo roda via Xwayland. É o **bootloader amigável (D25)**: cara nossa sobre o bootloader oficial,
+com menu simples no Esc e passagem limpa ao login. Configuração oficial
+primeiro; peça separada testada a cada base se não bastar; remendo só
+mínimo isolado inevitável pela exceção D24 — nunca fork.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -39,7 +40,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 ```mermaid
 sequenceDiagram
     participant F as Firmware UEFI
-    participant B as Bootloader oficial
+    participant B as Bootloader amigável (oficial + cara nossa)
     participant K as Kernel oficial
     participant M1 as M1 Configuração
     participant M6 as M6 Login SDDM/KWin Wayland e Desktop Wayland
@@ -107,3 +108,34 @@ stateDiagram-v2
     Login --> Desktop: senha da conta única (sessão Wayland)
     Login --> Login: senha errada, tentar de novo
 ```
+
+## Bootloader amigável (D25/RF-71)
+
+![Bootloader amigável do P4UOS](../../assets/conceito/bootloader-amigavel-v1.png)
+
+1. **Firmware primeiro:** a tela da máquina pode aparecer antes do P4UOS.
+   Isso é limite declarado, nunca promessa escondida.
+2. **Cara nossa sobre o oficial:** logo animada própria, fundo limpo,
+   nenhum log no uso normal e nenhuma pergunta técnica.
+3. **Esc mostra detalhes e menu simples**, navegável por teclado:
+   **Continuar**, **Ver detalhes**, **Voltar à versão anterior** e
+   **Desligar**. Esc de novo ou Continuar volta à abertura limpa.
+4. **Recuperação visível:** voltar à versão anterior nunca some atrás da
+   beleza; falha de boot cai em mensagem simples com esse caminho.
+5. **Passagem limpa ao login:** sem piscar para texto técnico, sem menu
+   oficial cru e sem quebrar a sessão Wayland do **M6 — Perfil KDE**.
+6. **Construção sem fork:** configuração/tema oficiais primeiro; se não
+   bastarem, peça separada nossa testada a cada base nova; remendo só
+   mínimo isolado inevitável, inventariado pela exceção D24.
+
+```mermaid
+flowchart TB
+    F["Firmware da máquina<br/>limite declarado"] --> B["Bootloader amigável<br/>logo animada · silencioso"]
+    B -->|"sem apertar nada"| K["Kernel oficial"] --> L["Login limpo<br/>SDDM sob KWin Wayland"]
+    B -->|"Esc"| M["Menu simples<br/>Continuar · Detalhes<br/>Voltar versão · Desligar"]
+    M -->|"Continuar"| K
+    M -->|"Voltar versão"| R["Ambiente de boot anterior<br/>ponto de volta ZFS"] --> K
+```
+
+Rastreabilidade D25: RF-07, RF-08, RF-71, RI-19, RI-29; prova por boot
+gravado em VM/hardware, Esc/menu/teclado, voltar versão e login limpo.

@@ -2,7 +2,7 @@
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](../src/m1-configuracao/README.md) · [M2 — Instalador](../src/m2-instalador/README.md) · [M3 — Loja](../src/m3-loja/README.md) · [M4 — Atualizador](../src/m4-atualizador/README.md) · [M5 — Guardião](../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../src/m7-linux/README.md) · [M8 — Wine invisível](../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](circuitos/README.md).
 
-Documentação por tipo: `etapas/` (metodologia 1–7), `conceito/` (home isolada), `circuitos/` (parte dedicada de circuitos, um documento por circuito), `arquitetura/` (apontamento), `governanca-e-qualidade/` (riscos, qualidade, segurança, acessibilidade, suporte, releases, rastreabilidade), `manual/` (manual para leigo), `entregas/` (prova/guia por entrega) e `mapa-do-projeto.md` (cada pasta e arquivo). Raiz limpa, README espelhando as pastas. Comece pelo [manual](manual/README.md) para ler em linguagem simples.
+Documentação por tipo: `etapas/` (metodologia 1–7), `conceito/` (home isolada), `circuitos/` (parte dedicada de circuitos, um documento por circuito), `arquitetura/` (modelo de sistema próprio sem fork e apontamento), `governanca-e-qualidade/` (riscos, qualidade, segurança, acessibilidade, suporte, releases, rastreabilidade), `manual/` (manual para leigo), `entregas/` (prova/guia por entrega) e `mapa-do-projeto.md` (cada pasta e arquivo). Raiz limpa, README espelhando as pastas. Comece pelo [manual](manual/README.md) para ler em linguagem simples.
 
 ```mermaid
 flowchart LR
@@ -10,4 +10,5 @@ flowchart LR
     N1 --> N2["Circuitos 00–09"]
     N2 --> N3["Mapa completo"]
     N1 --> N4["Governança e qualidade"]
+    N1 --> N5["Arquitetura: sistema próprio<br/>atualizações oficiais"]
 ```

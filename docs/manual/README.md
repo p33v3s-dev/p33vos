@@ -10,12 +10,15 @@
 ## 1. O que é o P4UOS, em uma frase
 
 **P4UOS — *Private for you OS*, “privado para você”**: um sistema de desktop
-simples como o Windows, construído por cima do FreeBSD oficial intocado,
+simples como o Windows, construído por cima do FreeBSD oficial sem fork,
 com cada programa isolado da sua pasta pessoal.
 
 Analogia: o FreeBSD oficial é o motor, feito e mantido pelo fabricante.
 O P4UOS é o carro por cima: carroceria, painel, bancos e o cofre. Nós não
-abrimos o motor — assim o suporte do fabricante continua valendo. E usamos
+abrimos o motor para reinventá-lo — assim o suporte do fabricante continua
+valendo. O P4UOS pode ter mudanças complexas próprias no carro e em peças
+separadas encaixadas nas portas oficiais; se um ajuste mínimo for inevitável,
+ele fica separado, anotado e testado a cada atualização. E usamos
 os caminhos que o próprio fabricante recomenda hoje: a base instala e
 atualiza por **pkgbase** (base e programas pelo mesmo gerenciador) e a tela
 de entrada/desktop usa **Wayland**, a sessão atual do KDE — conferido nas
@@ -24,7 +27,7 @@ significam para usar.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -55,7 +58,8 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
    embaixo, relógio, dois cliques abre. Programa antigo que espera a sessão
    anterior roda por uma ponte chamada Xwayland, testada antes de anunciar.
 5. **Instalar programa**: dois cliques num `.deb`/`.rpm` e aparece só o nome e o desenho do programa com um botão grande **Instalar**; barrinha com frases simples (“preparando”, “instalando”, “quase lá”), **Pronto!** e **Abrir agora**, com ícone criado (loja opcional, sem terminal e sem palavra técnica). O sistema é leve: a base de cada família é mínima, só desce na primeira vez que você usa aquele tipo de programa, é compartilhada e dorme sem gastar memória. Desinstalar remove o contêiner do programa devolvendo o espaço, perguntando guardar os arquivos.
-6. **Atualizar**: um clique — sistema e programas juntos pelo caminho
+6. **Atualizar**: um clique — sistema e programas juntos, com a correção
+   oficial do fabricante e teste automático antes de entregar, pelo caminho
    recomendado do fabricante (pkgbase), com **ponto de volta criado antes**
    e volta atrás se algo der errado. A base atual (FreeBSD 15.2) tem
    suporte do fabricante até 30/09/2027; trocar para a próxima antes disso
@@ -136,10 +140,14 @@ criador ler, analisar, ajudar e aprovar.
 
 ## Para quem quer o padrão profissional inteiro
 
-Riscos, qualidade e testes, segurança e privacidade, acessibilidade e idiomas, suporte e manutenção, versionamento e releases e rastreabilidade completa ficam em [governança e qualidade](../governanca-e-qualidade/README.md) — a parte de grande empresa do projeto, em linguagem clara.
+Riscos, qualidade e testes, segurança e privacidade, acessibilidade e idiomas, suporte e manutenção, versionamento e releases e rastreabilidade completa ficam em [governança e qualidade](../governanca-e-qualidade/README.md) — a parte de grande empresa do projeto, em linguagem clara. Como o sistema pode ser próprio sem virar cópia divergente da base: [modelo de sistema próprio](../arquitetura/modelo-sistema-proprio.md).
 
 ```mermaid
 flowchart LR
     M["Manual para leigo"] --> G["Governança e qualidade"]
     G --> C["Circuitos 00–09"]
 ```
+
+**Bootloader amigável:** ao ligar, a tela da máquina pode aparecer primeiro; depois vem a logo animada do P4UOS, sem textos técnicos. Apertar **Esc** mostra detalhes e um menu simples — Continuar, Ver detalhes, Voltar à versão anterior ou Desligar. Sem apertar nada, ele entra limpo na tela de login.
+
+**Programas Linux sempre seguros:** a base invisível Debian/Rocky vem da origem oficial verificada. Quando sair versão nova ou correção crítica, o P4UOS atualiza ou refaz essa base com ponto de volta, preserva seus programas e avisa em frase simples. Base velha e vulnerável nunca fica esquecida.

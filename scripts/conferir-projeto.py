@@ -8,7 +8,10 @@
 #    nenhum M aparece sem nome — legenda logo após o título de cada arquivo;
 # 5) confere as premissas oficiais (D23/RF-67/RF-68/RNF-19): pkgbase como
 #    caminho principal e sessão Wayland nos documentos-chave, e nenhuma
-#    premissa velha (pkgbase "ainda em evolução", sessão X11 prometida).
+#    premissa velha (pkgbase "ainda em evolução", sessão X11 prometida);
+# 6) confere sistema próprio sem fork (D24) e bootloader amigável (D25):
+#    camada/módulos separados, remendo mínimo excepcional e teste
+#    automático a cada base nova nos documentos-chave.
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
 from pathlib import Path
@@ -25,7 +28,8 @@ def gerar_mapa(files):
             "LICENSE": "BSD 2-Clause", "AGENTS.md": "regras de replicação",
             "CHANGELOG.md": "histórico Keep a Changelog",
             ".gitignore": "artefatos fora do repo",
-            "versoes.md": "versões fixadas com fonte e hash"}
+            "versoes.md": "versões fixadas com fonte e hash",
+            "docs/arquitetura/modelo-sistema-proprio.md": "sistema próprio sem fork, atualizações oficiais (D24)"}
     dirs = sorted({str(Path(f).parent) for f in files})
     # Referência dos módulos (D21): o mapa também nomeia cada M, com links.
     modulos = [
@@ -63,6 +67,7 @@ def gerar_mapa(files):
         if f in desc: what = desc[f]
         elif f.endswith("README.md"): what = "guia da pasta"
         elif "/etapas/" in f: what = "documento de etapa da metodologia"
+        elif "/arquitetura/" in f: what = "arquitetura e modelo de sistema próprio sem fork"
         elif "/circuitos/" in f: what = "circuito do projeto (parte dedicada)"
         elif "/governanca-e-qualidade/" in f: what = "governança e qualidade (grande empresa)"
         elif f.endswith(".png"): what = "arte conceitual própria (nunca substituir)"
@@ -77,7 +82,7 @@ def gerar_mapa(files):
           '    R --> S["src: M1 Configuração · M2 Instalador (pkgbase) · M3 Loja · M4 Atualizador (pkgbase)<br/>M5 Guardião · M6 Perfil KDE (Wayland) · M7 Linux invisível · M8 Wine invisível (Xwayland)"]',
           '    R --> A["assets: artes próprias"]',
           '    D --> C["circuitos 00–09 com diagramas"]',
-          '    S --> B["Base FreeBSD oficial intocada"]',
+          '    S --> B["Base FreeBSD oficial — correção troca a base"]',
           "```", "",
           f"Total: {len(files)} arquivos, {len(dirs)} pastas (contando a raiz). "
           "Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar)."]
@@ -140,6 +145,42 @@ def conferir_premissas(files):
                 problemas.append(f"{f}: sem premissa oficial {termo} (D23)")
     return problemas
 
+def conferir_sistema_proprio(files):
+    # D24/RF-69/RF-70: modelo sem fork presente nos documentos-chave.
+    chave = ["AGENTS.md", "README.md",
+             "docs/arquitetura/modelo-sistema-proprio.md",
+             "docs/etapas/etapa-03-requisitos.md",
+             "docs/etapas/etapa-04-projeto-conceitual.md",
+             "docs/etapas/etapa-05-projeto-logico.md",
+             "docs/circuitos/05-atualizacao.md",
+             "docs/circuitos/07-contratos-e-fronteiras.md"]
+    problemas = []
+    for f in chave:
+        texto = (R / f).read_text(errors="ignore")
+        for termo in ("D24", "módulo", "remendo mínimo", "teste automático"):
+            if termo not in texto:
+                problemas.append(f"{f}: sem modelo sistema próprio {termo} (D24)")
+    # D25/RF-71: bootloader amigável presente e artes atuais ligadas.
+    for f in ("README.md", "AGENTS.md", "docs/circuitos/01-boot-e-login.md",
+              "docs/etapas/etapa-03-requisitos.md"):
+        txt = (R / f).read_text(errors="ignore")
+        for termo in ("bootloader amigável", "Esc", "menu simples"):
+            if termo not in txt:
+                problemas.append(f"{f}: sem bootloader amigável {termo} (D25)")
+    for arte in ("assets/conceito/circuito-completo-v2.png",
+                 "assets/conceito/bootloader-amigavel-v1.png"):
+        if not (R / arte).exists() or arte not in (R / "README.md").read_text(errors="ignore"):
+            problemas.append(f"{arte}: arte atual ausente ou sem link no README")
+    # D26/RF-72: ciclo de vida seguro das bases Linux.
+    for f in ("README.md", "AGENTS.md", "docs/circuitos/06-linux.md",
+              "docs/etapas/etapa-03-requisitos.md", "src/m7-linux/README.md"):
+        txt = " ".join((R / f).read_text(errors="ignore").lower().replace("*","").replace(":","").replace(".","").split())
+        for termo in ("origem oficial verificada", "correção crítica",
+                      "ponto de volta", "nunca vm velha vulnerável esquecida"):
+            if termo not in txt:
+                problemas.append(f"{f}: sem ciclo bases Linux {termo} (D26)")
+    return problemas
+
 def conferir_referencia_modulos(files):
     # D21/RF-65: todo Markdown nomeia os módulos logo após o título.
     return [f"{f}: sem a referência dos módulos M1–M8" for f in files
@@ -150,7 +191,7 @@ if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

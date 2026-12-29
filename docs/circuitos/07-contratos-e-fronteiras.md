@@ -10,7 +10,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -30,21 +30,22 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 |---|---|---|
 | M6/M3 → M5 | abrir isolado / criar caixa | acessar a home oficial direto |
 | M5 → home oficial | copiar só o aprovado | copiar sensível no nascimento |
-| M2/M4 → M1 | aplicar camada (idempotente) | alterar binário da base |
+| M2/M4 → M1 | aplicar camada/módulos (idempotente) | divergência silenciosa da base |
 | M2/M4 → base | instalar/atualizar por **pkgbase** (principal); M4 cria **ponto de volta ZFS antes** | `freebsd-update` como caminho principal; atualizar sem ponto de volta |
 | M6/M8 → sessão | **Wayland** (SDDM sob KWin Wayland); X11/Wine via **Xwayland** testado | prometer sessão X11; anunciar sem teste de Xwayland |
 | M3 → M7 | estado na lista honesta | prometer o que não foi provado |
 | Desktop → M7 | dois cliques .deb/.rpm; janela leiga Instalar→Pronto!; base mínima sob demanda/compartilhada/dormindo | mostrar jargão/código de erro a leigo; duplicar base por aplicação; manter base acordada sem uso |
 | Desktop → M8 | dois cliques .exe/.msi; estado na lista honesta Windows | mostrar tela/erro do Wine a leigo; distribuir Windows/Microsoft |
 | M2/M1/M6 → contas | conta única comum; elevação só da ação com frase simples; root trancado | sessão admin aberta; login direto como root; programa pedindo senha |
-| Qualquer → base | mecanismo oficial | patch em kernel/bootloader |
+| Qualquer → base | mecanismo oficial ou módulo separado nas portas oficiais | remendo espalhado/sem inventário; fork divergente |
+| Build/testes → publicação | base oficial nova + camada + módulos + remendos justificados, teste automático verde | publicar vermelho; segurar correção oficial |
 
 ## Fronteiras de viabilidade (matriz da etapa 4, §14)
 
 ```mermaid
 flowchart LR
     FW["Firmware da máquina<br/>⛔ não controlamos"] --> BL["Bootloader oficial<br/>⚠️ só configuração"]
-    BL --> BASE["Kernel + base oficiais<br/>⛔ não alterar"]
+    BL --> BASE["Kernel + base oficiais<br/>fabricante manda"]
     BASE --> CAMADA["Nossa camada M1–M8<br/>✅ instalador, login, KDE,<br/>loja opcional, Guardião, Linux VM invisível, Wine invisível"]
     CAMADA -.->|"limite declarado:<br/>hardware, Linux/Windows parcial,<br/>Secure Boot, Xwayland tela/GPU/captura"| AVISO["Aviso honesto ao usuário<br/>antes, nunca depois"]
 ```
@@ -59,17 +60,17 @@ só aparece depois é defeito do circuito, não do usuário.
 ## Plano em partes aplicado aos circuitos
 
 Parte 1 instalador nosso sobre ferramentas oficiais →
-[circuito do instalador](02-instalador.md); Parte 2 bootloader apenas
-configurado → [boot e login](01-boot-e-login.md); Parte 3 kernel apenas
-configurado/ligando recursos oficiais → [Linux](06-linux.md) e
-[home isolada](03-home-isolada-guardiao.md) e [Windows/Wine invisível](08-windows.md). Base completa e oficial,
-sem suporte nosso à base; detalhe na etapa 7, seção 2.1.
+[circuito do instalador](02-instalador.md); Parte 2 bootloader amigável sobre o oficial → [boot e login](01-boot-e-login.md); Parte 3 kernel configurado/ligando recursos oficiais e módulos separados
+nas portas oficiais → [Linux](06-linux.md), [home isolada](03-home-isolada-guardiao.md)
+e [Windows/Wine invisível](08-windows.md). Base completa e oficial, sem
+suporte eterno nosso; remendo só mínimo isolado inevitável (D24). Detalhe
+na etapa 7, seção 2.1 e no [modelo de sistema próprio](../arquitetura/modelo-sistema-proprio.md).
 
 ## Rastreabilidade
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RN-01, RN-02, RN-11; RI-01, RI-02, RI-19…RI-27; ADR-001, ADR-009, ADR-010, ADR-011; RF-59…RF-63, RF-67, RF-68 | hash kernel/bootloader igual ao oficial; revisão de contratos a cada entrega |
+| RN-01, RN-02, RN-11, RN-12; RI-01, RI-02, RI-19…RI-28; ADR-001, ADR-009…ADR-012; RF-59…RF-63, RF-67…RF-70 | inventário sem divergência silenciosa; degrau de cada mudança; teste automático a cada base; revisão de contratos |
 
 ## Quem pode pedir o quê
 
@@ -85,3 +86,4 @@ sequenceDiagram
     P--xG: não acessa o cofre direto
     P--xS: não pede elevação
 ```
+> D24: remendo mínimo isolado só quando inevitável; teste automático a cada base nova.

@@ -17,6 +17,9 @@ Risco registrado não é medo: é plano. Cada risco tem dono (módulo), sinal de
 | R-07 | Disco enche com bases/contêineres | Médio | Bases mínimas sob demanda, limpeza automática, desinstalar devolve espaço, medição por release | M7 — Linux invisível |
 | R-08 | Nome/marca de terceiro em arte ou texto | Médio | Arte própria, revisão visual e de nomes antes de publicar | M6 — Perfil KDE |
 | R-09 | Documentação desatualiza e agente replica errado | Médio | Conferidor automático, varredura a cada decisão, AGENTS como fonte de replicação | Todos |
+| R-15 | VM/base Linux velha vulnerável esquecida ou imagem de origem duvidosa | Alto | Origem oficial verificada, inventário de versão/suporte, monitoramento de correção crítica, reconstrução com ponto de volta/migração/teste e bloqueio/aviso (D26/RF-72) | M7 — Linux invisível · M4 — Atualizador |
+| R-14 | Boot bonito esconde recuperação ou promete apagar firmware | Alto | Esc/menu simples/voltar versão sempre alcançáveis, firmware declarado, boot gravado e teste a cada base (D25/RF-71) | M1 — Configuração · M6 — Perfil KDE |
+| R-13 | Remendos crescem e viram fork/suporte eterno, ou peça nossa segura correção oficial | Alto | Degraus de D24, inventário com dono/revisão/plano de saída, teste automático a cada base, publicar só verde e contribuição ao fabricante; crescimento bloqueia release | M1 — Configuração · M4 — Atualizador |
 | R-10 | Pessoa leiga trava numa tela | Alto | Zero jargão, roteiro leigo testado, erro em linguagem simples dizendo o que fazer | M6 — Perfil KDE |
 
 ```mermaid

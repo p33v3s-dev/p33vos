@@ -10,3 +10,5 @@ flowchart LR
     N1 --> N2["Prova registrada"]
     N2 --> N3["Falha alto se algo não bater"]
 ```
+
+Conferidor valida D24/D25, links, mapa, diagramas/referências M1–M8 e artes atuais.

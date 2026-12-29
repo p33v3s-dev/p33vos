@@ -15,7 +15,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -76,7 +76,7 @@ desktop Wayland provado no painel pelo criador (sessão conferida como
 Wayland, nunca X11); Esc alterna detalhes e volta; captura
 real lado a lado com a imagem conceitual; hash do kernel/bootloader igual ao
 oficial registrado; SHA256 e guia de teste prontos. É o MVP: prova a tese
-"FreeBSD oficial intocado, simples como o Windows" na tela.
+"FreeBSD oficial sem fork, simples como o Windows" na tela.
 
 ### Entrega 2 — Instalador gráfico (M2)
 
@@ -185,19 +185,19 @@ a nada da base e mantendo o sistema operacional base **completo e oficial**:
 |-------|---------------|-------------------|---------|
 | **1 — Instalador** | Instalador gráfico nosso (cara do zero, telas tipo Windows) sobre as ferramentas oficiais de instalação | Não reinventamos particionamento/formatação/cópia; o motor é oficial | Motor: fabricante. Cara/fluxo: nossa camada |
 | **2 — Bootloader** | Apenas **configurar** o bootloader oficial: boot silencioso, logo, tempo de espera, **Esc** para detalhes | Não modificar, não recompilar, não trocar o bootloader | Fabricante |
-| **3 — Kernel** | Apenas **configurar/ligar** recursos oficiais já presentes: Linux nativo, isolamento, drivers oficiais | Não modificar o kernel; sem patch, sem cópia divergente | Fabricante |
+| **3 — Kernel** | **Configurar/ligar** recursos oficiais e, quando necessário, **módulo separado nas portas oficiais**; remendo mínimo isolado só quando inevitável (D-23) | Não virar fork; sem remendo espalhado, sem cópia divergente | Base: fabricante. Módulo/remendo excepcional: projeto, com plano de saída |
 
 Regras do plano em partes:
 
 - **Base completa e oficial sempre:** kernel, bootloader, drivers e sistema
-  base são os do FreeBSD oficial, intocados (prova de hash a cada entrega).
-- **Sem suporte nosso à base:** problema de kernel/bootloader/driver é
-  reportável ao fabricante; se algo só o kernel resolver, o caminho é
-  contribuir ao projeto oficial, nunca manter fork.
+  base são os do FreeBSD oficial; inventário prova a fronteira a cada entrega.
+- **Sem suporte eterno à base:** problema da base é do fabricante; mudança
+  complexa mora na camada/módulo separado, contribuição ao fabricante quando
+  genérica e remendo mínimo isolado só quando inevitável (D-23).
 - **Atualização:** trocar a base pela versão oficial nova **pelo pkgbase**
   (caminho principal; `freebsd-update` só transição), com ponto de volta
-  ZFS antes, e reaplicar a nossa camada do mesmo jeito; o suporte do
-  fabricante vem junto (15.2 até 30/09/2027, série 15 até 31/12/2029).
+  ZFS antes, reaplicar camada/módulos/remendos justificados, rodar teste
+  automático e publicar só verde; suporte do fabricante vem junto.
 - **Cada parte é entrega pequena e testável**, com critério de aceite,
   teste no painel pelo criador, documentação junto e **volta atrás**
   (rollback para a última tag boa) se quebrar.
@@ -207,8 +207,8 @@ Regras do plano em partes:
 
 ## 3. Critérios de aceite gerais (valem para toda entrega)
 
-1. **Base intocada provada:** hash de kernel/bootloader igual ao oficial da
-   versão fixada, registrado no relatório da entrega.
+1. **Fronteira da base provada:** inventário base/camada/módulos/remendos;
+   hash oficial como regra e divergência só mínima inventariada (D-23).
 2. **Circuito completo verde** no e2e da etapa 6, na parte que a entrega toca
    (e sem regredir o resto).
 3. **Visual idêntico ao conceito:** captura real comparada com
@@ -241,7 +241,7 @@ Regras do plano em partes:
 | Base fixada sair de suporte | Acompanhar datas oficiais (15.2 até 30/09/2027; série 15 até 31/12/2029), trocar a base pelo pkgbase registrada em `versoes.md`, com ponto de volta (RNF-19). |
 | Nome final colidir com marca existente | Checagem de colisão/marca antes de apresentar nome como viável; provisório continua até fechar. |
 | Empresa pesar no escopo inicial | D-18: foco no usuário comum; empresa só futuro registrado no circuito 09, entrega própria com decisão nova. |
-| Escopo crescer e virar fork disfarçado | Proibições do `AGENTS.md` e prova de hash a cada entrega; ideia que exige fork para e volta ao criador. |
+| Escopo crescer e virar fork disfarçado | Degraus de D-23, inventário e teste automático a cada base; remendo crescendo/espalhado ou segurando correção para e volta ao criador. |
 
 ## 5. O que falta para começar (decisões do criador)
 
@@ -258,3 +258,10 @@ entra" local gerado e bootado em QEMU, aguardando teste do criador, sem
 release. **Decisão do criador: só criar o sistema depois que estiver tudo
 redondo** — primeiro ele lê, analisa e ajuda sobre esta documentação.
 Nenhuma entrega nova começa antes disso e do "pode" dele.
+
+Parte 2 detalhada (D-24): bootloader amigável em entrega testável própria —
+logo animada silenciosa, Esc/menu simples, recuperação visível, passagem
+limpa ao login e firmware declarado; configuração oficial primeiro, peça
+separada testada se não bastar. Não implementar antes do “pode” das etapas 5–7.
+
+Entrega Linux inclui ciclo de vida D-25: origem oficial verificada, monitoramento de versão/correção crítica, reconstrução segura, migração e aviso simples; nunca VM velha vulnerável esquecida.

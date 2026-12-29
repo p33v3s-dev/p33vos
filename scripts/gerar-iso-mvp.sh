@@ -9,7 +9,7 @@
 # 5. Embute só a nossa camada (configuração M1 + perfil M6 + identificação),
 #    nos lugares oficiais de configuração. Kernel/bootloader não são tocados.
 # 6. Confere de novo o hash do kernel/bootloader: tem que ser idêntico.
-#    Se mudou, o build falha alto — é a prova da base intocada.
+#    Se mudou, o build falha alto — é a prova de que este MVP não divergiu da base.
 # 7. Gera a ISO bootável UEFI preservando o boot oficial (El Torito) e o
 #    SHA256 dela. A ISO fica em build/ (fora do repositório; release só
 #    depois do teste e do "pode" do criador).
@@ -34,7 +34,7 @@ rm -rf arvore && mkdir arvore
 xorriso -osirrox on -indev "$ISO_BASE" -extract / arvore >/dev/null 2>&1
 chmod -R u+w arvore
 
-# 4) hash oficial de kernel e bootloader (prova da base intocada)
+# 4) hash oficial de kernel e bootloader (inventário sem fork, D24)
 hash_base() {
   # kernel e loader oficiais dentro da imagem
   find arvore/boot -maxdepth 2 -type f \( -name kernel -o -name loader.efi -o -name boot1.efi \) \
@@ -49,18 +49,18 @@ cp "$RAIZ/src/m1-configuracao/camada/etc/rc.conf.d/p4uos" arvore/etc/rc.conf.d/p
 cp "$RAIZ/src/m1-configuracao/camada/boot/loader.conf.d/p4uos.conf" arvore/boot/loader.conf.d/p4uos.conf
 cat > arvore/usr/local/etc/p4uos/identidade.txt <<'EOF'
 P4UOS — Private for you OS (MVP liga e entra)
-Base: FreeBSD 15.2-RELEASE oficial, kernel e bootloader intocados.
+Base: FreeBSD 15.2-RELEASE oficial, sem fork divergente (D24).
 Camada: M1 configuração + M6 perfil KDE (demonstração).
 EOF
 cp "$RAIZ/assets/conceito/conceito-p4uos-v2.png" arvore/usr/local/etc/p4uos/conceito-p4uos-v2.png
 
-# 6) base continua intocada?
+# 6) neste MVP, kernel/bootloader continuam idênticos aos oficiais?
 hash_base > hashes-base-depois.txt
 diff hashes-base-antes.txt hashes-base-depois.txt
-echo "BASE INTOCADA: kernel/bootloader idênticos aos oficiais"
+echo "BASE SEM FORK: kernel/bootloader idênticos aos oficiais neste MVP"
 
 # 7) ISO bootável preservando o boot oficial (BIOS cdboot + imagem EFI
-#    extraída byte a byte da ISO oficial; nada de bootloader nosso)
+#    extraída byte a byte da ISO oficial; bootloader amigável é entrega futura D25)
 dd if="$ISO_BASE" of=arvore/boot/efiboot.img bs=2048 skip=20 count=1024 status=none
 rm -f p4uos-mvp-liga-e-entra.iso
 xorriso -as mkisofs -R -J -V 15_2_RELEASE_AMD64_CD -b boot/cdboot -no-emul-boot \

@@ -12,7 +12,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | 02 | [Instalador](02-instalador.md) | telas guiadas tipo Windows; cara nossa, motor oficial, base por pkgbase; aviso antes de apagar |
 | 03 | [Home isolada / Guardião](03-home-isolada-guardiao.md) | estados da caixa: nasce cópia sem o sensível, roda isolada, temporária ou permanente |
 | 04 | [Sincronização](04-sincronizacao.md) | a única porta do cofre: só atravessa o que o usuário aprovar, com histórico |
-| 05 | [Atualização](05-atualizacao.md) | um clique pelo pkgbase, ponto de volta ZFS antes, volta atrás sozinho se não subir |
+| 05 | [Atualização](05-atualizacao.md) | um clique pelo pkgbase, ponto de volta ZFS antes, base oficial nova + peças com teste automático verde, volta atrás se não subir |
 | 06 | [Linux](06-linux.md) | VM invisível leve (bases mínimas sob demanda), contêiner por aplicação, fluxo super leigo Instalar→Pronto!, loja opcional, terminais avançados |
 | 07 | [Contratos e fronteiras](07-contratos-e-fronteiras.md) | contratos entre módulos, o que nunca pode, fronteiras de viabilidade |
 | 08 | [Windows](08-windows.md) | Wine invisível configurado de fábrica via Xwayland, dois cliques em .exe/.msi, contêiner isolado, lista honesta com teste de Xwayland, VM só com licença do usuário |
@@ -56,12 +56,12 @@ flowchart TB
 
 1. **Único caminho para a home oficial:** M5 Guardião, com aprovação do
    usuário item a item e histórico de cada travessia.
-2. **Único caminho para a base:** mecanismo oficial (configuração, pacote,
-   canal de atualização) — base instalada/atualizada por **pkgbase** como
-   caminho principal (`freebsd-update` só transição) e sessão gráfica
-   **Wayland** (X11/Wine via Xwayland); nenhum módulo altera binário da
-   base — kernel e bootloader oficiais intocados, sem suporte nosso à base
-   (D23/RF-67/RF-68).
+2. **Caminho para a base sem fork:** configuração, pacote, canal oficial ou
+   módulo separado nas portas oficiais — base por **pkgbase** como caminho
+   principal (`freebsd-update` só transição), sessão **Wayland** e remendo só
+   mínimo isolado inevitável/inventariado. Correção oficial troca a base,
+   reaplica as peças e só publica com teste automático verde
+   (D23/D24/RF-67/RF-68/RF-69/RF-70).
 3. **Falha segura:** atualização que não sobe volta atrás; programa Linux/Windows
    que não funciona é barrado antes, com explicação simples; caixa destruída sem
    aprovação não leva nada para o cofre.
@@ -86,4 +86,6 @@ circuito → requisito/caso → prova. Requisitos e critérios de aceite na
 circuito completo em
 [`assets/conceito/circuito-completo.png`](../../assets/conceito/circuito-completo.png).
 
-Qualidade, riscos, suporte, releases e rastreabilidade do projeto inteiro: [governança e qualidade](../governanca-e-qualidade/README.md).
+Qualidade, riscos, suporte, releases e rastreabilidade do projeto inteiro: [governança e qualidade](../governanca-e-qualidade/README.md). Sistema próprio sem fork: [modelo de sistema próprio](../arquitetura/modelo-sistema-proprio.md).
+
+Bootloader amigável (D25): circuito 01 detalha logo animada, Esc/menu simples, recuperação visível, passagem limpa ao login e firmware como limite declarado.

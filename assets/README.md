@@ -10,3 +10,5 @@ flowchart LR
     N1 --> N2["Link no README"]
     N2 --> N3["Nunca substituir a antiga"]
 ```
+
+Artes atuais D24/D25: circuito completo v2 e bootloader amigável v1; antigas preservadas como histórico.

@@ -13,8 +13,9 @@ Qualidade aqui é prova, não adjetivo: nada publica sem teste registrado e volt
 | Roteiro leigo | Pessoa sem informática instala/abre/desinstala sem ajuda técnica | Toda tela nova ou mudada |
 | Lista honesta | Linux/Windows/hardware: só entra o provado, incluindo Xwayland (tela/GPU/captura) | Toda release |
 | Premissas oficiais | Método da base (pkgbase), sessão gráfica (Wayland) e datas de suporte reconferidos nas fontes oficiais | Toda troca de base (RNF-19) |
+| Troca de base sem fork | Base oficial nova + camada + módulos separados + remendos ainda justificados; boot, circuitos e regressão automáticos; inventário sem divergência silenciosa | Toda base/correção oficial (RF-69/RF-70) |
 
-Portões de qualidade: CI/conferidor verde, captura real comparada ao conceito, SHA256 da ISO, changelog e mapa atualizados, aprovação do criador sobre o artefato testado. Falhou um portão, não publica — corrige ou volta atrás.
+Portões de qualidade: CI/conferidor verde, teste automático de troca de base verde, captura real comparada ao conceito, SHA256 da ISO, changelog e mapa atualizados, aprovação do criador sobre o artefato testado. Falhou um portão, não publica — corrige ou volta atrás.
 
 ```mermaid
 flowchart TB
@@ -28,3 +29,4 @@ flowchart TB
     H --> A
 ```
 
+Portão do bootloader amigável: logo animada sem log normal, Esc/menu simples por teclado, voltar versão, login limpo e firmware declarado — repetir a cada base nova.

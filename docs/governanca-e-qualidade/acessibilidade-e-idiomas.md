@@ -18,3 +18,4 @@ flowchart LR
     V & K & L --> U["Pessoa usa<br/>sem ajuda técnica"]
 ```
 
+No bootloader amigável, menu do Esc é navegável só por teclado, com frases simples e contraste alto; detalhes técnicos ficam atrás de “Ver detalhes”.

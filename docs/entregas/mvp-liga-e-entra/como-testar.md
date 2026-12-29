@@ -15,3 +15,5 @@ flowchart LR
     N1 --> N2["Anexar ISO e ligar"]
     N2 --> N3["Boot com camada P4UOS"]
 ```
+
+Este MVP histórico ainda não prova o bootloader amigável D25; a captura mostra o instalador oficial.

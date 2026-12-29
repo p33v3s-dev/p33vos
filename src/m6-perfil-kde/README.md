@@ -10,3 +10,5 @@ flowchart LR
     N1 --> N2["Dois cliques"]
     N2 --> N3["Elevação só da ação"]
 ```
+
+Passagem do bootloader amigável ao login deve ser limpa, sem texto técnico nem quebra da sessão Wayland (D25/RF-71).

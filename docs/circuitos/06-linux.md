@@ -16,7 +16,7 @@ compartilhadas** — **Debian para `.deb`, Rocky para `.rpm`** — dormindo até
 serem chamadas. **Cada aplicação vive em contêiner isolado** dentro da sua
 base. Para quem não sabe informática: dois cliques no pacote, o sistema
 resolve tudo por trás. Para usuário avançado: terminais específicos atrás de
-confirmação. Kernel, bootloader e base FreeBSD oficiais intocados. A
+confirmação. Kernel, bootloader e base são oficiais do fabricante, sem fork divergente (D24). A
 janela do programa aparece na **sessão Wayland** do M6 — Perfil KDE
 (D23/RF-68); como ela é apresentada (inclusive programa Linux que espera
 X11) é item provado na **lista honesta**, nunca promessa genérica.
@@ -34,7 +34,7 @@ de cache e temporários, e **desinstalar devolve o espaço inteiro**.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -150,3 +150,43 @@ sequenceDiagram
     B->>C: cria contêiner e instala dependências dentro
     S-->>U: Pronto! Abrir agora, ícone criado
 ```
+
+## Ciclo de vida seguro das bases Debian/Rocky (D26/RF-72)
+
+A VM invisível não nasce de qualquer imagem e nunca envelhece esquecida:
+
+1. **ISO/base correta por família:** Debian para `.deb`, Rocky para `.rpm`,
+   versão fixada em `versoes.md`, baixada só da **origem oficial** e aceita
+   somente com **assinatura/hash verificados**. Origem duvidosa não entra.
+2. **Inventário vivo:** cada base registra versão, data, fim de suporte,
+   correções pendentes e contêineres que dependem dela.
+3. **Monitoramento:** o sistema identifica **nova versão do Linux**,
+   correção de segurança comum e **correção crítica**/fim de suporte.
+4. **Decisão registrada:** atualizar no lugar quando seguro; **refazer a
+   VM/base** quando a versão sair de suporte, a correção crítica exigir
+   reconstrução ou a base estiver velha demais para confiar.
+5. **Reconstrução segura:** ponto de volta antes, base nova verificada,
+   contêineres **preservados ou migrados** com arquivos aprovados, teste de
+   abertura dos programas e só então troca. Falhou: volta atrás.
+6. **Aviso simples:** “Atualizamos a base dos programas Linux para manter
+   você seguro” — sem jargão, sem pedir decisão técnica à pessoa leiga.
+7. **Nunca esquecida:** base sem suporte, vulnerável conhecida ou sem origem
+   verificada bloqueia instalação nova e gera ação/aviso até resolver.
+
+```mermaid
+flowchart TB
+    O["Origem oficial Debian/Rocky<br/>assinatura/hash verificados"] --> B["VM/base correta<br/>versão inventariada"]
+    B --> M{"Monitora versão<br/>e correções"}
+    M -->|"correção comum"| U["Atualiza no lugar<br/>com ponto de volta"]
+    M -->|"nova versão, crítica<br/>ou fim de suporte"| R["Refaz VM/base<br/>origem verificada"]
+    U --> T["Testa contêineres"]
+    R --> P["Preserva/migra contêineres<br/>e arquivos aprovados"] --> T
+    T -->|"verde"| A["Troca e avisa<br/>em frase simples"]
+    T -->|"vermelho"| V["Volta atrás<br/>nunca troca quebrado"]
+    B --> X["Velha/vulnerável/sem origem<br/>bloqueia e avisa"]
+```
+
+Rastreabilidade D26: RF-48…RF-52, RF-72, RI-30, ADR-014, R-15; prova com
+simulação de nova versão/correção crítica, migração e volta atrás.
+
+> D26: origem oficial verificada; nunca VM velha vulnerável esquecida.

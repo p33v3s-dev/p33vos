@@ -20,7 +20,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -44,7 +44,8 @@ e com volta atrás — nunca "pega a mais nova e torce".
 | Peça | Escolha | Versão |
 |------|---------|--------|
 | Base | FreeBSD oficial, ramo estável de produção (release), arquitetura x86-64 (amd64) primeiro; instalada/atualizada por **pkgbase** (método recomendado do fabricante; `freebsd-update` só transição — D-22/RF-67) | **Fixada: 15.2-RELEASE amd64** em `versoes.md`, fonte oficial e SHA256 conferidos no MVP; suporte até **30/09/2027**, série 15 até **31/12/2029** |
-| Boot | Bootloader oficial da base + tela de boot silenciosa por configuração oficial (M1); Esc alterna detalhes | A da base fixada; nenhuma alteração de binário |
+| Boot | Bootloader oficial da base + tela de boot silenciosa por configuração oficial (M1); Esc alterna detalhes | A da base fixada; alteração só pela exceção mínima inventariada de D-23 |
+| Mudanças complexas próprias | Camada **M1 — Configuração** a **M8 — Wine invisível**, módulos separados nas portas oficiais e contribuição ao fabricante; remendo mínimo isolado só quando inevitável (D-23) | Inventário por release; módulo/remendo recompilado e testado a cada base |
 | Desktop | KDE Plasma pelos pacotes oficiais da base + perfil nosso (M6), **sessão Wayland exclusiva** (D-22/RF-68) | **Plasma 6.8.4** nos ports desde 01/12/2026; registrada em `versoes.md` |
 | Login gráfico | **SDDM sob KWin Wayland** (pacotes oficiais), com tema nosso; nunca sessão X11 | Idem |
 | Programas X11 antigos / Wine (M8) | Via **Xwayland** dentro da sessão Wayland, com teste próprio na lista honesta (compartilhamento de tela, GPU e captura) | Provado na entrega do M8; item fora da lista não é anunciado |
@@ -71,7 +72,8 @@ flowchart TB
         M7["M7 Linux invisível"] --> M5
         M8["M8 Wine invisível · Xwayland"] --> M5
     end
-    camada --> B["Base FreeBSD oficial intocada"]
+    camada --> B["Base FreeBSD oficial"]
+    camada --> MOD["Módulos separados<br/>portas oficiais"] --> B
     M5 --> H[("Home oficial — cofre")]
 ```
 
@@ -107,16 +109,16 @@ nada de duplicado tipo `v1`/`v1.1` de documento (arquivo vivo único; artes são
 a exceção, sempre arquivo novo); arquivo gerado por script é marcado como
 gerado no mapa do projeto e nunca editado à mão.
 
-## 3. Build da ISO sem tocar kernel/bootloader
+## 3. Build da ISO sem virar fork da base
 
-O build monta a imagem em camadas, e a prova de que a base está intocada faz
+O build monta a imagem em camadas, e a prova de inventário da base sem fork faz
 parte do próprio build:
 
 1. **Obter a base oficial** na versão fixada, da fonte oficial, conferindo o
    hash/assinatura oficial. Sem fonte oficial e hash conferido, o build para.
-2. **Não recompilar nem remendar nada da base.** Kernel e bootloader entram
-   na imagem exatamente como entregues. Qualquer passo que peça para alterar
-   binário/código da base é erro de desenho: parar e reportar.
+2. **Padrão: não recompilar nem remendar a base.** Kernel e bootloader entram
+   como entregues. Exceção só remendo mínimo isolado inevitável de D-23,
+   separado, inventariado e reaplicado/testado; remendo espalhado para e reporta.
 3. **Embutir a nossa camada**: arquivos de `src/m1-configuracao/camada/` (M1), perfil
    `src/m6-perfil-kde/` (M6), compatibilidade `src/m7-linux/` (M7) e `src/m8-windows/` (M8),
    programas nossos (M2–M5), lista de pacotes selecionados e artes
@@ -125,9 +127,9 @@ parte do próprio build:
 4. **Gerar a ISO** com a ferramenta oficial de imagem da base, bootável em
    UEFI, caindo no instalador gráfico (M2) — e, no modo de teste/ao vivo que
    a entrega definir, direto no login/desktop para o criador experimentar.
-5. **Provar a base intocada**: conferir e registrar que kernel/bootloader da
-   imagem são idênticos aos oficiais da versão fixada (hash comparado com o
-   oficial). O resultado entra no relatório da entrega.
+5. **Provar a fronteira da base**: inventariar base, camada, módulos e
+   remendos; hash oficial é a regra e qualquer divergência é exatamente a
+   inventariada, com teste e plano de saída. Resultado no relatório.
 6. **Gerar o SHA256 da ISO** e o guia de teste da entrega. A ISO sai **sem
    compactar**, só como asset da release com tag, depois do teste e do "pode"
    do criador (etapa 7). Nunca dentro do repositório.
@@ -143,7 +145,7 @@ sequenceDiagram
     participant I as ISO P4UOS
     B->>F: baixa base fixada e confere hash
     B->>I: embute só a nossa camada
-    B->>I: prova kernel/bootloader idênticos ao oficial
+    B->>I: inventaria base, camada, módulos e remendos
     B-->>I: SHA256 e guia de teste
 ```
 
@@ -176,6 +178,10 @@ quiser, instala pela loja — já com home isolada criada pelo Guardião.
   pelos canais oficiais — base e programas pelo mesmo `pkg` (**pkgbase**,
   caminho principal; `freebsd-update` só transição registrada), com **ponto
   de volta ZFS antes**; hash/assinatura conferidos no build e na atualização.
+- **Correção oficial sem atraso (D-23):** base nova + camada + módulos +
+  remendos ainda justificados passam em teste automático; publicar só verde.
+  Peça nossa incompatível é corrigida/desligada/removida, nunca segura a
+  correção de segurança.
 - **Sessão gráfica Wayland**: login SDDM sob KWin Wayland e desktop Plasma
   6.8 em sessão Wayland; programa X11/Wine só via Xwayland provado na lista
   honesta (tela/GPU/captura) — nunca prometer sessão X11 (RI-27).
@@ -239,7 +245,8 @@ com rastreabilidade requisito → teste e CI verde antes de qualquer merge:
 | **Unitários** (`tests/unitarios/`) | Peças nossas isoladas | Regras do Guardião (o que pode atravessar), filtro da lista de sensíveis na cópia da estrutura (sensível marcado nunca copia; estrutura copia), leitura da lista honesta pela loja, idempotência da camada |
 | **Integração** (`tests/integracao/`) | Módulos conversando pelos contratos da etapa 5 | Loja instala → Guardião cria pasta isolada; atualizador cria ponto de volta ZFS, atualiza pelo pkgbase e volta atrás; login SDDM sob KWin Wayland e programa X11/Wine via Xwayland |
 | **E2E na ISO** (`tests/e2e/`) | O circuito inteiro, como o usuário vive | Sobe a ISO: boot silencioso → Esc mostra detalhes → login na conta única comum (SDDM sob KWin Wayland) → desktop limpo em sessão Wayland → dois cliques abre programa isolado sem admin → sincroniza arquivo → loja instala → ação admin pede senha com frase simples e o poder acaba → atualiza pelo pkgbase com ponto de volta ZFS → programa X11/Wine de teste abre via Xwayland (tela/GPU/captura conferidos); login direto como root recusado |
-| **Conferências de build** | Base intocada e artefato íntegro | Hash do kernel/bootloader igual ao oficial; SHA256 da ISO; links e mapa de arquivos conferidos |
+| **Conferências de build** | Fronteira da base e artefato íntegro | Inventário base/camada/módulos/remendos; hash oficial como regra; SHA256 da ISO; links e mapa conferidos |
+| **Troca de base** | Atualização oficial sem fork | Base nova + peças reaplicadas; boot/circuitos/regressão automáticos; verde publica, vermelho bloqueia (RF-70) |
 | **Teste do criador** | A experiência real, no painel e/ou na máquina dele | Abrir, ver, parar, reiniciar o painel; instalar e usar; só publica com o "pode" dele |
 
 Critérios de passagem: CI verde, e2e do circuito completo verde, captura real
@@ -249,7 +256,7 @@ na versão da entrega. Teste que falha não é "quase": ou corrige, ou a entrega
 não publica, com rollback para a última tag boa se algo já tiver ido ao ar.
 
 > **Plano em partes (2026-12-28):** instalador nosso sobre ferramentas
-> oficiais → bootloader apenas configurado → kernel apenas configurado,
+> oficiais → bootloader amigável sobre o oficial → kernel configurado/módulos separados,
 > base completa e oficial, sem suporte nosso à base — detalhe na
 > [etapa 7, seção 2.1](etapa-07-planejamento.md).
 
@@ -257,9 +264,16 @@ não publica, com rollback para a última tag boa se algo já tiver ido ao ar.
 
 - Base fixada com evidência (`versoes.md`) e demais versões **a fixar**
   na entrega correspondente (seção 1), sem fingir prova que não existe.
-- Árvore de pastas completa (seção 2) e build da ISO que prova a base
-  intocada (seção 3).
+- Árvore de pastas completa (seção 2) e build da ISO que prova a fronteira
+  da base sem fork (seção 3).
 - Critério e desenho inicial dos programas selecionados (seção 4).
 - Regras de segurança (seção 5), moradia da documentação (seção 6) e plano de
   testes com rastreabilidade (seção 7) — insumos diretos das entregas e dos
   critérios de aceite da etapa 7.
+
+Bootloader amigável (D-24): arquivos de configuração/tema em
+**M1 — Configuração**, peça separada versionada somente se necessária,
+teste automático de boot/Esc/menu/voltar versão/login a cada base nova e
+captura real comparada à arte `bootloader-amigavel-v1.png`.
+
+Bases Linux: imagens oficiais verificadas por assinatura/hash, inventário de versão/suporte, monitoramento de correções, reconstrução com snapshot/ponto de volta, migração de contêineres e teste antes da troca (D-25/RF-72).

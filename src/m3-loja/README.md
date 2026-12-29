@@ -10,3 +10,5 @@ flowchart LR
     N1 --> N2["Instalar com um clique"]
     N2 --> N3["Guardião cria isolamento"]
 ```
+
+Loja nunca segura correção oficial nem instala peça que vire fork silencioso (D24).

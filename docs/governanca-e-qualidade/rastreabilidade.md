@@ -6,7 +6,8 @@ Cada decisão do criador precisa ser encontrável em requisito, circuito, módul
 
 | Decisão | Requisitos | Circuito | Módulos | Prova |
 |---|---|---|---|---|
-| Base oficial intocada, suporte do fabricante | RN-01…RN-03, RI-01, RI-02 | 00, 07 | M1 — Configuração | Hash da base, troca de base em VM |
+| Base oficial, suporte do fabricante | RN-01…RN-03, RI-01, RI-02 | 00, 07 | M1 — Configuração | Inventário da fronteira, troca de base em VM |
+| Sistema próprio com atualizações oficiais (D24) | RN-12, RF-69, RF-70, RNF-20, RI-28 | 05, 07 | M1 — Configuração · M4 — Atualizador | Degrau por mudança; base nova + peças com teste automático verde; remendo com ciclo de vida |
 | Simples como o Windows, dois cliques | RF-01…RF-13, RNF-01, RNF-02 | 01, 02 | M2 — Instalador · M6 — Perfil KDE | Roteiro leigo sem terminal |
 | Home isolada, cópia sem o sensível | RF-29…RF-35, RF-47, RI-08, RI-18 | 03, 04 | M5 — Guardião | Leitura cruzada negada, sincronização aprovada |
 | Atualização com volta atrás | RF-36…RF-38, RNF-07 | 05 | M4 — Atualizador · M3 — Loja | Atualização quebrada simulada |
@@ -26,3 +27,6 @@ flowchart LR
     T -->|"falhou"| D
 ```
 
+D25/RF-71/RI-29/ADR-013/R-14 rastreiam o bootloader amigável do requisito à arte, circuito 01, teste de boot e risco.
+
+D26/RF-72/RI-30/ADR-014/R-15 rastreiam o ciclo de vida das bases Linux do requisito ao circuito 06, teste e risco.

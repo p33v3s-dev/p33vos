@@ -27,3 +27,5 @@ flowchart LR
     N1 --> N2["Índice de circuitos"]
     N2 --> N3["Circuitos 00–09"]
 ```
+
+Modelo sem fork em `modelo-sistema-proprio.md`; bootloader amigável detalhado no circuito 01.

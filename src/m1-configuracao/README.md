@@ -10,3 +10,7 @@ flowchart LR
     N1 --> N2["Contas e elevação curta"]
     N2 --> N3["Root trancado"]
 ```
+
+**Sistema próprio sem fork (D24):** o M1 guarda a fronteira declarativa da camada e o inventário do que é configuração, módulo separado ou remendo mínimo excepcional. Mudança complexa sobe os degraus camada → módulo separado nas portas oficiais → contribuição ao fabricante → remendo mínimo isolado inevitável, sempre com dono, teste, revisão e plano de saída. Detalhe em [`docs/arquitetura/modelo-sistema-proprio.md`](../../docs/arquitetura/modelo-sistema-proprio.md).
+
+**Bootloader amigável (D25):** o M1 guarda configuração/tema oficiais da abertura, Esc/menu simples e recuperação visível; peça separada só se configuração não bastar, testada a cada base.

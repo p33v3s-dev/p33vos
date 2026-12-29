@@ -14,11 +14,11 @@ Mostrar, em um único desenho, como o usuário, os módulos da nossa camada
 (M1 configuração, M2 instalador, M3 loja, M4 atualizador, M5 Guardião,
 M6 perfil KDE, M7 Linux, M8 Windows/Wine invisível) e a base FreeBSD oficial se relacionam — e onde
 ficam as duas fronteiras sagradas: a **home oficial (o cofre)** e a
-**base oficial intocada**.
+**base oficial sem fork divergente**.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -42,7 +42,8 @@ flowchart TB
     U -->|um clique| M4["M4 Atualizador<br/>pkgbase + ponto de volta ZFS"]
     M2 --> M1["M1 Configuração"]
     M4 --> M1
-    M1 --> B["Base FreeBSD oficial intocada<br/>kernel + bootloader originais"]
+    M1 --> B["Base FreeBSD oficial<br/>kernel + bootloader originais"]
+    M1 --> MOD["Módulos separados<br/>portas oficiais"] --> B
     M6 --> M5["M5 Guardião"]
     M3 --> M5
     M3 --> M7["M7 Linux VM invisível<br/>Debian/Rocky + contêineres"]
@@ -80,15 +81,17 @@ flowchart TB
    terminar a ação; `root` trancado e programa isolado sem admin.
 7. Login e desktop são **Wayland desde o nascimento** (SDDM sob KWin
    Wayland; Plasma 6.8 não tem sessão X11 — D23/RF-68).
-8. A base oficial (kernel + bootloader originais) fica embaixo de tudo,
-   intocada: suporte do fabricante continua valendo (15.2 até 30/09/2027,
-   série 15 até 31/12/2029).
+8. A base oficial fica embaixo de tudo: suporte do fabricante continua
+   valendo. Mudança complexa mora na camada/módulo separado; remendo só
+   mínimo isolado inevitável. Correção oficial troca a base, reaplica as
+   peças e passa em teste automático antes de publicar (D24).
 
 ## Contratos e o que nunca pode
 
 Regra de ouro do circuito: **só o Guardião (M5) toca a home oficial**, e só
-com escolha explícita do usuário. Todo o resto fala com a base apenas por
-mecanismo oficial. Detalhe em
+com escolha explícita do usuário. Todo o resto fala com a base por
+mecanismo oficial ou módulo separado nas portas oficiais; remendo só pela
+exceção inventariada de D24. Detalhe em
 [contratos e fronteiras](07-contratos-e-fronteiras.md).
 
 ## Circuitos filhos
@@ -102,7 +105,7 @@ mecanismo oficial. Detalhe em
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RN-01, RN-02, RN-11 (base intocada, pkgbase/Wayland); UC-01…UC-11; RF-59…RF-63, RF-67, RF-68 | hash kernel/bootloader igual ao oficial; e2e por circuito filho |
+| RN-01, RN-02, RN-11, RN-12; UC-01…UC-11; RF-59…RF-63, RF-67…RF-70 | inventário base/camada/módulos/remendos; troca de base com teste automático; e2e por circuito filho |
 
 ## Sequência de um dia comum
 

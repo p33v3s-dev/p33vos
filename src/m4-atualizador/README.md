@@ -10,3 +10,5 @@ flowchart LR
     N1 --> N2["Base e programas pelo pkgbase<br/>camada reaplicada"]
     N2 --> N3["Voltar atrás se quebrar"]
 ```
+
+**Atualização oficial sem fork (D24):** a cada base/correção oficial, o M4 entrega a combinação base nova + camada + módulos separados + remendos ainda justificados somente depois do teste automático verde e do ponto de volta ZFS. Peça incompatível nunca segura correção de segurança. Detalhe em [`docs/arquitetura/modelo-sistema-proprio.md`](../../docs/arquitetura/modelo-sistema-proprio.md) e no [circuito 05](../../docs/circuitos/05-atualizacao.md).

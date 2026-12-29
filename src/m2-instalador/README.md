@@ -10,3 +10,5 @@ flowchart LR
     N1 --> N2["Conta única criada"]
     N2 --> N3["Camada aplicada<br/>login Wayland"]
 ```
+
+Instalador entrega a abertura do bootloader amigável configurada e declara o limite do firmware (D25).

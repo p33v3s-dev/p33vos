@@ -15,3 +15,5 @@ flowchart LR
     N1["KDE 6.8.4 dos pacotes oficiais"] --> N2["Desktop limpo Wayland"]
     N2 --> N3["Pessoa personaliza depois"]
 ```
+
+Login recebe passagem limpa do bootloader amigável, sem texto técnico (D25).

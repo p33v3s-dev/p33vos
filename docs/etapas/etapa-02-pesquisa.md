@@ -19,7 +19,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 
 ## 2. Evidências por tema
 
-### 2.1 Base oficial intocada e atualização trocando a base (D-01, D-02)
+### 2.1 Base oficial sem fork e atualização trocando a base (D-01, D-02)
 
 - O FreeBSD é um sistema completo (kernel + base) mantido pelo projeto
   FreeBSD; a documentação oficial cobre instalação, uso diário e atualização
@@ -84,7 +84,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
   **M4 — Atualizador** nascerem com **pkgbase como caminho principal**
   (base + programas juntos pelo mesmo `pkg`, **ponto de volta ZFS antes** de
   atualizar), reaplicando a camada e com ambiente de boot/snapshot para
-  rollback. Isso reforça, não enfraquece, a regra da base oficial intocada.
+  rollback. Isso reforça, não enfraquece, a regra da base oficial sem fork.
 
 ### 2.2 KDE Plasma por pacote oficial, sessão Wayland (D-07, D-08, D-22)
 
@@ -251,7 +251,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 
 | Peça do objetivo | Existe oficialmente? | Nosso trabalho |
 |---|---|---|
-| Kernel/base sem suporte nosso | Sim — base oficial + licença BSD; **pkgbase é o método recomendado na 15.2** | Não tocar; M2/M4 com pkgbase principal, ponto de volta ZFS |
+| Kernel/base sem suporte nosso | Sim — base oficial + licença BSD; **pkgbase é o método recomendado na 15.2** | Sistema próprio por camada/módulos separados; M2/M4 com pkgbase principal, ponto de volta ZFS; remendo só mínimo isolado inevitável (D-23) |
 | KDE Plasma | Sim — pacote oficial + SDDM; **Plasma 6.8.4 só Wayland** | Seleção mínima, um de cada, visual; sessão Wayland, X11/Wine via Xwayland testado |
 | Boot sem logs | Sim — `boot_mute` + `rc.conf` | Abertura bonita + Esc (camada nossa) |
 | Programas Linux | Parcial — Linuxulator oficial | Ligar de fábrica + lista honesta testada |
@@ -265,7 +265,9 @@ flowchart TB
     Q["Recurso desejado"] --> A{"Dá só com<br/>configuração/camada?"}
     A -->|sim| OK["✅ Entra na camada<br/>com teste"]
     A -->|com limite| LIM["⚠️ Entra declarando<br/>o limite antes"]
-    A -->|não| FAB["⛔ Não remendar a base<br/>contribuir ao fabricante<br/>ou declarar fora"]
+    A -->|não| MOD{"Dá por módulo separado<br/>na porta oficial?"}
+    MOD -->|sim| OK
+    MOD -->|não| FAB["Contribuir ao fabricante,<br/>declarar limite ou<br/>remendo mínimo isolado<br/>inevitável e inventariado"]
 ```
 
 ## 4. Riscos e mitigações
@@ -278,7 +280,7 @@ flowchart TB
 | Atualização quebra tela/módulo gráfico | Pessoa fica sem sistema | Atualizar base+pacotes juntos pelo pkgbase; ambiente de boot ZFS/snapshot antes; voltar atrás em poucos cliques |
 | Programa X11/Wine estranha o Xwayland (tela/GPU/captura) | Compartilhar tela, jogo ou captura falha sem aviso | Teste próprio na lista honesta do M8 antes de anunciar; limite dito antes (D-22) |
 | Base fixada sai de suporte (15.2 até 30/09/2027) | Sistema sem correção do fabricante | Acompanhar a série 15 (até 31/12/2029), trocar a base registrada em `versoes.md` com volta atrás |
-| Nossa camada “gruda” na base e impede trocar a base | Viramos mantenedores de fork sem querer | Camada separada e reaplicável; teste de “base nova + camada” a cada versão; fork só último caso (D-03) |
+| Nossa camada/módulos/remendos “grudam” na base e impedem trocar a base | Viramos mantenedores de fork sem querer | Camada e módulos separados/reaplicáveis; remendo mínimo inventariado com plano de saída; teste automático “base nova + peças” a cada versão e publicação só verde (D-03/D-23) |
 | Home isolada vaza ou perde dados | Segurança/confiança | Isolamento dois sentidos; sincronizar tudo/parte antes de destruir; recuperação só pela porta oficial; testes de vazamento/perda |
 | Nome colide com marca/produto | Ter que renomear tudo | Checagem de colisão feita antes de fechar **P4UOS** (D-11/D-12); busca formal de marca antes de qualquer registro comercial |
 | Escopo cresce (programas demais) | Sistema pesado, manutenção infinita | Um de cada (D-07); recurso novo sobe os degraus de D-03 |
@@ -286,9 +288,10 @@ flowchart TB
 
 ## 5. Alternativas consideradas e descartadas
 
-1. **Fork do FreeBSD / kernel próprio para este sistema** — descartado por
-   D-02/D-03: assumiria suporte de kernel, exatamente o que o criador não
-   quer. Kernel próprio é o 4UOS, projeto separado.
+1. **Fork divergente do FreeBSD / kernel próprio mantido em paralelo** —
+   descartado por D-02/D-03/D-23: assumiria suporte eterno de kernel.
+   Sistema próprio é camada + módulos separados sobre a base oficial;
+   remendo só mínimo isolado quando inevitável. Kernel do zero é o 4UOS.
 2. **Base Linux em vez de FreeBSD** — descartado pela decisão de popularizar
    o FreeBSD e pela licença permissiva; além disso, o Linuxulator e as
    jails/ZFS integrados são justamente as peças que queremos aprender.
@@ -326,9 +329,23 @@ implementar, reconferir cada capítulo na versão atual** no portal oficial.
 
 ## 7. Conclusão da etapa 2
 
-O caminho “base oficial intocada + pacotes oficiais + nossa camada” é
-viável e coerente com D-01…D-14 e com a conferência de premissas D-22
-(pkgbase principal, sessão Wayland). Os três limites que mandam no desenho são:
+O caminho “base oficial + pacotes oficiais + nossa camada/módulos separados”
+é viável e coerente com D-01…D-14, com a conferência de premissas D-22
+(pkgbase principal, sessão Wayland) e com o modelo D-23 de sistema próprio
+sem fork: remendo só mínimo isolado inevitável, teste automático a cada
+base nova e contribuição ao fabricante quando genérico. Os três limites que mandam no desenho são:
 **hardware suportado**, **compatibilidade Linux parcial** e **tamanho da
 ISO**. A etapa 3 transforma isso em requisitos testáveis — incluindo os
 requisitos inversos (o que o sistema **não** deve fazer/promete­r).
+
+### Bootloader amigável — evidência e limite (D-24)
+
+A abertura amigável não exige fork: configuração/tema do loader oficial são
+o primeiro degrau; se a cara desejada (logo animada, menu simples no Esc,
+recuperação visível e passagem limpa ao login) não couber, usa-se peça
+separada nossa testada a cada base, e remendo só mínimo isolado inevitável
+(D-23). Firmware e Secure Boot são limites da máquina/fabricante, declarados
+antes da promessa. Prova exigida: boot gravado, Esc/menu por teclado, voltar
+à versão anterior e login limpo em VM e hardware da lista honesta.
+
+Bases Linux (D-25): Debian/Rocky somente de origem oficial verificada, com monitoramento de versão/correção crítica/fim de suporte e reconstrução segura quando atualizar no lugar não bastar; nunca VM velha vulnerável esquecida.

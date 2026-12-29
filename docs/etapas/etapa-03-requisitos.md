@@ -20,7 +20,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base FreeBSD oficial continua intocada). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -50,16 +50,17 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 | ID | Regra | Origem | Critério de aceite |
 |---|---|---|---|
-| RN-01 | A base é o FreeBSD **oficial intocado**; nossa parte é só camada por cima | D-01, D-02 | Inventário da ISO mostra kernel/bootloader oficiais sem remendo; diff da camada separado da base |
-| RN-02 | **Não damos suporte ao kernel**; problema da base é reportável ao fabricante | D-02 | Documentação diz isso com todas as letras; nenhum patch de kernel no projeto |
+| RN-01 | A base é o FreeBSD **oficial**; nossa parte é camada/módulos separados, com remendo só pela exceção de D-23 | D-01, D-02, D-23 | Inventário separa base, camada, módulos e remendos; nenhuma divergência silenciosa |
+| RN-02 | **Não damos suporte ao kernel**; problema da base é reportável ao fabricante | D-02, D-23 | Dono por peça documentado; remendo excepcional tem dono/prazo e não vira kernel próprio |
 | RN-03 | Atualizar = **trocar a base oficial** + reaplicar a camada | D-02 | Teste de atualização em VM: base nova + camada reaplicada + dados intactos |
 | RN-11 | **Caminho oficial recomendado manda:** base instalada/atualizada por **pkgbase** (método recomendado do fabricante na 15.2) e desktop em **sessão Wayland** (única do Plasma 6.8); `freebsd-update` só transição e sessão X11 nunca prometida | D-22 | RF-67/RF-68 provados; varredura da documentação sem premissa velha (conferidor) |
-| RN-04 | Recurso novo sobe os **degraus**: nativo na camada → pacote oficial → módulo separado → contribuir ao fabricante → **fork só último caso** justificado | D-03 | Cada recurso novo registra em qual degrau entrou e por quê |
+| RN-04 | Recurso novo sobe os **degraus**: camada → módulo separado nas portas oficiais → pacote oficial/contribuir ao fabricante → remendo mínimo isolado inevitável; **fork divergente proibido** | D-03, D-23 | Cada recurso registra degrau, alternativa descartada e prova |
 | RN-05 | O nome é **P4UOS** (*Private for you OS*): amigável, curto, super comercial, bonito de falar/ver, inglês estilo código, **OS integrado**, **sem BSD**, sem semelhança com Windows, significado ligando facilidade e isolamento | D-11, D-12 | Checagem de colisão registrada (2026-12-28); busca limpa não é liberação jurídica |
 | RN-06 | **P4UOS** é o único nome oficial do sistema; candidatos antigos não são usados como nome | D-12 | Documentos e artefatos usam só P4UOS |
 | RN-07 | Projeto de **aprendizado, não vender** | D-13 | README/manual declaram o propósito; nenhum canal de venda |
 | RN-08 | Publicar só com aprovação do criador, mostrando antes; ISO como asset de release **sem compactar**, com SHA256 e guia de teste | D-10, D-14 | Checklist de publicação conferido item a item |
 | RN-09 | No GitHub vai **só o trabalho próprio (< 1 GB)**; ISO de release respeita o **limite de 2 GiB** por arquivo | D-10 | Tamanho do repositório e da ISO medidos e registrados a cada release |
+| RN-12 | **Sistema próprio sem fork:** mudança complexa mora na camada/módulo separado; correção oficial troca a base, reaplica peças e só publica com teste automático verde | D-23 | Troca simulada de base com inventário, reaplicação e portão verde/vermelho provados |
 | RN-10 | Documentos públicos falam só “o criador” (exceção: copyright da LICENSE, se publicado) | D-14 | Varredura de nome pessoal antes de publicar: zero ocorrências fora da exceção |
 
 ## 3. Requisitos funcionais (RF)
@@ -180,6 +181,10 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-46 | **Lista honesta** (Linux e hardware) atualizada a cada release com o que foi provado | Importante | D-04 | Diff da lista entre releases bate com os testes registrados |
 | RF-64 | **Diagramas para tudo:** cada tema/circuito/etapa substantivo traz diagrama **Mermaid versionado** no tipo certo (fluxograma, casos de uso, C4, sequência, estados), respondendo uma pergunta real e atualizado junto com o texto; guia de pasta traz mapa da peça | Essencial | D-19 | Varredura: nenhum documento substantivo sem diagrama; nenhum diagrama decorativo, quebrado ou desatualizado (CHANGELOG/LICENSE excetuados) |
 | RF-66 | **Governança e qualidade de grande empresa:** registro de riscos com dono e resposta, pirâmide de testes com portões de qualidade, segurança/privacidade, acessibilidade/idiomas, suporte/manutenção com dono por peça, versionamento/releases com rollback e rastreabilidade completa decisão → requisito → circuito → módulo → prova, em `docs/governanca-e-qualidade/` | Essencial | D-21 | Índice da pasta conferido item a item; nenhum risco/requisito órfão; portões verdes antes de publicar |
+| RF-69 | **Onde a mudança complexa mora:** toda mudança complexa é classificada e implementada na ordem camada **M1 — Configuração** a **M8 — Wine invisível** → módulo separado nas portas oficiais → pacote oficial/contribuição ao fabricante → remendo mínimo isolado só quando inevitável, com inventário, dono, motivo, teste, revisão e plano de saída | Essencial | D-23 | Registro por mudança mostra degrau e alternativas; nenhum remendo sem ciclo de vida completo |
+| RF-70 | **Atualização oficial sem segurar correção:** a cada base/correção oficial, montar base nova + camada + módulos + remendos ainda justificados, rodar teste automático de boot/circuitos/regressão e publicar só verde; peça incompatível é corrigida, desligada com aviso ou removida | Essencial | D-23 | Simulação com base nova e falha forçada: verde publica, vermelho bloqueia; correção oficial não fica retida por peça nossa |
+| RF-72 | **Ciclo de vida seguro das bases Linux:** criar VM com ISO/base correta Debian (`.deb`)/Rocky (`.rpm`) de origem oficial verificada; monitorar nova versão e correção crítica; atualizar ou refazer VM/base com ponto de volta, preservar/migrar contêineres e arquivos aprovados, testar antes de trocar e avisar em frase simples | Essencial | D-25 | Simulação de versão nova/correção crítica: origem/hash conferidos, reconstrução com volta atrás, contêiner abre igual, aviso simples registrado |
+| RF-71 | **Bootloader amigável:** cara nossa sobre o bootloader oficial, logo animada própria, abertura silenciosa sem logs, **Esc** com detalhes e menu simples por teclado (Continuar, Ver detalhes, Voltar à versão anterior, Desligar), passagem limpa ao login; configuração oficial primeiro e peça separada testada a cada base se não bastar | Essencial | D-24, D-23 | Boot gravado em VM/hardware: sem log normal, Esc/menu funcionam, voltar versão alcançável, login sem texto técnico; firmware declarado como limite |
 | RF-65 | **Referência dos módulos em tudo:** todo arquivo de documentação traz, logo após o título, a legenda **M1–M8 com nome e link** de cada módulo; documentos principais (README, AGENTS, etapas, índice e cada circuito, manual, `src/`) trazem a **tabela completa** (código, nome, função em linguagem simples, pasta em `src/`, circuito); primeira citação de cada módulo vem **com o nome junto** | Essencial | D-20 | Conferidor reprova qualquer Markdown sem a referência; varredura de títulos/citações só com código (M solto) |
 
 ## 4. Requisitos não funcionais (RNF)
@@ -191,7 +196,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RNF-03 | **Leve e limpo:** poucos programas, um de cada; nada “por via das dúvidas” | Essencial | D-07 | Inventário de pacotes da ISO revisado a cada release (RF-20) |
 | RNF-04 | **Segurança por isolamento:** programa comprometido não alcança a home real nem a home de outro programa | Essencial | D-09 | Testes RF-29/RF-30 + tentativa de leitura cruzada entre programas |
 | RNF-05 | **Privacidade:** nenhum dado da pessoa sai da máquina sem ação explícita dela | Essencial | D-09, D-13 | Revisão de serviços de rede da camada; lista do que conecta e por quê |
-| RNF-06 | **Atualizável sem virar fork:** camada separada e reaplicável sobre base nova | Essencial | D-02, D-03 | RN-03 testado a cada troca de base |
+| RNF-06 | **Atualizável sem virar fork:** camada/módulos separados e reaplicáveis sobre base nova; remendo excepcional mínimo e inventariado | Essencial | D-02, D-03, D-23 | RN-03/RN-12 testados a cada troca de base |
 | RNF-19 | **Premissas conferidas nas fontes oficiais:** método de instalação/atualização da base, sessão gráfica e datas de suporte da base fixada são reconferidos no anúncio/relatório oficial a cada troca de base e registrados com fonte e data (`versoes.md`); premissa velha em documento é defeito | Essencial | D-22 | Conferência registrada por troca de base; conferidor reprova premissa velha conhecida; datas 15.2 até 30/09/2027 e série 15 até 31/12/2029 em `versoes.md` |
 | RNF-07 | **Rollback real:** voltar atrás funciona, não é só promessa | Essencial | D-05 | RF-37 simulado e registrado |
 | RNF-08 | **Honestidade:** toda promessa pública (Linux, hardware, telas) tem teste por trás | Essencial | D-04, D-14 | RF-27/RF-24/RF-44 conferidos contra evidências |
@@ -204,14 +209,15 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RNF-15 | **Leveza Linux mensurável:** bases Debian/Rocky **mínimas** (só o essencial), **baixadas só no primeiro uso de cada família**, **compartilhadas** entre contêineres (cada aplicação guarda só o que é dela), **dormindo e liberando memória** ao fechar o último programa, **compressão/deduplicação**, **limpeza automática** de cache/temporários e **desinstalar devolve o espaço inteiro** | Essencial | D-17 | Medir ISO sem bases, disco após 1º `.deb`, após 1º `.rpm`, após 10 aplicações e após desinstalar; memória com base dormindo × acordada; números registrados por release |
 | RNF-17 | **Menor poder sempre:** conta comum no dia a dia, elevação curta só para a ação aprovada, `root` sem login direto e programa isolado sem admin — segurança sem complicar o usuário comum | Essencial | D-18 | RF-59…RF-62 provados juntos; nenhuma sessão admin persistente; nenhum programa com canal de elevação |
 | RNF-18 | **Qualidade provada, não declarada:** toda promessa pública tem teste/evidência registrados; limitação conhecida declarada; publicar só com portões verdes e rollback conhecido | Essencial | D-21 | `docs/governanca-e-qualidade/qualidade-e-testes.md` conferido a cada release |
+| RNF-20 | **Sem suporte eterno por inércia:** divergência em relação à base é pequena, visível e decrescente; crescimento/espalhamento de remendos ou atraso de correção oficial é defeito que bloqueia release | Essencial | D-23 | Inventário por release compara remendos e tempo de integração da correção oficial |
 | RNF-16 | **Zero jargão para o super leigo:** telas de instalar/abrir/desinstalar programa Linux usam só palavras de gente; detalhe técnico só atrás da porta do usuário avançado | Essencial | D-17, D-05 | Revisão das telas RF-58 com lista de palavras proibidas; roteiro leigo sem ajuda técnica |
 
 ## 5. Requisitos inversos (RI) — o que **não** fazer nem prometer
 
 | ID | O sistema **não** deve… | Origem | Como se verifica |
 |---|---|---|---|
-| RI-01 | …alterar kernel ou bootloader (código/binário); só configuração oficial | D-06 | RN-01: inventário/hash da base oficial |
-| RI-02 | …dar suporte ao kernel nem virar fork disfarçado | D-02, D-03 | RN-02/RN-04; fork só com justificativa e aprovação |
+| RI-01 | …alterar kernel/bootloader por conveniência ou sem inventário; configuração, camada e módulo separado primeiro | D-06, D-23 | RN-01/RF-69: inventário completo e degrau registrado |
+| RI-02 | …dar suporte eterno ao kernel, manter base paralela ou virar fork disfarçado | D-02, D-03, D-23 | RN-02/RN-04/RNF-20; crescimento de remendo bloqueia e volta ao criador |
 | RI-03 | …exigir terminal da pessoa comum para instalar, usar, atualizar ou sincronizar | D-05 | RNF-01 |
 | RI-04 | …mostrar log de inicialização no uso normal | D-05 | RF-07 |
 | RI-05 | …prometer “roda tudo de Linux” ou compatibilidade total | D-04 | RF-27: só entra na lista o que foi testado |
@@ -236,6 +242,9 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RI-25 | …rodar o dia a dia como administrador, elevar em silêncio ou de forma permanente, permitir login direto como `root`, dar poder admin a programa isolado, ou trazer empresa (regras/aprovação remota/cadastro central) para o escopo inicial | D-18 | RF-59…RF-63: elevação só no momento certo com frase simples; root recusado; programa sem admin; escopo inicial só usuário comum/família opcional |
 | RI-26 | …declarar qualidade/profissionalismo sem prova, esconder risco conhecido, ou deixar decisão/requisito órfão sem circuito, módulo e teste | D-21 | Registro de riscos e rastreabilidade conferidos; conferidor verde |
 | RI-27 | …prometer **sessão X11**, tratar `freebsd-update` como caminho principal, descrever pkgbase como “ainda em evolução”, ou anunciar programa X11/Wine sem o teste de Xwayland (tela/GPU/captura) na lista honesta | D-22 | RF-67/RF-68; varredura da documentação e conferidor sem premissa velha |
+| RI-28 | …segurar correção de segurança oficial porque peça nossa quebrou, publicar base nova sem teste automático verde, ou manter remendo sem dono/teste/revisão/plano de saída | D-23 | RF-70/RNF-20: portão automático e inventário por release |
+| RI-30 | …deixar VM/base Linux velha, sem suporte ou com correção crítica pendente esquecida, usar ISO/base de origem não verificada, ou refazer VM apagando contêiner/arquivo sem migração e ponto de volta | D-25 | RF-72: inventário de versão/suporte/correções, origem verificada e migração provada |
+| RI-29 | …prometer apagar a tela do firmware, esconder recuperação/voltar versão atrás do boot bonito, ou trocar o bootloader por fork sem passar pelos degraus D-23 | D-24 | RF-71: Esc/menu/recuperação provados; guia declara firmware e Secure Boot |
 | RI-24 | …encher a ISO/disco com bases Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -257,6 +266,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | CU-13 | Usar programa Windows da lista (dois cliques no .exe/.msi, sem ver o Wine) | Pessoa usuária | RF-53…RF-57, RF-68 (Xwayland) |
 | CU-14 | Aprovar ação de administrador com a senha, só naquele momento | Pessoa usuária | RF-59…RF-62, RNF-17, RI-25 |
 | CU-15 | Usar conta de família com cofre próprio (opcional) | Família | RF-63 |
+| CU-16 | Integrar base/correção oficial nova sem virar fork | Mantenedor/criador | RN-12, RF-69, RF-70, RNF-20, RI-28 |
 
 ```mermaid
 flowchart LR
@@ -307,6 +317,9 @@ flowchart LR
 | D-20 referência dos módulos em tudo | RF-65 |
 | D-21 governança e qualidade de grande empresa | RF-66, RNF-13, RNF-18, RI-26 |
 | D-22 premissas oficiais: pkgbase principal + sessão Wayland | RN-11, RF-67, RF-68, RNF-19, RI-27 (e RF-38 atualizado) |
+| D-25 ciclo de vida das bases Linux | RF-48…RF-52, RF-72, RI-30, CU-16 |
+| D-24 bootloader amigável | RF-07, RF-08, RF-71, RI-19, RI-29, CU-02, CU-03 |
+| D-23 sistema próprio com atualizações oficiais | RN-01, RN-02, RN-04, RN-12, RF-69, RF-70, RNF-06, RNF-20, RI-01, RI-02, RI-28, CU-16 |
 
 ## 9. Fora de escopo desta etapa
 
@@ -314,3 +327,6 @@ Desenho de telas, escolha exata de pacotes/versões, desenho da home isolada
 (dataset × jail por programa), estratégia final de tamanho da ISO e nome
 definitivo são das etapas 4–7 (conceitual, lógico, físico, planejamento) —
 sempre mostrando ao criador e só implementando depois do “pode”.
+> D24: requisitos RN-12/RF-69/RF-70/RNF-20/RI-28 registram o modelo de sistema próprio sem fork.
+
+> D26: nunca VM velha vulnerável esquecida.
