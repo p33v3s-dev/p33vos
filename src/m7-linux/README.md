@@ -14,3 +14,5 @@ flowchart LR
 VM Linux é camada nossa; não exige fork divergente do kernel/base (D24).
 
 **Ciclo de vida D26:** ISO/base correta Debian de origem oficial verificada, inventário de versão/suporte, monitoramento de nova versão/correção crítica, reconstrução com ponto de volta, contêineres preservados/migrados, teste antes da troca e aviso simples. Nunca VM velha vulnerável esquecida.
+
+Defesa em camadas contra vírus (D30/RF-74): este módulo cumpre sua camada — isolamento/base lacrada/menor poder/ponto de volta/atualização rápida conforme o circuito — sem prometer impossível absoluto nem antivírus.

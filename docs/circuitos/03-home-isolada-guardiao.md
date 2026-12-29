@@ -95,3 +95,5 @@ sequenceDiagram
     G->>C: copia estrutura sem o sensível
     C-->>G: programa roda só na caixa, sem admin
 ```
+
+Defesa em camadas (D30/RF-74): a caixa do Guardião é a primeira muralha — vírus fica sem home oficial, sem admin e sem sistema; desinstalar remove contêiner e vírus junto. Isolamento não é antivírus.

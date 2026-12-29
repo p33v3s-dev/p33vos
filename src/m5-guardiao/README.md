@@ -12,3 +12,5 @@ flowchart LR
 ```
 
 Guardião usa mecanismos oficiais primeiro; mudança complexa segue os degraus D24.
+
+Defesa em camadas contra vírus (D30/RF-74): este módulo cumpre sua camada — isolamento/base lacrada/menor poder/ponto de volta/atualização rápida conforme o circuito — sem prometer impossível absoluto nem antivírus.

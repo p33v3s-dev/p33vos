@@ -28,6 +28,15 @@ protege os arquivos do usuário de cada programa.
 > em desenho e documentação, com auditoria completa arquivo a arquivo —
 > sem promessa comercial inventada e sem apagar limites honestos.
 
+> **🛡️ Defesa em camadas contra vírus (D30):** mesmo que a pessoa leiga
+> instale um vírus, ele nasce **preso na caixa isolada**, sem ver a home
+> oficial, sem poder de administrador e sem tocar na base lacrada;
+> desinstalar remove o contêiner e o vírus junto, com ponto de volta limpo
+> e atualização oficial rápida. **Impossível absoluto não existe** — a
+> promessa é vírus preso sem comprometer o sistema. Detalhe no
+> [circuito 09](docs/circuitos/09-contas-e-seguranca.md) e em
+> [segurança e privacidade](docs/governanca-e-qualidade/seguranca-e-privacidade.md).
+
 O propósito é duplo: **aprender** (é um projeto de aprendizado, não um produto
 para vender) e **popularizar o FreeBSD** com um sistema que qualquer pessoa
 consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.

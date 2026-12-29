@@ -21,3 +21,22 @@ flowchart TB
 ```
 
 Base Linux sem suporte, com correção crítica pendente ou origem não verificada é risco ativo: bloqueia instalação nova, avisa em frase simples e entra em reconstrução segura (D26).
+
+## Defesa em camadas contra vírus (D30/RF-74)
+
+**Impossível absoluto não existe** e nunca será prometido. A promessa é
+**vírus preso sem comprometer o sistema**, mesmo se o usuário leigo
+instalar: programa de fora nasce isolado sem home oficial, sem admin e sem
+tocar na base lacrada; desinstalar remove o contêiner e o vírus junto;
+elevação só no momento certo; ponto de volta limpo automático; atualização
+oficial rápida sem segurar correção. Isolamento reduz estrago, **não é
+antivírus**; arquivo aprovado para sincronizar continua decisão da pessoa.
+
+```mermaid
+flowchart LR
+    V["Vírus instalado<br/>pelo leigo"] --> C["Caixa isolada"]
+    C -.->|"barrado"| H[("Cofre")]
+    C -.->|"barrado"| B["Base lacrada"]
+    C --> R["Remover contêiner<br/>= remover vírus"]
+    B --> A["Atualização oficial rápida"]
+```

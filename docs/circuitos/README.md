@@ -89,3 +89,5 @@ circuito completo em
 Qualidade, riscos, suporte, releases e rastreabilidade do projeto inteiro: [governança e qualidade](../governanca-e-qualidade/README.md). Fork suave (sistema derivado): [modelo de fork suave (sistema derivado)](../arquitetura/modelo-sistema-proprio.md).
 
 Bootloader amigável (D25): circuito 01 detalha logo animada, Esc/menu simples, recuperação visível, passagem limpa ao login e firmware como limite declarado.
+
+Defesa em camadas contra vírus (D30/RF-74) atravessa os circuitos 03/05/06/08/09: programa de fora isolado, base lacrada, remoção do contêiner com o vírus junto, ponto de volta limpo e atualização oficial rápida; impossível absoluto não existe.

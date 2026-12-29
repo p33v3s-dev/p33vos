@@ -151,3 +151,32 @@ sequenceDiagram
     end
     P--xS: sem admin, não finge este pedido
 ```
+
+## Defesa em camadas contra vírus (D30/RF-74)
+
+Mesmo que a pessoa leiga instale um vírus, ele **nasce preso**: programa de
+fora roda na caixa/contêiner dele, sem enxergar a home oficial, sem poder
+de administrador e sem alterar kernel, bootloader ou base lacrada. O
+estrago fica dentro do contêiner; **desinstalar remove o contêiner e o
+vírus junto**, sem resto. A elevação continua só no momento certo, em
+janela do sistema que programa nenhum desenha nem pede. Há **ponto de
+volta limpo** automático, com volta em um clique sem perder o cofre, e
+**atualização oficial rápida** fechando brecha sem esperar peça nossa.
+
+Limite honesto: **impossível absoluto não existe** e isolamento **não é
+antivírus**. Arquivo que a pessoa aprova sincronizar para o cofre é decisão
+dela; a promessa do desenho é vírus preso sem comprometer o sistema.
+
+```mermaid
+flowchart TB
+    L["Pessoa leiga instala<br/>programa de fora"] --> C["Contêiner/caixa isolada<br/>sem home oficial, sem admin"]
+    C -.->|"não alcança"| H[("Home oficial — cofre")]
+    C -.->|"não altera"| B["Base lacrada<br/>kernel/bootloader/base oficiais"]
+    C --> D["Desinstalar remove<br/>contêiner e vírus junto"]
+    P["Ponto de volta limpo"] -->|"volta em um clique"| S["Sistema íntegro"]
+    U["Atualização oficial rápida"] -->|"fecha brecha"| B
+```
+
+Rastreabilidade D30: RF-74, RNF-21, RI-32, CU-17, ADR-015, R-16; prova com
+programa malicioso simulado contido, removido inteiro e volta ao ponto
+limpo preservando o cofre.

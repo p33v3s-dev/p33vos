@@ -12,3 +12,5 @@ flowchart LR
 ```
 
 **Atualização oficial do fork suave (D24):** a cada base/correção oficial, o M4 entrega a combinação base nova + camada + módulos separados + remendos ainda justificados somente depois do teste automático verde e do ponto de volta ZFS. Peça incompatível nunca segura correção de segurança. Detalhe em [`docs/arquitetura/modelo-sistema-proprio.md`](../../docs/arquitetura/modelo-sistema-proprio.md) e no [circuito 05](../../docs/circuitos/05-atualizacao.md).
+
+Defesa em camadas contra vírus (D30/RF-74): este módulo cumpre sua camada — isolamento/base lacrada/menor poder/ponto de volta/atualização rápida conforme o circuito — sem prometer impossível absoluto nem antivírus.

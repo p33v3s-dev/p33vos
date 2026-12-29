@@ -277,3 +277,5 @@ teste automático de boot/Esc/menu/voltar versão/login a cada base nova e
 captura real comparada à arte `bootloader-amigavel-v1.png`.
 
 Base Linux: imagens oficiais verificadas por assinatura/hash, inventário de versão/suporte, monitoramento de correções, reconstrução com snapshot/ponto de volta, migração de contêineres e teste antes da troca (D-25/RF-72).
+
+Defesa em camadas (D30/RF-74) no físico: mecanismos oficiais de isolamento, base lacrada, snapshots/ponto de volta limpo, remoção inteira do contêiner e atualização oficial rápida; prova com programa malicioso simulado. Não é antivírus; impossível absoluto não existe.

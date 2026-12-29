@@ -7,6 +7,8 @@ versionamento semântico.
 
 ## [Não lançado]
 
+- **Defesa em camadas contra vírus**, aprovada pelo criador em 2026-12-29 (D30/D-28): mesmo que o usuário leigo instale um vírus, programa de fora nasce **isolado** sem home oficial/admin/sistema, base **lacrada**, **desinstalar remove o contêiner e o vírus junto**, elevação só no momento certo, **ponto de volta limpo** e **atualização oficial rápida**. Limite honesto registrado: **impossível absoluto não existe** e isolamento não é antivírus; a promessa é vírus preso sem comprometer o sistema. Requisitos RF-74/RNF-21/RI-32/CU-17, ADR-015, risco R-16; varredura do projeto inteiro e conferidor travando promessa absoluta. Nada implementado ainda.
+
 - **Auditoria completa arquivo a arquivo** em 2026-12-29: textos, 87 diagramas Mermaid, imagens, links, coerência, rastreabilidade e referências M1–M8 conferidos; concordância corrigida, arte atual nova `circuito-completo-v3.png` (fork suave simples, Linux só Debian) sem substituir as anteriores, que ficam históricas. Nada implementado ainda.
 
 - **Fork suave simples de implementar + VM Linux só com Debian**, aprovado pelo criador em 2026-12-29 (D28/D-27): cópia nossa colada na base oficial, poucas peças separadas, sem mexer no kernel no começo; atualização oficial reaplica/testa/publica só verde. **M7 — Linux invisível** usa só base Debian mínima oficial verificada, contêiner isolado por programa `.deb` com dois cliques, dorme sem uso e reconstrói em correção crítica com ponto de volta; **`.rpm`/Rocky fora do desenho inicial, sem promessa** (entradas históricas abaixo ficam como registro do desenho anterior). Requisitos RF-73/RI-31; varredura do repositório inteiro e conferidor travando promessa atual de `.rpm`/Rocky. Nada implementado ainda.

@@ -186,6 +186,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-72 | **Ciclo de vida seguro da base Linux:** criar VM com ISO/base correta Debian (`.deb`) de origem oficial verificada; monitorar nova versão e correção crítica; atualizar ou refazer VM/base com ponto de volta, preservar/migrar contêineres e arquivos aprovados, testar antes de trocar e avisar em frase simples | Essencial | D-25 | Simulação de versão nova/correção crítica: origem/hash conferidos, reconstrução com volta atrás, contêiner abre igual, aviso simples registrado |
 | RF-73 | **Fork suave simples + VM Linux só com Debian:** poucas peças nossas separadas, **sem mexer no kernel no começo**; atualização oficial reaplica/testa/publica só verde. **M7 — Linux invisível** usa **só base Debian mínima oficial verificada**, contêiner isolado por programa `.deb` com dois cliques, dorme sem uso e reconstrói em correção crítica com ponto de volta | Essencial | D-27 | Inventário das peças do fork sem remendo de kernel inicial; `.deb` de teste instala/abre isolado; base dormindo sem uso; reconstrução crítica simulada com volta atrás |
 | RF-71 | **Bootloader amigável:** cara nossa sobre o bootloader oficial, logo animada própria, abertura silenciosa sem logs, **Esc** com detalhes e menu simples por teclado (Continuar, Ver detalhes, Voltar à versão anterior, Desligar), passagem limpa ao login; configuração oficial primeiro e peça separada testada a cada base se não bastar | Essencial | D-24, D-23 | Boot gravado em VM/hardware: sem log normal, Esc/menu funcionam, voltar versão alcançável, login sem texto técnico; firmware declarado como limite |
+| RF-74 | **Defesa em camadas contra vírus:** programa de fora (baixado, `.deb`, `.exe`/`.msi`) nasce **isolado** no contêiner/caixa dele, sem enxergar a home oficial, sem poder de administrador e sem alterar kernel/bootloader/base lacrada; **desinstalar remove o contêiner e o vírus junto** sem resto; elevação só no momento certo em janela do sistema; **ponto de volta limpo** automático com volta em um clique sem perder o cofre; **atualização oficial rápida** sem segurar correção. Limite honesto: **impossível absoluto não existe**, isolamento não é antivírus | Essencial | D-28 | Instalar programa de teste malicioso simulado: não lê home oficial/outra caixa, não eleva, não altera base; desinstalar apaga contêiner inteiro; volta ao ponto limpo preserva cofre; correção oficial simulada entra sem esperar peça nossa |
 | RF-65 | **Referência dos módulos em tudo:** todo arquivo de documentação traz, logo após o título, a legenda **M1–M8 com nome e link** de cada módulo; documentos principais (README, AGENTS, etapas, índice e cada circuito, manual, `src/`) trazem a **tabela completa** (código, nome, função em linguagem simples, pasta em `src/`, circuito); primeira citação de cada módulo vem **com o nome junto** | Essencial | D-20 | Conferidor reprova qualquer Markdown sem a referência; varredura de títulos/citações só com código (M solto) |
 
 ## 4. Requisitos não funcionais (RNF)
@@ -211,6 +212,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RNF-17 | **Menor poder sempre:** conta comum no dia a dia, elevação curta só para a ação aprovada, `root` sem login direto e programa isolado sem admin — segurança sem complicar o usuário comum | Essencial | D-18 | RF-59…RF-62 provados juntos; nenhuma sessão admin persistente; nenhum programa com canal de elevação |
 | RNF-18 | **Qualidade provada, não declarada:** toda promessa pública tem teste/evidência registrados; limitação conhecida declarada; publicar só com portões verdes e rollback conhecido | Essencial | D-21 | `docs/governanca-e-qualidade/qualidade-e-testes.md` conferido a cada release |
 | RNF-20 | **Sem suporte eterno por inércia:** divergência em relação à base é pequena, visível e decrescente; crescimento/espalhamento de remendos ou atraso de correção oficial é defeito que bloqueia release | Essencial | D-23 | Inventário por release compara remendos e tempo de integração da correção oficial |
+| RNF-21 | **Vírus preso, sistema íntegro:** mesmo com instalação por usuário leigo, o estrago fica contido no contêiner do programa; sistema, cofre e outras caixas permanecem íntegros e removíveis/voltáveis sem ajuda técnica | Essencial | D-28 | RF-74 provado em conjunto; roteiro leigo desinstala e volta atrás sem terminal |
 | RNF-16 | **Zero jargão para o super leigo:** telas de instalar/abrir/desinstalar programa Linux usam só palavras de gente; detalhe técnico só atrás da porta do usuário avançado | Essencial | D-17, D-05 | Revisão das telas RF-58 com lista de palavras proibidas; roteiro leigo sem ajuda técnica |
 
 ## 5. Requisitos inversos (RI) — o que **não** fazer nem prometer
@@ -247,6 +249,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RI-30 | …deixar VM/base Linux velha, sem suporte ou com correção crítica pendente esquecida, usar ISO/base de origem não verificada, ou refazer VM apagando contêiner/arquivo sem migração e ponto de volta | D-25 | RF-72: inventário de versão/suporte/correções, origem verificada e migração provada |
 | RI-31 | …prometer `.rpm`/Rocky no desenho inicial, fingir instalação de pacote fora do desenho, ou complicar o fork suave mexendo no kernel antes da hora | D-27 | RF-73: `.rpm` de teste recebe explicação simples; inventário do fork sem remendo inicial de kernel |
 | RI-29 | …prometer apagar a tela do firmware, esconder recuperação/voltar versão atrás do boot bonito, ou trocar o bootloader por fork divergente sem passar pelos degraus D-23 | D-24 | RF-71: Esc/menu/recuperação provados; guia declara firmware e Secure Boot |
+| RI-32 | …prometer sistema **impossível de invadir**, antivírus milagroso ou proteção absoluta; rodar programa de fora solto/com admin/enxergando a home oficial; deixar resto ao desinstalar; ou segurar correção oficial | D-28 | RF-74/RNF-21: varredura de promessa absoluta; teste de contenção, remoção inteira e volta ao ponto limpo |
 | RI-24 | …encher a ISO/disco com base Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -269,6 +272,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | CU-14 | Aprovar ação de administrador com a senha, só naquele momento | Pessoa usuária | RF-59…RF-62, RNF-17, RI-25 |
 | CU-15 | Usar conta de família com cofre próprio (opcional) | Família | RF-63 |
 | CU-16 | Integrar base/correção oficial nova no fork suave | Mantenedor/criador | RN-12, RF-69, RF-70, RNF-20, RI-28 |
+| CU-17 | Instalar sem querer um programa malicioso e removê-lo sem comprometer o sistema | Pessoa usuária | RF-74, RNF-21, RI-32 |
 
 ```mermaid
 flowchart LR
@@ -332,3 +336,7 @@ sempre mostrando ao criador e só implementando depois do “pode”.
 > D24/D27: requisitos RN-12/RF-69/RF-70/RNF-20/RI-28 registram o modelo de fork suave (sistema derivado).
 
 > D26: nunca VM velha vulnerável esquecida.
+
+| D-28 defesa em camadas contra vírus | RF-74, RNF-21, RI-32, CU-17 |
+
+> D30: defesa em camadas contra vírus — RF-74/RNF-21/RI-32/CU-17; impossível absoluto não existe, a promessa é vírus preso sem comprometer o sistema.

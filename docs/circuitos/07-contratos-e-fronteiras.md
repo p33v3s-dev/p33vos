@@ -87,3 +87,5 @@ sequenceDiagram
     P--xS: não pede elevação
 ```
 > D24: remendo mínimo isolado só quando inevitável; teste automático a cada base nova.
+
+Contrato D30/RF-74/RI-32: nunca prometer impossível absoluto/antivírus; programa de fora isolado, base lacrada, remoção inteira, elevação só no momento certo, ponto de volta limpo e atualização oficial rápida.

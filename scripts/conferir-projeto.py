@@ -12,6 +12,7 @@
 # 6) confere fork suave (sistema derivado) (D24) e bootloader amigável (D25):
 #    camada/módulos separados, remendo mínimo excepcional e teste
 #    automático a cada base nova nos documentos-chave.
+# 7) confere defesa em camadas contra vírus (D30/RF-74/RI-32).
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
 from pathlib import Path
@@ -198,6 +199,27 @@ def conferir_sistema_proprio(files):
                     problemas.append(f"{f}: promessa atual Rocky/.rpm fora do desenho inicial (D28): {linha.strip()[:80]}")
     return problemas
 
+def conferir_defesa_camadas(files):
+    # D30/RF-74/RI-32: defesa em camadas presente; promessa absoluta proibida.
+    problemas = []
+    chave = ["AGENTS.md", "README.md", "docs/etapas/etapa-03-requisitos.md",
+             "docs/circuitos/09-contas-e-seguranca.md",
+             "docs/governanca-e-qualidade/seguranca-e-privacidade.md",
+             "docs/manual/README.md"]
+    for f in chave:
+        txt = (R / f).read_text(errors="ignore")
+        for termo in ("D30", "defesa em camadas", "impossível absoluto não existe",
+                      "vírus preso"):
+            if termo.lower() not in txt.lower():
+                problemas.append(f"{f}: sem defesa em camadas {termo} (D30)")
+    for f in files:
+        if f.endswith(".md") and f != "CHANGELOG.md":
+            for linha in (R / f).read_text(errors="ignore").splitlines():
+                low = linha.lower()
+                if ("impossível de invadir" in low or "impossível de ser invadido" in low) and "não" not in low and "nunca" not in low and "prometer" not in low:
+                    problemas.append(f"{f}: promessa absoluta proibida (D30/RI-32): {linha.strip()[:80]}")
+    return problemas
+
 def conferir_referencia_modulos(files):
     # D21/RF-65: todo Markdown nomeia os módulos logo após o título.
     return [f"{f}: sem a referência dos módulos M1–M8" for f in files
@@ -208,7 +230,7 @@ if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

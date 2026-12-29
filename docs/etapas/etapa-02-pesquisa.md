@@ -349,3 +349,5 @@ antes da promessa. Prova exigida: boot gravado, Esc/menu por teclado, voltar
 à versão anterior e login limpo em VM e hardware da lista honesta.
 
 Base Linux (D-25): Debian somente de origem oficial verificada, com monitoramento de versão/correção crítica/fim de suporte e reconstrução segura quando atualizar no lugar não bastar; nunca VM velha vulnerável esquecida.
+
+Defesa em camadas contra vírus (D30): a pesquisa sustenta contenção por isolamento, menor poder, base lacrada, remoção inteira do contêiner, ponto de volta e atualização oficial rápida — sem promessa de impossível absoluto nem antivírus (RF-74/RI-32).

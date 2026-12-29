@@ -119,3 +119,5 @@ stateDiagram-v2
     Pronto --> Removido: desinstalar remove o contêiner
     BarradoAntes --> [*]: mensagem simples
 ```
+
+Defesa em camadas (D30/RF-74): `.exe`/`.msi` malicioso fica no contêiner dele, sem cofre/admin/base; desinstalar remove contêiner e vírus junto, sem a pessoa ver o Wine.

@@ -151,3 +151,11 @@ flowchart LR
 **Bootloader amigável:** ao ligar, a tela da máquina pode aparecer primeiro; depois vem a logo animada do P4UOS, sem textos técnicos. Apertar **Esc** mostra detalhes e um menu simples — Continuar, Ver detalhes, Voltar à versão anterior ou Desligar. Sem apertar nada, ele entra limpo na tela de login.
 
 **Programas Linux sempre seguros:** a base invisível Debian vem da origem oficial verificada. Quando sair versão nova ou correção crítica, o P4UOS atualiza ou refaz essa base com ponto de volta, preserva seus programas e avisa em frase simples. Base velha e vulnerável nunca fica esquecida.
+
+## E se eu instalar um vírus sem querer? (defesa em camadas, D30)
+
+O programa de fora nasce preso na caixa dele: não vê seus arquivos do
+cofre, não manda no sistema e não altera a base. Desinstalar apaga a caixa
+inteira, com o vírus junto. Se algo estranho acontecer, dá para voltar ao
+ponto limpo sem perder seus arquivos. Sendo sincero: impossível absoluto não existe e isso não é antivírus — é o vírus preso, sem comprometer o
+sistema (D30/RF-74).

@@ -103,3 +103,5 @@ stateDiagram-v2
     VoltouAtras --> Atual: estado anterior restaurado
 ```
 > D24: remendo mínimo isolado só quando inevitável; teste automático a cada base nova.
+
+Defesa em camadas (D30/RF-74): ponto de volta limpo e atualização oficial rápida são camadas da defesa contra vírus; correção oficial nunca espera peça nossa.

@@ -121,3 +121,5 @@ sequenceDiagram
     P-->>U: programa aberto
     U->>G: sincroniza só o que aprovar
 ```
+
+Defesa em camadas (D30/RF-74): vírus instalado pelo leigo nasce preso na caixa isolada, sem cofre/admin/base; remover o contêiner remove o vírus; ponto de volta limpo e atualização oficial rápida completam a defesa. Impossível absoluto não existe.

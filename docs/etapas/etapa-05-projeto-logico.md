@@ -523,3 +523,5 @@ declarado. Consequência: **M1 — Configuração** guarda a abertura,
 não publica base nova sem repetir o teste de boot/menu/recuperação.
 
 **ADR-014 — Ciclo de vida da base Linux (2026-12-29, D-25):** **M7 — Linux invisível** inventaria versão/suporte/correções de Debian, usa só origem oficial verificada, atualiza no lugar quando seguro e refaz VM/base com ponto de volta/migração/teste quando houver nova versão, correção crítica ou fim de suporte. Base velha vulnerável nunca fica esquecida.
+
+**ADR-015 — Defesa em camadas contra vírus (D30):** contenção por contêiner/caixa do M5 — Guardião (e M7/M8 nos seus mundos), base lacrada, menor poder do M1/M6, remoção inteira, ponto de volta e atualização rápida do M4 — Atualizador. Alternativa rejeitada: prometer antivírus/impossível absoluto (RI-32). Requisitos RF-74/RNF-21/CU-17, risco R-16.

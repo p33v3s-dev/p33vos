@@ -185,3 +185,5 @@ Rastreabilidade D26: RF-48…RF-52, RF-72, RI-30, ADR-014, R-15; prova com
 simulação de nova versão/correção crítica, migração e volta atrás.
 
 > D26: origem oficial verificada; nunca VM velha vulnerável esquecida.
+
+Defesa em camadas (D30/RF-74): `.deb` malicioso fica no contêiner Debian dele, sem cofre/admin/base; desinstalar remove contêiner e vírus junto.

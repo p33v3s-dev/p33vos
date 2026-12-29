@@ -562,3 +562,5 @@ base (`versoes.md`), como manda a etapa 2.
 > preservadas como histórico, nunca substituídas.
 
 > **Base Linux vivas e seguras (D-25):** ISO/base correta Debian de origem oficial verificada, vigilância de nova versão/correção crítica, reconstrução com ponto de volta e contêineres preservados/migrados; nunca VM velha vulnerável esquecida.
+
+**Defesa em camadas contra vírus (D30/RF-74):** mesmo com o leigo instalando, o vírus nasce preso na caixa isolada, sem cofre/admin/base lacrada; desinstalar remove contêiner e vírus junto; elevação só no momento certo; ponto de volta limpo; atualização oficial rápida. Limite honesto na matriz: **impossível absoluto não existe**, isolamento não é antivírus.
