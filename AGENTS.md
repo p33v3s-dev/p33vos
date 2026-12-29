@@ -2,6 +2,10 @@
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](src/m1-configuracao/README.md) · [M2 — Instalador](src/m2-instalador/README.md) · [M3 — Programas](src/m3-programas/README.md) · [M4 — Atualizador](src/m4-atualizador/README.md) · [M5 — Guardião](src/m5-guardiao/README.md) · [M6 — Perfil KDE](src/m6-perfil-kde/README.md) · [M7 — Linux invisível](src/m7-linux/README.md) · [M8 — Wine invisível](src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](docs/circuitos/README.md).
 
+> [!TIP]
+> **Em uma frase:** este é o manual que uma pessoa ou IA segue para replicar o P4UOS sem reinterpretar nenhuma decisão.
+> **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
+
 > Este arquivo é a **especificação executável** do **P4UOS**
 > (*Private for you OS* — “privado para você”). Qualquer agente de IA (ou pessoa) que for continuar,
 > replicar ou reconstruir este sistema deve ler este arquivo inteiro antes de
@@ -85,6 +89,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | D26 | **Ciclo de vida seguro da base Linux** | Aprovado pelo criador em 2026-12-29: **M7 — Linux invisível** cria a VM com a **ISO/base correta** — só Debian, para `.deb` (D28), somente de **origem oficial verificada** (assinatura/hash e versão fixada em `versoes.md`). O sistema **identifica nova versão do Linux e correção crítica**, decide quando atualizar no lugar ou **refazer a VM/base** para não deixar vulnerabilidade conhecida, reconstrói com **ponto de volta**, preserva/migra contêineres e arquivos aprovados, testa antes de trocar e avisa em frase simples. **Nunca VM velha vulnerável esquecida**: base sem suporte, correção crítica pendente ou origem não verificada bloqueia uso novo e vira aviso/ação, nunca silêncio. Detalhe: circuito 06, RF-72/RI-30, ADR-014, R-15. Nada implementado ainda. |
 | D25 | **Bootloader amigável** | Aprovado pelo criador em 2026-12-29: **cara nossa sobre o bootloader oficial** — logo animada própria, abertura silenciosa sem logs, **Esc** mostra detalhes e menu simples em frases de gente (Continuar, Ver detalhes, Voltar à versão anterior, Desligar), navegação por teclado e passagem limpa ao login, sem piscar para texto técnico. Firmware da máquina pode aparecer antes e é limite declarado. Ordem de construção: configuração/tema oficiais primeiro; se não bastarem, **peça separada testada** a cada base nova; remendo só mínimo isolado inevitável pela exceção D24. Recuperação/voltar versão nunca some atrás da beleza. Detalhe: circuito 01, RF-71/RI-29, ADR-013, arte `assets/conceito/bootloader-amigavel-v1.png`. Nada implementado ainda. |
 | D32 | **Projeto conceitual refeito como centro do projeto** | Pedido do criador em 2026-12-29: refazer todo o projeto para ficar um verdadeiro projeto conceitual de respeito. A etapa 4 foi reestruturada sem seções duplicadas — sumário executivo, princípios, domínio, atores, glossário, C4, modelo de domínio, casos de uso UC-01…UC-11 coerentes, experiência, home isolada/defesa em camadas, compatibilidade sem loja, contas, atributos de qualidade, matriz de viabilidade (§14) e rastreabilidade — e vira o **centro** do qual etapas 5–7, circuitos, governança, manual e README derivam sem reinterpretar. Nenhuma decisão anterior apagada; fork suave simples, só Debian, sem loja, defesa em camadas, usuário do Windows confortável e limites honestos preservados. Nada implementado ainda. |
+| D33 | **Simples, fácil e profundo — cada Markdown agradável** | Pedido do criador em 2026-12-29: cada arquivo `.md` abre com **“Em uma frase”** em linguagem simples e **“Como ler”** (ideia simples → desenho → profundidade técnica), com diagramas e imagens onde ajudarem, referências M1–M8 e links conferidos. Simplicidade é a essência do projeto, sem apagar profundidade: técnico compreende e IA replica sem se perder. Nenhuma decisão nem limite honesto apagado; conferidor reprova Markdown sem a abertura. |
 | D15 | **Plano em partes** | Aprovado pelo criador em 2026-12-28: Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 **bootloader amigável** (cara nossa sobre o oficial: logo animada, silencioso, Esc detalhes/menu simples, passagem limpa ao login; configuração primeiro, peça separada testada se não bastar — D25); Parte 3 kernel configurado/ligando recursos oficiais e módulos separados quando necessário, em fork suave (D24). Sem se prender a dar suporte a nada da base; sistema base completo e oficial; atualização troca a base e reaplica a camada; cada parte é entrega pequena testável com volta atrás. Detalhe na etapa 7, seção 2.1. Não implementar antes de estar tudo redondo e do "pode" do criador. |
 
 ## 3. Proibições (nunca fazer)
@@ -309,7 +314,7 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
 
 1. Ler `README.md`, este arquivo, etapas 1–7, `docs/circuitos/README.md` e
    **todos** os circuitos `00`–`09`, `docs/conceito/home-isolada.md` e o mapa.
-2. Conferir as decisões D1–D32 acima; em conflito entre documentos, vale a
+2. Conferir as decisões D1–D33 acima; em conflito entre documentos, vale a
    decisão mais recente do criador registrada aqui, e o documento desatualizado
    deve ser corrigido na mesma entrega (nada fica desatualizado).
 3. Base FreeBSD oficial fixada em `versoes.md`; inventário separa base,

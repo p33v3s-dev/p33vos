@@ -2,6 +2,10 @@
 
 > **Referência dos módulos (M1–M8):** [M1 — Camada de configuração](../src/m1-configuracao/README.md) · [M2 — Instalador gráfico](../src/m2-instalador/README.md) · [M3 — Programas de fábrica](../src/m3-programas/README.md) · [M4 — Atualizador](../src/m4-atualizador/README.md) · [M5 — Guardião da home isolada](../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../src/m6-perfil-kde/README.md) · [M7 — Linux por VM invisível](../src/m7-linux/README.md) · [M8 — Windows por Wine invisível](../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](circuitos/README.md).
 
+> [!TIP]
+> **Em uma frase:** cada pasta e cada arquivo do projeto, o que é e para que serve, sem nada escondido.
+> **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
+
 Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar à mão. Gerado por `scripts/conferir-projeto.py`; cobertura conferida a cada entrega.
 
 ## Referência dos módulos (M1–M8) — o que é cada M

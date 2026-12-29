@@ -2,10 +2,16 @@
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](src/m1-configuracao/README.md) · [M2 — Instalador](src/m2-instalador/README.md) · [M3 — Programas](src/m3-programas/README.md) · [M4 — Atualizador](src/m4-atualizador/README.md) · [M5 — Guardião](src/m5-guardiao/README.md) · [M6 — Perfil KDE](src/m6-perfil-kde/README.md) · [M7 — Linux invisível](src/m7-linux/README.md) · [M8 — Wine invisível](src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](docs/circuitos/README.md).
 
+> [!TIP]
+> **Em uma frase:** aqui fica a história do projeto, mudança por mudança, para nada se perder.
+> **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
+
 Todas as mudanças relevantes do P4UOS, no formato Keep a Changelog e
 versionamento semântico.
 
 ## [Não lançado]
+
+- **Simples, fácil e profundo em cada Markdown**, a pedido do criador em 2026-12-29 (D33): todos os 58 arquivos `.md` ganharam abertura agradável **“Em uma frase”** em linguagem simples e **“Como ler”** (ideia simples → desenho → profundidade técnica), imagens conceituais onde ajudam (manual, circuitos, arquitetura, conceito, assets e MVP), referências M1–M8 e links conferidos; conferidor agora reprova Markdown sem a abertura. Nenhuma decisão nem limite honesto apagado. Nada implementado ainda.
 
 - **Projeto conceitual refeito como centro do projeto**, a pedido do criador em 2026-12-29 (D32): etapa 4 reestruturada sem seções duplicadas — sumário executivo, princípios, domínio, atores, glossário, C4 contexto/contêineres, modelo de domínio, casos de uso UC-01…UC-11 coerentes, experiência e imagem conceitual, home isolada/defesa em camadas, compatibilidade sem loja, contas, atributos de qualidade, matriz de viabilidade honesta (§14) e rastreabilidade decisão → prova; varredura de coerência no projeto inteiro (README, AGENTS, erros de concordância e referências). Nenhuma decisão anterior apagada: fork suave simples, só Debian, sem loja, defesa em camadas, usuário do Windows confortável e limites honestos preservados. Nada implementado ainda.
 

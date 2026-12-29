@@ -2,6 +2,10 @@
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
 
+> [!TIP]
+> **Em uma frase:** instalar é clicar, responder o básico e esperar a barrinha; o motor oficial faz o trabalho perigoso.
+> **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
+
 > Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
 > Telas guiadas tipo Windows: cara nossa do zero, motor oficial por baixo.
 > Documento-mãe: [etapa 5 — projeto lógico](../etapas/etapa-05-projeto-logico.md);

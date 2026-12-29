@@ -2,6 +2,10 @@
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](m1-configuracao/README.md) · [M2 — Instalador](m2-instalador/README.md) · [M3 — Programas](m3-programas/README.md) · [M4 — Atualizador](m4-atualizador/README.md) · [M5 — Guardião](m5-guardiao/README.md) · [M6 — Perfil KDE](m6-perfil-kde/README.md) · [M7 — Linux invisível](m7-linux/README.md) · [M8 — Wine invisível](m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../docs/circuitos/README.md).
 
+> [!TIP]
+> **Em uma frase:** aqui mora a nossa camada, dividida nos módulos M1 a M8, cada um com um trabalho só.
+> **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
+
 Um módulo por pasta, espelhando a etapa 5: M1 configuração · M2 instalador (base por **pkgbase**) · M3 programas de fábrica · M4 atualizador (**pkgbase** + ponto de volta ZFS) · M5 Guardião · M6 perfil KDE (**sessão Wayland**, SDDM sob KWin Wayland) · M7 Linux · M8 Windows (Wine invisível via **Xwayland**). Código comentado didaticamente em português. Kernel/bootloader oficiais nunca entram aqui.
 
 ## Referência dos módulos (M1–M8) — o que é cada M

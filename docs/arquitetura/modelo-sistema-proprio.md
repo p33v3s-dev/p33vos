@@ -2,6 +2,10 @@
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
+> [!TIP]
+> **Em uma frase:** o P4UOS é nosso, mas anda colado no FreeBSD oficial para a correção de segurança nunca ficar presa.
+> **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
+
 > Decisões **D24** (desenho) e **D27** (nome), aprovadas pelo criador em
 > 2026-12-29. O P4UOS é um **fork suave (sistema derivado)**: cópia nossa,
 > com identidade e mudanças complexas próprias, **sempre colada na base

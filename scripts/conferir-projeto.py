@@ -16,7 +16,9 @@
 # 8) confere o conceitual refeito como centro (D32): seções canônicas
 #    da etapa 4 presentes e sem duplicação;
 # 9) confere sem loja (D31/RF-75/RI-33): M3 programas de fábrica,
-#    usuário do Windows confortável, nenhum promessa de loja/catálogo.
+#    usuário do Windows confortável, nenhum promessa de loja/catálogo;
+# 10) confere abertura simples em cada Markdown (D33): “Em uma frase” +
+#    “Como ler” — simples para usar, fácil de entender, profundo p/ replicar.
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
 from pathlib import Path
@@ -51,6 +53,9 @@ def gerar_mapa(files):
     L = ["# Mapa completo do projeto P4UOS", "",
          f"> **Referência dos módulos (M1–M8):** {legenda}. "
          "Tabela completa com função e circuito no [índice de circuitos](circuitos/README.md).", "",
+         "> [!TIP]",
+         "> **Em uma frase:** cada pasta e cada arquivo do projeto, o que é e para que serve, sem nada escondido.",
+         "> **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.", "",
          "Cada pasta e cada arquivo: o que é, para que serve, quem gera e se "
          "pode editar à mão. Gerado por `scripts/conferir-projeto.py`; "
          "cobertura conferida a cada entrega.", "",
@@ -259,6 +264,13 @@ def conferir_conceitual(files):
             problemas.append(f"{f}: seção duplicada {titulo} (D32)")
     return problemas
 
+def conferir_abertura_simples(files):
+    # D33: cada Markdown abre simples (“Em uma frase” + “Como ler”).
+    return [f"{f}: sem abertura simples D33" for f in files
+            if f.endswith(".md")
+            and ("**Em uma frase:**" not in (R / f).read_text(errors="ignore")
+                 or "**Como ler:**" not in (R / f).read_text(errors="ignore"))]
+
 def conferir_referencia_modulos(files):
     # D21/RF-65: todo Markdown nomeia os módulos logo após o título.
     return [f"{f}: sem a referência dos módulos M1–M8" for f in files
@@ -269,7 +281,7 @@ if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

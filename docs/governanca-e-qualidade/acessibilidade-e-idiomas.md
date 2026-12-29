@@ -2,6 +2,10 @@
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
+> [!TIP]
+> **Em uma frase:** o sistema tem que ser fácil de ver, ouvir, navegar e entender, em português primeiro.
+> **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
+
 Simples como o Windows inclui quem enxerga, ouve, digita ou lê com dificuldade — e quem não lê português. Escopo honesto: acessibilidade básica provada nas telas principais primeiro, crescendo por entrega, sem prometer o que não foi testado.
 
 - **Visão:** fonte legível e ampliável, contraste alto, nada só por cor (ícone + texto), foco de teclado visível.
