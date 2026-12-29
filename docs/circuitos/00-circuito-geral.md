@@ -1,6 +1,6 @@
 # Circuito geral do P4UOS
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
 
 > Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
 > O sistema inteiro em um desenho: módulos M1–M8, base oficial e o cofre.
@@ -11,7 +11,7 @@
 ## Propósito
 
 Mostrar, em um único desenho, como o usuário, os módulos da nossa camada
-(M1 configuração, M2 instalador, M3 loja, M4 atualizador, M5 Guardião,
+(M1 configuração, M2 instalador, M3 programas de fábrica, M4 atualizador, M5 Guardião,
 M6 perfil KDE, M7 Linux, M8 Windows/Wine invisível) e a base FreeBSD oficial se relacionam — e onde
 ficam as duas fronteiras sagradas: a **home oficial (o cofre)** e a
 **base oficial do fork suave divergente**.
@@ -24,7 +24,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
-| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](05-atualizacao.md) |
+| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
@@ -38,7 +38,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 flowchart TB
     U["Usuário comum"] -->|dois cliques| M6["M6 Perfil KDE<br/>sessão Wayland"]
     U -->|instala| M2["M2 Instalador<br/>base por pkgbase"]
-    U -->|um clique| M3["M3 Loja"]
+    U -->|um clique| M3["M3 Programas"]
     U -->|um clique| M4["M4 Atualizador<br/>pkgbase + ponto de volta ZFS"]
     M2 --> M1["M1 Configuração"]
     M4 --> M1
@@ -57,7 +57,7 @@ flowchart TB
 ## Passo a passo (leitura do desenho)
 
 1. O usuário só conversa com a nossa camada: desktop (M6), instalador
-   (M2), loja (M3) e atualizador (M4) — sempre dois cliques / um clique,
+   (M2), programas de fábrica (M3) e atualizador (M4) — sempre dois cliques / um clique,
    nunca terminal.
 2. Instalador e atualizador não mexem na base diretamente: o M2 instala e
    o M4 atualiza a base por **pkgbase** (método recomendado do fabricante;
@@ -66,7 +66,7 @@ flowchart TB
    forma idempotente (D23/RF-67).
 3. Programa nenhum abre sozinho na home real: M6 e M3 pedem ao M5
    Guardião, que cria/abre a home isolada do programa.
-4. Programa Linux: dois cliques no .deb (loja opcional) mostra janela
+4. Programa Linux: dois cliques no .deb (sem loja) mostra janela
    simples nome/desenho/botão Instalar e, por trás, acorda a base mínima
    Debian (baixada só no 1º uso) na VM invisível e instala
    no contêiner isolado; Pronto!/Abrir agora, zero jargão; lista honesta

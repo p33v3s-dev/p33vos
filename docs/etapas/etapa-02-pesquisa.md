@@ -1,6 +1,6 @@
 # Etapa 2 — Pesquisa com evidência
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > **Projeto:** **P4UOS** (*Private for you OS*), sistema baseado em FreeBSD;
 > nome fechado pelo criador em 2026-12-28.
@@ -25,7 +25,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
-| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
@@ -146,7 +146,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 
 > **Atualização de 2026-12-28 (D-16/D17):** programa Windows entra por **Wine invisível** configurado de fábrica (dois cliques em `.exe`/`.msi`, contêiner isolado, lista honesta, nenhuma tela/erro do Wine para leigo); VM Windows só com licença do usuário, nunca distribuir Microsoft. Circuito vigente: `docs/circuitos/08-windows.md`.
 >
-> **Atualização de 2026-12-28 (D-15/D16):** o caminho principal passou a ser **VM Linux invisível** com base Debian (`.deb`) compartilhada dormindo e contêiner isolado por aplicação, dois cliques no pacote, loja opcional, terminais avançados atrás de confirmação. O Linuxulator pesquisado abaixo fica como caminho leve complementar. Circuito vigente: `docs/circuitos/06-linux.md`. **Leveza/fluxo super leigo (D-17/D18):** base mínima baixada só no primeiro uso, compartilhada, dormindo e liberando memória, compressão/deduplicação, limpeza automática; janela Instalar → frases de gente → Pronto!/Abrir agora, zero jargão (RF-58, RNF-15/RNF-16).
+> **Atualização de 2026-12-28 (D-15/D16):** o caminho principal passou a ser **VM Linux invisível** com base Debian (`.deb`) compartilhada dormindo e contêiner isolado por aplicação, dois cliques no pacote, sem loja, terminais avançados atrás de confirmação. O Linuxulator pesquisado abaixo fica como caminho leve complementar. Circuito vigente: `docs/circuitos/06-linux.md`. **Leveza/fluxo super leigo (D-17/D18):** base mínima baixada só no primeiro uso, compartilhada, dormindo e liberando memória, compressão/deduplicação, limpeza automática; janela Instalar → frases de gente → Pronto!/Abrir agora, zero jargão (RF-58, RNF-15/RNF-16).
 
 - O FreeBSD oferece **compatibilidade binária opcional com Linux**:
   instalar e rodar binários Linux **sem modificação**, em i386/amd64/arm64.
@@ -202,18 +202,20 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
   de não transformar cada programa em uma máquina pesada. Temporária por
   padrão = dataset descartável; permanente opcional = dataset mantido.
 
-### 2.6 Pacotes, loja e atualizações simples (D-05, D-07)
+### 2.6 Pacotes, programas de fábrica e atualizações simples (D-05, D-07, D-29)
 
 - Software de terceiros vem da **Coleção de Ports** (receitas de compilação)
   e de **pacotes binários** pré-compilados, gerenciados pelo `pkg`
   (instalar, remover, atualizar, auditar vulnerabilidades). Há ramos
   *quarterly* (mais previsível) e *latest*. Capítulo oficial (cópia
   arquivada): <https://docs-archive.freebsd.org/doc/13.2-RELEASE/usr/local/share/doc/freebsd/books/handbook/ports/>
-- **Conclusão:** a “loja” da nossa camada é uma interface gráfica simples
-  sobre o `pkg` oficial — o mesmo gerenciador que, por **pkgbase**, instala
-  e atualiza a própria base (D-22) — e não um repositório paralelo mantido
-  por nós, salvo os pacotes da própria camada. Isso mantém o suporte onde
-  D-02 manda: no fabricante.
+- **Conclusão (D-29, sem loja):** não há loja, catálogo, servidor nem
+  curadoria nossos para manter. Os poucos programas de fábrica vêm dos
+  pacotes oficiais pelo `pkg` — o mesmo gerenciador que, por **pkgbase**,
+  instala e atualiza a própria base (D-22); o resto a pessoa baixa da
+  **fonte oficial** do programa e instala por **dois cliques** (`.deb` no
+  M7, `.exe`/`.msi` no M8), isolado. Nenhum repositório paralelo mantido
+  por nós. Isso mantém o suporte onde D-02 manda: no fabricante.
 
 ### 2.7 Instalador gráfico próximo/próximo/concluir (D-05)
 
@@ -244,7 +246,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 - **Conclusão:** “hardware se resolve sozinho” vale como **meta dentro do
   hardware suportado**: detectar, instalar o pacote certo e configurar sem
   terminal. Fora da lista de hardware suportado, a resposta honesta é
-  avisar no instalador/loja, não deixar a pessoa descobrir sozinha. A lista
+  avisar no instalador, não deixar a pessoa descobrir sozinha. A lista
   de hardware suportado/testado entra na documentação e no README (D-14).
 
 ## 3. Viabilidade — resumo
@@ -256,7 +258,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 | Boot sem logs | Sim — `boot_mute` + `rc.conf` | Abertura bonita + Esc (camada nossa) |
 | Programas Linux | Parcial — Linuxulator oficial | Ligar de fábrica + lista honesta testada |
 | Home isolada | Peças sim — ZFS datasets/snapshots, jails | Desenho temporário/permanente, sincronizar, porta oficial |
-| Loja/atualização | Sim — `pkg` para programas **e** base (pkgbase) | Interface gráfica simples, ponto de volta ZFS, rollback |
+| Programas de fábrica/atualização | Sim — `pkg` para programas **e** base (pkgbase) | Interface gráfica simples, ponto de volta ZFS, rollback |
 | Instalador gráfico | Não — oficial é texto/roteirizável | Construir sobre ferramentas oficiais |
 | Hardware automático | Parcial — drivers por chip | Detecção/configuração + lista suportada |
 

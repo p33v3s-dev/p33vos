@@ -12,7 +12,9 @@
 # 6) confere fork suave (sistema derivado) (D24) e bootloader amigável (D25):
 #    camada/módulos separados, remendo mínimo excepcional e teste
 #    automático a cada base nova nos documentos-chave.
-# 7) confere defesa em camadas contra vírus (D30/RF-74/RI-32).
+# 7) confere defesa em camadas contra vírus (D30/RF-74/RI-32);
+# 8) confere sem loja (D31/RF-75/RI-33): M3 programas de fábrica,
+#    usuário do Windows confortável, nenhum promessa de loja/catálogo.
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
 from pathlib import Path
@@ -36,7 +38,7 @@ def gerar_mapa(files):
     modulos = [
         ("M1", "Camada de configuração", "ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta", "../src/m1-configuracao/README.md", "circuitos/01-boot-e-login.md"),
         ("M2", "Instalador gráfico", "telas guiadas que instalam o sistema (base por pkgbase) e criam a conta única comum", "../src/m2-instalador/README.md", "circuitos/02-instalador.md"),
-        ("M3", "Loja (opcional)", "descobrir, instalar e remover programas com um clique pelos canais oficiais", "../src/m3-loja/README.md", "circuitos/05-atualizacao.md"),
+        ("M3", "Programas de fábrica", "poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial", "../src/m3-programas/README.md", "circuitos/05-atualizacao.md"),
         ("M4", "Atualizador", "atualizar com um clique pelo pkgbase, com ponto de volta ZFS e volta atrás", "../src/m4-atualizador/README.md", "circuitos/05-atualizacao.md"),
         ("M5", "Guardião da home isolada", "caixa isolada de cada programa e única porta do cofre (sincronização aprovada)", "../src/m5-guardiao/README.md", "circuitos/03-home-isolada-guardiao.md"),
         ("M6", "Perfil KDE (desktop e login)", "desktop limpo em sessão Wayland (SDDM sob KWin Wayland), login e janela de elevação com frase simples; dois cliques abre", "../src/m6-perfil-kde/README.md", "circuitos/01-boot-e-login.md"),
@@ -80,7 +82,7 @@ def gerar_mapa(files):
         L.append(f"| `{f}` | {what} | {edit} |")
     L += ["", "## O projeto em um desenho", "", "```mermaid", "flowchart TB",
           '    R["Raiz: README, AGENTS, LICENSE"] --> D["docs: etapas, circuitos, manual"]',
-          '    R --> S["src: M1 Configuração · M2 Instalador (pkgbase) · M3 Loja · M4 Atualizador (pkgbase)<br/>M5 Guardião · M6 Perfil KDE (Wayland) · M7 Linux invisível · M8 Wine invisível (Xwayland)"]',
+          '    R --> S["src: M1 Configuração · M2 Instalador (pkgbase) · M3 Programas · M4 Atualizador (pkgbase)<br/>M5 Guardião · M6 Perfil KDE (Wayland) · M7 Linux invisível · M8 Wine invisível (Xwayland)"]',
           '    R --> A["assets: artes próprias"]',
           '    D --> C["circuitos 00–09 com diagramas"]',
           '    S --> B["Base FreeBSD oficial — correção troca a base"]',
@@ -172,7 +174,7 @@ def conferir_sistema_proprio(files):
         for termo in ("bootloader amigável", "Esc", "menu simples"):
             if termo not in txt:
                 problemas.append(f"{f}: sem bootloader amigável {termo} (D25)")
-    for arte in ("assets/conceito/circuito-completo-v3.png",
+    for arte in ("assets/conceito/circuito-completo-v4.png",
                  "assets/conceito/bootloader-amigavel-v1.png"):
         if not (R / arte).exists() or arte not in (R / "README.md").read_text(errors="ignore"):
             problemas.append(f"{arte}: arte atual ausente ou sem link no README")
@@ -220,6 +222,24 @@ def conferir_defesa_camadas(files):
                     problemas.append(f"{f}: promessa absoluta proibida (D30/RI-32): {linha.strip()[:80]}")
     return problemas
 
+def conferir_sem_loja(files):
+    # D31/RF-75/RI-33: sem loja/catálogo/servidor/curadoria nossos.
+    problemas = []
+    chave = ["AGENTS.md", "README.md", "docs/etapas/etapa-03-requisitos.md",
+             "docs/manual/README.md", "src/m3-programas/README.md"]
+    for f in chave:
+        txt = (R / f).read_text(errors="ignore")
+        for termo in ("D31", "sem loja", "usuário do Windows confortável"):
+            if termo.lower() not in txt.lower() and not (f.endswith("m3-programas/README.md") and "confortável" in termo):
+                problemas.append(f"{f}: sem decisão sem loja {termo} (D31)")
+    for f in files:
+        if f.endswith(".md") and f != "CHANGELOG.md":
+            for linha in (R / f).read_text(errors="ignore").splitlines():
+                low = linha.lower()
+                if "loja" in low and not any(x in low for x in ("sem loja", "não há loja", "nem loja", "nunca exigir terminal, loja", "sem catálogo")):
+                    problemas.append(f"{f}: promessa de loja proibida (D31/RI-33): {linha.strip()[:80]}")
+    return problemas
+
 def conferir_referencia_modulos(files):
     # D21/RF-65: todo Markdown nomeia os módulos logo após o título.
     return [f"{f}: sem a referência dos módulos M1–M8" for f in files
@@ -230,7 +250,7 @@ if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

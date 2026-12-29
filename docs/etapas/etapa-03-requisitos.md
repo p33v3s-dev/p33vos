@@ -1,6 +1,6 @@
 # Etapa 3 — Requisitos
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > **Projeto:** **P4UOS** (*Private for you OS*), sistema baseado em FreeBSD;
 > nome fechado pelo criador em 2026-12-28.
@@ -26,7 +26,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
-| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
@@ -98,7 +98,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-15 | Vêm os programas KDE de **arquivos, fotos, música e vídeo** — um de cada | Essencial | D-07, D-08 | Inventário da ISO: exatamente um de cada tipo, todos abrindo |
 | RF-16 | Vem **um programa de documentos** (texto/planilha/apresentação) | Essencial | D-07 | Criar, salvar e reabrir documento de teste |
 | RF-17 | Vem **um leitor de PDF** | Essencial | D-07 | Abrir PDF de teste com duas páginas e rolar/zoom |
-| RF-18 | Vem **uma loja opcional** gráfica para descobrir/instalar/remover programas (instalar `.deb` com dois cliques não depende dela) | Essencial | D-07 | Instalar e remover um programa de teste só pela loja |
+| RF-18 | **Não há loja de instalação** (sem catálogo, servidor nem curadoria nossos — D-29): vêm os poucos programas selecionados de fábrica dos pacotes oficiais e o resto entra por **dois cliques** no arquivo baixado da **fonte oficial** (`.deb` no M7, `.exe`/`.msi` no M8), isolado | Essencial | D-07, D-29 | Inventário da ISO sem loja/catálogo nosso; programa de teste instala só por dois cliques da fonte oficial, isolado |
 | RF-19 | Vem **atualizações/configurações** em lugar visível e simples (um centro, linguagem leiga) | Essencial | D-05, D-07 | Abrir o centro e ver estado de atualização sem terminal |
 | RF-20 | Cada programa pré-instalado tem **justificativa de uso diário** registrada | Importante | D-07 | Lista de programas com justificativa conferida a cada release |
 
@@ -120,7 +120,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-27 | Existe **lista honesta de compatibilidade**: funciona / funciona com ressalva / **não funciona**, com versão e data do teste | Essencial | D-04 | Lista no README/manual; cada item tem evidência de teste (captura/registro) |
 | RF-28 | Programa Linux que não funciona mostra **mensagem simples e honesta**, sem erro técnico cru | Importante | D-04, D-05 | Forçar falha de teste: mensagem leiga aparece, sistema continua usável |
 | RF-48 | Existem **uma base Linux compartilhada** em VM invisível — **Debian para `.deb`** — dormindo até ser chamada e acordando sozinhas; a pessoa nunca vê nem gerencia a VM | Essencial | D-15 | Clicar num `.deb` de teste: cada um abre na base Debian, sem nenhuma tela de VM |
-| RF-49 | **Dois cliques** num `.deb` instala tudo sozinho: cria **contêiner isolado** da aplicação, instala dependências (Java etc.) **dentro do contêiner**, cria ícone e abre como programa comum; **loja é opcional** | Essencial | D-15, D-05 | Pacote de teste com dependência: instala e abre só com dois cliques, sem pergunta técnica; ícone aparece |
+| RF-49 | **Dois cliques** num `.deb` instala tudo sozinho: cria **contêiner isolado** da aplicação, instala dependências (Java etc.) **dentro do contêiner**, cria ícone e abre como programa comum; **não há loja** (D-29) | Essencial | D-15, D-05 | Pacote de teste com dependência: instala e abre só com dois cliques, sem pergunta técnica; ícone aparece |
 | RF-50 | Cada aplicação Linux roda **isolada** no seu contêiner: não enxerga outras aplicações nem a home oficial; arquivo só atravessa pela sincronização aprovada | Essencial | D-15, D-09 | Teste: aplicação lista seu contêiner e não vê home oficial nem contêiner vizinho |
 | RF-51 | **Desinstalar = remover o contêiner** (programa, dependências e sujeira somem juntos), perguntando antes, em linguagem simples, se guarda os arquivos salvos | Essencial | D-15 | Desinstalar aplicação de teste: contêiner some sem resto; arquivos guardados chegam à home oficial só se aprovados |
 | RF-58 | **Fluxo super amigável para usuário super leigo:** dois cliques num `.deb` abre janela simples com **nome e desenho do programa e botão grande Instalar**; barra de progresso com **frases de gente** (“preparando”, “instalando”, “quase lá”); fim com **Pronto!** e botão **Abrir agora**, ícone criado; **nenhuma palavra técnica** na tela (dependência, repositório, contêiner, VM) e erro só em **linguagem simples**, dizendo o que fazer, sem código de erro | Essencial | D-17, D-05 | Roteiro com pessoa leiga de teste: instalar `.deb` só clicando; captura das telas sem jargão; falha forçada mostra frase simples e saída clara |
@@ -159,15 +159,15 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-62 | **Programa isolado sem poder de administrador:** não desenha pedido de senha, não pede elevação por conta própria e não alcança a home oficial | Essencial | D-18, D-09 | Programa de teste não eleva, não finge a janela do sistema e não lê a home oficial |
 | RF-63 | **Família opcional:** contas separadas, cada uma com seu **cofre**, sem enxergar o dos outros; só a conta **designada** aprova administrador. **Empresa é futuro registrado** (contas, regras, aprovação remota, cadastro central, suporte registrado sem abrir cofre pessoal), **fora do escopo inicial** | Importante (família) / Desejável (empresa, futuro) | D-18 | Conta de família não vê cofre da outra nem eleva sem designação; escopo inicial sem telas/regras de empresa; desenho futuro registrado no circuito 09 |
 
-### 3.7 Atualização, loja e recuperação
+### 3.7 Atualização, programas de fábrica e recuperação (sem loja, D-29)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
 |---|---|---|---|---|
 | RF-36 | Atualização do sistema e dos programas é **simples** (aviso visível, poucos cliques, progresso claro) | Essencial | D-05 | Atualizar ISO de teste em VM só pela interface gráfica |
 | RF-37 | Antes de atualizar, o sistema cria **ponto de volta** (snapshot/ambiente de boot); se der errado, **volta atrás** em poucos cliques | Essencial | D-02, D-05 | Simular atualização quebrada em VM e restaurar o estado anterior |
 | RF-38 | Atualização troca a **base oficial** (por pkgbase, RF-67) e reaplica a camada **sem perder dados** da pessoa | Essencial | D-02, D-22 | Arquivos e configurações de teste intactos após atualizar |
-| RF-39 | Loja instala/remove/atualiza usando os **pacotes oficiais** (`pkg`) por baixo | Essencial | D-03, D-07 | Programa instalado pela loja consta como pacote oficial; remover limpa o programa |
-| RF-40 | Sem internet, o sistema continua usável e a loja/atualização **explica** a situação sem erro técnico | Importante | D-05 | Teste offline em VM: mensagem simples, nenhum travamento |
+| RF-39 | Programas de fábrica (M3) vêm e atualizam pelos **pacotes oficiais** (`pkg`) por baixo, junto da base por pkgbase; nenhum catálogo/servidor nosso | Essencial | D-03, D-07, D-29 | Programa de fábrica consta como pacote oficial; atualizar não depende de serviço nosso |
+| RF-40 | Sem internet, o sistema continua usável e a atualização **explica** a situação sem erro técnico | Importante | D-05 | Teste offline em VM: mensagem simples, nenhum travamento |
 
 ### 3.8 Documentação e entrega (D-14, D-19, D-20, D-21)
 
@@ -187,6 +187,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-73 | **Fork suave simples + VM Linux só com Debian:** poucas peças nossas separadas, **sem mexer no kernel no começo**; atualização oficial reaplica/testa/publica só verde. **M7 — Linux invisível** usa **só base Debian mínima oficial verificada**, contêiner isolado por programa `.deb` com dois cliques, dorme sem uso e reconstrói em correção crítica com ponto de volta | Essencial | D-27 | Inventário das peças do fork sem remendo de kernel inicial; `.deb` de teste instala/abre isolado; base dormindo sem uso; reconstrução crítica simulada com volta atrás |
 | RF-71 | **Bootloader amigável:** cara nossa sobre o bootloader oficial, logo animada própria, abertura silenciosa sem logs, **Esc** com detalhes e menu simples por teclado (Continuar, Ver detalhes, Voltar à versão anterior, Desligar), passagem limpa ao login; configuração oficial primeiro e peça separada testada a cada base se não bastar | Essencial | D-24, D-23 | Boot gravado em VM/hardware: sem log normal, Esc/menu funcionam, voltar versão alcançável, login sem texto técnico; firmware declarado como limite |
 | RF-74 | **Defesa em camadas contra vírus:** programa de fora (baixado, `.deb`, `.exe`/`.msi`) nasce **isolado** no contêiner/caixa dele, sem enxergar a home oficial, sem poder de administrador e sem alterar kernel/bootloader/base lacrada; **desinstalar remove o contêiner e o vírus junto** sem resto; elevação só no momento certo em janela do sistema; **ponto de volta limpo** automático com volta em um clique sem perder o cofre; **atualização oficial rápida** sem segurar correção. Limite honesto: **impossível absoluto não existe**, isolamento não é antivírus | Essencial | D-28 | Instalar programa de teste malicioso simulado: não lê home oficial/outra caixa, não eleva, não altera base; desinstalar apaga contêiner inteiro; volta ao ponto limpo preserva cofre; correção oficial simulada entra sem esperar peça nossa |
+| RF-75 | **Sem loja; usuário do Windows confortável (critério central):** não existe loja/catálogo/servidor/curadoria nossos; quer programa Windows, a pessoa baixa da **fonte oficial** e instala por **dois cliques** no `.exe`/`.msi` (M8); quer programa Linux Debian, baixa da fonte oficial e instala por **dois cliques** no `.deb` (M7); sempre **isolado**, **sem palavra técnica**, sem terminal. M3 é só a seleção de fábrica dos pacotes oficiais | Essencial | D-29, D-05 | Roteiro com pessoa que vem do Windows: instalar um `.exe` e um `.deb` de teste só com dois cliques, sem loja/terminal/jargão, ambos isolados e com ícone; inventário sem catálogo/servidor nosso |
 | RF-65 | **Referência dos módulos em tudo:** todo arquivo de documentação traz, logo após o título, a legenda **M1–M8 com nome e link** de cada módulo; documentos principais (README, AGENTS, etapas, índice e cada circuito, manual, `src/`) trazem a **tabela completa** (código, nome, função em linguagem simples, pasta em `src/`, circuito); primeira citação de cada módulo vem **com o nome junto** | Essencial | D-20 | Conferidor reprova qualquer Markdown sem a referência; varredura de títulos/citações só com código (M solto) |
 
 ## 4. Requisitos não funcionais (RNF)
@@ -250,6 +251,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RI-31 | …prometer `.rpm`/Rocky no desenho inicial, fingir instalação de pacote fora do desenho, ou complicar o fork suave mexendo no kernel antes da hora | D-27 | RF-73: `.rpm` de teste recebe explicação simples; inventário do fork sem remendo inicial de kernel |
 | RI-29 | …prometer apagar a tela do firmware, esconder recuperação/voltar versão atrás do boot bonito, ou trocar o bootloader por fork divergente sem passar pelos degraus D-23 | D-24 | RF-71: Esc/menu/recuperação provados; guia declara firmware e Secure Boot |
 | RI-32 | …prometer sistema **impossível de invadir**, antivírus milagroso ou proteção absoluta; rodar programa de fora solto/com admin/enxergando a home oficial; deixar resto ao desinstalar; ou segurar correção oficial | D-28 | RF-74/RNF-21: varredura de promessa absoluta; teste de contenção, remoção inteira e volta ao ponto limpo |
+| RI-33 | …prometer ou construir **loja de instalação**, catálogo, servidor ou curadoria nossos; exigir conta/loja/terminal/palavra técnica para instalar programa Windows ou Linux Debian da fonte oficial | D-29 | RF-18/RF-75: inventário sem loja/catálogo/servidor nosso; roteiro Windows+Debian só com dois cliques |
 | RI-24 | …encher a ISO/disco com base Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -264,7 +266,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | CU-06 | Usar programa Linux da lista | Pessoa usuária | RF-25…RF-28, RF-48…RF-52, RF-58, RNF-15, RNF-16 |
 | CU-07 | Fechar programa e decidir o que sincronizar | Pessoa usuária | RF-29…RF-35, RF-47 |
 | CU-08 | Tornar a home de um programa permanente | Pessoa usuária | RF-32, RF-35 |
-| CU-09 | Instalar programa pela loja | Pessoa usuária | RF-18, RF-39, RF-40 |
+| CU-09 | Instalar programa por dois cliques da fonte oficial (sem loja) | Pessoa usuária | RF-18, RF-39, RF-40, RF-75 |
 | CU-10 | Atualizar o sistema (e voltar atrás se quebrar) | Pessoa usuária | RF-19, RF-36…RF-38, RF-67 |
 | CU-11 | Testar a ISO antes de publicar | Criador | RF-06, RF-45, RN-08 |
 | CU-12 | Conferir o que funciona (Linux/hardware) | Pessoa usuária/criador | RF-24, RF-27, RF-46 |
@@ -338,5 +340,8 @@ sempre mostrando ao criador e só implementando depois do “pode”.
 > D26: nunca VM velha vulnerável esquecida.
 
 | D-28 defesa em camadas contra vírus | RF-74, RNF-21, RI-32, CU-17 |
+| D-29 sem loja; usuário do Windows confortável | RF-18, RF-39, RF-75, RI-33, CU-09 |
 
 > D30: defesa em camadas contra vírus — RF-74/RNF-21/RI-32/CU-17; impossível absoluto não existe, a promessa é vírus preso sem comprometer o sistema.
+
+> D31: sem loja de instalação — RF-75/RI-33; critério central é o usuário do Windows confortável instalando Windows ou Linux Debian por dois cliques da fonte oficial, isolado e sem palavra técnica.

@@ -1,6 +1,6 @@
 # Etapa 7 — Planejamento e aprovação
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > **Governança e qualidade (D22/RF-66):** riscos, testes/portões, segurança/privacidade, acessibilidade/idiomas, suporte/manutenção, versionamento/releases/rollback e rastreabilidade completa em [`docs/governanca-e-qualidade/`](../governanca-e-qualidade/README.md) — padrão de grande empresa, nada inventado, limite honesto declarado.
 
@@ -21,7 +21,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
-| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
@@ -93,14 +93,14 @@ nenhum passo; cancelar antes da escrita não altera o disco; senha é a
 definida pelo usuário, sem senha padrão em instalação real; dia a dia sem
 admin, elevação só da ação e root recusado (RF-59…RF-62).
 
-### Entrega 3 — Loja e atualizador (M3 + M4)
+### Entrega 3 — Programas de fábrica e atualizador, sem loja (M3 + M4)
 
-Loja com busca em linguagem de gente e um clique para instalar/remover pelos
-canais oficiais; atualizador com um clique pelo **pkgbase** (base e
+Seleção enxuta de fábrica dos pacotes oficiais (M3, **sem loja/catálogo/
+servidor/curadoria** — D-29) e atualizador com um clique pelo **pkgbase** (base e
 programas pelo mesmo `pkg`; `freebsd-update` só transição registrada),
 **ponto de volta ZFS antes**, aviso claro de reinício e **volta atrás**
-provada (UC-09, D-22/RF-67). **Aceite:** instalar e remover um programa
-pela loja sem terminal; atualizar pelo pkgbase e, em teste forçado de
+provada (UC-09, D-22/RF-67). **Aceite:** programas de fábrica presentes dos pacotes oficiais e programa de teste instalado/removido
+por dois cliques da fonte oficial, isolado, sem terminal nem loja; atualizar pelo pkgbase e, em teste forçado de
 falha, voltar ao ponto ZFS sem perder a home real; nenhum binário da base
 substituído (conferência de hash continua verde).
 
@@ -108,7 +108,7 @@ substituído (conferência de hash continua verde).
 
 Pasta isolada por programa — nascendo como **cópia da estrutura da home real
 sem o sensível** (lista segura de fábrica ajustável pelo usuário, ajuste de
-27/12/2026; RF-47/HI-RF-13) —, abertura isolada a partir do desktop/loja e
+27/12/2026; RF-47/HI-RF-13) —, abertura isolada a partir do desktop e
 janela de sincronização nos dois sentidos (UC-07, tela 4 do conceito), com
 histórico do que atravessou. Tecnologia de isolamento escolhida sobre mecanismo oficial
 e registrada em ADR novo, com prova. **Aceite:** programa de teste tentando
@@ -171,7 +171,7 @@ junto e publicação só com o "pode" — e retrospectiva de aprendizado (etapa
 ```mermaid
 flowchart LR
     E0["0 Fundação"] --> E1["1 MVP liga e entra"] --> E2["2 Instalador<br/>+ contas D-18"]
-    E2 --> E3["3 Loja e atualizador"] --> E4["4 Guardião"] --> E5["5 Linux invisível"]
+    E2 --> E3["3 Programas de fábrica e atualizador"] --> E4["4 Guardião"] --> E5["5 Linux invisível"]
     E5 --> E51["5.1 Wine invisível"] --> E6["6 Polimento e release<br/>se o criador decidir"]
     E6 -.-> FUT["Futuro: família opcional<br/>empresa só com decisão nova"]
 ```
@@ -234,7 +234,7 @@ Regras do plano em partes:
 | Risco | Tratamento no plano |
 |-------|---------------------|
 | Hardware sem suporte na base oficial | Limite declarado desde o README; lista de hardware testado por release; nunca prometer driver que a base não tem. |
-| Programa Linux importante não funcionar | Lista honesta desde a entrega 5; loja barra com explicação; nunca prometer "roda tudo". |
+| Programa Linux importante não funcionar | Lista honesta desde a entrega 5; instalação por dois cliques barra com explicação; nunca prometer "roda tudo". |
 | Home isolada complicar o uso | Janela de sincronização simples (tela 4 do conceito) e aceite de simplicidade na entrega 4; se complicar, redesenhar a tela, não furar a fronteira. |
 | Perfil KDE quebrar ao atualizar o KDE | Perfil é configuração versionada, não fork (ADR-002); e2e confere o desktop Wayland a cada atualização. |
 | Programa X11/Wine estranhar o Xwayland (tela/GPU/captura) | Teste próprio na lista honesta do M8 antes de anunciar (RF-68); limite dito antes, nunca surpresa. |

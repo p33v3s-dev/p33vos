@@ -1,6 +1,6 @@
 # Etapa 6 — Projeto físico
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > **Governança e qualidade (D22/RF-66):** riscos, testes/portões, segurança/privacidade, acessibilidade/idiomas, suporte/manutenção, versionamento/releases/rollback e rastreabilidade completa em [`docs/governanca-e-qualidade/`](../governanca-e-qualidade/README.md) — padrão de grande empresa, nada inventado, limite honesto declarado.
 
@@ -26,7 +26,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
-| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
@@ -49,12 +49,12 @@ e com volta atrás — nunca "pega a mais nova e torce".
 | Desktop | KDE Plasma pelos pacotes oficiais da base + perfil nosso (M6), **sessão Wayland exclusiva** (D-22/RF-68) | **Plasma 6.8.4** nos ports desde 01/12/2026; registrada em `versoes.md` |
 | Login gráfico | **SDDM sob KWin Wayland** (pacotes oficiais), com tema nosso; nunca sessão X11 | Idem |
 | Programas X11 antigos / Wine (M8) | Via **Xwayland** dentro da sessão Wayland, com teste próprio na lista honesta (compartilhamento de tela, GPU e captura) | Provado na entrega do M8; item fora da lista não é anunciado |
-| Pacotes/programas | Canais oficiais de pacotes da base — **o mesmo `pkg` da base (pkgbase) e dos programas** (loja M3 e atualizador M4 sobre eles; ponto de volta ZFS antes de atualizar) | Conjunto registrado por entrega (lista de pacotes versionada) |
+| Pacotes/programas | Canais oficiais de pacotes da base — **o mesmo `pkg` da base (pkgbase) e dos programas** (programas de fábrica M3 e atualizador M4 sobre eles; sem loja, D-29; ponto de volta ZFS antes de atualizar) | Conjunto registrado por entrega (lista de pacotes versionada) |
 | Compatibilidade Windows | **Wine invisível** (M8) configurado de fábrica, contêiner isolado por aplicação, lista honesta; VM Windows só com licença do usuário, **nunca distribuir Microsoft** | Versão do Wine fixada em `versoes.md` na entrega; lista honesta provada nessa versão |
 | Compatibilidade Linux | **VM invisível** (M7) com base **Debian mínima** compartilhada dormindo e contêiner isolado por aplicação; Linuxulator oficial como caminho leve complementar. **Leveza (D-17/RNF-15):** base fora da ISO, baixada só no primeiro uso, compartilhada, dormindo e liberando memória, compressão/deduplicação, limpeza automática, desinstalar devolve o espaço; medições disco/memória por release | Versão da base fixada em `versoes.md` na entrega; lista honesta provada nessa versão |
 | Contas e elevação | Conta única comum criada pelo instalador (M2), política declarativa no M1 e janela de elevação do M6 sobre mecanismos oficiais de contas/permissões da base; `root` trancado sem login direto; família opcional com cofres separados; empresa futuro registrado (D-18) | Mecanismo oficial da base fixada; prova RF-59…RF-63 na entrega correspondente |
 | Isolamento da home | Mecanismo oficial da base a escolher entre os candidatos avaliados na entrega do Guardião (ex.: jail, Capsicum, permissões/usuários dedicados — decisão registrada em ADR novo, com prova) | A da base fixada |
-| Instalador gráfico (M2), loja (M3), atualizador (M4), Guardião (M5) | Programas nossos, linguagem a fixar na entrega de cada um (critério: simples de manter, didático no código, boa integração com KDE) | Versão do próprio projeto (SemVer) |
+| Instalador gráfico (M2), programas de fábrica (M3), atualizador (M4), Guardião (M5) | Programas nossos, linguagem a fixar na entrega de cada um (critério: simples de manter, didático no código, boa integração com KDE) | Versão do próprio projeto (SemVer) |
 | Build da ISO | Ferramenta oficial de geração de imagem da base + nossos arquivos de camada embutidos (seção 3) | A da base fixada |
 | Teste da ISO | Painel de teste rodando a ISO de verdade (virtualização) + máquina real do criador quando ele decidir | Registrado por entrega |
 
@@ -67,7 +67,7 @@ flowchart TB
     subgraph camada["Nossa camada M1–M8"]
         M1["M1 Configuração e contas"] --> M6["M6 KDE Wayland e elevação"]
         M2["M2 Instalador · pkgbase"] --> M1
-        M3["M3 Loja opcional"] --> M5["M5 Guardião"]
+        M3["M3 Programas opcional"] --> M5["M5 Guardião"]
         M4["M4 Atualizador · pkgbase"] --> M1
         M7["M7 Linux invisível"] --> M5
         M8["M8 Wine invisível · Xwayland"] --> M5
@@ -96,7 +96,7 @@ p4uos/
 │   └── mapa-do-projeto.md  # cada pasta/arquivo, gerado por script
 ├── src/               # código da camada por módulo
 │   ├── m1-configuracao/  # ajustes declarativos (camada/)
-│   ├── m2-instalador/ · m3-loja/ · m4-atualizador/
+│   ├── m2-instalador/ · m3-programas/ · m4-atualizador/
 │   ├── m5-guardiao/ · m6-perfil-kde/ · m7-linux/
 ├── assets/conceito/   # artes próprias (nunca substituir: arquivo novo)
 ├── scripts/           # build da ISO e conferências, comentados
@@ -152,8 +152,9 @@ sequenceDiagram
 ## 4. Pacotes selecionados (a lista curta, justificada)
 
 Critério: cada programa pré-instalado responde "para que o usuário comum
-precisa disso no dia a dia?" em uma frase. Sem resposta, não entra — a loja
-existe para o resto. A lista viva e justificada item a item é
+precisa disso no dia a dia?" em uma frase. Sem resposta, não entra — e
+**não há loja** para o resto (D-29): quem quiser mais baixa da fonte
+oficial e instala por dois cliques, isolado. A lista viva e justificada item a item é
 lista viva versionada junto do projeto; o desenho inicial é:
 
 | Categoria | O que entra (um por função) | Por quê |
@@ -163,14 +164,14 @@ lista viva versionada junto do projeto; o desenho inicial é:
 | Navegador | Um navegador web dos pacotes oficiais | A função nº 1 do dia a dia |
 | Documentos | Suíte de escritório dos pacotes oficiais | Abrir/editar documento e planilha |
 | Mídia | Um reprodutor de áudio/vídeo e um visualizador de imagens/PDF | Foto, vídeo e PDF sem instalar nada |
-| Loja/atualização | M3 + M4 nossos | Instalar e atualizar com um clique |
+| Programas de fábrica/atualização | M3 (seleção) + M4 nossos | Fábrica dos pacotes oficiais; atualizar com um clique; sem loja |
 | Proteção | M5 Guardião (home isolada) | A fronteira dos programas |
 | Compatibilidade | M7 Linux + M8 Wine invisível configurados | Programa Linux/Windows pronto para usar, sem ver a engrenagem |
 | Utilidades mínimas | Editor de texto simples, calculadora, captura de tela, descompactador | O básico que todo mundo procura |
 
 Fora da lista inicial, de propósito: ferramentas de desenvolvimento, servidores,
 segundo navegador, suítes duplicadas e qualquer "pode ser útil um dia". Quem
-quiser, instala pela loja — já com home isolada criada pelo Guardião.
+quiser, baixa da fonte oficial e instala por dois cliques — já isolado pelo Guardião.
 
 ## 5. Segurança
 
@@ -242,9 +243,9 @@ com rastreabilidade requisito → teste e CI verde antes de qualquer merge:
 
 | Nível | O que prova | Exemplos |
 |-------|-------------|----------|
-| **Unitários** (`tests/unitarios/`) | Peças nossas isoladas | Regras do Guardião (o que pode atravessar), filtro da lista de sensíveis na cópia da estrutura (sensível marcado nunca copia; estrutura copia), leitura da lista honesta pela loja, idempotência da camada |
-| **Integração** (`tests/integracao/`) | Módulos conversando pelos contratos da etapa 5 | Loja instala → Guardião cria pasta isolada; atualizador cria ponto de volta ZFS, atualiza pelo pkgbase e volta atrás; login SDDM sob KWin Wayland e programa X11/Wine via Xwayland |
-| **E2E na ISO** (`tests/e2e/`) | O circuito inteiro, como o usuário vive | Sobe a ISO: boot silencioso → Esc mostra detalhes → login na conta única comum (SDDM sob KWin Wayland) → desktop limpo em sessão Wayland → dois cliques abre programa isolado sem admin → sincroniza arquivo → loja instala → ação admin pede senha com frase simples e o poder acaba → atualiza pelo pkgbase com ponto de volta ZFS → programa X11/Wine de teste abre via Xwayland (tela/GPU/captura conferidos); login direto como root recusado |
+| **Unitários** (`tests/unitarios/`) | Peças nossas isoladas | Regras do Guardião (o que pode atravessar), filtro da lista de sensíveis na cópia da estrutura (sensível marcado nunca copia; estrutura copia), leitura da lista honesta na instalação por dois cliques, idempotência da camada |
+| **Integração** (`tests/integracao/`) | Módulos conversando pelos contratos da etapa 5 | Dois cliques instala → Guardião cria pasta isolada; atualizador cria ponto de volta ZFS, atualiza pelo pkgbase e volta atrás; login SDDM sob KWin Wayland e programa X11/Wine via Xwayland |
+| **E2E na ISO** (`tests/e2e/`) | O circuito inteiro, como o usuário vive | Sobe a ISO: boot silencioso → Esc mostra detalhes → login na conta única comum (SDDM sob KWin Wayland) → desktop limpo em sessão Wayland → dois cliques abre programa isolado sem admin → sincroniza arquivo → dois cliques instala programa da fonte oficial isolado → ação admin pede senha com frase simples e o poder acaba → atualiza pelo pkgbase com ponto de volta ZFS → programa X11/Wine de teste abre via Xwayland (tela/GPU/captura conferidos); login direto como root recusado |
 | **Conferências de build** | Fronteira da base e artefato íntegro | Inventário base/camada/módulos/remendos; hash oficial como regra; SHA256 da ISO; links e mapa conferidos |
 | **Troca de base** | Atualização oficial do fork suave | Base nova + peças reaplicadas; boot/circuitos/regressão automáticos; verde publica, vermelho bloqueia (RF-70) |
 | **Teste do criador** | A experiência real, no painel e/ou na máquina dele | Abrir, ver, parar, reiniciar o painel; instalar e usar; só publica com o "pode" dele |

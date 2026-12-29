@@ -1,6 +1,6 @@
 # Home isolada por programa — o circuito completo
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > **Status:** documento de conceito (desenho) do **P4UOS**. Nada aqui foi
 > implementado ainda.
@@ -722,7 +722,7 @@ O que este recurso **não** promete — dito antes, para ninguém descobrir depo
    Cada programa pré-instalado precisa ser testado e o resultado registrado.
 5. **Programa que exige acesso amplo ao sistema pode não funcionar isolado**
    (ferramentas de administração, por exemplo). A resposta honesta é dizer
-   isso na loja/lista de programas, não furar a parede em silêncio.
+   isso na lista de programas instalados, não furar a parede em silêncio.
 6. **Canais laterais existem em qualquer sistema** (tempo de resposta, uso de
    recursos, tela/som compartilhados). O circuito fecha as portas de arquivo e
    de processo; não promete invisibilidade física absoluta.

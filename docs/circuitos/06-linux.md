@@ -1,6 +1,6 @@
 # Circuito Linux — VM invisível, .deb com dois cliques — M7, Linux por VM invisível
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
 
 > Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
 > Desenho aprovado pelo criador em 2026-12-28 (decisões D16/D18 no `AGENTS.md`,
@@ -40,7 +40,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
-| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](05-atualizacao.md) |
+| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
@@ -52,7 +52,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 ```mermaid
 flowchart TB
-    A["Dois cliques num .deb<br/>(ou loja opcional)"] --> A2["Janela simples: nome e desenho<br/>do programa + botão Instalar"]
+    A["Dois cliques num .deb<br/>da fonte oficial (sem loja)"] --> A2["Janela simples: nome e desenho<br/>do programa + botão Instalar"]
     A2 --> C["Acorda a base Debian<br/>na VM invisível (só Debian, D28)"]
     C --> E["Cria contêiner isolado<br/>da aplicação"]
     E --> F["Instala dependências dentro<br/>do contêiner (Java etc.)"]
@@ -75,8 +75,9 @@ flowchart TB
 3. Cria o contêiner isolado da aplicação e instala dentro dele tudo que ela
    pedir — Java, bibliotecas, o que for — sem sujar o resto do sistema.
 4. No fim: **Pronto!**, com botão **Abrir agora**; o ícone já está na área de
-   trabalho/menu e o programa abre como qualquer outro. A **loja é
-   opcional**: serve para descobrir programa, não para conseguir instalar.
+   trabalho/menu e o programa abre como qualquer outro. **Não há loja**
+   (D-29): o `.deb` vem da fonte oficial do programa; descobrir programa
+   é fora do sistema, instalar é dois cliques.
    **Nenhuma palavra técnica** aparece em nenhuma tela — nada de
    dependência, repositório, contêiner ou VM (RF-58/RNF-16).
 5. A aplicação não enxerga outras aplicações nem a home oficial; arquivo só

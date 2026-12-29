@@ -1,6 +1,6 @@
 # Rastreabilidade completa
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 Cada decisão do criador precisa ser encontrável em requisito, circuito, módulo e prova — sem órfão e sem promessa solta. Esta tabela é o índice; o detalhe vive nos documentos ligados.
 
@@ -10,7 +10,7 @@ Cada decisão do criador precisa ser encontrável em requisito, circuito, módul
 | Fork suave (sistema derivado) com suporte oficial (D24/D27) | RN-12, RF-69, RF-70, RNF-20, RI-28 | 05, 07 | M1 — Configuração · M4 — Atualizador | Degrau por mudança; base nova + peças com teste automático verde; remendo com ciclo de vida |
 | Simples como o Windows, dois cliques | RF-01…RF-13, RNF-01, RNF-02 | 01, 02 | M2 — Instalador · M6 — Perfil KDE | Roteiro leigo sem terminal |
 | Home isolada, cópia sem o sensível | RF-29…RF-35, RF-47, RI-08, RI-18 | 03, 04 | M5 — Guardião | Leitura cruzada negada, sincronização aprovada |
-| Atualização com volta atrás | RF-36…RF-38, RNF-07 | 05 | M4 — Atualizador · M3 — Loja | Atualização quebrada simulada |
+| Atualização com volta atrás | RF-36…RF-38, RNF-07 | 05 | M4 — Atualizador · M3 — Programas | Atualização quebrada simulada |
 | Premissas oficiais: pkgbase principal + sessão Wayland (D23) | RN-11, RF-67, RF-68, RNF-19, RI-27 | 01, 02, 05, 08 | M2 — Instalador · M4 — Atualizador · M6 — Perfil KDE · M8 — Wine invisível | Instalar/atualizar por pkgbase com ponto de volta ZFS; sessão Wayland conferida; Xwayland na lista honesta; conferidor sem premissa velha |
 | Linux por VM invisível, leve e leigo | RF-48…RF-52, RF-58, RNF-15, RNF-16 | 06 | M7 — Linux invisível | Dois cliques `.deb`, medições |
 | Windows por Wine invisível | RF-53…RF-57, RI-23 | 08 | M8 — Wine invisível | Dois cliques `.exe`/`.msi`, lista honesta |

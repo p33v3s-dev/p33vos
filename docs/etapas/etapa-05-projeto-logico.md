@@ -1,6 +1,6 @@
 # Etapa 5 — Projeto lógico
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > **Governança e qualidade (D22/RF-66):** riscos, testes/portões, segurança/privacidade, acessibilidade/idiomas, suporte/manutenção, versionamento/releases/rollback e rastreabilidade completa em [`docs/governanca-e-qualidade/`](../governanca-e-qualidade/README.md) — padrão de grande empresa, nada inventado, limite honesto declarado.
 
@@ -29,7 +29,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
-| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
@@ -44,7 +44,7 @@ flowchart TB
     subgraph camada["Nossa camada"]
         config["M1 · Camada de configuração<br/>ajustes declarativos sobre a base oficial"]
         instalador["M2 · Instalador gráfico<br/>base por pkgbase"]
-        loja["M3 · Loja"]
+        prog["M3 · Programas de fábrica"]
         atualizador["M4 · Atualizador<br/>pkgbase + ponto de volta ZFS"]
         guardiao["M5 · Guardião da home isolada"]
         perfil["M6 · Perfil KDE<br/>desktop limpo · sessão Wayland"]
@@ -56,7 +56,7 @@ flowchart TB
     camada --> modsep --> base
     config -->|"aplica ajustes por<br/>arquivos oficiais"| base
     instalador -->|"instala a base oficial<br/>+ a nossa camada"| base
-    loja -->|"instala/remove pacotes<br/>pelos canais oficiais"| base
+    prog -->|"seleção de fábrica<br/>dos pacotes oficiais"| base
     atualizador -->|"atualiza base e programas<br/>pelo pkgbase (mesmo pkg)"| base
     guardiao -->|"cria pastas isoladas e<br/>controla a fronteira"| base
     perfil -->|"perfil do KDE Plasma Wayland<br/>SDDM sob KWin Wayland"| base
@@ -108,17 +108,16 @@ de não retorno. Cancelar antes da escrita no disco não altera nada.
 Interface com o sistema: registro (log) legível do que fez, para
 diagnóstico, sem expor senha.
 
-### M3 — Loja
+### M3 — Programas de fábrica (sem loja, D-29)
 
-A tela de instalar/remover programas com um clique (UC-04/UC-06). Mostra nome
-e descrição em linguagem de gente, busca simples e estado claro
-(instalar / instalado / remover). Por baixo usa os **pacotes e canais
-oficiais** da base; programa Linux aparece marcado como tal, com o selo da
-lista honesta (funciona / com ressalva / não funciona — e, neste último caso,
-a loja **não instala**, explica). Ao instalar, pede ao Guardião (M5) a home
-isolada do programa; ao remover, pergunta se apaga a pasta isolada junto.
-A loja nunca pede terminal nem mostra nome técnico de pacote como se fosse a
-informação principal.
+**Não há loja de instalação**: sem catálogo, servidor nem curadoria nossos
+para manter. O M3 é só a **seleção enxuta e versionada** dos poucos
+programas de fábrica, um de cada, vindos dos **pacotes oficiais** da base
+(`pkg`/pkgbase) e atualizados junto dela pelo M4. O resto a pessoa baixa da
+**fonte oficial** do programa e instala por **dois cliques** — `.deb` pelo
+M7, `.exe`/`.msi` pelo M8 — sempre isolado pelo Guardião (M5), com lista
+honesta barrando antes o que não funciona. Nenhuma tela de descoberta nossa,
+nenhum nome técnico de pacote como informação principal.
 
 ### M4 — Atualizador
 
@@ -146,7 +145,7 @@ pasta dele como home; apresentar a janela de sincronização dos dois sentidos
 por escolha de quem; e recusar qualquer passagem não escolhida pelo usuário.
 A cópia é de verdade, não atalho/espelho: escrita do programa fica nela até
 a sincronização aprovada, e home permanente só recebe a cópia no nascimento.
-Interfaces: a loja (M3) pede "crie a pasta deste programa"; o desktop/perfil
+Interfaces: a instalação por dois cliques (M7/M8) pede "crie a pasta deste programa"; o desktop/perfil
 (M6) pede "abra este programa isolado" e "abra este arquivo da home real
 naquele programa" (que vira sincronização explícita, nunca acesso direto); o
 usuário conversa com ele só pela janela de sincronização. O desenho de
@@ -177,8 +176,7 @@ Mantém a **VM Linux invisível** com uma base compartilhada — **só Debian
 (`.deb`)**, D28; `.rpm`/Rocky fora do desenho inicial, sem promessa —
 dormindo até ser chamada, e um **contêiner isolado por aplicação** dentro dela. Dois cliques num
 pacote: reconhece o pacote, acorda a base, cria o contêiner, instala
-dependências (Java etc.) dentro dele, cria ícone e abre. Loja (M3) é
-opcional. Desinstalar remove o contêiner, perguntando guardar arquivos.
+dependências (Java etc.) dentro dele, cria ícone e abre. **Sem loja** (D-29): o arquivo vem da fonte oficial. Desinstalar remove o contêiner, perguntando guardar arquivos.
 Terminais específicos (FreeBSD/Debian/contêiner) atrás de confirmação,
 sem alcançar a home oficial, com ponto de volta. Linuxulator oficial pode
 ser caminho leve complementar, nunca a única promessa. **Leveza e fluxo
@@ -209,8 +207,8 @@ completo: `docs/circuitos/08-windows.md`.
 | De → Para | Contrato (o que um pode pedir ao outro) |
 |-----------|----------------------------------------|
 | M2 Instalador → M1/M6/M7 | "Aplique a camada/perfil/compatibilidade nesta instalação nova" — idempotente: aplicar duas vezes dá o mesmo resultado. |
-| M3 Loja → M5 Guardião | "Crie a home isolada do programa X" / "aposente a pasta de X (com ou sem apagar)". |
-| M3 Loja → M7 Lista honesta | "Qual o estado deste programa Linux?" → funciona / ressalva / não funciona / não testado. |
+| M3 Programas → M5 Guardião | "Crie a home isolada do programa X" / "aposente a pasta de X (com ou sem apagar)". |
+| M3 Programas → M7 Lista honesta | "Qual o estado deste programa Linux?" → funciona / ressalva / não funciona / não testado. |
 | Desktop/arquivos → M7 | "Dois cliques neste .deb": instala no contêiner e cria ícone, ou explica antes por que não dá. |
 | Desktop/arquivos → M8 | "Dois cliques neste .exe/.msi": Wine invisível instala no contêiner e cria ícone, ou explica antes em linguagem simples. |
 | M8 → M5 Guardião | Sincronização de arquivos do contêiner Windows só pela porta oficial aprovada. |
@@ -274,15 +272,15 @@ sequenceDiagram
     Note over P,H: o caminho de volta é o mesmo,<br/>sempre marcado pelo usuário
 ```
 
-### 3.3 Instalar pela loja e atualizar (UC-04 + UC-05 + UC-09)
+### 3.3 Instalar por dois cliques, sem loja, e atualizar (UC-04 + UC-05 + UC-09)
 
 ```mermaid
 flowchart LR
-    a["Usuário busca na loja (M3)"] --> b{"Programa Linux?"}
-    b -->|"não"| c["Um clique: instala<br/>pelo canal oficial"]
+    a["Dois cliques no arquivo<br/>da fonte oficial (sem loja)"] --> b{"Programa Linux/Windows?"}
+    b -->|"de fábrica"| c["Já vem instalado<br/>do pacote oficial"]
     b -->|"sim"| d{"Lista honesta (M7)"}
     d -->|"funciona / ressalva"| c
-    d -->|"não funciona"| e["Loja explica e<br/>não instala"]
+    d -->|"não funciona"| e["Sistema explica e<br/>não instala"]
     c --> f["Guardião (M5) cria<br/>a home isolada"]
     f --> g["Programa no menu,<br/>dois cliques para abrir"]
     h["Aviso de atualização (M4)"] --> i["Um clique: ponto de volta ZFS<br/>e atualiza pelo pkgbase"]
@@ -373,8 +371,8 @@ fronteira; a cópia nunca é atalho/espelho da home real. Detalhe e modelo de am
 **ADR-005 — Linux por VM invisível + lista honesta (atualizado 2026-12-28).**
 Contexto: programas Linux são parte da promessa, mas a camada tem limites
 reais. Decisão: Linuxulator da base ativado/configurado por nós (M7) e lista
-honesta versionada lida pela loja. Consequências: nunca prometer "roda tudo";
-programa que não funciona é barrado na loja com explicação, não quebra depois.
+honesta versionada lida na instalação por dois cliques. Consequências: nunca prometer "roda tudo";
+programa que não funciona é barrado na instalação com explicação, não quebra depois.
 
 **ADR-008 — Windows por Wine invisível + lista honesta (2026-12-28).**
 Contexto: programa Windows é pedido natural de quem vem do Windows, mas a
@@ -385,9 +383,12 @@ com mensagem simples; VM Windows invisível só com licença do próprio
 usuário. Consequências: nenhuma tela/erro do Wine para leigo; nunca prometer
 "todo programa Windows"; nenhum material Microsoft no sistema.
 
-**ADR-006 — Loja/atualizador sobre os canais oficiais, com volta atrás.**
-Contexto: instalar e atualizar precisam ser um clique e seguros. Decisão: M3
-e M4 usam pacotes/canais oficiais da base e da camada; M4 cria o **ponto de
+**ADR-006 — Sem loja: programas de fábrica e atualizador sobre os canais oficiais, com volta atrás (D-29).**
+Contexto: instalar e atualizar precisam ser simples e seguros, sem loja/
+catálogo/servidor/curadoria nossos para manter. Decisão: M3 é só a seleção
+de fábrica dos pacotes oficiais e M4 atualiza pelos canais oficiais da base
+e da camada; o resto entra por dois cliques da fonte oficial (M7/M8),
+isolado; M4 cria o **ponto de
 volta ZFS antes** de atualizar (UC-09) e atualiza a base por **pkgbase**
 (ADR-010). Consequências: nada de repositório paralelo inventado nem binário
 substituído; volta atrás é requisito, não favor.
@@ -499,7 +500,7 @@ circuitos garantem:
 | Boot/login | UC-01, UC-08; boot silencioso e Esc | e2e no QEMU/painel; captura vs. conceito |
 | Instalador | UC-02; RF-01…RF-06, RF-67; avisos RI-19…RI-22 | instalar em disco virtual por pkgbase; cancelar não altera disco |
 | Desktop/dois cliques | UC-03; perfil KDE M6; RF-68 | e2e abrir programa/arquivo em sessão Wayland; login SDDM/KWin Wayland; captura real |
-| Loja | UC-04, UC-06 | instalar/remover sem terminal |
+| Programas sem loja | UC-04, UC-06; RF-18, RF-75 | fábrica dos pacotes oficiais; dois cliques da fonte oficial, isolado, sem catálogo nosso |
 | Atualização | UC-05, UC-09; RF-67, RF-70 | atualizar pelo pkgbase com ponto de volta ZFS; base nova + peças com teste automático verde; falha bloqueia/volta atrás sem perder home |
 | Fork suave (sistema derivado) | RN-12, RF-69, RF-70, RNF-20, RI-28; ADR-012 | inventário sem divergência silenciosa; degrau de cada mudança registrado; remendo com ciclo de vida |
 | Home isolada | UC-07; RF-47, HI-RF-13 | leitura negada + HI-CA-14 (zero sensível) |

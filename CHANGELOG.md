@@ -1,11 +1,13 @@
 # Changelog
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](src/m1-configuracao/README.md) · [M2 — Instalador](src/m2-instalador/README.md) · [M3 — Loja](src/m3-loja/README.md) · [M4 — Atualizador](src/m4-atualizador/README.md) · [M5 — Guardião](src/m5-guardiao/README.md) · [M6 — Perfil KDE](src/m6-perfil-kde/README.md) · [M7 — Linux invisível](src/m7-linux/README.md) · [M8 — Wine invisível](src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](docs/circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](src/m1-configuracao/README.md) · [M2 — Instalador](src/m2-instalador/README.md) · [M3 — Programas](src/m3-programas/README.md) · [M4 — Atualizador](src/m4-atualizador/README.md) · [M5 — Guardião](src/m5-guardiao/README.md) · [M6 — Perfil KDE](src/m6-perfil-kde/README.md) · [M7 — Linux invisível](src/m7-linux/README.md) · [M8 — Wine invisível](src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](docs/circuitos/README.md).
 
 Todas as mudanças relevantes do P4UOS, no formato Keep a Changelog e
 versionamento semântico.
 
 ## [Não lançado]
+
+- **Sem loja de instalação; usuário do Windows confortável**, aprovado pelo criador em 2026-12-29 (D31/D-29): o criador não terá tempo de manter loja, então **não há loja, catálogo, servidor nem curadoria nossos**. **M3 — Programas de fábrica** (antes Loja, pasta renomeada `src/m3-programas/`) é só a seleção enxuta dos poucos programas de fábrica dos pacotes oficiais, atualizados com a base pelo M4. **Critério central:** quem vem do Windows se sente confortável — quer algo do Windows, baixa da fonte oficial e instala por dois cliques no `.exe`/`.msi` (M8); quer algo do Linux Debian, baixa da fonte oficial e instala por dois cliques no `.deb` (M7); sempre isolado, sem palavra técnica. Requisitos RF-18/RF-39 reescritos, RF-75/RI-33/CU-09, ADR-006 reescrito, arte nova `circuito-completo-v4.png` sem substituir as anteriores; varredura do projeto inteiro e conferidor travando promessa de loja. Nada implementado ainda.
 
 - **Defesa em camadas contra vírus**, aprovada pelo criador em 2026-12-29 (D30/D-28): mesmo que o usuário leigo instale um vírus, programa de fora nasce **isolado** sem home oficial/admin/sistema, base **lacrada**, **desinstalar remove o contêiner e o vírus junto**, elevação só no momento certo, **ponto de volta limpo** e **atualização oficial rápida**. Limite honesto registrado: **impossível absoluto não existe** e isolamento não é antivírus; a promessa é vírus preso sem comprometer o sistema. Requisitos RF-74/RNF-21/RI-32/CU-17, ADR-015, risco R-16; varredura do projeto inteiro e conferidor travando promessa absoluta. Nada implementado ainda.
 

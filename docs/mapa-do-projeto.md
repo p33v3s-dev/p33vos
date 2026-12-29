@@ -1,6 +1,6 @@
 # Mapa completo do projeto P4UOS
 
-> **Referência dos módulos (M1–M8):** [M1 — Camada de configuração](../src/m1-configuracao/README.md) · [M2 — Instalador gráfico](../src/m2-instalador/README.md) · [M3 — Loja](../src/m3-loja/README.md) · [M4 — Atualizador](../src/m4-atualizador/README.md) · [M5 — Guardião da home isolada](../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../src/m6-perfil-kde/README.md) · [M7 — Linux por VM invisível](../src/m7-linux/README.md) · [M8 — Windows por Wine invisível](../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Camada de configuração](../src/m1-configuracao/README.md) · [M2 — Instalador gráfico](../src/m2-instalador/README.md) · [M3 — Programas de fábrica](../src/m3-programas/README.md) · [M4 — Atualizador](../src/m4-atualizador/README.md) · [M5 — Guardião da home isolada](../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../src/m6-perfil-kde/README.md) · [M7 — Linux por VM invisível](../src/m7-linux/README.md) · [M8 — Windows por Wine invisível](../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](circuitos/README.md).
 
 Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar à mão. Gerado por `scripts/conferir-projeto.py`; cobertura conferida a cada entrega.
 
@@ -10,7 +10,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../src/m1-configuracao/README.md) | [circuitos/01-boot-e-login.md](circuitos/01-boot-e-login.md) |
 | **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por pkgbase) e criam a conta única comum | [`src/m2-instalador/`](../src/m2-instalador/README.md) | [circuitos/02-instalador.md](circuitos/02-instalador.md) |
-| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../src/m3-loja/README.md) | [circuitos/05-atualizacao.md](circuitos/05-atualizacao.md) |
+| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../src/m3-programas/README.md) | [circuitos/05-atualizacao.md](circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo pkgbase, com ponto de volta ZFS e volta atrás | [`src/m4-atualizador/`](../src/m4-atualizador/README.md) | [circuitos/05-atualizacao.md](circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | caixa isolada de cada programa e única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../src/m5-guardiao/README.md) | [circuitos/03-home-isolada-guardiao.md](circuitos/03-home-isolada-guardiao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em sessão Wayland (SDDM sob KWin Wayland), login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../src/m6-perfil-kde/README.md) | [circuitos/01-boot-e-login.md](circuitos/01-boot-e-login.md) |
@@ -37,7 +37,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 - `src/m1-configuracao/camada/boot/loader.conf.d/` — ver README da pasta
 - `src/m1-configuracao/camada/etc/rc.conf.d/` — ver README da pasta
 - `src/m2-instalador/` — ver README da pasta
-- `src/m3-loja/` — ver README da pasta
+- `src/m3-programas/` — ver README da pasta
 - `src/m4-atualizador/` — ver README da pasta
 - `src/m5-guardiao/` — ver README da pasta
 - `src/m6-perfil-kde/` — ver README da pasta
@@ -63,6 +63,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `assets/conceito/bootloader-amigavel-v1.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/circuito-completo-v2.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/circuito-completo-v3.png` | arte conceitual própria (nunca substituir) | sim |
+| `assets/conceito/circuito-completo-v4.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/circuito-completo.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/conceito-home-isolada.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/conceito-p4uos-v2.png` | arte conceitual própria (nunca substituir) | sim |
@@ -113,7 +114,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `src/m1-configuracao/camada/boot/loader.conf.d/p4uos.conf` | módulo da nossa camada | sim |
 | `src/m1-configuracao/camada/etc/rc.conf.d/p4uos` | módulo da nossa camada | sim |
 | `src/m2-instalador/README.md` | guia da pasta | sim |
-| `src/m3-loja/README.md` | guia da pasta | sim |
+| `src/m3-programas/README.md` | guia da pasta | sim |
 | `src/m4-atualizador/README.md` | guia da pasta | sim |
 | `src/m5-guardiao/README.md` | guia da pasta | sim |
 | `src/m6-perfil-kde/README.md` | guia da pasta | sim |
@@ -128,10 +129,10 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 ```mermaid
 flowchart TB
     R["Raiz: README, AGENTS, LICENSE"] --> D["docs: etapas, circuitos, manual"]
-    R --> S["src: M1 Configuração · M2 Instalador (pkgbase) · M3 Loja · M4 Atualizador (pkgbase)<br/>M5 Guardião · M6 Perfil KDE (Wayland) · M7 Linux invisível · M8 Wine invisível (Xwayland)"]
+    R --> S["src: M1 Configuração · M2 Instalador (pkgbase) · M3 Programas · M4 Atualizador (pkgbase)<br/>M5 Guardião · M6 Perfil KDE (Wayland) · M7 Linux invisível · M8 Wine invisível (Xwayland)"]
     R --> A["assets: artes próprias"]
     D --> C["circuitos 00–09 com diagramas"]
     S --> B["Base FreeBSD oficial — correção troca a base"]
 ```
 
-Total: 72 arquivos, 26 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
+Total: 73 arquivos, 26 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).

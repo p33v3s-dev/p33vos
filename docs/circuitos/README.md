@@ -1,6 +1,6 @@
 # Circuitos do P4UOS — parte dedicada
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
 
 > Pedido do criador em 2026-12-28: **uma parte só para os circuitos do
 > projeto**. Aqui fica cada circuito em documento próprio — quem fala com
@@ -18,7 +18,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 |---|---|---|---|---|
 | **M1** | **Camada de configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M2** | **Instalador gráfico** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
-| **M3** | **Loja (opcional)** | descobrir, instalar e remover programas com um clique pelos canais oficiais | [`src/m3-loja/`](../../src/m3-loja/README.md) | [05 atualização](05-atualizacao.md) |
+| **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
@@ -36,7 +36,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | 03 | [Home isolada / Guardião](03-home-isolada-guardiao.md) | estados da caixa: nasce cópia sem o sensível, roda isolada, temporária ou permanente |
 | 04 | [Sincronização](04-sincronizacao.md) | a única porta do cofre: só atravessa o que o usuário aprovar, com histórico |
 | 05 | [Atualização](05-atualizacao.md) | um clique pelo pkgbase, ponto de volta ZFS antes, base oficial nova + peças com teste automático verde, volta atrás se não subir |
-| 06 | [Linux](06-linux.md) | VM invisível leve (base mínima sob demanda), contêiner por aplicação, fluxo super leigo Instalar→Pronto!, loja opcional, terminais avançados |
+| 06 | [Linux](06-linux.md) | VM invisível leve (base mínima sob demanda), contêiner por aplicação, fluxo super leigo Instalar→Pronto!, sem loja, terminais avançados |
 | 07 | [Contratos e fronteiras](07-contratos-e-fronteiras.md) | contratos entre módulos, o que nunca pode, fronteiras de viabilidade |
 | 08 | [Windows](08-windows.md) | Wine invisível configurado de fábrica via Xwayland, dois cliques em .exe/.msi, contêiner isolado, lista honesta com teste de Xwayland, VM só com licença do usuário |
 | 09 | [Contas e segurança](09-contas-e-seguranca.md) | usuário comum primeiro: uma conta só comum no dia a dia, elevação com senha só no momento certo, root trancado, programa sem admin; família opcional, empresa futuro |

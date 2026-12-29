@@ -1,6 +1,6 @@
 # MVP "liga e entra" — entrega 1
 
-> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../../src/m1-configuracao/README.md) · [M2 — Instalador](../../../src/m2-instalador/README.md) · [M3 — Loja](../../../src/m3-loja/README.md) · [M4 — Atualizador](../../../src/m4-atualizador/README.md) · [M5 — Guardião](../../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../../src/m7-linux/README.md) · [M8 — Wine invisível](../../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../../circuitos/README.md).
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../../src/m1-configuracao/README.md) · [M2 — Instalador](../../../src/m2-instalador/README.md) · [M3 — Programas](../../../src/m3-programas/README.md) · [M4 — Atualizador](../../../src/m4-atualizador/README.md) · [M5 — Guardião](../../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../../src/m7-linux/README.md) · [M8 — Wine invisível](../../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../../circuitos/README.md).
 
 Base FreeBSD 15.2-RELEASE oficial sem alteração neste MVP histórico (kernel/bootloader originais,
 hash conferido no build) + camada mínima M1 (configuração) e perfil M6.
@@ -8,7 +8,7 @@ A ISO é gerada por `scripts/gerar-iso-mvp.sh`, fica em `build/` fora do
 repositório e só vira asset de release depois do teste e do "pode" do criador.
 
 Limites honestos desta entrega: é a primeira ISO testável do circuito
-liga → entra; instalador gráfico final, loja, atualizador, Guardião e
+liga → entra; instalador gráfico final, programas de fábrica, atualizador, Guardião e
 Linux configurado são as entregas seguintes da etapa 7. KDE completo vem
 dos pacotes oficiais na evolução do MVP; não prometer o que a captura real
 ainda não prova.
