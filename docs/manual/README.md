@@ -10,7 +10,7 @@
 ## 1. O que é o P4UOS, em uma frase
 
 **P4UOS — *Private for you OS*, “privado para você”**: um sistema de desktop
-simples como o Windows, construído por cima do FreeBSD oficial sem fork,
+simples como o Windows, construído por cima do FreeBSD oficial, em fork suave,
 com cada programa isolado da sua pasta pessoal.
 
 Analogia: o FreeBSD oficial é o motor, feito e mantido pelo fabricante.
@@ -27,7 +27,7 @@ significam para usar.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ criador ler, analisar, ajudar e aprovar.
 
 ## Para quem quer o padrão profissional inteiro
 
-Riscos, qualidade e testes, segurança e privacidade, acessibilidade e idiomas, suporte e manutenção, versionamento e releases e rastreabilidade completa ficam em [governança e qualidade](../governanca-e-qualidade/README.md) — a parte de grande empresa do projeto, em linguagem clara. Como o sistema pode ser próprio sem virar cópia divergente da base: [modelo de sistema próprio](../arquitetura/modelo-sistema-proprio.md).
+Riscos, qualidade e testes, segurança e privacidade, acessibilidade e idiomas, suporte e manutenção, versionamento e releases e rastreabilidade completa ficam em [governança e qualidade](../governanca-e-qualidade/README.md) — a parte de grande empresa do projeto, em linguagem clara. Como o sistema pode ser próprio sem virar cópia divergente da base: [modelo de fork suave (sistema derivado)](../arquitetura/modelo-sistema-proprio.md).
 
 ```mermaid
 flowchart LR

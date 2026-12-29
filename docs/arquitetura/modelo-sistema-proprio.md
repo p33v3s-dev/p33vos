@@ -1,11 +1,14 @@
-# Modelo de sistema próprio com atualizações oficiais
+# Fork suave (sistema derivado) com suporte do FreeBSD oficial
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Loja](../../src/m3-loja/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Wine invisível](../../src/m8-windows/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
-> Decisão **D24**, aprovada pelo criador em 2026-12-29. O P4UOS pode ter
-> identidade e mudanças complexas próprias **sem virar um fork divergente**:
-> a base continua sendo o FreeBSD oficial, e correções de segurança do
-> fabricante chegam trocando essa base e reaplicando apenas as nossas peças.
+> Decisões **D24** (desenho) e **D27** (nome), aprovadas pelo criador em
+> 2026-12-29. O P4UOS é um **fork suave (sistema derivado)**: cópia nossa,
+> com identidade e mudanças complexas próprias, **sempre colada na base
+> oficial do FreeBSD**. Correção de segurança e versão nova do fabricante
+> são trazidas para dentro, nossas peças são reaplicadas e testadas, e o
+> suporte do fabricante continua valendo — nunca nos afastamos até virar
+> fork divergente com suporte eterno só nosso.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
@@ -24,10 +27,11 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 ## A ideia em linguagem simples
 
-Pense no kernel oficial como o **motor lacrado do fabricante**. O P4UOS pode
-ser um carro próprio — carroceria, painel, conforto, segurança e experiência
-nossos — sem abrir o motor para reinventá-lo. Mudança complexa mora, nesta
-ordem:
+Pense no kernel oficial como o **motor lacrado do fabricante**. O P4UOS é
+um carro próprio derivado dele — carroceria, painel, conforto, segurança e
+experiência nossos — sem abrir o motor para reinventá-lo e sem se afastar
+do fabricante: cada motor novo dele entra, nossas peças reaplicam e
+testam. Mudança complexa mora, nesta ordem:
 
 1. **Na camada por cima da base** — **M1 — Configuração** a **M8 — Wine
    invisível**: instalador, desktop, Guardião, compatibilidade, contas,
@@ -44,7 +48,7 @@ ordem:
 4. **Em remendo mínimo isolado, só quando inevitável** — exceção rara, pequena,
    separada da base, inventariada e com dono, motivo, teste, prazo de revisão
    e plano de saída. Remendo espalhado, escondido ou crescente é proibido:
-   isso é fork disfarçado e para o trabalho para decisão do criador.
+   isso é fork divergente disfarçado e para o trabalho para decisão do criador.
 
 ```mermaid
 flowchart TB
@@ -97,7 +101,7 @@ flowchart TD
     F -->|sim| G["Contribuir ao fabricante<br/>virar oficial"]
     F -->|não| H{"É inevitável<br/>para o P4UOS?"}
     H -->|sim| I["Remendo mínimo isolado<br/>inventário, dono, teste,<br/>revisão e plano de saída"]
-    H -->|não| J["Não faz / declara limite<br/>nunca fork disfarçado"]
+    H -->|não| J["Não faz / declara limite<br/>nunca fork divergente disfarçado"]
 ```
 
 ## Regras que impedem o suporte eterno
@@ -135,8 +139,9 @@ flowchart TD
 
 ## O que este modelo não autoriza
 
-- Não autoriza fork divergente, kernel próprio mantido em paralelo ou cópia
-  velha da base recebendo correções nossas para sempre.
+- Não autoriza afastar o fork suave da base oficial: nada de fork
+  divergente, kernel próprio mantido em paralelo ou cópia velha da base
+  recebendo correções nossas para sempre.
 - Não autoriza remendo por conveniência, sem inventário ou sem teste.
 - Não autoriza segurar atualização oficial porque uma peça nossa quebrou.
 - Não transforma módulo separado em garantia automática: interface oficial
@@ -148,8 +153,9 @@ flowchart TD
 
 | Decisão | Requisitos | Circuitos e módulos | Prova prevista |
 |---|---|---|---|
-| D24 / D-23 | RN-12, RF-69, RF-70, RNF-20, RI-28 | [05 atualização](../circuitos/05-atualizacao.md), [07 contratos](../circuitos/07-contratos-e-fronteiras.md); **M1 — Configuração**, **M4 — Atualizador** | Troca simulada de base: inventário sem divergência silenciosa, peças reaplicadas, testes verdes ou publicação bloqueada; remendo excepcional com ciclo de vida completo |
-> Portão D24: **teste automático** a cada base nova; publicar só verde.
+| D24/D27 / D-23/D-26 | RN-12, RF-69, RF-70, RNF-20, RI-28 | [05 atualização](../circuitos/05-atualizacao.md), [07 contratos](../circuitos/07-contratos-e-fronteiras.md); **M1 — Configuração**, **M4 — Atualizador** | Troca simulada de base: inventário sem divergência silenciosa, peças reaplicadas, testes verdes ou publicação bloqueada; remendo excepcional com ciclo de vida completo |
+> Portão D24/D27: **teste automático** a cada base nova; publicar só verde.
+> Fork suave colado no oficial; afastamento é defeito que bloqueia release.
 
 ## Exemplo aplicado: bootloader amigável
 

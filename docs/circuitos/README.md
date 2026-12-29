@@ -12,7 +12,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -56,7 +56,7 @@ flowchart TB
 
 1. **Único caminho para a home oficial:** M5 Guardião, com aprovação do
    usuário item a item e histórico de cada travessia.
-2. **Caminho para a base sem fork:** configuração, pacote, canal oficial ou
+2. **Caminho para a base no fork suave:** configuração, pacote, canal oficial ou
    módulo separado nas portas oficiais — base por **pkgbase** como caminho
    principal (`freebsd-update` só transição), sessão **Wayland** e remendo só
    mínimo isolado inevitável/inventariado. Correção oficial troca a base,
@@ -86,6 +86,6 @@ circuito → requisito/caso → prova. Requisitos e critérios de aceite na
 circuito completo em
 [`assets/conceito/circuito-completo.png`](../../assets/conceito/circuito-completo.png).
 
-Qualidade, riscos, suporte, releases e rastreabilidade do projeto inteiro: [governança e qualidade](../governanca-e-qualidade/README.md). Sistema próprio sem fork: [modelo de sistema próprio](../arquitetura/modelo-sistema-proprio.md).
+Qualidade, riscos, suporte, releases e rastreabilidade do projeto inteiro: [governança e qualidade](../governanca-e-qualidade/README.md). Fork suave (sistema derivado): [modelo de fork suave (sistema derivado)](../arquitetura/modelo-sistema-proprio.md).
 
 Bootloader amigável (D25): circuito 01 detalha logo animada, Esc/menu simples, recuperação visível, passagem limpa ao login e firmware como limite declarado.

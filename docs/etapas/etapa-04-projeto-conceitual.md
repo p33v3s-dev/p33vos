@@ -17,7 +17,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -62,7 +62,7 @@ são futuro registrado em D-18; o foco inicial é o usuário comum).
 simples, e o criador usar em casa no futuro.
 
 **A ideia central, numa imagem:** a base oficial é o prédio (estrutura,
-encanamento, elétrica — do fabricante, sem fork divergente); a nossa camada
+encanamento, elétrica — do fabricante, nunca fork divergente); a nossa camada
 é o apartamento mobiliado e arrumado por cima dela. Quem mora não precisa
 saber onde passa o cano; quem constrói não mexe na estrutura do prédio.
 
@@ -119,7 +119,7 @@ flowchart TB
     criador["O criador<br/>aprova, testa, autoriza publicar"]
     subgraph sistema["P4UOS"]
         camada["Nossa camada<br/>configuração · perfil KDE · instalador gráfico<br/>loja · atualizador · Guardião da home isolada"]
-        base["Base oficial FreeBSD — sem fork<br/>kernel e bootloader originais"]
+        base["Base oficial FreeBSD — em fork suave<br/>kernel e bootloader originais"]
         camada -->|"configura e usa,<br/>sem alterar"| base
     end
     freebsd["Projeto FreeBSD<br/>(fabricante da base)"]
@@ -312,7 +312,7 @@ desenho limpo, sem copiar marca de ninguém):
 O circuito inteiro, do ligar ao atualizar: **firmware → boot silencioso →
 login → desktop KDE limpo → programas isolados → loja/atualização**, e de
 volta ao início ao reiniciar — tudo apoiado sobre a **base oficial FreeBSD
-sem fork**, com o Linux por VM invisível (Debian/Rocky, contêiner por aplicação) e a lista
+em fork suave**, com o Linux por VM invisível (Debian/Rocky, contêiner por aplicação) e a lista
 honesta ao lado. É este circuito que as etapas 5 e 6 detalham sem quebrar
 nenhuma seta dele.
 
@@ -369,7 +369,7 @@ flowchart LR
         M4[M4 Atualizador] --- M5[M5 Guardião]
         M7[M7 Linux + lista honesta]
     end
-    P4UOS --> B["Base oficial sem fork"]
+    P4UOS --> B["Base oficial do fork suave"]
 ```
 
 ## 11. Casos de uso (diagramas)
@@ -421,7 +421,7 @@ classDiagram
 | Privacidade | programa de teste não lê a home oficial (teste do Guardião) |
 | Segurança de conta | dia a dia sem admin; elevação só da ação com frase simples; root sem login direto; programa sem admin (RF-59…RF-62) |
 | Suporte do fabricante | inventário base/camada/módulos/remendos; hash oficial como regra e divergência só inventariada (D-23) |
-| Sistema próprio sem fork | mudança complexa classificada por degrau; troca de base com reaplicação e teste automático verde (RF-69/RF-70) |
+| Fork suave (sistema derivado) | mudança complexa classificada por degrau; troca de base com reaplicação e teste automático verde (RF-69/RF-70) |
 | Honestidade | lista Linux só com o provado; limitações no README |
 | Reversibilidade | atualização que falha volta atrás sem perder a home |
 | Aprendizagem | cada peça explicável pelo criador; código e docs didáticos |
@@ -474,7 +474,7 @@ absoluto e não vira animação nossa sem trocar o bootloader, o que D1 proíbe.
 | **Loja de programas** | ✅ Só nossa camada | Interface nossa sobre o `pkg` oficial (instalar/remover/atualizar/auditar), sem repositório paralelo (etapa 2, §2.6). | Só existe o que existe em pacote oficial (ou pacote nosso da camada); programa sem pacote não aparece por mágica. | Loja em linguagem de gente sobre `pkg`; lista honesta decide o que é anunciado (RF-39). |
 | **Atualização simples com volta atrás** | ✅ Só nossa camada | O **pkgbase** (base empacotada) é o **método de instalação recomendado** do fabricante na 15.2 (etapa 2, §2.1): base e programas atualizam pelo mesmo `pkg`. Ambientes de boot ZFS (`bectl`) são clones inicializáveis que preservam o sistema anterior e são selecionáveis no carregador. Nossa parte é a janela simples e a ordem segura: **ponto de volta ZFS → base+pacotes juntos pelo pkgbase → confirmar**. `freebsd-update` fica só como transição registrada. | Volta atrás exige ZFS com ambientes de boot configurados; disco cheio limita quantos pontos cabem. | Instalador (M2) instala por pkgbase e cria ZFS com ambientes de boot por padrão; atualizador (M4) nunca atualiza base sem pacotes (módulo gráfico casa com o kernel, etapa 2, §2.8) nem sem ponto de volta (RF-67). |
 | **Home isolada: cópia da estrutura sem o sensível** | ✅ Só nossa camada | Peças oficiais existem: datasets/snapshots ZFS por programa e jails/contêineres para isolar processo e rede (etapa 2, §2.5). A cópia filtrada pela lista de sensíveis, a sincronização escolhida e o Guardião são desenho nosso (RF-47). | Programa que espera a home inteira, fala com outro programa ou precisa de rede/som/câmera pode estranhar; cópia de arquivos grandes custa tempo/espaço. Níveis de confiança e portas futuras são decisão do usuário, nada em silêncio. | Temporária por padrão, permanente opcional, sincronizar tudo/parte antes de destruir; teste de vazamento a cada entrega (RF-29…RF-35). |
-| **Linux por VM invisível (.deb/.rpm, dois cliques)** | ⚠️ Possível com limite | Linux de verdade dentro de VM invisível sobre a base oficial sem fork: bases Debian/Rocky compartilhadas dormindo, contêiner isolado por aplicação, dependências instaladas dentro do contêiner; loja opcional. Linuxulator pode ser caminho leve complementar. | Custo honesto mitigado pela estratégia de leveza (D-17/RNF-15): bases **mínimas**, **baixadas só no primeiro uso de cada família**, **compartilhadas** entre contêineres, **dormindo e liberando memória**, **compressão/deduplicação** e **limpeza automática**; resta primeira abertura/baixa da base poder demorar, GPU pesada/jogo e hardware especial sofrerem e pacote quebrado ser possível. Nunca prometer "todo pacote do mundo". | Janela super leiga nome/desenho/**Instalar** → barra com frases de gente → **Pronto!**/**Abrir agora** e ícone, zero jargão (RF-58); desinstalar remove o contêiner **devolvendo o espaço**, perguntando guardar arquivos; terminais avançados atrás de confirmação; **lista honesta testada**; limite explicado antes (RF-48…RF-52, RF-58, RNF-15/RNF-16, RI-05, RI-24). |
+| **Linux por VM invisível (.deb/.rpm, dois cliques)** | ⚠️ Possível com limite | Linux de verdade dentro de VM invisível sobre a base oficial do fork suave: bases Debian/Rocky compartilhadas dormindo, contêiner isolado por aplicação, dependências instaladas dentro do contêiner; loja opcional. Linuxulator pode ser caminho leve complementar. | Custo honesto mitigado pela estratégia de leveza (D-17/RNF-15): bases **mínimas**, **baixadas só no primeiro uso de cada família**, **compartilhadas** entre contêineres, **dormindo e liberando memória**, **compressão/deduplicação** e **limpeza automática**; resta primeira abertura/baixa da base poder demorar, GPU pesada/jogo e hardware especial sofrerem e pacote quebrado ser possível. Nunca prometer "todo pacote do mundo". | Janela super leiga nome/desenho/**Instalar** → barra com frases de gente → **Pronto!**/**Abrir agora** e ícone, zero jargão (RF-58); desinstalar remove o contêiner **devolvendo o espaço**, perguntando guardar arquivos; terminais avançados atrás de confirmação; **lista honesta testada**; limite explicado antes (RF-48…RF-52, RF-58, RNF-15/RNF-16, RI-05, RI-24). |
 | **Programas selecionados, um de cada** | ✅ Só nossa camada | Seleção mínima de pacotes oficiais com justificativa registrada (RF-14…RF-20). | Programa favorito de alguém pode não ter pacote oficial ou não rodar isolado/Linux; entra pela loja/lista honesta, não por promessa. | Um de cada para o dia a dia; o resto pela loja. |
 | **Hardware se resolve sozinho** | ⚠️ Possível com limite | Dentro do hardware suportado, detectar e configurar é camada nossa: pacotes oficiais de driver gráfico (`drm-kmod` casado com o kernel), Wi-Fi por chip, som, USB (etapa 2, §2.8). A lista oficial de hardware compatível da versão é a referência. | Chip sem driver do fabricante/comunidade não ganha driver por configuração. Wi-Fi/GPU/Bluetooth recentes são o risco principal. | Lista de hardware suportado/testado no README; instalador detecta e **avisa antes** (RF-04); fora da lista, resposta honesta, não surpresa. |
 | **Driver para hardware não suportado** | ⛔ Não possível sem o fabricante | Driver é código de kernel; escrevê-lo ou remendar o kernel quebra D1/D2 e nos torna mantenedores. | — | Contribuir ao projeto FreeBSD ou esperar o suporte oficial (degraus RN-04); enquanto isso, avisar e, quando houver, modo de reserva (ex.: rede cabeada, vídeo básico). |
@@ -486,7 +486,7 @@ absoluto e não vira animação nossa sem trocar o bootloader, o que D1 proíbe.
 | **Atualizar sem nunca reiniciar / sem nunca quebrar** | ⛔ Não possível prometer | Troca de kernel/base exige reiniciar para valer; qualquer atualização pode falhar. O que existe oficialmente é o ponto de volta (ambientes de boot). | — | Prometer o que dá: aviso simples, ponto de volta antes, volta atrás em poucos cliques (RF-36/RF-37). Nunca "nunca quebra". |
 | **Contas do usuário comum (uma conta, elevação curta, root trancado)** | ✅ Só nossa camada | Conta comum, grupos/permissões e elevação com senha são mecanismos oficiais da base configurados pela camada (M1/M2/M6); janela de frase simples é nossa. Programa isolado sem admin sai do isolamento (Guardião/contêiner). | Senha fraca e aprovação sem ler continuam risco; recuperação de senha esquecida é guiada e limitada, sem atalho milagroso. | Foco inicial no usuário comum (D-18): uma conta, elevação só da ação, `root` sem login direto, família opcional com cofres separados (RF-59…RF-63, circuito 09). |
 | **Empresa (regras, aprovação remota, cadastro central)** | ⚠️ Possível com limite — **futuro, fora do escopo inicial** | Peças oficiais de contas/permissões existem, mas regra central, aprovação remota e cadastro único são produto próprio a desenhar e provar. | Pesaria no desenho simples do usuário comum se entrasse agora. | Registrado no circuito 09; só entra como decisão/entrega próprias aprovadas pelo criador, sem complicar a conta única. |
-| **Mudança complexa própria sem fork** | ⚠️ Possível com limite | Camada **M1 — Configuração** a **M8 — Wine invisível** e módulos separados nas portas oficiais permitem identidade/complexidade próprias mantendo kernel/base do fabricante; correção oficial troca a base e reaplica as peças. | Módulo precisa ser recompilado/testado a cada base; remendo excepcional cria manutenção enquanto existir. | Ordem obrigatória camada → módulo separado → contribuir ao fabricante → remendo mínimo isolado inevitável com dono/teste/revisão/plano de saída; teste automático a cada base e publicação só verde (RF-69/RF-70, modelo em `docs/arquitetura/modelo-sistema-proprio.md`). |
+| **Mudança complexa própria em fork suave** | ⚠️ Possível com limite | Camada **M1 — Configuração** a **M8 — Wine invisível** e módulos separados nas portas oficiais permitem identidade/complexidade próprias mantendo kernel/base do fabricante; correção oficial troca a base e reaplica as peças. | Módulo precisa ser recompilado/testado a cada base; remendo excepcional cria manutenção enquanto existir. | Ordem obrigatória camada → módulo separado → contribuir ao fabricante → remendo mínimo isolado inevitável com dono/teste/revisão/plano de saída; teste automático a cada base e publicação só verde (RF-69/RF-70, modelo em `docs/arquitetura/modelo-sistema-proprio.md`). |
 | **Programa Windows por Wine invisível (.exe/.msi, dois cliques)** | ⚠️ Possível com limite | Wine escondido na camada, configurado de fábrica: instala isolado no contêiner da aplicação, cria ícone, nenhuma tela/erro do Wine para leigo; a janela roda via **Xwayland** na sessão Wayland do M6. VM Windows invisível daria compatibilidade quase total, mas **só com licença do próprio usuário**. | Compatibilidade do Wine é parcial (jogo pesado, driver/serviço interno, anticópia tendem a falhar); **nunca distribuir Windows/Microsoft**; compartilhamento de tela, GPU e captura via Xwayland são pontos sensíveis. | Dois cliques instala e abre; lista honesta barra antes com mensagem simples e inclui o **teste de Xwayland** (tela/GPU/captura); terminal avançado atrás de confirmação (RF-53…RF-57, RF-68, RI-22/RI-23/RI-27). |
 
 > **Plano em partes (2026-12-28):** instalador nosso sobre ferramentas
@@ -513,7 +513,7 @@ absoluto e não vira animação nossa sem trocar o bootloader, o que D1 proíbe.
 6. **Cada linha ✅/⚠️ vira teste** na entrega correspondente (matriz
    requisito → teste, RNF-14): a matriz de viabilidade não é opinião, é o
    contrato do que cada entrega tem de provar.
-7. **Sistema próprio sem fork (D-23, 2026-12-29):** mudanças complexas na
+7. **Fork suave (sistema derivado) (D-23, 2026-12-29):** mudanças complexas na
    camada/módulos separados, contribuição ao fabricante quando genérico e
    remendo mínimo isolado só quando inevitável; correção oficial troca a
    base, reaplica as peças, passa em teste automático e só publica verde.
@@ -552,7 +552,7 @@ Fontes oficiais já registradas na etapa 2 (Handbook, manuais `linux(4)`,
 
 Antes de implementar cada linha, reconferir a fonte na versão fixada da
 base (`versoes.md`), como manda a etapa 2.
-> D24: matriz e decisões acima seguem o modelo de sistema próprio sem fork.
+> D24: matriz e decisões acima seguem o modelo de fork suave (sistema derivado).
 
 > **Bootloader amigável (D-24):** firmware pode aparecer primeiro; depois
 > logo animada silenciosa, Esc com detalhes/menu simples, recuperação

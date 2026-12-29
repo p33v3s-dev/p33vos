@@ -11,6 +11,6 @@ flowchart LR
     N2 --> N3["Pronto, abrir agora"]
 ```
 
-VM Linux é camada nossa; não exige fork do kernel/base (D24).
+VM Linux é camada nossa; não exige fork divergente do kernel/base (D24).
 
 **Ciclo de vida D26:** ISO/base correta Debian/Rocky de origem oficial verificada, inventário de versão/suporte, monitoramento de nova versão/correção crítica, reconstrução com ponto de volta, contêineres preservados/migrados, teste antes da troca e aviso simples. Nunca VM velha vulnerável esquecida.

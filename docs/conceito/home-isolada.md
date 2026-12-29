@@ -778,7 +778,7 @@ requisito → critério de aceite → teste.
 
 | ID | Requisito |
 |---|---|
-| HI-RNF-01 | **Base oficial sem fork:** bootloader e kernel do fabricante, sem fork; mecanismos oficiais primeiro e remendo só pela exceção D24. |
+| HI-RNF-01 | **Base oficial do fork suave:** bootloader e kernel do fabricante, em fork suave; mecanismos oficiais primeiro e remendo só pela exceção D24. |
 | HI-RNF-02 | **Simples como o Windows:** abrir, usar e fechar programa sem terminal, sem jargão e sem perguntas durante o uso; perguntas só ao abrir (permissão) e ao fechar (sincronização). |
 | HI-RNF-03 | **Desempenho em máquina comum:** abrir e fechar programa com caixa não pode ser perceptivelmente lento a ponto de incentivar desligar o recurso (medir e registrar os tempos). |
 | HI-RNF-04 | **Contenção de recursos:** cada caixa tem quota de disco e limites de recursos; um programa não enche o disco nem trava os outros. |

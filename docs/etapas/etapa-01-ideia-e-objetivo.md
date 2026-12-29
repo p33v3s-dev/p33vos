@@ -13,7 +13,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -103,11 +103,11 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | ID | Decisão |
 |---|---|
 | D-01 | Sistema **completo**, usando **kernel de outro sistema** (FreeBSD). |
-| D-02 | **Não dar suporte ao kernel.** Manter o **suporte do fabricante**: FreeBSD oficial como base, nossa camada por cima. Atualizar = **trocar a base** oficial e reaplicar nossas peças. **Ajuste D-23:** remendo só mínimo isolado quando inevitável, nunca fork. |
+| D-02 | **Não dar suporte ao kernel.** Manter o **suporte do fabricante**: FreeBSD oficial como base, nossa camada por cima. Atualizar = **trocar a base** oficial e reaplicar nossas peças. **Ajuste D-23/D-26:** fork suave colado no oficial; remendo só mínimo isolado quando inevitável, nunca fork divergente. |
 | D-03 | Recurso novo pode vir **nativo em degraus**, nesta ordem: (1) camada; (2) módulo separado nas portas oficiais; (3) pacote oficial/contribuir ao fabricante; (4) remendo mínimo isolado inevitável (D-23). **Fork divergente proibido.** |
 | D-04 | **Suporte Linux configurado de fábrica**, com **lista honesta de compatibilidade**. Motivo vivido: o criador sofreu tentando usar o Edge; não foi simples. Não prometer o que não funciona. **Caminho atualizado em 2026-12-28 (D-15): VM invisível Debian/Rocky + contêiner por aplicação; Linuxulator só complementar.** |
 | D-05 | **Tão simples como o Windows:** nenhum log de inicialização visível (**Esc** mostra detalhes); **dois cliques abre**; instalador **só interface gráfica**, próximo/próximo/concluir; atualização simples; **hardware se resolve sozinho**. |
-| D-06 | **Sem virar fork de bootloader/kernel** — configuração, nossa camada e módulos separados nas portas oficiais; remendo só pela exceção mínima isolada de D-23. |
+| D-06 | **Fork suave de bootloader/kernel, sem virar fork divergente** — configuração, nossa camada e módulos separados nas portas oficiais; remendo só pela exceção mínima isolada de D-23. |
 | D-07 | **Bem limpo, poucos programas selecionados — um de cada:** navegador; arquivos/fotos/música/vídeo do KDE; documentos; PDF; loja; atualizações/configurações. |
 | D-08 | Ambiente gráfico: **KDE Plasma**, em **sessão Wayland desde o nascimento** (ajuste de 2026-12-29, D-22: Plasma 6.8 é só Wayland). |
 | D-09 | **Home isolada por programa:** temporária por padrão, permanente opcional; isolamento **nos dois sentidos**; **sincronizar tudo ou parte antes de destruir**; recuperação **pela porta oficial** (nunca por atalho que fure o isolamento). **Ajuste de 27/12/2026:** a home isolada nasce como **cópia da estrutura da home principal** (pastas, configurações comuns, fontes, tema, idioma) **sem compartilhar o sensível** — documentos, fotos, senhas, chaves, histórico e arquivos pessoais nunca copiam por padrão, por lista segura de fábrica ajustável pelo usuário; escrita fica na cópia até a sincronização aprovada. |
@@ -123,9 +123,10 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-20 | **Referência dos módulos em tudo (2026-12-28):** M1, M2 … M8 nunca sem referência — legenda com nome e link de cada módulo logo após o título de **todo arquivo de documentação**, tabela completa (código, nome, função simples, `src/`, circuito) nos documentos principais e primeira citação sempre com o nome junto (ex.: M5 — Guardião), para entender sem caçar o que é cada M. |
 | D-21 | **Super profissional e super completo (2026-12-28):** padrão de grande empresa em todo o projeto — governança e qualidade em `docs/governanca-e-qualidade/` (riscos com dono/resposta, pirâmide de testes e portões, segurança/privacidade, acessibilidade/idiomas, suporte/manutenção, versionamento/releases/rollback, rastreabilidade decisão → requisito → circuito → módulo → prova), coerência total entre etapas/circuitos/requisitos/módulos, nada inventado e limites honestos. |
 | D-22 | **Premissas conferidas nas fontes oficiais (2026-12-29):** o **pkgbase** (sistema base empacotado) é o **método de instalação recomendado** do FreeBSD 15.2 — **M2 — Instalador** e **M4 — Atualizador** nascem com pkgbase como caminho principal (base e programas pelo mesmo gerenciador, ponto de volta ZFS antes) e `freebsd-update` só como transição. O **KDE Plasma 6.8 é exclusivo Wayland** (6.7 foi o último com sessão X11; ports em 6.8.4 desde 01/12/2026) — **M6 — Perfil KDE** nasce em sessão Wayland, login **SDDM sob KWin Wayland**, e **M8 — Wine invisível**/programas X11 rodam via **Xwayland** com teste na lista honesta; nunca prometer sessão X11. Base 15.2 com suporte até **30/09/2027**, série 15 até **31/12/2029**. Fontes oficiais na etapa 2 (§2.1/§2.2). |
-| D-23 | **Sistema próprio mantendo atualizações oficiais (2026-12-29):** identidade e mudanças complexas próprias sem fork divergente nem suporte eterno. Ordem: camada **M1 — Configuração** a **M8 — Wine invisível** → módulo separado nas portas oficiais do kernel → pacote oficial/contribuição ao fabricante → remendo mínimo isolado só quando inevitável, inventariado com dono, teste, revisão e plano de saída. Correção oficial chega trocando a base, reaplicando as peças e passando em teste automático; publicar só verde. Detalhe em `docs/arquitetura/modelo-sistema-proprio.md`. |
+| D-23 | **Fork suave (sistema derivado) com suporte do FreeBSD oficial (2026-12-29):** identidade e mudanças complexas próprias em fork suave, nunca fork divergente nem suporte eterno. Ordem: camada **M1 — Configuração** a **M8 — Wine invisível** → módulo separado nas portas oficiais do kernel → pacote oficial/contribuição ao fabricante → remendo mínimo isolado só quando inevitável, inventariado com dono, teste, revisão e plano de saída. Correção oficial chega trocando a base, reaplicando as peças e passando em teste automático; publicar só verde. Detalhe em `docs/arquitetura/modelo-sistema-proprio.md`. |
 | D-25 | **Ciclo de vida das bases Linux (2026-12-29):** VM criada com ISO/base correta Debian/Rocky de origem oficial verificada; monitoramento de nova versão e correção crítica; reconstrução segura com ponto de volta quando atualizar no lugar não bastar; contêineres preservados/migrados; aviso simples; nunca VM velha vulnerável esquecida. |
 | D-24 | **Bootloader amigável (2026-12-29):** cara nossa sobre o bootloader oficial — logo animada, silencioso, **Esc** com detalhes e menu simples (Continuar, Ver detalhes, Voltar à versão anterior, Desligar), teclado e passagem limpa ao login. Firmware pode aparecer antes, limite declarado. Configuração oficial primeiro; peça separada testada se não bastar; remendo só pela exceção D-23. |
+| D-26 | **Nome do modelo: fork suave (sistema derivado) (2026-12-29):** o desenho de D-23 passa a se chamar **fork suave (sistema derivado) com suporte do FreeBSD oficial mantido** — cópia nossa colada na base oficial, correções/versões do fabricante trazidas para dentro, peças reaplicadas e testadas, mudanças pequenas separadas e documentadas, contribuir de volta e nunca afastar até virar suporte eterno. Muda o nome, não o desenho. |
 | D-14 | **Documentação completa para leigo:** manual fora do código, **mapa de pastas/arquivos**, código comentado passo a passo, **telas no README**, **login/senha de teste** (demonstração) no README, **limitações e requisitos** também no README. |
 
 > Observação de privacidade: documentos públicos falam apenas “o criador”,
@@ -151,7 +152,7 @@ pacote ou driver.
 
 Pense em camadas, como um bolo:
 
-1. **Base oficial FreeBSD sem fork** — kernel + sistema base do fabricante,
+1. **Base oficial FreeBSD do fork suave** — kernel + sistema base do fabricante,
    instalada e atualizada por **pkgbase** (base empacotada, método
    recomendado do fabricante na 15.2; D-22). É quem recebe correções e
    suporte do fabricante (D-02) — 15.2 até 30/09/2027, série 15 até 31/12/2029.
@@ -170,7 +171,7 @@ reaplica a nossa camada — em vez de manter um kernel remendado por nós.
 ```mermaid
 flowchart TB
     U["Pessoa comum<br/>só quer usar"] --> P["P4UOS<br/>nossa camada simples e privada"]
-    P --> F["FreeBSD oficial sem fork<br/>suporte do fabricante"]
+    P --> F["FreeBSD oficial, em fork suave<br/>suporte do fabricante"]
     P --> H[("Home oficial — cofre")]
     P --> I[("Cada programa isolado<br/>sem admin")]
     CR["O criador<br/>aprova e testa"] --> P

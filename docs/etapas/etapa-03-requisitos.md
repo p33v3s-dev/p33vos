@@ -20,7 +20,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RN-07 | Projeto de **aprendizado, não vender** | D-13 | README/manual declaram o propósito; nenhum canal de venda |
 | RN-08 | Publicar só com aprovação do criador, mostrando antes; ISO como asset de release **sem compactar**, com SHA256 e guia de teste | D-10, D-14 | Checklist de publicação conferido item a item |
 | RN-09 | No GitHub vai **só o trabalho próprio (< 1 GB)**; ISO de release respeita o **limite de 2 GiB** por arquivo | D-10 | Tamanho do repositório e da ISO medidos e registrados a cada release |
-| RN-12 | **Sistema próprio sem fork:** mudança complexa mora na camada/módulo separado; correção oficial troca a base, reaplica peças e só publica com teste automático verde | D-23 | Troca simulada de base com inventário, reaplicação e portão verde/vermelho provados |
+| RN-12 | **Fork suave (sistema derivado):** cópia nossa colada na base oficial; mudança complexa mora na camada/módulo separado; correção/versão oficial é trazida para dentro, reaplica peças e só publica com teste automático verde; nunca afastar até virar suporte eterno | D-23, D-26 | Troca simulada de base com inventário, reaplicação e portão verde/vermelho provados |
 | RN-10 | Documentos públicos falam só “o criador” (exceção: copyright da LICENSE, se publicado) | D-14 | Varredura de nome pessoal antes de publicar: zero ocorrências fora da exceção |
 
 ## 3. Requisitos funcionais (RF)
@@ -196,7 +196,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RNF-03 | **Leve e limpo:** poucos programas, um de cada; nada “por via das dúvidas” | Essencial | D-07 | Inventário de pacotes da ISO revisado a cada release (RF-20) |
 | RNF-04 | **Segurança por isolamento:** programa comprometido não alcança a home real nem a home de outro programa | Essencial | D-09 | Testes RF-29/RF-30 + tentativa de leitura cruzada entre programas |
 | RNF-05 | **Privacidade:** nenhum dado da pessoa sai da máquina sem ação explícita dela | Essencial | D-09, D-13 | Revisão de serviços de rede da camada; lista do que conecta e por quê |
-| RNF-06 | **Atualizável sem virar fork:** camada/módulos separados e reaplicáveis sobre base nova; remendo excepcional mínimo e inventariado | Essencial | D-02, D-03, D-23 | RN-03/RN-12 testados a cada troca de base |
+| RNF-06 | **Atualizável como fork suave, sem virar fork divergente:** camada/módulos separados e reaplicáveis sobre base nova; remendo excepcional mínimo e inventariado | Essencial | D-02, D-03, D-23 | RN-03/RN-12 testados a cada troca de base |
 | RNF-19 | **Premissas conferidas nas fontes oficiais:** método de instalação/atualização da base, sessão gráfica e datas de suporte da base fixada são reconferidos no anúncio/relatório oficial a cada troca de base e registrados com fonte e data (`versoes.md`); premissa velha em documento é defeito | Essencial | D-22 | Conferência registrada por troca de base; conferidor reprova premissa velha conhecida; datas 15.2 até 30/09/2027 e série 15 até 31/12/2029 em `versoes.md` |
 | RNF-07 | **Rollback real:** voltar atrás funciona, não é só promessa | Essencial | D-05 | RF-37 simulado e registrado |
 | RNF-08 | **Honestidade:** toda promessa pública (Linux, hardware, telas) tem teste por trás | Essencial | D-04, D-14 | RF-27/RF-24/RF-44 conferidos contra evidências |
@@ -217,7 +217,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | ID | O sistema **não** deve… | Origem | Como se verifica |
 |---|---|---|---|
 | RI-01 | …alterar kernel/bootloader por conveniência ou sem inventário; configuração, camada e módulo separado primeiro | D-06, D-23 | RN-01/RF-69: inventário completo e degrau registrado |
-| RI-02 | …dar suporte eterno ao kernel, manter base paralela ou virar fork disfarçado | D-02, D-03, D-23 | RN-02/RN-04/RNF-20; crescimento de remendo bloqueia e volta ao criador |
+| RI-02 | …dar suporte eterno ao kernel, manter base paralela ou virar fork divergente disfarçado | D-02, D-03, D-23 | RN-02/RN-04/RNF-20; crescimento de remendo bloqueia e volta ao criador |
 | RI-03 | …exigir terminal da pessoa comum para instalar, usar, atualizar ou sincronizar | D-05 | RNF-01 |
 | RI-04 | …mostrar log de inicialização no uso normal | D-05 | RF-07 |
 | RI-05 | …prometer “roda tudo de Linux” ou compatibilidade total | D-04 | RF-27: só entra na lista o que foi testado |
@@ -244,7 +244,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RI-27 | …prometer **sessão X11**, tratar `freebsd-update` como caminho principal, descrever pkgbase como “ainda em evolução”, ou anunciar programa X11/Wine sem o teste de Xwayland (tela/GPU/captura) na lista honesta | D-22 | RF-67/RF-68; varredura da documentação e conferidor sem premissa velha |
 | RI-28 | …segurar correção de segurança oficial porque peça nossa quebrou, publicar base nova sem teste automático verde, ou manter remendo sem dono/teste/revisão/plano de saída | D-23 | RF-70/RNF-20: portão automático e inventário por release |
 | RI-30 | …deixar VM/base Linux velha, sem suporte ou com correção crítica pendente esquecida, usar ISO/base de origem não verificada, ou refazer VM apagando contêiner/arquivo sem migração e ponto de volta | D-25 | RF-72: inventário de versão/suporte/correções, origem verificada e migração provada |
-| RI-29 | …prometer apagar a tela do firmware, esconder recuperação/voltar versão atrás do boot bonito, ou trocar o bootloader por fork sem passar pelos degraus D-23 | D-24 | RF-71: Esc/menu/recuperação provados; guia declara firmware e Secure Boot |
+| RI-29 | …prometer apagar a tela do firmware, esconder recuperação/voltar versão atrás do boot bonito, ou trocar o bootloader por fork divergente sem passar pelos degraus D-23 | D-24 | RF-71: Esc/menu/recuperação provados; guia declara firmware e Secure Boot |
 | RI-24 | …encher a ISO/disco com bases Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -266,7 +266,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | CU-13 | Usar programa Windows da lista (dois cliques no .exe/.msi, sem ver o Wine) | Pessoa usuária | RF-53…RF-57, RF-68 (Xwayland) |
 | CU-14 | Aprovar ação de administrador com a senha, só naquele momento | Pessoa usuária | RF-59…RF-62, RNF-17, RI-25 |
 | CU-15 | Usar conta de família com cofre próprio (opcional) | Família | RF-63 |
-| CU-16 | Integrar base/correção oficial nova sem virar fork | Mantenedor/criador | RN-12, RF-69, RF-70, RNF-20, RI-28 |
+| CU-16 | Integrar base/correção oficial nova no fork suave | Mantenedor/criador | RN-12, RF-69, RF-70, RNF-20, RI-28 |
 
 ```mermaid
 flowchart LR
@@ -319,7 +319,7 @@ flowchart LR
 | D-22 premissas oficiais: pkgbase principal + sessão Wayland | RN-11, RF-67, RF-68, RNF-19, RI-27 (e RF-38 atualizado) |
 | D-25 ciclo de vida das bases Linux | RF-48…RF-52, RF-72, RI-30, CU-16 |
 | D-24 bootloader amigável | RF-07, RF-08, RF-71, RI-19, RI-29, CU-02, CU-03 |
-| D-23 sistema próprio com atualizações oficiais | RN-01, RN-02, RN-04, RN-12, RF-69, RF-70, RNF-06, RNF-20, RI-01, RI-02, RI-28, CU-16 |
+| D-23/D-26 fork suave (sistema derivado) com suporte oficial | RN-01, RN-02, RN-04, RN-12, RF-69, RF-70, RNF-06, RNF-20, RI-01, RI-02, RI-28, CU-16 |
 
 ## 9. Fora de escopo desta etapa
 
@@ -327,6 +327,6 @@ Desenho de telas, escolha exata de pacotes/versões, desenho da home isolada
 (dataset × jail por programa), estratégia final de tamanho da ISO e nome
 definitivo são das etapas 4–7 (conceitual, lógico, físico, planejamento) —
 sempre mostrando ao criador e só implementando depois do “pode”.
-> D24: requisitos RN-12/RF-69/RF-70/RNF-20/RI-28 registram o modelo de sistema próprio sem fork.
+> D24/D27: requisitos RN-12/RF-69/RF-70/RNF-20/RI-28 registram o modelo de fork suave (sistema derivado).
 
 > D26: nunca VM velha vulnerável esquecida.

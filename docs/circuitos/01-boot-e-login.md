@@ -17,11 +17,11 @@ Wayland** — o Plasma 6.8.4 dos pacotes oficiais é exclusivo Wayland
 (D23/RF-68); programa X11 antigo roda via Xwayland. É o **bootloader amigável (D25)**: cara nossa sobre o bootloader oficial,
 com menu simples no Esc e passagem limpa ao login. Configuração oficial
 primeiro; peça separada testada a cada base se não bastar; remendo só
-mínimo isolado inevitável pela exceção D24 — nunca fork.
+mínimo isolado inevitável pela exceção D24 — nunca fork divergente.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -124,7 +124,7 @@ stateDiagram-v2
    beleza; falha de boot cai em mensagem simples com esse caminho.
 5. **Passagem limpa ao login:** sem piscar para texto técnico, sem menu
    oficial cru e sem quebrar a sessão Wayland do **M6 — Perfil KDE**.
-6. **Construção sem fork:** configuração/tema oficiais primeiro; se não
+6. **Construção do fork suave:** configuração/tema oficiais primeiro; se não
    bastarem, peça separada nossa testada a cada base nova; remendo só
    mínimo isolado inevitável, inventariado pela exceção D24.
 

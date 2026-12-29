@@ -14,11 +14,11 @@ Mostrar, em um único desenho, como o usuário, os módulos da nossa camada
 (M1 configuração, M2 instalador, M3 loja, M4 atualizador, M5 Guardião,
 M6 perfil KDE, M7 Linux, M8 Windows/Wine invisível) e a base FreeBSD oficial se relacionam — e onde
 ficam as duas fronteiras sagradas: a **home oficial (o cofre)** e a
-**base oficial sem fork divergente**.
+**base oficial do fork suave divergente**.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|

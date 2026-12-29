@@ -34,7 +34,7 @@ rm -rf arvore && mkdir arvore
 xorriso -osirrox on -indev "$ISO_BASE" -extract / arvore >/dev/null 2>&1
 chmod -R u+w arvore
 
-# 4) hash oficial de kernel e bootloader (inventário sem fork, D24)
+# 4) hash oficial de kernel e bootloader (inventário do fork suave, D24)
 hash_base() {
   # kernel e loader oficiais dentro da imagem
   find arvore/boot -maxdepth 2 -type f \( -name kernel -o -name loader.efi -o -name boot1.efi \) \
@@ -49,7 +49,7 @@ cp "$RAIZ/src/m1-configuracao/camada/etc/rc.conf.d/p4uos" arvore/etc/rc.conf.d/p
 cp "$RAIZ/src/m1-configuracao/camada/boot/loader.conf.d/p4uos.conf" arvore/boot/loader.conf.d/p4uos.conf
 cat > arvore/usr/local/etc/p4uos/identidade.txt <<'EOF'
 P4UOS — Private for you OS (MVP liga e entra)
-Base: FreeBSD 15.2-RELEASE oficial, sem fork divergente (D24).
+Base: FreeBSD 15.2-RELEASE oficial, nunca fork divergente (D24).
 Camada: M1 configuração + M6 perfil KDE (demonstração).
 EOF
 cp "$RAIZ/assets/conceito/conceito-p4uos-v2.png" arvore/usr/local/etc/p4uos/conceito-p4uos-v2.png

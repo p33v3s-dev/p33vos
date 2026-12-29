@@ -68,8 +68,8 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `assets/conceito/conceito-sistema.png` | arte conceitual própria (nunca substituir) | sim |
 | `docs/README.md` | guia da pasta | sim |
 | `docs/arquitetura/README.md` | guia da pasta | sim |
-| `docs/arquitetura/circuitos-logicos.md` | arquitetura e modelo de sistema próprio sem fork | sim |
-| `docs/arquitetura/modelo-sistema-proprio.md` | sistema próprio sem fork, atualizações oficiais (D24) | sim |
+| `docs/arquitetura/circuitos-logicos.md` | arquitetura e modelo de fork suave (sistema derivado) | sim |
+| `docs/arquitetura/modelo-sistema-proprio.md` | fork suave (sistema derivado), atualizações oficiais (D24) | sim |
 | `docs/circuitos/00-circuito-geral.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/01-boot-e-login.md` | circuito do projeto (parte dedicada) | sim |
 | `docs/circuitos/02-instalador.md` | circuito do projeto (parte dedicada) | sim |

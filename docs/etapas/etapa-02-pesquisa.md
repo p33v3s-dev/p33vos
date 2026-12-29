@@ -19,7 +19,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 
 ## 2. Evidências por tema
 
-### 2.1 Base oficial sem fork e atualização trocando a base (D-01, D-02)
+### 2.1 Base oficial do fork suave e atualização trocando a base (D-01, D-02)
 
 - O FreeBSD é um sistema completo (kernel + base) mantido pelo projeto
   FreeBSD; a documentação oficial cobre instalação, uso diário e atualização
@@ -84,7 +84,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
   **M4 — Atualizador** nascerem com **pkgbase como caminho principal**
   (base + programas juntos pelo mesmo `pkg`, **ponto de volta ZFS antes** de
   atualizar), reaplicando a camada e com ambiente de boot/snapshot para
-  rollback. Isso reforça, não enfraquece, a regra da base oficial sem fork.
+  rollback. Isso reforça, não enfraquece, a regra da base oficial do fork suave.
 
 ### 2.2 KDE Plasma por pacote oficial, sessão Wayland (D-07, D-08, D-22)
 
@@ -332,7 +332,7 @@ implementar, reconferir cada capítulo na versão atual** no portal oficial.
 O caminho “base oficial + pacotes oficiais + nossa camada/módulos separados”
 é viável e coerente com D-01…D-14, com a conferência de premissas D-22
 (pkgbase principal, sessão Wayland) e com o modelo D-23 de sistema próprio
-sem fork: remendo só mínimo isolado inevitável, teste automático a cada
+em fork suave: remendo só mínimo isolado inevitável, teste automático a cada
 base nova e contribuição ao fabricante quando genérico. Os três limites que mandam no desenho são:
 **hardware suportado**, **compatibilidade Linux parcial** e **tamanho da
 ISO**. A etapa 3 transforma isso em requisitos testáveis — incluindo os
@@ -340,7 +340,7 @@ requisitos inversos (o que o sistema **não** deve fazer/promete­r).
 
 ### Bootloader amigável — evidência e limite (D-24)
 
-A abertura amigável não exige fork: configuração/tema do loader oficial são
+A abertura amigável não exige fork divergente: configuração/tema do loader oficial são
 o primeiro degrau; se a cara desejada (logo animada, menu simples no Esc,
 recuperação visível e passagem limpa ao login) não couber, usa-se peça
 separada nossa testada a cada base, e remendo só mínimo isolado inevitável

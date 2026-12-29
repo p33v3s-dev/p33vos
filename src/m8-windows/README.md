@@ -11,4 +11,4 @@ flowchart LR
     N2 --> N3["Contêiner isolado e ícone<br/>janela via Xwayland"]
 ```
 
-Wine invisível é camada nossa; não exige fork do kernel/base (D24).
+Wine invisível é camada nossa; não exige fork divergente do kernel/base (D24).

@@ -13,7 +13,7 @@ Qualidade aqui é prova, não adjetivo: nada publica sem teste registrado e volt
 | Roteiro leigo | Pessoa sem informática instala/abre/desinstala sem ajuda técnica | Toda tela nova ou mudada |
 | Lista honesta | Linux/Windows/hardware: só entra o provado, incluindo Xwayland (tela/GPU/captura) | Toda release |
 | Premissas oficiais | Método da base (pkgbase), sessão gráfica (Wayland) e datas de suporte reconferidos nas fontes oficiais | Toda troca de base (RNF-19) |
-| Troca de base sem fork | Base oficial nova + camada + módulos separados + remendos ainda justificados; boot, circuitos e regressão automáticos; inventário sem divergência silenciosa | Toda base/correção oficial (RF-69/RF-70) |
+| Troca de base do fork suave | Base oficial nova + camada + módulos separados + remendos ainda justificados; boot, circuitos e regressão automáticos; inventário sem divergência silenciosa | Toda base/correção oficial (RF-69/RF-70) |
 
 Portões de qualidade: CI/conferidor verde, teste automático de troca de base verde, captura real comparada ao conceito, SHA256 da ISO, changelog e mapa atualizados, aprovação do criador sobre o artefato testado. Falhou um portão, não publica — corrige ou volta atrás.
 

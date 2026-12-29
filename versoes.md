@@ -13,7 +13,7 @@
 | Bases Debian/Rocky (M7) | ISO/base correta a fixar na entrega 5; vigiar nova versão/correção crítica/fim de suporte (D26/RF-72) | origens oficiais Debian/Rocky, assinatura/hash verificados | lista honesta + reconstrução/migração/volta atrás provadas; nunca VM velha vulnerável esquecida |
 
 Kernel e bootloader são os oficiais dessa base; cara do bootloader é nossa
-sobre o oficial (D25), sem fork e com remendo só pela exceção D24. Nunca
+sobre o oficial (D25), em fork suave e com remendo só pela exceção D24. Nunca
 distribuir Windows/Microsoft: VM Windows só com licença do usuário. Atualizar a
 base é mudança registrada aqui e no CHANGELOG, testada, com volta atrás —
 incluindo reconferir método recomendado (pkgbase), sessão gráfica (Wayland)

@@ -20,7 +20,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -111,7 +111,7 @@ gerado no mapa do projeto e nunca editado à mão.
 
 ## 3. Build da ISO sem virar fork da base
 
-O build monta a imagem em camadas, e a prova de inventário da base sem fork faz
+O build monta a imagem em camadas, e a prova de inventário da base em fork suave faz
 parte do próprio build:
 
 1. **Obter a base oficial** na versão fixada, da fonte oficial, conferindo o
@@ -246,7 +246,7 @@ com rastreabilidade requisito → teste e CI verde antes de qualquer merge:
 | **Integração** (`tests/integracao/`) | Módulos conversando pelos contratos da etapa 5 | Loja instala → Guardião cria pasta isolada; atualizador cria ponto de volta ZFS, atualiza pelo pkgbase e volta atrás; login SDDM sob KWin Wayland e programa X11/Wine via Xwayland |
 | **E2E na ISO** (`tests/e2e/`) | O circuito inteiro, como o usuário vive | Sobe a ISO: boot silencioso → Esc mostra detalhes → login na conta única comum (SDDM sob KWin Wayland) → desktop limpo em sessão Wayland → dois cliques abre programa isolado sem admin → sincroniza arquivo → loja instala → ação admin pede senha com frase simples e o poder acaba → atualiza pelo pkgbase com ponto de volta ZFS → programa X11/Wine de teste abre via Xwayland (tela/GPU/captura conferidos); login direto como root recusado |
 | **Conferências de build** | Fronteira da base e artefato íntegro | Inventário base/camada/módulos/remendos; hash oficial como regra; SHA256 da ISO; links e mapa conferidos |
-| **Troca de base** | Atualização oficial sem fork | Base nova + peças reaplicadas; boot/circuitos/regressão automáticos; verde publica, vermelho bloqueia (RF-70) |
+| **Troca de base** | Atualização oficial do fork suave | Base nova + peças reaplicadas; boot/circuitos/regressão automáticos; verde publica, vermelho bloqueia (RF-70) |
 | **Teste do criador** | A experiência real, no painel e/ou na máquina dele | Abrir, ver, parar, reiniciar o painel; instalar e usar; só publica com o "pode" dele |
 
 Critérios de passagem: CI verde, e2e do circuito completo verde, captura real
@@ -265,7 +265,7 @@ não publica, com rollback para a última tag boa se algo já tiver ido ao ar.
 - Base fixada com evidência (`versoes.md`) e demais versões **a fixar**
   na entrega correspondente (seção 1), sem fingir prova que não existe.
 - Árvore de pastas completa (seção 2) e build da ISO que prova a fronteira
-  da base sem fork (seção 3).
+  da base em fork suave (seção 3).
 - Critério e desenho inicial dos programas selecionados (seção 4).
 - Regras de segurança (seção 5), moradia da documentação (seção 6) e plano de
   testes com rastreabilidade (seção 7) — insumos diretos das entregas e dos

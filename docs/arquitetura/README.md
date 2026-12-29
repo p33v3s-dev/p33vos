@@ -8,17 +8,17 @@ geral, boot/login, instalador, home isolada/Guardião, sincronização,
 atualização, Linux, contratos/fronteiras, Windows e contas/segurança). `circuitos-logicos.md` fica
 como apontamento para o caminho antigo. A etapa 5 é o documento-mãe.
 
-**Sistema próprio com atualizações oficiais (D24):**
+**Fork suave (sistema derivado) com suporte oficial (D24):**
 [`modelo-sistema-proprio.md`](modelo-sistema-proprio.md) — mudanças complexas
 na camada **M1 — Configuração** a **M8 — Wine invisível** ou em módulos
 separados nas portas oficiais do kernel; remendo mínimo isolado só quando
 inevitável; correção oficial trocando a base, com teste automático e
-publicação só verde, sem fork divergente nem suporte eterno.
+publicação só verde, em fork suave, nunca fork divergente nem suporte eterno.
 
 ```mermaid
 flowchart LR
     N0["Etapa 5, documento-mãe"] --> N1["Circuitos dedicados"]
-    N0 --> N4["Modelo de sistema próprio<br/>atualizações oficiais"]
+    N0 --> N4["Modelo de fork suave (sistema derivado)<br/>atualizações oficiais"]
     N1 --> N2["Um documento por circuito"]
     N2 --> N3["Diagrama e rastreabilidade"]
 ```

@@ -10,7 +10,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -64,7 +64,7 @@ Parte 1 instalador nosso sobre ferramentas oficiais →
 nas portas oficiais → [Linux](06-linux.md), [home isolada](03-home-isolada-guardiao.md)
 e [Windows/Wine invisível](08-windows.md). Base completa e oficial, sem
 suporte eterno nosso; remendo só mínimo isolado inevitável (D24). Detalhe
-na etapa 7, seção 2.1 e no [modelo de sistema próprio](../arquitetura/modelo-sistema-proprio.md).
+na etapa 7, seção 2.1 e no [modelo de fork suave (sistema derivado)](../arquitetura/modelo-sistema-proprio.md).
 
 ## Rastreabilidade
 

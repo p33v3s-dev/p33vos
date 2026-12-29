@@ -7,7 +7,7 @@ Cada decisão do criador precisa ser encontrável em requisito, circuito, módul
 | Decisão | Requisitos | Circuito | Módulos | Prova |
 |---|---|---|---|---|
 | Base oficial, suporte do fabricante | RN-01…RN-03, RI-01, RI-02 | 00, 07 | M1 — Configuração | Inventário da fronteira, troca de base em VM |
-| Sistema próprio com atualizações oficiais (D24) | RN-12, RF-69, RF-70, RNF-20, RI-28 | 05, 07 | M1 — Configuração · M4 — Atualizador | Degrau por mudança; base nova + peças com teste automático verde; remendo com ciclo de vida |
+| Fork suave (sistema derivado) com suporte oficial (D24/D27) | RN-12, RF-69, RF-70, RNF-20, RI-28 | 05, 07 | M1 — Configuração · M4 — Atualizador | Degrau por mudança; base nova + peças com teste automático verde; remendo com ciclo de vida |
 | Simples como o Windows, dois cliques | RF-01…RF-13, RNF-01, RNF-02 | 01, 02 | M2 — Instalador · M6 — Perfil KDE | Roteiro leigo sem terminal |
 | Home isolada, cópia sem o sensível | RF-29…RF-35, RF-47, RI-08, RI-18 | 03, 04 | M5 — Guardião | Leitura cruzada negada, sincronização aprovada |
 | Atualização com volta atrás | RF-36…RF-38, RNF-07 | 05 | M4 — Atualizador · M3 — Loja | Atualização quebrada simulada |

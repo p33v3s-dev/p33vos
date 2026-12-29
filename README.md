@@ -10,9 +10,11 @@
 > nova antes dessa leitura e aprovação. Nome: **P4UOS**.
 
 Um sistema de desktop para o dia a dia, **simples como o Windows**, construído
-por cima do **FreeBSD oficial**: kernel, bootloader e base originais — assim
-o suporte do fabricante continua valendo. É um **sistema próprio** sem virar
-fork divergente: mudanças complexas moram na nossa camada ou em módulos
+como **fork suave (sistema derivado) do FreeBSD oficial**: cópia nossa sempre
+colada na base oficial — kernel, bootloader e base do fabricante — assim o
+suporte do fabricante continua valendo e correção/versão nova dele é trazida
+para dentro, com nossas peças reaplicadas e testadas. É um **sistema próprio**
+sem virar fork divergente: mudanças complexas moram na nossa camada ou em módulos
 separados nas portas oficiais do kernel; remendo só mínimo, isolado e
 inevitável, inventariado e testado a cada base nova. A nossa parte é uma
 camada por cima: configuração pronta, desktop KDE limpo em
@@ -54,13 +56,13 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 > **plano em partes** aprovado em 2026-12-28: instalador nosso sobre
 > ferramentas oficiais → **bootloader amigável** (cara nossa sobre o
 > oficial) → kernel configurado/módulos separados, base completa e oficial,
-> sem fork nem suporte eterno nosso.
+> em fork suave, sem suporte eterno nosso.
 > **Nada se cria antes de estar tudo redondo e aprovado.**
 >
-> **🧭 Sistema próprio, atualizações oficiais (D24):** [modelo de sistema próprio](docs/arquitetura/modelo-sistema-proprio.md)
+> **🧭 Fork suave (sistema derivado), suporte oficial mantido (D24):** [modelo de fork suave (sistema derivado)](docs/arquitetura/modelo-sistema-proprio.md)
 > — mudanças complexas na camada/módulos separados, remendo mínimo isolado
 > só quando inevitável, contribuição ao fabricante e correção oficial
-> trocando a base com teste automático, sem fork nem suporte eterno.
+> trocando a base com teste automático, em fork suave, sem suporte eterno.
 >
 > **📖 Manual para leigo:** [manual do P4UOS](docs/manual/README.md) —
 > o sistema explicado em linguagem simples, com ordem de leitura.
@@ -85,7 +87,7 @@ documentação — circuitos, etapas e manual — para entender vendo.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -146,7 +148,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   pelo **pkgbase** (o método recomendado do fabricante), com **ponto de
   volta ZFS antes** e volta atrás se algo der errado. Correção de segurança
   oficial entra trocando a base e reaplicando nossas peças, com teste
-  automático antes de publicar — sem fork divergente nem suporte eterno.
+  automático antes de publicar — em fork suave, nunca fork divergente nem suporte eterno.
 - **Programas Linux com dois cliques, leve e super amigável**: baixou um
   `.deb` ou `.rpm`, clicou duas vezes e aparece só o nome/desenho do
   programa com um botão grande **Instalar**; barrinha com frases de gente,
@@ -189,8 +191,9 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 
 ## O que o sistema não faz (não-objetivos)
 
-- **Não é um fork divergente do FreeBSD**: não mantém kernel/base próprios
-  em paralelo nem suporte eterno. Mudança complexa mora na camada ou em
+- **Não é um fork divergente do FreeBSD**: é fork suave (sistema derivado)
+  colado na base oficial; não mantém kernel/base próprios afastados em
+  paralelo nem suporte eterno. Mudança complexa mora na camada ou em
   módulo separado nas portas oficiais; remendo só mínimo, isolado,
   inevitável, inventariado, testado a cada base e com plano de saída.
 - **Não roda "tudo de Linux" nem "tudo de Windows"**: as camadas de
@@ -242,12 +245,12 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 | [`docs/etapas/etapa-05-projeto-logico.md`](docs/etapas/etapa-05-projeto-logico.md) | Módulos e interfaces (configuração, instalador, loja, atualizador, Guardião da home isolada, perfil KDE, compatibilidade Linux/Windows), fluxos e ADRs. |
 | [`docs/etapas/etapa-06-projeto-fisico.md`](docs/etapas/etapa-06-projeto-fisico.md) | Tecnologias e versões fixadas/a fixar, estrutura de pastas completa, build da ISO sem tocar kernel/bootloader, pacotes selecionados, segurança e plano de testes. |
 | [`docs/etapas/etapa-07-planejamento.md`](docs/etapas/etapa-07-planejamento.md) | Entregas pequenas (MVP em diante), critérios de aceite, publicação (ISO só como asset da release, sem compactar), painel de teste e documentação completa. |
-| [`docs/arquitetura/modelo-sistema-proprio.md`](docs/arquitetura/modelo-sistema-proprio.md) | **Sistema próprio com atualizações oficiais:** onde mudanças complexas moram, remendo mínimo excepcional, teste automático a cada base e contribuição ao fabricante, sem fork nem suporte eterno. |
+| [`docs/arquitetura/modelo-sistema-proprio.md`](docs/arquitetura/modelo-sistema-proprio.md) | **Fork suave (sistema derivado) com suporte oficial:** onde mudanças complexas moram, remendo mínimo excepcional, teste automático a cada base e contribuição ao fabricante, em fork suave, sem suporte eterno. |
 | [`docs/circuitos/README.md`](docs/circuitos/README.md) | Parte dedicada de circuitos: geral, boot/login, instalador, home isolada/Guardião, sincronização, atualização, Linux, contratos/fronteiras, Windows e contas/segurança — diagrama, passo a passo e rastreabilidade por circuito. |
 | [`docs/governanca-e-qualidade/README.md`](docs/governanca-e-qualidade/README.md) | **Super profissional e super completo:** riscos com dono/resposta, qualidade e testes com portões, segurança e privacidade, acessibilidade e idiomas, suporte e manutenção, versionamento/releases/rollback e rastreabilidade completa. |
 | [`docs/manual/README.md`](docs/manual/README.md) | Manual completo para leigo: o que é, como vai ser usar, home isolada simples, o que não faz e ordem de leitura. |
 | [`docs/conceito/home-isolada.md`](docs/conceito/home-isolada.md) | A home isolada em detalhe: o problema, os dois sentidos do isolamento e a sincronização escolhida pelo usuário. |
-| [`assets/conceito/circuito-completo-v2.png`](assets/conceito/circuito-completo-v2.png) | Diagrama atual do circuito inteiro: firmware → bootloader amigável → login → desktop → programas isolados → loja/atualização, sistema próprio sem fork sobre a base oficial. |
+| [`assets/conceito/circuito-completo-v2.png`](assets/conceito/circuito-completo-v2.png) | Diagrama atual do circuito inteiro: firmware → bootloader amigável → login → desktop → programas isolados → loja/atualização, fork suave (sistema derivado) sobre a base oficial. |
 | [`assets/conceito/bootloader-amigavel-v1.png`](assets/conceito/bootloader-amigavel-v1.png) | Bootloader amigável: logo animada silenciosa, Esc com menu simples e passagem limpa ao login; firmware como limite declarado. |
 | [`assets/conceito/circuito-completo.png`](assets/conceito/circuito-completo.png) | Diagrama histórico anterior, preservado sem substituir; a versão atual é a v2 acima. |
 | [`assets/conceito/conceito-sistema.png`](assets/conceito/conceito-sistema.png) | Imagem conceitual das 4 telas: boot, login, desktop KDE limpo e sincronização da home isolada. |

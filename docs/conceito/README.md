@@ -11,4 +11,4 @@ flowchart LR
     N2 --> N3["Sincronização aprovada"]
 ```
 
-Conceito segue D24/D25: sistema próprio sem fork e bootloader amigável sobre o oficial.
+Conceito segue D24/D25: fork suave (sistema derivado) e bootloader amigável sobre o oficial.

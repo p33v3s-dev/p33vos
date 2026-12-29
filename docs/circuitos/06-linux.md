@@ -16,7 +16,7 @@ compartilhadas** — **Debian para `.deb`, Rocky para `.rpm`** — dormindo até
 serem chamadas. **Cada aplicação vive em contêiner isolado** dentro da sua
 base. Para quem não sabe informática: dois cliques no pacote, o sistema
 resolve tudo por trás. Para usuário avançado: terminais específicos atrás de
-confirmação. Kernel, bootloader e base são oficiais do fabricante, sem fork divergente (D24). A
+confirmação. Kernel, bootloader e base são oficiais do fabricante, nunca fork divergente (D24). A
 janela do programa aparece na **sessão Wayland** do M6 — Perfil KDE
 (D23/RF-68); como ela é apresentada (inclusive programa Linux que espera
 X11) é item provado na **lista honesta**, nunca promessa genérica.
@@ -34,7 +34,7 @@ de cache e temporários, e **desinstalar devolve o espaço inteiro**.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|

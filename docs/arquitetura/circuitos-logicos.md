@@ -28,4 +28,4 @@ flowchart LR
     N2 --> N3["Circuitos 00–09"]
 ```
 
-Modelo sem fork em `modelo-sistema-proprio.md`; bootloader amigável detalhado no circuito 01.
+Modelo em fork suave em `modelo-sistema-proprio.md`; bootloader amigável detalhado no circuito 01.

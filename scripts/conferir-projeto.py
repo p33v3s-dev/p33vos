@@ -9,7 +9,7 @@
 # 5) confere as premissas oficiais (D23/RF-67/RF-68/RNF-19): pkgbase como
 #    caminho principal e sessão Wayland nos documentos-chave, e nenhuma
 #    premissa velha (pkgbase "ainda em evolução", sessão X11 prometida);
-# 6) confere sistema próprio sem fork (D24) e bootloader amigável (D25):
+# 6) confere fork suave (sistema derivado) (D24) e bootloader amigável (D25):
 #    camada/módulos separados, remendo mínimo excepcional e teste
 #    automático a cada base nova nos documentos-chave.
 # Se algo falhar, sai com erro claro — nunca "quase certo".
@@ -29,7 +29,7 @@ def gerar_mapa(files):
             "CHANGELOG.md": "histórico Keep a Changelog",
             ".gitignore": "artefatos fora do repo",
             "versoes.md": "versões fixadas com fonte e hash",
-            "docs/arquitetura/modelo-sistema-proprio.md": "sistema próprio sem fork, atualizações oficiais (D24)"}
+            "docs/arquitetura/modelo-sistema-proprio.md": "fork suave (sistema derivado), atualizações oficiais (D24)"}
     dirs = sorted({str(Path(f).parent) for f in files})
     # Referência dos módulos (D21): o mapa também nomeia cada M, com links.
     modulos = [
@@ -67,7 +67,7 @@ def gerar_mapa(files):
         if f in desc: what = desc[f]
         elif f.endswith("README.md"): what = "guia da pasta"
         elif "/etapas/" in f: what = "documento de etapa da metodologia"
-        elif "/arquitetura/" in f: what = "arquitetura e modelo de sistema próprio sem fork"
+        elif "/arquitetura/" in f: what = "arquitetura e modelo de fork suave (sistema derivado)"
         elif "/circuitos/" in f: what = "circuito do projeto (parte dedicada)"
         elif "/governanca-e-qualidade/" in f: what = "governança e qualidade (grande empresa)"
         elif f.endswith(".png"): what = "arte conceitual própria (nunca substituir)"
@@ -146,7 +146,7 @@ def conferir_premissas(files):
     return problemas
 
 def conferir_sistema_proprio(files):
-    # D24/RF-69/RF-70: modelo sem fork presente nos documentos-chave.
+    # D24/RF-69/RF-70: modelo em fork suave presente nos documentos-chave.
     chave = ["AGENTS.md", "README.md",
              "docs/arquitetura/modelo-sistema-proprio.md",
              "docs/etapas/etapa-03-requisitos.md",
@@ -157,9 +157,13 @@ def conferir_sistema_proprio(files):
     problemas = []
     for f in chave:
         texto = (R / f).read_text(errors="ignore")
-        for termo in ("D24", "módulo", "remendo mínimo", "teste automático"):
+        for termo in ("D24", "fork suave", "módulo", "remendo mínimo", "teste automático"):
             if termo not in texto:
-                problemas.append(f"{f}: sem modelo sistema próprio {termo} (D24)")
+                problemas.append(f"{f}: sem modelo de fork suave {termo} (D24/D27)")
+    for f in files:
+        if f.endswith(".md") and f != "CHANGELOG.md":
+            if "sem fork" in (R / f).read_text(errors="ignore"):
+                problemas.append(f"{f}: nomenclatura antiga 'sem fork' (D27: fork suave)")
     # D25/RF-71: bootloader amigável presente e artes atuais ligadas.
     for f in ("README.md", "AGENTS.md", "docs/circuitos/01-boot-e-login.md",
               "docs/etapas/etapa-03-requisitos.md"):

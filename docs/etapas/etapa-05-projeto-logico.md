@@ -14,7 +14,7 @@
 > interfaces entre eles, os fluxos principais e as decisões de arquitetura
 > (ADRs) — ainda sem amarrar tecnologia/versão, que é a etapa 6.
 
-Princípio que governa tudo aqui: **sistema próprio sem fork divergente
+Princípio que governa tudo aqui: **fork suave (sistema derivado) divergente
 (D-23).** Mudança complexa mora primeiro na camada, depois em módulo
 separado nas portas oficiais do kernel, depois em contribuição ao
 fabricante; remendo só mínimo isolado quando inevitável, inventariado e
@@ -23,7 +23,7 @@ volta para a prancheta (ADR-001/ADR-012).
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -348,7 +348,7 @@ trocando a base. Alternativa descartada: fork divergente (suporte eterno).
 
 **ADR-002 — KDE Plasma como desktop, perfil nosso versionado.** Contexto:
 desktop familiar, barra embaixo, dois cliques. Decisão: KDE Plasma da base +
-perfil limpo nosso (M6), sem fork do KDE, em **sessão Wayland** (ADR-011).
+perfil limpo nosso (M6), em fork suave do KDE, em **sessão Wayland** (ADR-011).
 Consequências: visual idêntico ao conceito perseguido por perfil/tema;
 usuário pode personalizar depois; atualização do KDE não pode quebrar o
 perfil (teste na etapa 6).
@@ -420,7 +420,7 @@ com **pkgbase como caminho principal** — base e programas pelo mesmo `pkg`,
 **ponto de volta ZFS antes** de atualizar — e `freebsd-update` só como
 caminho de transição registrado. Consequências: um só gerenciador para base
 e programas (módulo gráfico casa com o kernel na mesma operação); suporte
-do fabricante reforçado, base continua do fabricante, sem fork; datas de suporte da base
+do fabricante reforçado, base continua do fabricante, em fork suave; datas de suporte da base
 (15.2 até 30/09/2027, série 15 até 31/12/2029) acompanhadas em `versoes.md`
 (RNF-19). Alternativa descartada: nascer com `freebsd-update` principal e
 migrar depois — seria nascer no caminho que o fabricante já aposentou como
@@ -439,7 +439,7 @@ viram item provado, não surpresa. Alternativa descartada: fixar Plasma 6.7
 para manter X11 — seria nascer numa versão que o pacote oficial já deixou
 para trás.
 
-**ADR-012 — Sistema próprio mantendo atualizações oficiais (2026-12-29,
+**ADR-012 — Fork suave (sistema derivado) com suporte do FreeBSD oficial (2026-12-29,
 D-23).** Contexto: o criador quer mudanças complexas e identidade própria
 sem perder correções oficiais nem assumir suporte eterno. Decisão: ordem
 obrigatória camada **M1 — Configuração** a **M8 — Wine invisível** → módulo
@@ -448,7 +448,7 @@ remendo mínimo isolado só quando inevitável, com inventário, dono, motivo,
 teste, revisão e plano de saída. A cada base/correção oficial, montar a
 combinação nova, reaplicar as peças, rodar teste automático e publicar só
 verde; peça incompatível é corrigida/desligada/removida, nunca segura a
-correção. Consequências: complexidade própria sem fork; módulo/remendo
+correção. Consequências: complexidade própria em fork suave; módulo/remendo
 continuam exigindo prova a cada base. Detalhe:
 [`docs/arquitetura/modelo-sistema-proprio.md`](../arquitetura/modelo-sistema-proprio.md).
 
@@ -482,7 +482,7 @@ circuitos garantem:
 
 1. **Único caminho para a home oficial:** M5 Guardião, com aprovação do
    usuário item a item e histórico de cada travessia.
-2. **Caminho para a base sem fork:** configuração, pacote, canal oficial ou
+2. **Caminho para a base no fork suave:** configuração, pacote, canal oficial ou
    módulo separado nas portas oficiais — base por **pkgbase** (D-22), sessão
    **Wayland**; remendo só mínimo isolado/inventariado de D-23.
 3. **Falha segura:** atualização que não sobe volta atrás; programa Linux
@@ -502,7 +502,7 @@ circuitos garantem:
 | Desktop/dois cliques | UC-03; perfil KDE M6; RF-68 | e2e abrir programa/arquivo em sessão Wayland; login SDDM/KWin Wayland; captura real |
 | Loja | UC-04, UC-06 | instalar/remover sem terminal |
 | Atualização | UC-05, UC-09; RF-67, RF-70 | atualizar pelo pkgbase com ponto de volta ZFS; base nova + peças com teste automático verde; falha bloqueia/volta atrás sem perder home |
-| Sistema próprio sem fork | RN-12, RF-69, RF-70, RNF-20, RI-28; ADR-012 | inventário sem divergência silenciosa; degrau de cada mudança registrado; remendo com ciclo de vida |
+| Fork suave (sistema derivado) | RN-12, RF-69, RF-70, RNF-20, RI-28; ADR-012 | inventário sem divergência silenciosa; degrau de cada mudança registrado; remendo com ciclo de vida |
 | Home isolada | UC-07; RF-47, HI-RF-13 | leitura negada + HI-CA-14 (zero sensível) |
 | Sincronização | UC-07 | e2e marcar/aprovar/histórico nos dois sentidos |
 | Linux | UC-06; D10/D11/D16/D18; RF-58, RNF-15/RNF-16 | fluxo leigo Instalar→Pronto! sem jargão; medições de leveza; programa da lista abre; barrado explica simples |
@@ -513,7 +513,7 @@ circuitos garantem:
 Requisitos completos e critérios de aceite na
 [etapa 3](etapa-03-requisitos.md); fronteiras do possível na matriz da
 [etapa 4, §14](etapa-04-projeto-conceitual.md).
-> D24: ADR-012 registra o modelo de sistema próprio sem fork.
+> D24: ADR-012 registra o modelo de fork suave (sistema derivado).
 
 **ADR-013 — Bootloader amigável sobre o oficial (2026-12-29, D-24):**
 cara nossa por configuração/tema oficiais primeiro; peça separada testada a

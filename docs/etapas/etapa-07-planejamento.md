@@ -15,7 +15,7 @@
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
-Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (a base é o FreeBSD oficial, sem fork divergente — D24). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
+Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa camada (fork suave/sistema derivado colado no FreeBSD oficial, nunca fork divergente — D24/D27). A primeira citação em cada documento vem com o nome junto — por exemplo, **M5 — Guardião** — e esta tabela é a referência completa:
 
 | Código | Módulo | Para que serve, em linguagem simples | Código-fonte | Circuito |
 |---|---|---|---|---|
@@ -76,7 +76,7 @@ desktop Wayland provado no painel pelo criador (sessão conferida como
 Wayland, nunca X11); Esc alterna detalhes e volta; captura
 real lado a lado com a imagem conceitual; hash do kernel/bootloader igual ao
 oficial registrado; SHA256 e guia de teste prontos. É o MVP: prova a tese
-"FreeBSD oficial sem fork, simples como o Windows" na tela.
+"FreeBSD oficial, em fork suave, simples como o Windows" na tela.
 
 ### Entrega 2 — Instalador gráfico (M2)
 
@@ -241,7 +241,7 @@ Regras do plano em partes:
 | Base fixada sair de suporte | Acompanhar datas oficiais (15.2 até 30/09/2027; série 15 até 31/12/2029), trocar a base pelo pkgbase registrada em `versoes.md`, com ponto de volta (RNF-19). |
 | Nome final colidir com marca existente | Checagem de colisão/marca antes de apresentar nome como viável; provisório continua até fechar. |
 | Empresa pesar no escopo inicial | D-18: foco no usuário comum; empresa só futuro registrado no circuito 09, entrega própria com decisão nova. |
-| Escopo crescer e virar fork disfarçado | Degraus de D-23, inventário e teste automático a cada base; remendo crescendo/espalhado ou segurando correção para e volta ao criador. |
+| Escopo crescer e virar fork divergente disfarçado | Degraus de D-23, inventário e teste automático a cada base; remendo crescendo/espalhado ou segurando correção para e volta ao criador. |
 
 ## 5. O que falta para começar (decisões do criador)
 
