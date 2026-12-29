@@ -24,3 +24,5 @@ Base Linux (D26/RF-72): simular nova versão, correção crítica e fim de supor
 Defesa em camadas (D30/RF-74): instalar programa malicioso simulado como usuário leigo; provar contenção no contêiner, sem home oficial/admin/base, remoção inteira ao desinstalar, volta ao ponto limpo preservando o cofre e atualização oficial rápida simulada.
 
 ZFS resiliente (D39/RF-78/RNF-22): desligamentos bruscos repetidos durante gravação/atualização, corrupção induzida detectada, volta ao ponto limpo preservando o cofre e desempenho medido/publicado por entrega.
+
+Ambiente gráfico único e original (D40/RF-79/RNF-23): conceito aprovado tela por tela registrado; captura real de login/área de trabalho/janelas/menu/ícones comparada ao conceito; fonte ampliada, contraste, teclado e desempenho medido conferidos antes de publicar.

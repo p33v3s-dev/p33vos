@@ -33,7 +33,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
 | **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
 
@@ -213,6 +213,23 @@ flowchart LR
     P --> V["Voltar sem<br/>perder o cofre"]
 ```
 
+### 3.10 Ambiente gráfico único e original (D-34/D40)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-79 | **Identidade visual única e original sobre o KDE oficial:** tema de janelas desenhado só para este projeto, ícones originais, fontes, cores, tela de login, menu de programas e animações nossos do zero, super agradáveis; **conceito visual aprovado pelo criador tela por tela antes de virar tema** e **captura real** comparada ao conceito aprovado **antes de publicar** | Essencial | D-34 | Conceito de login/área de trabalho/janelas/menu/ícones aprovado tela por tela; captura real de cada tela comparada ao conceito; inventário de artes com origem própria e licença das fontes; nenhum visual publicado sem veredito do criador |
+
+```mermaid
+flowchart LR
+    C["Conceito visual<br/>tela por tela"] --> A{"Criador<br/>aprovou?"}
+    A -->|"não"| C
+    A -->|"sim"| T["Tema nosso sobre<br/>KDE oficial Wayland"]
+    T --> R["Captura real<br/>comparada ao conceito"]
+    R --> P{"Veredito do<br/>criador?"}
+    P -->|"ajustar"| C
+    P -->|"publicar"| F["Entrega com<br/>identidade própria"]
+```
+
 ## 4. Requisitos não funcionais (RNF)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
@@ -238,6 +255,7 @@ flowchart LR
 | RNF-20 | **Sem suporte eterno por inércia:** divergência em relação à base é pequena, visível e decrescente; crescimento/espalhamento de remendos ou atraso de correção oficial é defeito que bloqueia release | Essencial | D-23 | Inventário por release compara remendos e tempo de integração da correção oficial |
 | RNF-21 | **Vírus preso, sistema íntegro:** mesmo com instalação por usuário leigo, o estrago fica contido no contêiner do programa; sistema, cofre e outras caixas permanecem íntegros e removíveis/voltáveis sem ajuda técnica | Essencial | D-28 | RF-74 provado em conjunto; roteiro leigo desinstala e volta atrás sem terminal |
 | RNF-22 | **Resiliência sem perder muito desempenho:** compressão leve, cache inteligente, verificação profunda em hora ociosa e desempenho medido/publicado por entrega; regressão perceptível bloqueia ou exige ajuste explicado | Essencial | D-33 | Medições repetíveis de boot, abertura de programa, gravação/leitura e atualização publicadas por entrega, comparadas à entrega anterior |
+| RNF-23 | **Beleza acessível e leve:** identidade visual original super agradável sem custar desempenho perceptível; fonte legível/ampliável, contraste, nada só por cor, teclado nas telas principais e animações leves | Essencial | D-34 | Capturas reais com fonte ampliada/contraste/teclado conferidos; desempenho medido/publicado por entrega sem regressão perceptível |
 | RNF-16 | **Zero jargão para o super leigo:** telas de instalar/abrir/desinstalar programa Linux usam só palavras de gente; detalhe técnico só atrás da porta do usuário avançado | Essencial | D-17, D-05 | Revisão das telas RF-58 com lista de palavras proibidas; roteiro leigo sem ajuda técnica |
 
 ## 5. Requisitos inversos (RI) — o que **não** fazer nem prometer
@@ -279,6 +297,7 @@ flowchart LR
 | RI-34 | …colocar Xwayland como padrão do Wine, mostrar/pedir escolha Wayland/Xwayland à pessoa comum, esquecer a escolha fora do contêiner, não retestar após atualizar o Wine, ou anunciar programa sem caminho e testes de tela/GPU/captura na lista honesta | D-31 | RF-76: roteiro de primeira abertura/reabertura/atualização do Wine e lista honesta conferidos |
 | RI-35 | …instalar na base/casca pelo caminho comum, esconder ou automatizar a porta do especialista, instalar sem mensagem clara com risco e cancelar visível, ou deixar programa/vírus disparar instalação na base sem ação humana consciente e confirmação expressa | D-32 | RF-77: roteiros comum/especialista/cancelar e teste de programa tentando disparar a porta |
 | RI-36 | …prometer sistema incorruptível, snapshot como backup, recuperação de falha física sem cópia externa ou resiliência sem custo/medida de desempenho | D-33 | RF-78/RNF-22 e limites honestos no manual/README |
+| RI-37 | …copiar arte, ícone, tema, nome ou marca de terceiro; declarar visual pronto sem conceito aprovado tela por tela e captura real; substituir arte existente; ou fazer ambiente gráfico próprio do zero assumindo suporte eterno | D-34 | RF-79/RNF-23: inventário de artes próprias, aprovação registrada e captura real antes de publicar |
 | RI-24 | …encher a ISO/disco com base Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -304,6 +323,7 @@ flowchart LR
 | CU-17 | Instalar sem querer um programa malicioso e removê-lo sem comprometer o sistema | Pessoa usuária | RF-74, RNF-21, RI-32 |
 | CU-18 | Abrir programa .exe/.msi que exige a ponte, sem saber que ela existe | Pessoa usuária | RF-53…RF-57, RF-68, RF-76, RI-34 |
 | CU-19 | Instalar algo na base pela porta do especialista, com aviso claro e confirmação expressa | Pessoa experiente | RF-77, RI-35 |
+| CU-21 | Ver, aprovar tela por tela e usar o ambiente gráfico único e original | Criador/pessoa comum | RF-79, RNF-23 |
 | CU-20 | Energia cai várias vezes durante uso/atualização; sistema acorda íntegro e pessoa continua sem reparo técnico | Pessoa comum | RF-78, RNF-22 |
 
 ```mermaid

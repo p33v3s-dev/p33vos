@@ -44,7 +44,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
 | **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](../../src/m8-compatibilidade/README.md) | [08 compatibilidade](../circuitos/08-compatibilidade.md) |
 
@@ -178,3 +178,18 @@ No uso comum, não — e isso protege você: a base é a casca lacrada e tudo ro
 ## E se faltar luz várias vezes? (ZFS resiliente, D39)
 
 O sistema foi desenhado para acordar no último estado íntegro, sem tela de reparo e sem pergunta técnica. Pontos de volta ajudam a retornar ao estado limpo. Sendo sincero: trabalho que um programa ainda não salvou pode se perder e snapshot não substitui cópia de segurança externa se o disco quebrar. Mesmo com desligamentos bruscos repetidos, ele deve voltar ao último estado íntegro. O desempenho medido é publicado por entrega para essa proteção não deixar o sistema arrastado.
+
+## A cara do sistema é só nossa? (ambiente gráfico único e original, D40)
+
+Sim: por baixo fica o ambiente gráfico oficial, com suporte do fabricante; por cima, tema de janelas, ícones, fontes, cores, login, menu de programas e animações desenhados só para este projeto, do zero e super agradáveis. Nada é copiado de outro sistema. Antes de virar realidade, cada tela é mostrada e aprovada pelo criador, e o resultado é provado com captura real — bonito de verdade, não só no desenho (D40/RF-79).
+
+```mermaid
+flowchart LR
+    C["Conceito visual<br/>tela por tela"] --> A{"Criador<br/>aprovou?"}
+    A -->|"não"| C
+    A -->|"sim"| T["Tema nosso sobre<br/>KDE oficial Wayland"]
+    T --> R["Captura real<br/>comparada ao conceito"]
+    R --> P{"Veredito do<br/>criador?"}
+    P -->|"ajustar"| C
+    P -->|"publicar"| F["Entrega com<br/>identidade própria"]
+```

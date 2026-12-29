@@ -40,3 +40,18 @@ Defesa em camadas (D30/RF-74): programa malicioso simulado instalado como leigo 
 ## Portão ZFS resiliente e desempenho (D39/RF-78/RNF-22)
 
 Toda entrega prova desligamentos bruscos repetidos em VM, detecção de corrupção induzida, volta ao ponto limpo sem perder o cofre e desempenho medido/publicado. Falhou integridade ou houve regressão perceptível sem ajuste explicado: não publica.
+
+## Portão do ambiente gráfico único e original (D40/RF-79)
+
+**Ambiente gráfico único e original (D40/RF-79):** por baixo continua o **KDE oficial** dos pacotes do fabricante, com suporte dele e sessão Wayland (D23); por cima, tudo nosso e criado do zero — **tema de janelas desenhado só para este projeto, ícones originais, fontes, cores, tela de login, menu de programas e animações** com identidade própria, diferente de tudo e super agradável para quem só quer usar. **Nada de copiar arte, ícone, nome ou marca de terceiro** (D14/D35): originalidade é desenho e proteção jurídica. O caminho é obrigatório: **conceito visual aprovado pelo criador tela por tela** (login, área de trabalho, janelas, menu de programas e ícones) **antes** de virar tema de verdade; depois, tema sobre o KDE oficial provado com **captura real** comparada ao conceito aprovado **antes de publicar** — visual nunca declarado pronto sem o veredito do criador e sem captura real. Acessibilidade faz parte da beleza: fonte legível/ampliável, contraste, nada só por cor e teclado nas telas principais (RNF-13/RNF-23).
+Nenhuma entrega visual passa sem conceito aprovado tela por tela, captura real comparada ao conceito, acessibilidade conferida e desempenho medido. Visual declarado pronto sem veredito do criador reprova o portão.
+```mermaid
+flowchart LR
+    C["Conceito visual<br/>tela por tela"] --> A{"Criador<br/>aprovou?"}
+    A -->|"não"| C
+    A -->|"sim"| T["Tema nosso sobre<br/>KDE oficial Wayland"]
+    T --> R["Captura real<br/>comparada ao conceito"]
+    R --> P{"Veredito do<br/>criador?"}
+    P -->|"ajustar"| C
+    P -->|"publicar"| F["Entrega com<br/>identidade própria"]
+```

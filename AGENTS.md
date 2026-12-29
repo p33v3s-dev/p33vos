@@ -48,7 +48,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M3** | **Programas de fábrica** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](src/m3-programas/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase** (base e programas no mesmo gerenciador), com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](src/m4-atualizador/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](src/m5-guardiao/README.md) | [03 home isolada](docs/circuitos/03-home-isolada-guardiao.md) · [04 sincronização](docs/circuitos/04-sincronizacao.md) |
-| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (login SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
+| **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (login SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](src/m7-linux/README.md) | [06 Linux](docs/circuitos/06-linux.md) |
 | **M8** | **Programas .exe/.msi por compatibilidade isolada** | programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-compatibilidade/`](src/m8-compatibilidade/README.md) | [08 compatibilidade](docs/circuitos/08-compatibilidade.md) |
 
@@ -60,7 +60,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | D1 | **FreeBSD oficial como base do fork suave** | Kernel, bootloader e base vêm dos originais do projeto FreeBSD; nossa cópia derivada fica colada neles (D27). Padrão: **sem remendo nosso**; a única exceção é o remendo mínimo isolado e inventariado de D24, quando inevitável. |
 | D2 | **Suporte do fabricante mantido** | Como o fork suave fica colado na base oficial, correção/versão do FreeBSD é trazida para dentro e problema da base continua reportável ao fabricante; nunca nos afastamos até virar suporte eterno só nosso. |
 | D3 | **A nossa parte é uma camada** | Configuração, perfil de desktop, instalador gráfico, programas de fábrica/atualizador, Guardião da home isolada, seleção de pacotes e, quando necessário, **módulos separados nas portas oficiais do kernel** (D24). Nada além disso sem aprovação. |
-| D4 | **Desktop KDE Plasma** | Ambiente gráfico é o KDE Plasma, com perfil nosso limpo (barra embaixo, relógio, poucos ícones), em **sessão Wayland desde o nascimento** (D23). |
+| D4 | **Desktop KDE Plasma** | Ambiente gráfico é o KDE Plasma oficial por baixo, com perfil nosso limpo (barra embaixo, relógio, poucos ícones), em **sessão Wayland desde o nascimento** (D23) e **identidade visual única e original por cima** (D40). |
 | D5 | **Simples para quem só quer usar** | Usuário comum instala, entra e usa sem terminal, sem manual e sem susto. |
 | D6 | **Boot silencioso, Esc mostra detalhes** | Ligar mostra só o logo animado (arte própria). Apertar **Esc** mostra as mensagens reais de boot; Esc de novo volta ao logo. Nunca Ctrl+Alt+Del para isso (o firmware intercepta). |
 | D7 | **Dois cliques** | Abrir programa e arquivo é com dois cliques, como o usuário já conhece. |
@@ -95,6 +95,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | D37 | **P4UOS é codinome provisório; nome oficial em aberto** | Decisão do criador em 2026-12-29: **P4UOS** passa a ser tratado como **codinome provisório**; o **nome oficial do projeto está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar** (busca limpa não é liberação jurídica). O **desenho não depende do nome**: circuitos, módulos M1–M8, segurança e decisões continuam os mesmos quando o nome definitivo chegar. **Não renomear o repositório agora** nem apresentar P4UOS como nome oficial fechado. D13 fica como registro histórico da escolha do codinome. |
 | D38 | **Porta do especialista: base é casca lacrada** | Aprovado pelo criador em 2026-12-29: a base FreeBSD oficial é **apenas a casca do sistema, lacrada**; o **usuário comum não instala nada nela** — tudo que ele usa roda **isolado por cima** (programa de fábrica em caixa própria, `.deb` na VM Debian do M7, `.exe`/`.msi` na compatibilidade isolada do M8), então vírus instalado por engano fica preso e nunca toca a casca (D30). Instalar na base só é possível para **pessoa experiente**, por **caminho técnico deliberado** que **nenhum programa ou vírus explora sozinho**: exige **ação humana consciente** de quem entende o sistema e onde fica a brecha — o usuário comum só colocaria algo na casca se pesquisasse de propósito como forçar. Antes de qualquer instalação na base, o sistema mostra **mensagem clara** do que vai acontecer e do risco, com **cancelar visível**; **sem confirmação expressa, nada entra**. Registro do que entrou na casca e ponto de volta antes são obrigatórios; atualização oficial continua trocando a casca e reaplicando peças testadas (D24). Detalhe: circuito 09, RF-77/RI-35/CU-19, ADR-017, R-18. Nada implementado ainda. |
 | D39 | **ZFS resiliente como grande diferencial, sem matar o desempenho** | Aprovado pelo criador em 2026-12-29: o ZFS fica **ativo por padrão** como fundação de integridade do sistema: gravação transacional (copy-on-write) e somas de verificação conferem os dados, de modo que corrupção silenciosa seja detectada em vez de entregue como se estivesse boa; após **desligamentos bruscos repetidos**, o sistema deve acordar no **último estado íntegro confirmado**, sem tela de reparo nem pergunta técnica para a pessoa comum. **Pontos de volta** automáticos antes de atualização e de mudança arriscada permitem voltar ao estado limpo sem perder o cofre. Isso não é promessa absoluta: trabalho ainda não salvo por um programa pode se perder, falha física do disco pode exigir cópia de segurança externa e snapshot não substitui backup. Desempenho é critério, não enfeite: **compressão leve**, **cache inteligente** em memória, **verificação profunda em hora ociosa** e **desempenho medido e publicado por entrega**; proteção que custe velocidade perceptível deve ser ajustada e explicada, nunca escondida. Detalhe: circuitos 00/01/02/05/07/09, etapa 4 §13/§14, RF-78/RNF-22/RI-36/CU-20, ADR-018, R-19. Nada implementado ainda. |
+| D40 | **Ambiente gráfico único e original** | Aprovado pelo criador em 2026-12-29: **Ambiente gráfico único e original (D40/RF-79):** por baixo continua o **KDE oficial** dos pacotes do fabricante, com suporte dele e sessão Wayland (D23); por cima, tudo nosso e criado do zero — **tema de janelas desenhado só para este projeto, ícones originais, fontes, cores, tela de login, menu de programas e animações** com identidade própria, diferente de tudo e super agradável para quem só quer usar. **Nada de copiar arte, ícone, nome ou marca de terceiro** (D14/D35): originalidade é desenho e proteção jurídica. O caminho é obrigatório: **conceito visual aprovado pelo criador tela por tela** (login, área de trabalho, janelas, menu de programas e ícones) **antes** de virar tema de verdade; depois, tema sobre o KDE oficial provado com **captura real** comparada ao conceito aprovado **antes de publicar** — visual nunca declarado pronto sem o veredito do criador e sem captura real. Acessibilidade faz parte da beleza: fonte legível/ampliável, contraste, nada só por cor e teclado nas telas principais (RNF-13/RNF-23). Detalhe: etapa 4 §9, circuito 01, M6, RF-79/RNF-23/RI-37/CU-21, ADR-019, risco R-20. Nada implementado ainda — conceito visual ainda não desenhado nem aprovado. |
 | D15 | **Plano em partes** | Aprovado pelo criador em 2026-12-28: Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 **bootloader amigável** (cara nossa sobre o oficial: logo animada, silencioso, Esc detalhes/menu simples, passagem limpa ao login; configuração primeiro, peça separada testada se não bastar — D25); Parte 3 kernel configurado/ligando recursos oficiais e módulos separados quando necessário, em fork suave (D24). Sem se prender a dar suporte a nada da base; sistema base completo e oficial; atualização troca a base e reaplica a camada; cada parte é entrega pequena testável com volta atrás. Detalhe na etapa 7, seção 2.1. Não implementar antes de estar tudo redondo e do "pode" do criador. |
 
 ## 3. Proibições (nunca fazer)
@@ -171,6 +172,12 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
     consciente, mensagem clara com risco e cancelar visível, confirmação
     expressa, registro e ponto de volta. Programa/vírus nunca explora essa
     porta sozinho; sem confirmação expressa, nada entra.
+
+23. **Não copiar visual de terceiro nem publicar visual sem veredito** (D40):
+    tema, janelas, ícones, fontes, cores, login, menu e animações são
+    originais nossos sobre o KDE oficial; conceito aprovado pelo criador
+    tela por tela antes de virar tema e captura real comparada ao conceito
+    antes de publicar. Arte nunca é substituída: arquivo novo, nome novo.
 
 22. **Não desligar a resiliência nem prometer milagre de disco** (D39):
     ZFS ativo por padrão, integridade conferida, último estado íntegro após
@@ -342,7 +349,7 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
 
 1. Ler `README.md`, este arquivo, etapas 1–7, `docs/circuitos/README.md` e
    **todos** os circuitos `00`–`09`, `docs/conceito/home-isolada.md` e o mapa.
-2. Conferir as decisões D1–D39 acima; em conflito entre documentos, vale a
+2. Conferir as decisões D1–D40 acima; em conflito entre documentos, vale a
    decisão mais recente do criador registrada aqui, e o documento desatualizado
    deve ser corrigido na mesma entrega (nada fica desatualizado).
 3. Base FreeBSD oficial fixada em `versoes.md`; inventário separa base,
@@ -415,7 +422,15 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
     mensagem clara com risco e cancelar visível antes, confirmação
     expressa, registro do que entrou e ponto de volta. Sem confirmação
     expressa, nada entra na casca.
-16. Antes de publicar: inventário, links internos, mapa com cobertura total,
+16. Ambiente gráfico único e original (D40/RF-79) exatamente como etapa 4
+    §9, circuito 01 e M6: KDE oficial Wayland por baixo; tema de janelas,
+    ícones, fontes, cores, login, menu de programas e animações originais
+    nossos do zero por cima, sem copiar arte/ícone/nome/marca de terceiro;
+    conceito visual aprovado pelo criador tela por tela antes de virar tema;
+    captura real comparada ao conceito aprovado antes de publicar; fonte
+    legível/ampliável, contraste, nada só por cor e teclado nas telas
+    principais provados junto.
+17. Antes de publicar: inventário, links internos, mapa com cobertura total,
    vazamento (nome do criador só onde autorizado), diferença zero local/remoto
    e relatório listando código, documentação e artefato.
 

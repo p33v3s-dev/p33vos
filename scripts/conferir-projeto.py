@@ -24,7 +24,10 @@
 # 12) confere porta do especialista (D38/RF-77/RI-35): casca lacrada,
 #    usuário comum sem instalar na base, mensagem clara/cancelar/confirmação;
 # 13) confere ZFS resiliente (D39/RF-78/RNF-22/RI-36): integridade,
-#    desligamentos bruscos repetidos, ponto de volta e desempenho medido.
+#    desligamentos bruscos repetidos, ponto de volta e desempenho medido;
+# 14) confere ambiente gráfico único e original (D40/RF-79/RNF-23/RI-37):
+#    KDE oficial por baixo, identidade nossa do zero, conceito aprovado
+#    tela por tela e captura real antes de publicar.
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
 from pathlib import Path
@@ -357,6 +360,22 @@ def conferir_zfs_resiliente(files):
                 problemas.append(f"{f}: sem ZFS resiliente D39 ({termo})")
     return problemas
 
+def conferir_ambiente_grafico(files):
+    # D40: identidade visual original sobre o KDE oficial.
+    problemas=[]
+    chave=("AGENTS.md","README.md","docs/etapas/etapa-03-requisitos.md",
+           "docs/etapas/etapa-04-projeto-conceitual.md",
+           "docs/circuitos/01-boot-e-login.md","docs/manual/README.md",
+           "src/m6-perfil-kde/README.md")
+    for f in chave:
+        texto=" ".join((R/f).read_text(errors="ignore").lower().split())
+        for termo in ("d40","ambiente gráfico único e original","kde oficial",
+                      "ícones originais","tela por tela","captura real",
+                      "antes de publicar"):
+            if termo not in texto:
+                problemas.append(f"{f}: sem ambiente gráfico original D40 ({termo})")
+    return problemas
+
 def conferir_codinome(files):
     # D37: P4UOS e codinome provisorio; nome oficial em aberto.
     problemas=[]
@@ -371,7 +390,7 @@ if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

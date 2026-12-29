@@ -18,3 +18,18 @@ flowchart LR
 Passagem do bootloader amigável ao login deve ser limpa, sem texto técnico nem quebra da sessão Wayland (D25/RF-71).
 
 Porta do especialista (D38/RF-77): este módulo cumpre sua parte da casca lacrada — usuário comum não instala na base, tudo isolado por cima; pessoa experiente só por caminho técnico deliberado, com mensagem clara, cancelar visível, confirmação expressa, registro e ponto de volta. Sem confirmação expressa, nada entra.
+
+## Ambiente gráfico único e original — responsabilidade do M6 (D40/RF-79)
+
+**Ambiente gráfico único e original (D40/RF-79):** por baixo continua o **KDE oficial** dos pacotes do fabricante, com suporte dele e sessão Wayland (D23); por cima, tudo nosso e criado do zero — **tema de janelas desenhado só para este projeto, ícones originais, fontes, cores, tela de login, menu de programas e animações** com identidade própria, diferente de tudo e super agradável para quem só quer usar. **Nada de copiar arte, ícone, nome ou marca de terceiro** (D14/D35): originalidade é desenho e proteção jurídica. O caminho é obrigatório: **conceito visual aprovado pelo criador tela por tela** (login, área de trabalho, janelas, menu de programas e ícones) **antes** de virar tema de verdade; depois, tema sobre o KDE oficial provado com **captura real** comparada ao conceito aprovado **antes de publicar** — visual nunca declarado pronto sem o veredito do criador e sem captura real. Acessibilidade faz parte da beleza: fonte legível/ampliável, contraste, nada só por cor e teclado nas telas principais (RNF-13/RNF-23).
+
+```mermaid
+flowchart LR
+    C["Conceito visual<br/>tela por tela"] --> A{"Criador<br/>aprovou?"}
+    A -->|"não"| C
+    A -->|"sim"| T["Tema nosso sobre<br/>KDE oficial Wayland"]
+    T --> R["Captura real<br/>comparada ao conceito"]
+    R --> P{"Veredito do<br/>criador?"}
+    P -->|"ajustar"| C
+    P -->|"publicar"| F["Entrega com<br/>identidade própria"]
+```

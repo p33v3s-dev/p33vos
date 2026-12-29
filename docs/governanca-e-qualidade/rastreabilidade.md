@@ -41,3 +41,5 @@ D30/RF-74/RNF-21/RI-32/CU-17/ADR-015/R-16 rastreiam a defesa em camadas contra v
 D38/RF-77/RI-35/CU-19/ADR-017/R-18 rastreiam a porta do especialista do requisito ao circuito 09, módulos M1/M4/M5/M6 e prova de casca sem escrita pelo caminho comum, cancelar sem efeito e programa incapaz de disparar a porta.
 
 D39/RF-78/RNF-22/RI-36/CU-20/ADR-018/R-19 rastreiam o ZFS resiliente do requisito aos circuitos 00/01/02/05/07/09, módulos M1/M2/M4/M5 e provas de desligamento brusco repetido, corrupção detectada, volta ao ponto limpo e desempenho medido/publicado.
+
+D40/RF-79/RNF-23/RI-37/CU-21/ADR-019/R-20 rastreiam o ambiente gráfico único e original do requisito à etapa 4 §9, circuito 01, módulo M6 e provas de conceito aprovado tela por tela, captura real, acessibilidade e desempenho medido.
