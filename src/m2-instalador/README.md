@@ -16,3 +16,5 @@ flowchart LR
 ```
 
 Instalador entrega a abertura do bootloader amigável configurada e declara o limite do firmware (D25).
+
+ZFS resiliente (D39/RF-78): este módulo respeita a fundação íntegra — integridade conferida, último estado íntegro após desligamento brusco, ponto de volta antes de risco, verificação em hora ociosa e desempenho medido/publicado por entrega.

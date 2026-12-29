@@ -174,3 +174,7 @@ sistema (D30/RF-74).
 ## Posso instalar algo direto no sistema? (porta do especialista, D38)
 
 No uso comum, não — e isso protege você: a base é a casca lacrada e tudo roda isolado por cima. Só pessoa experiente, por caminho técnico deliberado, instala na base, e antes o sistema mostra mensagem clara com o risco e cancelar visível. Sem confirmação expressa, nada entra (D38/RF-77).
+
+## E se faltar luz várias vezes? (ZFS resiliente, D39)
+
+O sistema foi desenhado para acordar no último estado íntegro, sem tela de reparo e sem pergunta técnica. Pontos de volta ajudam a retornar ao estado limpo. Sendo sincero: trabalho que um programa ainda não salvou pode se perder e snapshot não substitui cópia de segurança externa se o disco quebrar. Mesmo com desligamentos bruscos repetidos, ele deve voltar ao último estado íntegro. O desempenho medido é publicado por entrega para essa proteção não deixar o sistema arrastado.

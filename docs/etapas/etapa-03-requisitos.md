@@ -196,6 +196,23 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-77 | **Porta do especialista — base é casca lacrada:** a base FreeBSD oficial é apenas a casca do sistema; **usuário comum não instala nada nela** (tudo roda isolado por cima: M3/M5, M7 Debian, M8 compatibilidade). Instalar na base só por **caminho técnico deliberado** de pessoa experiente, exigindo **ação humana consciente** que nenhum programa/vírus explora sozinho; antes, **mensagem clara** do sistema dizendo o que vai acontecer e o risco, com **cancelar visível**; **sem confirmação expressa, nada entra**. O que entrar é registrado, com ponto de volta antes | Essencial | D-32 | Roteiro comum: nenhuma instalação alcança a base; roteiro especialista: mensagem clara aparece, cancelar não altera nada, confirmar registra e cria ponto de volta; programa de teste não consegue disparar a porta sozinho |
 | RF-65 | **Referência dos módulos em tudo:** todo arquivo de documentação traz, logo após o título, a legenda **M1–M8 com nome e link** de cada módulo; documentos principais (README, AGENTS, etapas, índice e cada circuito, manual, `src/`) trazem a **tabela completa** (código, nome, função em linguagem simples, pasta em `src/`, circuito); primeira citação de cada módulo vem **com o nome junto** | Essencial | D-20 | Conferidor reprova qualquer Markdown sem a referência; varredura de títulos/citações só com código (M solto) |
 
+### 3.9 ZFS resiliente como grande diferencial (D-33/D39)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-78 | **ZFS ativo por padrão contra corrupção:** gravação transacional e integridade conferida; após desligamentos bruscos repetidos, acordar no último estado íntegro confirmado, sem reparo manual nem pergunta técnica; ponto de volta automático antes de atualização/mudança arriscada e volta ao estado limpo sem perder o cofre | Essencial | D-33 | Em VM, interromper energia repetidas vezes durante gravação/atualização e provar boot íntegro; corromper bloco de teste e provar detecção/aviso; voltar ao ponto limpo preservando arquivos do cofre |
+
+
+```mermaid
+flowchart LR
+    G["Gravar"] --> N["Novo estado<br/>sem sobrescrever o bom"]
+    N --> C{"Completou<br/>e conferiu?"}
+    C -->|"sim"| A["Estado íntegro atual"]
+    C -->|"energia caiu"| U["Último estado<br/>íntegro confirmado"]
+    A --> P["Ponto de volta<br/>antes de risco"]
+    P --> V["Voltar sem<br/>perder o cofre"]
+```
+
 ## 4. Requisitos não funcionais (RNF)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
@@ -220,6 +237,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RNF-18 | **Qualidade provada, não declarada:** toda promessa pública tem teste/evidência registrados; limitação conhecida declarada; publicar só com portões verdes e rollback conhecido | Essencial | D-21 | `docs/governanca-e-qualidade/qualidade-e-testes.md` conferido a cada release |
 | RNF-20 | **Sem suporte eterno por inércia:** divergência em relação à base é pequena, visível e decrescente; crescimento/espalhamento de remendos ou atraso de correção oficial é defeito que bloqueia release | Essencial | D-23 | Inventário por release compara remendos e tempo de integração da correção oficial |
 | RNF-21 | **Vírus preso, sistema íntegro:** mesmo com instalação por usuário leigo, o estrago fica contido no contêiner do programa; sistema, cofre e outras caixas permanecem íntegros e removíveis/voltáveis sem ajuda técnica | Essencial | D-28 | RF-74 provado em conjunto; roteiro leigo desinstala e volta atrás sem terminal |
+| RNF-22 | **Resiliência sem perder muito desempenho:** compressão leve, cache inteligente, verificação profunda em hora ociosa e desempenho medido/publicado por entrega; regressão perceptível bloqueia ou exige ajuste explicado | Essencial | D-33 | Medições repetíveis de boot, abertura de programa, gravação/leitura e atualização publicadas por entrega, comparadas à entrega anterior |
 | RNF-16 | **Zero jargão para o super leigo:** telas de instalar/abrir/desinstalar programa Linux usam só palavras de gente; detalhe técnico só atrás da porta do usuário avançado | Essencial | D-17, D-05 | Revisão das telas RF-58 com lista de palavras proibidas; roteiro leigo sem ajuda técnica |
 
 ## 5. Requisitos inversos (RI) — o que **não** fazer nem prometer
@@ -260,6 +278,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RI-33 | …prometer ou construir **loja de instalação**, catálogo, servidor ou curadoria nossos; exigir conta/loja/terminal/palavra técnica para instalar programa .exe/.msi ou Linux Debian da fonte oficial | D-29 | RF-18/RF-75: inventário sem loja/catálogo/servidor nosso; roteiros .exe/.msi e Debian só com dois cliques |
 | RI-34 | …colocar Xwayland como padrão do Wine, mostrar/pedir escolha Wayland/Xwayland à pessoa comum, esquecer a escolha fora do contêiner, não retestar após atualizar o Wine, ou anunciar programa sem caminho e testes de tela/GPU/captura na lista honesta | D-31 | RF-76: roteiro de primeira abertura/reabertura/atualização do Wine e lista honesta conferidos |
 | RI-35 | …instalar na base/casca pelo caminho comum, esconder ou automatizar a porta do especialista, instalar sem mensagem clara com risco e cancelar visível, ou deixar programa/vírus disparar instalação na base sem ação humana consciente e confirmação expressa | D-32 | RF-77: roteiros comum/especialista/cancelar e teste de programa tentando disparar a porta |
+| RI-36 | …prometer sistema incorruptível, snapshot como backup, recuperação de falha física sem cópia externa ou resiliência sem custo/medida de desempenho | D-33 | RF-78/RNF-22 e limites honestos no manual/README |
 | RI-24 | …encher a ISO/disco com base Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -285,6 +304,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | CU-17 | Instalar sem querer um programa malicioso e removê-lo sem comprometer o sistema | Pessoa usuária | RF-74, RNF-21, RI-32 |
 | CU-18 | Abrir programa .exe/.msi que exige a ponte, sem saber que ela existe | Pessoa usuária | RF-53…RF-57, RF-68, RF-76, RI-34 |
 | CU-19 | Instalar algo na base pela porta do especialista, com aviso claro e confirmação expressa | Pessoa experiente | RF-77, RI-35 |
+| CU-20 | Energia cai várias vezes durante uso/atualização; sistema acorda íntegro e pessoa continua sem reparo técnico | Pessoa comum | RF-78, RNF-22 |
 
 ```mermaid
 flowchart LR
@@ -357,3 +377,4 @@ sempre mostrando ao criador e só implementando depois do “pode”.
 > D31: sem loja de instalação — RF-75/RI-33; critério central é o pessoa comum confortável instalando programa .exe/.msi ou Linux Debian por dois cliques da fonte oficial, isolado e sem palavra técnica.
 
 > D38: porta do especialista — RF-77/RI-35/CU-19; base é casca lacrada, usuário comum não instala nela, sem confirmação expressa nada entra.
+> D39: ZFS resiliente — RF-78/RNF-22/RI-36/CU-20; integridade conferida, desligamentos bruscos repetidos, ponto de volta e desempenho medido/publicado por entrega.

@@ -95,3 +95,16 @@ sequenceDiagram
 Contrato D30/RF-74/RI-32: nunca prometer impossível absoluto/antivírus; programa de fora isolado, base lacrada, remoção inteira, elevação só no momento certo, ponto de volta limpo e atualização oficial rápida.
 
 Contrato da casca (D38/RF-77): nenhum caminho comum escreve na base FreeBSD; instalação na casca só pela porta do especialista, técnica e deliberada, com ação humana consciente, mensagem clara com risco e cancelar visível, confirmação expressa, registro e ponto de volta. Programa/vírus nunca dispara essa porta sozinho.
+
+## ZFS resiliente neste circuito (D39/RF-78)
+
+**ZFS resiliente como grande diferencial (D39/RF-78):** o ZFS fica **ativo por padrão** como fundação de integridade do sistema: gravação transacional (copy-on-write) e somas de verificação conferem os dados, de modo que corrupção silenciosa seja detectada em vez de entregue como se estivesse boa; após **desligamentos bruscos repetidos**, o sistema deve acordar no **último estado íntegro confirmado**, sem tela de reparo nem pergunta técnica para a pessoa comum. **Pontos de volta** automáticos antes de atualização e de mudança arriscada permitem voltar ao estado limpo sem perder o cofre. Isso não é promessa absoluta: trabalho ainda não salvo por um programa pode se perder, falha física do disco pode exigir cópia de segurança externa e snapshot não substitui backup. Desempenho é critério, não enfeite: **compressão leve**, **cache inteligente** em memória, **verificação profunda em hora ociosa** e **desempenho medido e publicado por entrega**; proteção que custe velocidade perceptível deve ser ajustada e explicada, nunca escondida.
+```mermaid
+flowchart LR
+    G["Gravar"] --> N["Novo estado<br/>sem sobrescrever o bom"]
+    N --> C{"Completou<br/>e conferiu?"}
+    C -->|"sim"| A["Estado íntegro atual"]
+    C -->|"energia caiu"| U["Último estado<br/>íntegro confirmado"]
+    A --> P["Ponto de volta<br/>antes de risco"]
+    P --> V["Voltar sem<br/>perder o cofre"]
+```

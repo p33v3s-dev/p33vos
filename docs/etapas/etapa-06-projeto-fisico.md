@@ -286,3 +286,18 @@ Base Linux: imagens oficiais verificadas por assinatura/hash, inventário de ver
 Defesa em camadas (D30/RF-74) no físico: mecanismos oficiais de isolamento, base lacrada, snapshots/ponto de volta limpo, remoção inteira do contêiner e atualização oficial rápida; prova com programa malicioso simulado. Não é antivírus; impossível absoluto não existe.
 
 Porta do especialista (D38/RF-77) no físico: base/casca lacrada por mecanismos oficiais de somente leitura e menor poder; caminho comum sem escrita na base; caminho especialista técnico e deliberado atrás da mensagem clara do sistema, com registro, ponto de volta ZFS antes e prova de que programa de teste não dispara a porta sozinho e de que cancelar não altera nada.
+
+## ZFS resiliente no físico (D39/RF-78)
+
+**ZFS resiliente como grande diferencial (D39/RF-78):** o ZFS fica **ativo por padrão** como fundação de integridade do sistema: gravação transacional (copy-on-write) e somas de verificação conferem os dados, de modo que corrupção silenciosa seja detectada em vez de entregue como se estivesse boa; após **desligamentos bruscos repetidos**, o sistema deve acordar no **último estado íntegro confirmado**, sem tela de reparo nem pergunta técnica para a pessoa comum. **Pontos de volta** automáticos antes de atualização e de mudança arriscada permitem voltar ao estado limpo sem perder o cofre. Isso não é promessa absoluta: trabalho ainda não salvo por um programa pode se perder, falha física do disco pode exigir cópia de segurança externa e snapshot não substitui backup. Desempenho é critério, não enfeite: **compressão leve**, **cache inteligente** em memória, **verificação profunda em hora ociosa** e **desempenho medido e publicado por entrega**; proteção que custe velocidade perceptível deve ser ajustada e explicada, nunca escondida.
+
+Configuração física prevista: root-on-ZFS oficial, datasets separados para base/casca, cofre, caixas e pontos de volta; compressão leve; cache limitado de forma inteligente para não roubar memória dos programas; verificação profunda agendada em ociosidade e interrompível; retenção de pontos de volta com limite de espaço e limpeza segura. Prova física: desligamento brusco repetido, corrupção induzida, volta ao ponto limpo e medições publicadas.
+```mermaid
+flowchart LR
+    G["Gravar"] --> N["Novo estado<br/>sem sobrescrever o bom"]
+    N --> C{"Completou<br/>e conferiu?"}
+    C -->|"sim"| A["Estado íntegro atual"]
+    C -->|"energia caiu"| U["Último estado<br/>íntegro confirmado"]
+    A --> P["Ponto de volta<br/>antes de risco"]
+    P --> V["Voltar sem<br/>perder o cofre"]
+```

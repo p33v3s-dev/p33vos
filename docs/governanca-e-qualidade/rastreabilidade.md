@@ -39,3 +39,5 @@ D26/RF-72/RI-30/ADR-014/R-15 rastreiam o ciclo de vida da base Linux do requisit
 D30/RF-74/RNF-21/RI-32/CU-17/ADR-015/R-16 rastreiam a defesa em camadas contra vírus do requisito aos circuitos 03/05/06/08/09, módulos M1/M4/M5/M7/M8 e prova de contenção/remoção/volta ao ponto limpo. Limite: impossível absoluto não existe; isolamento não é antivírus.
 
 D38/RF-77/RI-35/CU-19/ADR-017/R-18 rastreiam a porta do especialista do requisito ao circuito 09, módulos M1/M4/M5/M6 e prova de casca sem escrita pelo caminho comum, cancelar sem efeito e programa incapaz de disparar a porta.
+
+D39/RF-78/RNF-22/RI-36/CU-20/ADR-018/R-19 rastreiam o ZFS resiliente do requisito aos circuitos 00/01/02/05/07/09, módulos M1/M2/M4/M5 e provas de desligamento brusco repetido, corrupção detectada, volta ao ponto limpo e desempenho medido/publicado.

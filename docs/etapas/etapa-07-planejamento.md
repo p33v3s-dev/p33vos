@@ -275,3 +275,9 @@ Entrega Linux inclui ciclo de vida D-25: origem oficial verificada, monitorament
 Defesa em camadas contra vírus (D30/RF-74) entra como critério de aceite das entregas de isolamento/contas/atualização: contenção, remoção inteira, volta ao ponto limpo e correção oficial rápida provados antes de publicar; sem promessa absoluta.
 
 Porta do especialista (D38/RF-77) entra como critério de aceite das entregas de contas/segurança: usuário comum sem instalar na casca, mensagem clara com risco e cancelar visível, confirmação expressa, registro e ponto de volta provados antes de publicar; risco R-18 acompanhado.
+
+## ZFS resiliente como critério de aceite (D39/RF-78)
+
+**ZFS resiliente como grande diferencial (D39/RF-78):** o ZFS fica **ativo por padrão** como fundação de integridade do sistema: gravação transacional (copy-on-write) e somas de verificação conferem os dados, de modo que corrupção silenciosa seja detectada em vez de entregue como se estivesse boa; após **desligamentos bruscos repetidos**, o sistema deve acordar no **último estado íntegro confirmado**, sem tela de reparo nem pergunta técnica para a pessoa comum. **Pontos de volta** automáticos antes de atualização e de mudança arriscada permitem voltar ao estado limpo sem perder o cofre. Isso não é promessa absoluta: trabalho ainda não salvo por um programa pode se perder, falha física do disco pode exigir cópia de segurança externa e snapshot não substitui backup. Desempenho é critério, não enfeite: **compressão leve**, **cache inteligente** em memória, **verificação profunda em hora ociosa** e **desempenho medido e publicado por entrega**; proteção que custe velocidade perceptível deve ser ajustada e explicada, nunca escondida.
+
+Entra desde a entrega do instalador e vale para toda entrega: nenhuma release publica sem prova de boot após desligamento brusco simulado, ponto de volta funcional e desempenho medido/publicado; regressão perceptível exige ajuste explicado antes do “pode”.

@@ -41,6 +41,8 @@ protege os arquivos do usuário de cada programa.
 > [circuito 09](docs/circuitos/09-contas-e-seguranca.md) e em
 > [segurança e privacidade](docs/governanca-e-qualidade/seguranca-e-privacidade.md).
 
+> **💾 ZFS resiliente, grande diferencial (D39):** integridade conferida, último estado íntegro após desligamentos bruscos repetidos, pontos de volta e desempenho medido/publicado por entrega — compressão leve, cache inteligente e verificação profunda em hora ociosa. Snapshot não é backup e falha física continua limite honesto.
+>
 > **🔐 Porta do especialista (D38):** a base FreeBSD é só a casca lacrada do sistema — o usuário comum **não instala nada nela** (tudo
 > isolado por cima); pessoa experiente só por caminho técnico deliberado,
 > com **mensagem clara**, risco, **cancelar visível** e confirmação expressa: sem ela, nada entra. Detalhe no
@@ -207,6 +209,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   contas separadas com cofres próprios; empresa fica como futuro
   registrado, sem pesar para o usuário comum. Detalhe no
   [circuito de contas e segurança](docs/circuitos/09-contas-e-seguranca.md).
+- **ZFS resiliente sem sistema arrastado (D39):** o ZFS fica **ativo por padrão** como fundação de integridade do sistema: gravação transacional (copy-on-write) e somas de verificação conferem os dados, de modo que corrupção silenciosa seja detectada em vez de entregue como se estivesse boa; após **desligamentos bruscos repetidos**, o sistema deve acordar no **último estado íntegro confirmado**, sem tela de reparo nem pergunta técnica para a pessoa comum. **Pontos de volta** automáticos antes de atualização e de mudança arriscada permitem voltar ao estado limpo sem perder o cofre. Isso não é promessa absoluta: trabalho ainda não salvo por um programa pode se perder, falha física do disco pode exigir cópia de segurança externa e snapshot não substitui backup. Desempenho é critério, não enfeite: **compressão leve**, **cache inteligente** em memória, **verificação profunda em hora ociosa** e **desempenho medido e publicado por entrega**; proteção que custe velocidade perceptível deve ser ajustada e explicada, nunca escondida.
 - **Home isolada nos dois sentidos**: cada programa roda numa pasta própria,
   sem enxergar a home real do usuário; arquivo só entra e sai dali quando o
   usuário escolhe, pela janela de sincronização. A pasta **nasce como cópia

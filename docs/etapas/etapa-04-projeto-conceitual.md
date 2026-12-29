@@ -590,3 +590,18 @@ explora sozinho; antes, **mensagem clara** com o risco e **cancelar
 visível**, e **sem confirmação expressa nada entra**, com registro e ponto
 de volta. Na matriz de viabilidade: possível com limite — a porta é humana
 e deliberada por desenho, nunca automática nem escondida.
+
+## ZFS resiliente como grande diferencial (D39/RF-78)
+
+**ZFS resiliente como grande diferencial (D39/RF-78):** o ZFS fica **ativo por padrão** como fundação de integridade do sistema: gravação transacional (copy-on-write) e somas de verificação conferem os dados, de modo que corrupção silenciosa seja detectada em vez de entregue como se estivesse boa; após **desligamentos bruscos repetidos**, o sistema deve acordar no **último estado íntegro confirmado**, sem tela de reparo nem pergunta técnica para a pessoa comum. **Pontos de volta** automáticos antes de atualização e de mudança arriscada permitem voltar ao estado limpo sem perder o cofre. Isso não é promessa absoluta: trabalho ainda não salvo por um programa pode se perder, falha física do disco pode exigir cópia de segurança externa e snapshot não substitui backup. Desempenho é critério, não enfeite: **compressão leve**, **cache inteligente** em memória, **verificação profunda em hora ociosa** e **desempenho medido e publicado por entrega**; proteção que custe velocidade perceptível deve ser ajustada e explicada, nunca escondida.
+
+Na matriz de viabilidade: **possível com limite declarado** — as peças são oficiais do fabricante; nossa parte é instalar/configurar por padrão, criar pontos de volta na ordem segura, agendar verificação em hora ociosa, traduzir qualquer aviso para linguagem simples e publicar medições. Falha física, disco sem redundância e trabalho não salvo continuam limites honestos.
+```mermaid
+flowchart LR
+    G["Gravar"] --> N["Novo estado<br/>sem sobrescrever o bom"]
+    N --> C{"Completou<br/>e conferiu?"}
+    C -->|"sim"| A["Estado íntegro atual"]
+    C -->|"energia caiu"| U["Último estado<br/>íntegro confirmado"]
+    A --> P["Ponto de volta<br/>antes de risco"]
+    P --> V["Voltar sem<br/>perder o cofre"]
+```

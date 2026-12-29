@@ -39,3 +39,4 @@ flowchart LR
     M --> I
 ```
 
+**R-19 — Corrupção, desligamento brusco ou proteção custando desempenho:** resposta decidida é ZFS ativo por padrão com integridade conferida, último estado íntegro, pontos de volta, compressão leve, cache inteligente, verificação em hora ociosa e desempenho medido/publicado por entrega (D39/RF-78/RNF-22). Donos: M1 — Configuração · M2 — Instalador · M4 — Atualizador. Limite: snapshot não é backup e falha física pode exigir cópia externa.

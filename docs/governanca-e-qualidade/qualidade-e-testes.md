@@ -36,3 +36,7 @@ flowchart TB
 Portão do bootloader amigável: logo animada sem log normal, Esc/menu simples por teclado, voltar versão, login limpo e firmware declarado — repetir a cada base nova.
 
 Defesa em camadas (D30/RF-74): programa malicioso simulado instalado como leigo deve ficar contido no contêiner, sem ler home oficial/outra caixa, sem elevar, sem alterar a base lacrada; desinstalar remove tudo; volta ao ponto limpo preserva o cofre; correção oficial simulada não espera peça nossa.
+
+## Portão ZFS resiliente e desempenho (D39/RF-78/RNF-22)
+
+Toda entrega prova desligamentos bruscos repetidos em VM, detecção de corrupção induzida, volta ao ponto limpo sem perder o cofre e desempenho medido/publicado. Falhou integridade ou houve regressão perceptível sem ajuste explicado: não publica.

@@ -94,6 +94,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | D36 | **Auditoria carácter a carácter sem referência indireta** | Ordem do criador em 2026-12-29: verificar cada carácter, caminho, diagrama e imagem. Referências indiretas removidas da árvore atual; M8 chama-se **Compatibilidade isolada** (`src/m8-compatibilidade/`, circuito `08-compatibilidade.md`), arte antiga retirada, nomes de vizinhos e de programa concreto de terceiro fora. Restam só fatos técnicos indispensáveis nomeados de forma nominativa e sem vitrine: base, desktop, distribuição da VM, tradutor de compatibilidade e extensões de arquivo. Conferidor reprova a lista proibida em qualquer arquivo/caminho. |
 | D37 | **P4UOS é codinome provisório; nome oficial em aberto** | Decisão do criador em 2026-12-29: **P4UOS** passa a ser tratado como **codinome provisório**; o **nome oficial do projeto está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar** (busca limpa não é liberação jurídica). O **desenho não depende do nome**: circuitos, módulos M1–M8, segurança e decisões continuam os mesmos quando o nome definitivo chegar. **Não renomear o repositório agora** nem apresentar P4UOS como nome oficial fechado. D13 fica como registro histórico da escolha do codinome. |
 | D38 | **Porta do especialista: base é casca lacrada** | Aprovado pelo criador em 2026-12-29: a base FreeBSD oficial é **apenas a casca do sistema, lacrada**; o **usuário comum não instala nada nela** — tudo que ele usa roda **isolado por cima** (programa de fábrica em caixa própria, `.deb` na VM Debian do M7, `.exe`/`.msi` na compatibilidade isolada do M8), então vírus instalado por engano fica preso e nunca toca a casca (D30). Instalar na base só é possível para **pessoa experiente**, por **caminho técnico deliberado** que **nenhum programa ou vírus explora sozinho**: exige **ação humana consciente** de quem entende o sistema e onde fica a brecha — o usuário comum só colocaria algo na casca se pesquisasse de propósito como forçar. Antes de qualquer instalação na base, o sistema mostra **mensagem clara** do que vai acontecer e do risco, com **cancelar visível**; **sem confirmação expressa, nada entra**. Registro do que entrou na casca e ponto de volta antes são obrigatórios; atualização oficial continua trocando a casca e reaplicando peças testadas (D24). Detalhe: circuito 09, RF-77/RI-35/CU-19, ADR-017, R-18. Nada implementado ainda. |
+| D39 | **ZFS resiliente como grande diferencial, sem matar o desempenho** | Aprovado pelo criador em 2026-12-29: o ZFS fica **ativo por padrão** como fundação de integridade do sistema: gravação transacional (copy-on-write) e somas de verificação conferem os dados, de modo que corrupção silenciosa seja detectada em vez de entregue como se estivesse boa; após **desligamentos bruscos repetidos**, o sistema deve acordar no **último estado íntegro confirmado**, sem tela de reparo nem pergunta técnica para a pessoa comum. **Pontos de volta** automáticos antes de atualização e de mudança arriscada permitem voltar ao estado limpo sem perder o cofre. Isso não é promessa absoluta: trabalho ainda não salvo por um programa pode se perder, falha física do disco pode exigir cópia de segurança externa e snapshot não substitui backup. Desempenho é critério, não enfeite: **compressão leve**, **cache inteligente** em memória, **verificação profunda em hora ociosa** e **desempenho medido e publicado por entrega**; proteção que custe velocidade perceptível deve ser ajustada e explicada, nunca escondida. Detalhe: circuitos 00/01/02/05/07/09, etapa 4 §13/§14, RF-78/RNF-22/RI-36/CU-20, ADR-018, R-19. Nada implementado ainda. |
 | D15 | **Plano em partes** | Aprovado pelo criador em 2026-12-28: Parte 1 instalador gráfico nosso sobre ferramentas oficiais; Parte 2 **bootloader amigável** (cara nossa sobre o oficial: logo animada, silencioso, Esc detalhes/menu simples, passagem limpa ao login; configuração primeiro, peça separada testada se não bastar — D25); Parte 3 kernel configurado/ligando recursos oficiais e módulos separados quando necessário, em fork suave (D24). Sem se prender a dar suporte a nada da base; sistema base completo e oficial; atualização troca a base e reaplica a camada; cada parte é entrega pequena testável com volta atrás. Detalhe na etapa 7, seção 2.1. Não implementar antes de estar tudo redondo e do "pode" do criador. |
 
 ## 3. Proibições (nunca fazer)
@@ -170,6 +171,12 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
     consciente, mensagem clara com risco e cancelar visível, confirmação
     expressa, registro e ponto de volta. Programa/vírus nunca explora essa
     porta sozinho; sem confirmação expressa, nada entra.
+
+22. **Não desligar a resiliência nem prometer milagre de disco** (D39):
+    ZFS ativo por padrão, integridade conferida, último estado íntegro após
+    desligamento brusco, ponto de volta antes de risco e verificação
+    profunda em hora ociosa. Nunca prometer que snapshot é backup, que
+    falha física não perde dado ou que desempenho dispensa medição publicada.
 
 20. **Não usar marca de terceiro como referência de simplicidade** (D35):
     nada de comparação/posicionamento pela marca em texto, diagrama, imagem
@@ -335,7 +342,7 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
 
 1. Ler `README.md`, este arquivo, etapas 1–7, `docs/circuitos/README.md` e
    **todos** os circuitos `00`–`09`, `docs/conceito/home-isolada.md` e o mapa.
-2. Conferir as decisões D1–D38 acima; em conflito entre documentos, vale a
+2. Conferir as decisões D1–D39 acima; em conflito entre documentos, vale a
    decisão mais recente do criador registrada aqui, e o documento desatualizado
    deve ser corrigido na mesma entrega (nada fica desatualizado).
 3. Base FreeBSD oficial fixada em `versoes.md`; inventário separa base,
@@ -421,3 +428,6 @@ Um agente que replicar o P4UOS deve, nesta ordem, sem reinterpretar:
   programas .exe/.msi, dois cliques no `.exe`/`.msi`; quer Linux Debian, dois cliques
   no `.deb`; sempre isolado, sem palavra técnica, sem catálogo/servidor/
   curadoria nossos.
+
+
+**ZFS resiliente (D39/RF-78):** replicar exatamente o diferencial acima nos circuitos 00/01/02/05/07/09; provar desligamentos bruscos repetidos em VM, corrupção detectada, volta ao ponto limpo e desempenho medido/publicado por entrega.
