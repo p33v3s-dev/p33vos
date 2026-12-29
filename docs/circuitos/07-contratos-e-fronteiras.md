@@ -20,7 +20,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
-| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
 | **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
 
 
@@ -34,7 +34,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | M2/M4 → base | instalar/atualizar por **pkgbase** (principal); M4 cria **ponto de volta ZFS antes** | `freebsd-update` como caminho principal; atualizar sem ponto de volta |
 | M6/M8 → sessão | **Wayland** (SDDM sob KWin Wayland); X11/Wine via **Xwayland** testado | prometer sessão X11; anunciar sem teste de Xwayland |
 | M3 → M7 | estado na lista honesta | prometer o que não foi provado |
-| Desktop → M7 | dois cliques .deb/.rpm; janela leiga Instalar→Pronto!; base mínima sob demanda/compartilhada/dormindo | mostrar jargão/código de erro a leigo; duplicar base por aplicação; manter base acordada sem uso |
+| Desktop → M7 | dois cliques .deb; janela leiga Instalar→Pronto!; base mínima sob demanda/compartilhada/dormindo | mostrar jargão/código de erro a leigo; duplicar base por aplicação; manter base acordada sem uso |
 | Desktop → M8 | dois cliques .exe/.msi; estado na lista honesta Windows | mostrar tela/erro do Wine a leigo; distribuir Windows/Microsoft |
 | M2/M1/M6 → contas | conta única comum; elevação só da ação com frase simples; root trancado | sessão admin aberta; login direto como root; programa pedindo senha |
 | Qualquer → base | mecanismo oficial ou módulo separado nas portas oficiais | remendo espalhado/sem inventário; fork divergente |

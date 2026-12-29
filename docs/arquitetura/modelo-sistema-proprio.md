@@ -22,7 +22,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
 | **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 ## A ideia em linguagem simples
@@ -60,6 +60,18 @@ flowchart TB
     MOD -.->|"contribuir de volta"| FAB["Fabricante FreeBSD"]
     EXC -.->|"contribuir ou remover"| FAB
 ```
+
+## Fork suave simples de implementar (D28)
+
+O fork nasce **simples**: cópia nossa colada na base oficial, **poucas peças
+nossas e bem separadas** e **sem mexer no kernel no começo** — cara,
+instalador, desktop limpo, contas e home isolada por mecanismos oficiais.
+Atualização oficial entra, as peças reaplicam, o teste automático roda e só
+publica verde. Mudanças complexas entram depois, peça por peça, sem afastar
+da base. A VM Linux do **M7 — Linux invisível** usa **só com Debian** (base
+mínima oficial verificada, contêiner por programa `.deb`, dorme sem uso,
+reconstrução crítica com ponto de volta); **`.rpm`/Rocky estão fora do
+desenho inicial, sem promessa** (RF-73/RI-31).
 
 ## Como uma correção oficial chega
 

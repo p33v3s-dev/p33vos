@@ -37,7 +37,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
 | **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
@@ -57,7 +57,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 4. **Usar**: desktop KDE limpo (sessão Wayland, a atual do KDE), barra
    embaixo, relógio, dois cliques abre. Programa antigo que espera a sessão
    anterior roda por uma ponte chamada Xwayland, testada antes de anunciar.
-5. **Instalar programa**: dois cliques num `.deb`/`.rpm` e aparece só o nome e o desenho do programa com um botão grande **Instalar**; barrinha com frases simples (“preparando”, “instalando”, “quase lá”), **Pronto!** e **Abrir agora**, com ícone criado (loja opcional, sem terminal e sem palavra técnica). O sistema é leve: a base de cada família é mínima, só desce na primeira vez que você usa aquele tipo de programa, é compartilhada e dorme sem gastar memória. Desinstalar remove o contêiner do programa devolvendo o espaço, perguntando guardar os arquivos.
+5. **Instalar programa**: dois cliques num `.deb` e aparece só o nome e o desenho do programa com um botão grande **Instalar**; barrinha com frases simples (“preparando”, “instalando”, “quase lá”), **Pronto!** e **Abrir agora**, com ícone criado (loja opcional, sem terminal e sem palavra técnica). O sistema é leve: a base de o `.deb` é mínima, só desce na primeira vez que você usa programa Linux, é compartilhada e dorme sem gastar memória. Desinstalar remove o contêiner do programa devolvendo o espaço, perguntando guardar os arquivos.
 6. **Atualizar**: um clique — sistema e programas juntos, com a correção
    oficial do fabricante e teste automático antes de entregar, pelo caminho
    recomendado do fabricante (pkgbase), com **ponto de volta criado antes**
@@ -150,4 +150,4 @@ flowchart LR
 
 **Bootloader amigável:** ao ligar, a tela da máquina pode aparecer primeiro; depois vem a logo animada do P4UOS, sem textos técnicos. Apertar **Esc** mostra detalhes e um menu simples — Continuar, Ver detalhes, Voltar à versão anterior ou Desligar. Sem apertar nada, ele entra limpo na tela de login.
 
-**Programas Linux sempre seguros:** a base invisível Debian/Rocky vem da origem oficial verificada. Quando sair versão nova ou correção crítica, o P4UOS atualiza ou refaz essa base com ponto de volta, preserva seus programas e avisa em frase simples. Base velha e vulnerável nunca fica esquecida.
+**Programas Linux sempre seguros:** a base invisível Debian vem da origem oficial verificada. Quando sair versão nova ou correção crítica, o P4UOS atualiza ou refaz essa base com ponto de volta, preserva seus programas e avisa em frase simples. Base velha e vulnerável nunca fica esquecida.

@@ -97,7 +97,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](src/m4-atualizador/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](src/m5-guardiao/README.md) | [03 home isolada](docs/circuitos/03-home-isolada-guardiao.md) · [04 sincronização](docs/circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
-| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](src/m7-linux/README.md) | [06 Linux](docs/circuitos/06-linux.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](src/m7-linux/README.md) | [06 Linux](docs/circuitos/06-linux.md) |
 | **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](src/m8-windows/README.md) | [08 Windows](docs/circuitos/08-windows.md) |
 
 
@@ -148,19 +148,21 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   pelo **pkgbase** (o método recomendado do fabricante), com **ponto de
   volta ZFS antes** e volta atrás se algo der errado. Correção de segurança
   oficial entra trocando a base e reaplicando nossas peças, com teste
-  automático antes de publicar — em fork suave, nunca fork divergente nem suporte eterno.
+  automático antes de publicar — em **fork suave simples de implementar** (D28)
+  (poucas peças separadas, sem mexer no kernel no começo), nunca fork
+  divergente nem suporte eterno.
 - **Programas Linux com dois cliques, leve e super amigável**: baixou um
-  `.deb` ou `.rpm`, clicou duas vezes e aparece só o nome/desenho do
+  `.deb`, clicou duas vezes e aparece só o nome/desenho do
   programa com um botão grande **Instalar**; barrinha com frases de gente,
   **Pronto!**/**Abrir agora** e ícone criado — nenhuma palavra técnica.
-  Por trás, máquina virtual Linux invisível com bases Debian/Rocky
-  **mínimas, baixadas só no primeiro uso de cada família**, compartilhadas
-  e dormindo sem gastar memória; cada aplicação isolada no seu contêiner,
+  Por trás, máquina virtual Linux invisível **só com Debian** (base
+  **mínima, baixada só no primeiro uso**, compartilhada
+  e dormindo sem gastar memória; `.rpm` fora do desenho inicial, sem promessa); cada aplicação isolada no seu contêiner,
   **loja opcional**. Desinstalar remove o contêiner **devolvendo o espaço**,
   perguntando guardar os arquivos. Acompanha **lista honesta** do
   que funciona, com ressalva ou não funciona. Detalhe no
   [circuito Linux](docs/circuitos/06-linux.md).
-  A base Debian/Rocky nasce de **origem oficial verificada**; o sistema
+  A base Debian nasce de **origem oficial verificada**; o sistema
   vigia **nova versão/correção crítica** e refaz a VM com **ponto de volta**
   quando necessário, preservando os programas — **nunca VM velha
   vulnerável esquecida**.

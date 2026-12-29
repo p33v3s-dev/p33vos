@@ -29,7 +29,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
 | **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
@@ -146,7 +146,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 
 > **Atualização de 2026-12-28 (D-16/D17):** programa Windows entra por **Wine invisível** configurado de fábrica (dois cliques em `.exe`/`.msi`, contêiner isolado, lista honesta, nenhuma tela/erro do Wine para leigo); VM Windows só com licença do usuário, nunca distribuir Microsoft. Circuito vigente: `docs/circuitos/08-windows.md`.
 >
-> **Atualização de 2026-12-28 (D-15/D16):** o caminho principal passou a ser **VM Linux invisível** com bases Debian (`.deb`) e Rocky (`.rpm`) compartilhadas dormindo e contêiner isolado por aplicação, dois cliques no pacote, loja opcional, terminais avançados atrás de confirmação. O Linuxulator pesquisado abaixo fica como caminho leve complementar. Circuito vigente: `docs/circuitos/06-linux.md`. **Leveza/fluxo super leigo (D-17/D18):** bases mínimas baixadas só no primeiro uso de cada família, compartilhadas, dormindo e liberando memória, compressão/deduplicação, limpeza automática; janela Instalar → frases de gente → Pronto!/Abrir agora, zero jargão (RF-58, RNF-15/RNF-16).
+> **Atualização de 2026-12-28 (D-15/D16):** o caminho principal passou a ser **VM Linux invisível** com base Debian (`.deb`) compartilhada dormindo e contêiner isolado por aplicação, dois cliques no pacote, loja opcional, terminais avançados atrás de confirmação. O Linuxulator pesquisado abaixo fica como caminho leve complementar. Circuito vigente: `docs/circuitos/06-linux.md`. **Leveza/fluxo super leigo (D-17/D18):** base mínima baixada só no primeiro uso, compartilhada, dormindo e liberando memória, compressão/deduplicação, limpeza automática; janela Instalar → frases de gente → Pronto!/Abrir agora, zero jargão (RF-58, RNF-15/RNF-16).
 
 - O FreeBSD oferece **compatibilidade binária opcional com Linux**:
   instalar e rodar binários Linux **sem modificação**, em i386/amd64/arm64.
@@ -348,4 +348,4 @@ separada nossa testada a cada base, e remendo só mínimo isolado inevitável
 antes da promessa. Prova exigida: boot gravado, Esc/menu por teclado, voltar
 à versão anterior e login limpo em VM e hardware da lista honesta.
 
-Bases Linux (D-25): Debian/Rocky somente de origem oficial verificada, com monitoramento de versão/correção crítica/fim de suporte e reconstrução segura quando atualizar no lugar não bastar; nunca VM velha vulnerável esquecida.
+Base Linux (D-25): Debian somente de origem oficial verificada, com monitoramento de versão/correção crítica/fim de suporte e reconstrução segura quando atualizar no lugar não bastar; nunca VM velha vulnerável esquecida.

@@ -27,7 +27,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
 | **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
@@ -92,7 +92,7 @@ saber onde passa o cano; quem constrói não mexe na estrutura do prédio.
 | **Wayland / Xwayland** | **Wayland** é a sessão gráfica do desktop (login SDDM sob KWin Wayland); **Xwayland** é a ponte que roda programa X11 antigo (inclusive o Wine do M8) dentro da sessão Wayland, com teste na lista honesta. |
 | **Dois cliques** | Abrir programa/arquivo com dois cliques, como o usuário já conhece. |
 | **Programas selecionados** | A lista curta e justificada de programas pré-instalados para o dia a dia (etapa 6). |
-| **Compatibilidade Linux** | Caminho principal: **VM Linux invisível** com bases **Debian (`.deb`)** e **Rocky (`.rpm`)** dormindo até serem chamadas, **contêiner isolado por aplicação**; dois cliques no pacote instala tudo sozinho. Linuxulator oficial pode ser caminho leve complementar. |
+| **Compatibilidade Linux** | Caminho principal: **VM Linux invisível** com bases **Debian (`.deb`)** dormindo até ser chamada, **contêiner isolado por aplicação**; dois cliques no pacote instala tudo sozinho. Linuxulator oficial pode ser caminho leve complementar. |
 | **Lista honesta** | Documento vivo do que funciona / funciona com ressalva / não funciona na camada Linux, provado em teste. |
 | **Home real** | A pasta pessoal verdadeira do usuário, com os arquivos dele. Programa nenhum enxerga ela por padrão. |
 | **Home isolada** | A pasta própria de cada programa, que para ele "parece" a home. É onde ele lê e grava. Nasce como cópia da estrutura da home real, sem o sensível. |
@@ -100,8 +100,8 @@ saber onde passa o cano; quem constrói não mexe na estrutura do prédio.
 | **Lista de sensíveis** | O que nunca copia por padrão para a home isolada (documentos, fotos, senhas, chaves, histórico, arquivos pessoais): lista segura de fábrica, ajustável pelo usuário com registro. |
 | **Guardião** | O componente que controla a fronteira home isolada ↔ home real e apresenta a janela de sincronização. |
 | **Sincronização** | O ato explícito, escolhido pelo usuário, de levar arquivos escolhidos de um lado para o outro da fronteira. |
-| **Loja (opcional)** | Tela de descobrir/instalar/remover programas em linguagem de gente; instalar `.deb`/`.rpm` com dois cliques não depende dela. |
-| **Base Linux** | Debian ou Rocky compartilhado dentro da VM invisível, dormindo até um programa da sua família ser chamado. |
+| **Loja (opcional)** | Tela de descobrir/instalar/remover programas em linguagem de gente; instalar `.deb` com dois cliques não depende dela. |
+| **Base Linux** | Debian compartilhado dentro da VM invisível, dormindo até um programa Linux ser chamado. |
 | **Contêiner da aplicação** | Caixa isolada de um programa Linux dentro da base: dependências e arquivos dele moram nela; desinstalar remove a caixa. |
 | **Atualizador** | O componente que atualiza sistema e programas com um clique — base e programas juntos pelo **pkgbase**, ponto de volta ZFS antes — e sabe voltar atrás. |
 | **ISO testável** | A imagem bootável de cada release, asset da release sem compactar, com SHA256 e guia de teste. |
@@ -196,21 +196,21 @@ linguagem clara e volta pelo boot silencioso. A base continua sendo a oficial
 atualizada pelos canais oficiais; nossa camada se atualiza junto, sem
 reescrever a base.
 
-**UC-06 — Rodar programa Linux.** Fluxo: dois cliques num `.deb`/`.rpm` (ou
-pela loja opcional) → o sistema reconhece a família, acorda a base certa
-(Debian/Rocky) na VM invisível, cria o contêiner isolado da aplicação,
+**UC-06 — Rodar programa Linux.** Fluxo: dois cliques num `.deb` (ou
+pela loja opcional) → o sistema reconhece o pacote, acorda a base Debian
+(Debian) na VM invisível, cria o contêiner isolado da aplicação,
 instala dependências (Java etc.) dentro dele, cria o ícone e abre como
 programa comum. A pessoa leiga não precisa saber de nada. Desinstalar remove
 o contêiner, perguntando guardar os arquivos. Usuário avançado pode abrir
-terminais específicos (FreeBSD/Debian/Rocky/contêiner) atrás de confirmação,
+terminais específicos (FreeBSD/Debian/contêiner) atrás de confirmação,
 sem alcançar a home oficial, com ponto de volta. Se algo não puder rodar, o
 sistema explica antes, em linguagem simples (lista honesta). **Fluxo super
 leigo (D-17):** a janela mostra só nome e desenho do programa e um botão
 grande **Instalar**; a barra fala como gente (“preparando”, “instalando”,
 “quase lá”); no fim, **Pronto!** e **Abrir agora**, com ícone criado —
 nenhuma palavra técnica (dependência, repositório, contêiner, VM) e erro
-só em linguagem simples. **Leveza:** bases mínimas baixadas só no primeiro
-uso de cada família, compartilhadas, dormindo e liberando memória,
+só em linguagem simples. **Leveza:** base mínima baixada só no primeiro
+uso de o `.deb`, compartilhada, dormindo e liberando memória,
 compressão/deduplicação, limpeza automática e desinstalar devolvendo o
 espaço (RNF-15).
 
@@ -312,7 +312,7 @@ desenho limpo, sem copiar marca de ninguém):
 O circuito inteiro, do ligar ao atualizar: **firmware → boot silencioso →
 login → desktop KDE limpo → programas isolados → loja/atualização**, e de
 volta ao início ao reiniciar — tudo apoiado sobre a **base oficial FreeBSD
-em fork suave**, com o Linux por VM invisível (Debian/Rocky, contêiner por aplicação) e a lista
+em fork suave**, com o Linux por VM invisível (Debian, contêiner por aplicação) e a lista
 honesta ao lado. É este circuito que as etapas 5 e 6 detalham sem quebrar
 nenhuma seta dele.
 
@@ -416,8 +416,8 @@ classDiagram
 
 | Atributo | Como se prova |
 |---|---|
-| Simplicidade | usuário comum instala/entras/usa sem terminal (aceite e2e); super leigo instala `.deb`/`.rpm` só com Instalar → Pronto!/Abrir agora, zero jargão (RF-58/RNF-16) |
-| Leveza | ISO sem bases Linux; base mínima só no 1º uso da família, compartilhada, dormindo sem gastar memória; desinstalar devolve o espaço — tudo medido (RNF-15) |
+| Simplicidade | usuário comum instala/entras/usa sem terminal (aceite e2e); super leigo instala `.deb` só com Instalar → Pronto!/Abrir agora, zero jargão (RF-58/RNF-16) |
+| Leveza | ISO sem base Linux; base mínima só no 1º uso, compartilhada, dormindo sem gastar memória; desinstalar devolve o espaço — tudo medido (RNF-15) |
 | Privacidade | programa de teste não lê a home oficial (teste do Guardião) |
 | Segurança de conta | dia a dia sem admin; elevação só da ação com frase simples; root sem login direto; programa sem admin (RF-59…RF-62) |
 | Suporte do fabricante | inventário base/camada/módulos/remendos; hash oficial como regra e divergência só inventariada (D-23) |
@@ -474,7 +474,7 @@ absoluto e não vira animação nossa sem trocar o bootloader, o que D1 proíbe.
 | **Loja de programas** | ✅ Só nossa camada | Interface nossa sobre o `pkg` oficial (instalar/remover/atualizar/auditar), sem repositório paralelo (etapa 2, §2.6). | Só existe o que existe em pacote oficial (ou pacote nosso da camada); programa sem pacote não aparece por mágica. | Loja em linguagem de gente sobre `pkg`; lista honesta decide o que é anunciado (RF-39). |
 | **Atualização simples com volta atrás** | ✅ Só nossa camada | O **pkgbase** (base empacotada) é o **método de instalação recomendado** do fabricante na 15.2 (etapa 2, §2.1): base e programas atualizam pelo mesmo `pkg`. Ambientes de boot ZFS (`bectl`) são clones inicializáveis que preservam o sistema anterior e são selecionáveis no carregador. Nossa parte é a janela simples e a ordem segura: **ponto de volta ZFS → base+pacotes juntos pelo pkgbase → confirmar**. `freebsd-update` fica só como transição registrada. | Volta atrás exige ZFS com ambientes de boot configurados; disco cheio limita quantos pontos cabem. | Instalador (M2) instala por pkgbase e cria ZFS com ambientes de boot por padrão; atualizador (M4) nunca atualiza base sem pacotes (módulo gráfico casa com o kernel, etapa 2, §2.8) nem sem ponto de volta (RF-67). |
 | **Home isolada: cópia da estrutura sem o sensível** | ✅ Só nossa camada | Peças oficiais existem: datasets/snapshots ZFS por programa e jails/contêineres para isolar processo e rede (etapa 2, §2.5). A cópia filtrada pela lista de sensíveis, a sincronização escolhida e o Guardião são desenho nosso (RF-47). | Programa que espera a home inteira, fala com outro programa ou precisa de rede/som/câmera pode estranhar; cópia de arquivos grandes custa tempo/espaço. Níveis de confiança e portas futuras são decisão do usuário, nada em silêncio. | Temporária por padrão, permanente opcional, sincronizar tudo/parte antes de destruir; teste de vazamento a cada entrega (RF-29…RF-35). |
-| **Linux por VM invisível (.deb/.rpm, dois cliques)** | ⚠️ Possível com limite | Linux de verdade dentro de VM invisível sobre a base oficial do fork suave: bases Debian/Rocky compartilhadas dormindo, contêiner isolado por aplicação, dependências instaladas dentro do contêiner; loja opcional. Linuxulator pode ser caminho leve complementar. | Custo honesto mitigado pela estratégia de leveza (D-17/RNF-15): bases **mínimas**, **baixadas só no primeiro uso de cada família**, **compartilhadas** entre contêineres, **dormindo e liberando memória**, **compressão/deduplicação** e **limpeza automática**; resta primeira abertura/baixa da base poder demorar, GPU pesada/jogo e hardware especial sofrerem e pacote quebrado ser possível. Nunca prometer "todo pacote do mundo". | Janela super leiga nome/desenho/**Instalar** → barra com frases de gente → **Pronto!**/**Abrir agora** e ícone, zero jargão (RF-58); desinstalar remove o contêiner **devolvendo o espaço**, perguntando guardar arquivos; terminais avançados atrás de confirmação; **lista honesta testada**; limite explicado antes (RF-48…RF-52, RF-58, RNF-15/RNF-16, RI-05, RI-24). |
+| **Linux por VM invisível (.deb, dois cliques)** | ⚠️ Possível com limite | Linux de verdade dentro de VM invisível sobre a base oficial do fork suave: base Debian compartilhada dormindo, contêiner isolado por aplicação, dependências instaladas dentro do contêiner; loja opcional. Linuxulator pode ser caminho leve complementar. | Custo honesto mitigado pela estratégia de leveza (D-17/RNF-15): base **mínima**, **baixada só no primeiro uso**, **compartilhada** entre contêineres, **dormindo e liberando memória**, **compressão/deduplicação** e **limpeza automática**; resta primeira abertura/baixa da base poder demorar, GPU pesada/jogo e hardware especial sofrerem e pacote quebrado ser possível. Nunca prometer "todo pacote do mundo". | Janela super leiga nome/desenho/**Instalar** → barra com frases de gente → **Pronto!**/**Abrir agora** e ícone, zero jargão (RF-58); desinstalar remove o contêiner **devolvendo o espaço**, perguntando guardar arquivos; terminais avançados atrás de confirmação; **lista honesta testada**; limite explicado antes (RF-48…RF-52, RF-58, RNF-15/RNF-16, RI-05, RI-24). |
 | **Programas selecionados, um de cada** | ✅ Só nossa camada | Seleção mínima de pacotes oficiais com justificativa registrada (RF-14…RF-20). | Programa favorito de alguém pode não ter pacote oficial ou não rodar isolado/Linux; entra pela loja/lista honesta, não por promessa. | Um de cada para o dia a dia; o resto pela loja. |
 | **Hardware se resolve sozinho** | ⚠️ Possível com limite | Dentro do hardware suportado, detectar e configurar é camada nossa: pacotes oficiais de driver gráfico (`drm-kmod` casado com o kernel), Wi-Fi por chip, som, USB (etapa 2, §2.8). A lista oficial de hardware compatível da versão é a referência. | Chip sem driver do fabricante/comunidade não ganha driver por configuração. Wi-Fi/GPU/Bluetooth recentes são o risco principal. | Lista de hardware suportado/testado no README; instalador detecta e **avisa antes** (RF-04); fora da lista, resposta honesta, não surpresa. |
 | **Driver para hardware não suportado** | ⛔ Não possível sem o fabricante | Driver é código de kernel; escrevê-lo ou remendar o kernel quebra D1/D2 e nos torna mantenedores. | — | Contribuir ao projeto FreeBSD ou esperar o suporte oficial (degraus RN-04); enquanto isso, avisar e, quando houver, modo de reserva (ex.: rede cabeada, vídeo básico). |
@@ -561,4 +561,4 @@ base (`versoes.md`), como manda a etapa 2.
 > `assets/conceito/circuito-completo-v2.png`. Artes anteriores ficam
 > preservadas como histórico, nunca substituídas.
 
-> **Bases Linux vivas e seguras (D-25):** ISO/base correta Debian/Rocky de origem oficial verificada, vigilância de nova versão/correção crítica, reconstrução com ponto de volta e contêineres preservados/migrados; nunca VM velha vulnerável esquecida.
+> **Base Linux vivas e seguras (D-25):** ISO/base correta Debian de origem oficial verificada, vigilância de nova versão/correção crítica, reconstrução com ponto de volta e contêineres preservados/migrados; nunca VM velha vulnerável esquecida.

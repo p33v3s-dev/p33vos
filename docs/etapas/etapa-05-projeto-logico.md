@@ -33,7 +33,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
 | **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
@@ -48,7 +48,7 @@ flowchart TB
         atualizador["M4 · Atualizador<br/>pkgbase + ponto de volta ZFS"]
         guardiao["M5 · Guardião da home isolada"]
         perfil["M6 · Perfil KDE<br/>desktop limpo · sessão Wayland"]
-        linux["M7 · Linux por VM invisível<br/>Debian/Rocky + contêineres"]
+        linux["M7 · Linux por VM invisível<br/>Debian + contêineres"]
         windows["M8 · Windows por Wine invisível<br/>contêiner por aplicação · Xwayland"]
     end
     base["Base oficial FreeBSD<br/>kernel · bootloader · sistema-base · pacotes oficiais"]
@@ -60,7 +60,7 @@ flowchart TB
     atualizador -->|"atualiza base e programas<br/>pelo pkgbase (mesmo pkg)"| base
     guardiao -->|"cria pastas isoladas e<br/>controla a fronteira"| base
     perfil -->|"perfil do KDE Plasma Wayland<br/>SDDM sob KWin Wayland"| base
-    linux -->|"VM invisível Debian/Rocky<br/>contêiner por aplicação"| base
+    linux -->|"VM invisível Debian<br/>contêiner por aplicação"| base
     windows -->|"Wine invisível configurado<br/>contêiner por aplicação"| base
 ```
 
@@ -173,17 +173,16 @@ imagem conceitual a cada entrega.
 
 ### M7 — Linux por VM invisível (D-15/D16)
 
-Mantém a **VM Linux invisível** com duas bases compartilhadas — **Debian
-(`.deb`)** e **Rocky (`.rpm`)** — dormindo até serem chamadas, e um
-**contêiner isolado por aplicação** dentro da base certa. Dois cliques num
-pacote: reconhece a família, acorda a base, cria o contêiner, instala
+Mantém a **VM Linux invisível** com uma base compartilhada — **só Debian
+(`.deb`)**, D28; `.rpm`/Rocky fora do desenho inicial, sem promessa —
+dormindo até ser chamada, e um **contêiner isolado por aplicação** dentro dela. Dois cliques num
+pacote: reconhece o pacote, acorda a base, cria o contêiner, instala
 dependências (Java etc.) dentro dele, cria ícone e abre. Loja (M3) é
 opcional. Desinstalar remove o contêiner, perguntando guardar arquivos.
-Terminais específicos (FreeBSD/Debian/Rocky/contêiner) atrás de confirmação,
+Terminais específicos (FreeBSD/Debian/contêiner) atrás de confirmação,
 sem alcançar a home oficial, com ponto de volta. Linuxulator oficial pode
 ser caminho leve complementar, nunca a única promessa. **Leveza e fluxo
-super leigo (D-17):** bases mínimas baixadas só no primeiro uso de cada
-família, compartilhadas, dormindo e liberando memória,
+super leigo (D-17):** base mínima baixada só no primeiro uso, compartilhada, dormindo e liberando memória,
 compressão/deduplicação, limpeza automática e desinstalar devolvendo o
 espaço; janela nome/desenho/botão **Instalar**, barra com frases de gente,
 **Pronto!**/**Abrir agora**, ícone e zero jargão (RF-58, RNF-15/RNF-16).
@@ -212,7 +211,7 @@ completo: `docs/circuitos/08-windows.md`.
 | M2 Instalador → M1/M6/M7 | "Aplique a camada/perfil/compatibilidade nesta instalação nova" — idempotente: aplicar duas vezes dá o mesmo resultado. |
 | M3 Loja → M5 Guardião | "Crie a home isolada do programa X" / "aposente a pasta de X (com ou sem apagar)". |
 | M3 Loja → M7 Lista honesta | "Qual o estado deste programa Linux?" → funciona / ressalva / não funciona / não testado. |
-| Desktop/arquivos → M7 | "Dois cliques neste .deb/.rpm": instala no contêiner e cria ícone, ou explica antes por que não dá. |
+| Desktop/arquivos → M7 | "Dois cliques neste .deb": instala no contêiner e cria ícone, ou explica antes por que não dá. |
 | Desktop/arquivos → M8 | "Dois cliques neste .exe/.msi": Wine invisível instala no contêiner e cria ícone, ou explica antes em linguagem simples. |
 | M8 → M5 Guardião | Sincronização de arquivos do contêiner Windows só pela porta oficial aprovada. |
 | M7 → M5 Guardião | Sincronização de arquivos do contêiner só pela porta oficial aprovada. |
@@ -523,4 +522,4 @@ declarado. Consequência: **M1 — Configuração** guarda a abertura,
 **M6 — Perfil KDE** recebe passagem limpa ao login e **M4 — Atualizador**
 não publica base nova sem repetir o teste de boot/menu/recuperação.
 
-**ADR-014 — Ciclo de vida das bases Linux (2026-12-29, D-25):** **M7 — Linux invisível** inventaria versão/suporte/correções de Debian/Rocky, usa só origem oficial verificada, atualiza no lugar quando seguro e refaz VM/base com ponto de volta/migração/teste quando houver nova versão, correção crítica ou fim de suporte. Base velha vulnerável nunca fica esquecida.
+**ADR-014 — Ciclo de vida das base Linux (2026-12-29, D-25):** **M7 — Linux invisível** inventaria versão/suporte/correções de Debian, usa só origem oficial verificada, atualiza no lugar quando seguro e refaz VM/base com ponto de volta/migração/teste quando houver nova versão, correção crítica ou fim de suporte. Base velha vulnerável nunca fica esquecida.

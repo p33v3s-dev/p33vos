@@ -39,7 +39,7 @@ def gerar_mapa(files):
         ("M4", "Atualizador", "atualizar com um clique pelo pkgbase, com ponto de volta ZFS e volta atrás", "../src/m4-atualizador/README.md", "circuitos/05-atualizacao.md"),
         ("M5", "Guardião da home isolada", "caixa isolada de cada programa e única porta do cofre (sincronização aprovada)", "../src/m5-guardiao/README.md", "circuitos/03-home-isolada-guardiao.md"),
         ("M6", "Perfil KDE (desktop e login)", "desktop limpo em sessão Wayland (SDDM sob KWin Wayland), login e janela de elevação com frase simples; dois cliques abre", "../src/m6-perfil-kde/README.md", "circuitos/01-boot-e-login.md"),
-        ("M7", "Linux por VM invisível", "programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado", "../src/m7-linux/README.md", "circuitos/06-linux.md"),
+        ("M7", "Linux por VM invisível", "programa Linux (.deb) com dois cliques, em contêiner isolado", "../src/m7-linux/README.md", "circuitos/06-linux.md"),
         ("M8", "Windows por Wine invisível", "programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via Xwayland", "../src/m8-windows/README.md", "circuitos/08-windows.md"),
     ]
     legenda = " · ".join(f"[{c} — {n.split(' (')[0]}]({s})" for c, n, _, s, _ in modulos)
@@ -183,6 +183,19 @@ def conferir_sistema_proprio(files):
                       "ponto de volta", "nunca vm velha vulnerável esquecida"):
             if termo not in txt:
                 problemas.append(f"{f}: sem ciclo bases Linux {termo} (D26)")
+    # D28/RF-73: fork suave simples + VM Linux só com Debian.
+    for f in ("README.md", "AGENTS.md", "docs/circuitos/06-linux.md",
+              "docs/arquitetura/modelo-sistema-proprio.md",
+              "docs/etapas/etapa-03-requisitos.md"):
+        txt = (R / f).read_text(errors="ignore")
+        for termo in ("D28", "só com Debian", "sem mexer no kernel no começo"):
+            if termo not in txt and not (f.endswith("etapa-03-requisitos.md") and termo == "D28"):
+                problemas.append(f"{f}: sem fork simples/só Debian {termo} (D28)")
+    for f in files:
+        if f.endswith(".md") and f != "CHANGELOG.md":
+            for linha in (R / f).read_text(errors="ignore").splitlines():
+                if ("Rocky" in linha or ".rpm" in linha) and "fora do" not in linha and "prometer" not in linha and "recebe explicação simples" not in linha:
+                    problemas.append(f"{f}: promessa atual Rocky/.rpm fora do desenho inicial (D28): {linha.strip()[:80]}")
     return problemas
 
 def conferir_referencia_modulos(files):

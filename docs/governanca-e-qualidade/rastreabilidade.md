@@ -12,7 +12,7 @@ Cada decisão do criador precisa ser encontrável em requisito, circuito, módul
 | Home isolada, cópia sem o sensível | RF-29…RF-35, RF-47, RI-08, RI-18 | 03, 04 | M5 — Guardião | Leitura cruzada negada, sincronização aprovada |
 | Atualização com volta atrás | RF-36…RF-38, RNF-07 | 05 | M4 — Atualizador · M3 — Loja | Atualização quebrada simulada |
 | Premissas oficiais: pkgbase principal + sessão Wayland (D23) | RN-11, RF-67, RF-68, RNF-19, RI-27 | 01, 02, 05, 08 | M2 — Instalador · M4 — Atualizador · M6 — Perfil KDE · M8 — Wine invisível | Instalar/atualizar por pkgbase com ponto de volta ZFS; sessão Wayland conferida; Xwayland na lista honesta; conferidor sem premissa velha |
-| Linux por VM invisível, leve e leigo | RF-48…RF-52, RF-58, RNF-15, RNF-16 | 06 | M7 — Linux invisível | Dois cliques `.deb`/`.rpm`, medições |
+| Linux por VM invisível, leve e leigo | RF-48…RF-52, RF-58, RNF-15, RNF-16 | 06 | M7 — Linux invisível | Dois cliques `.deb`, medições |
 | Windows por Wine invisível | RF-53…RF-57, RI-23 | 08 | M8 — Wine invisível | Dois cliques `.exe`/`.msi`, lista honesta |
 | Contas: usuário comum primeiro | RF-59…RF-63, RNF-17, RI-25 | 09 | M1 — Configuração · M6 — Perfil KDE | Elevação curta, `root` recusado |
 | Diagramas e referência M1–M8 em tudo | RF-64, RF-65 | Todos | Todos | Conferidor automático |
@@ -29,4 +29,4 @@ flowchart LR
 
 D25/RF-71/RI-29/ADR-013/R-14 rastreiam o bootloader amigável do requisito à arte, circuito 01, teste de boot e risco.
 
-D26/RF-72/RI-30/ADR-014/R-15 rastreiam o ciclo de vida das bases Linux do requisito ao circuito 06, teste e risco.
+D26/RF-72/RI-30/ADR-014/R-15 rastreiam o ciclo de vida das base Linux do requisito ao circuito 06, teste e risco.

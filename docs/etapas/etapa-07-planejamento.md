@@ -25,7 +25,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
-| **M7** | **Linux por VM invisível** | programa Linux (.deb/.rpm) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
+| **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
 | **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
@@ -119,15 +119,15 @@ confere com `docs/conceito/home-isolada.md`.
 
 ### Entrega 5 — Linux por VM invisível + lista honesta (M7)
 
-VM invisível com bases Debian (`.deb`) e Rocky (`.rpm`) **mínimas**,
-**baixadas só no primeiro uso de cada família** e **compartilhadas**
+VM invisível com base Debian (`.deb`) **mínimas**,
+**baixada só no primeiro uso** e **compartilhadas**
 dormindo, contêiner isolado por aplicação, fluxo **super leigo** (janela
 nome/desenho/botão **Instalar** → barra com frases de gente → **Pronto!**/
 **Abrir agora**, ícone, zero jargão), desinstalar removendo o contêiner
 **devolvendo o espaço** e perguntando guardar arquivos, terminais
 avançados atrás de confirmação com ponto de volta, e **lista honesta**
-publicada. **Aceite:** `.deb` e `.rpm` de teste com dependência instalam e
-abrem só pelo fluxo leigo; ISO sem bases e medições de leveza registradas
+publicada. **Aceite:** `.deb` de teste com dependência instalam e
+abrem só pelo fluxo leigo; ISO sem a base e medições de leveza registradas
 (RNF-15); contêiner não vê home oficial; desinstalar sem resto; terminais
 e ponto de volta provados; lista confere com testes
 (RF-48…RF-52, RF-58, RNF-15/RNF-16).
