@@ -34,7 +34,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
 ## 1. Pergunta da pesquisa
@@ -258,7 +258,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
 | Peça do objetivo | Existe oficialmente? | Nosso trabalho |
 |---|---|---|
 | Kernel/base sem suporte nosso | Sim — base oficial + licença BSD; **pkgbase é o método recomendado na 15.2** | Sistema próprio por camada/módulos separados; M2/M4 com pkgbase principal, ponto de volta ZFS; remendo só mínimo isolado inevitável (D-23) |
-| KDE Plasma | Sim — pacote oficial + SDDM; **Plasma 6.8.4 só Wayland** | Seleção mínima, um de cada, visual; sessão Wayland, X11/Wine via Xwayland testado |
+| KDE Plasma | Sim — pacote oficial + SDDM; **Plasma 6.8.4 só Wayland** | Seleção mínima, um de cada, visual; sessão Wayland; X11 antigo via Xwayland; Wine em Wayland direto por padrão, Xwayland automático se exigir, testados |
 | Boot sem logs | Sim — `boot_mute` + `rc.conf` | Abertura bonita + Esc (camada nossa) |
 | Programas Linux | Parcial — Linuxulator oficial | Ligar de fábrica + lista honesta testada |
 | Home isolada | Peças sim — ZFS datasets/snapshots, jails | Desenho temporário/permanente, sincronizar, porta oficial |
@@ -284,7 +284,7 @@ flowchart TB
 | Programa Linux importante não roda (ex. Edge) | Frustração; promessa quebrada | Lista honesta testada (D-04); navegador nativo como principal; nunca anunciar sem testar |
 | ISO grande demais (> 2 GiB da release) | Não dá para publicar a ISO como asset único | Estratégias na etapa física: imagem mínima + baixar pacotes na instalação, enxugar a seleção, ou canal aprovado pelo criador (D-10) — ISO sempre sem compactar, como asset da release |
 | Atualização quebra tela/módulo gráfico | Pessoa fica sem sistema | Atualizar base+pacotes juntos pelo pkgbase; ambiente de boot ZFS/snapshot antes; voltar atrás em poucos cliques |
-| Programa X11/Wine estranha o Xwayland (tela/GPU/captura) | Compartilhar tela, jogo ou captura falha sem aviso | Teste próprio na lista honesta do M8 antes de anunciar; limite dito antes (D-22) |
+| Programa Windows estranha Wayland direto ou exige Xwayland (tela/GPU/captura) | Compartilhar tela, jogo ou captura falha sem aviso | Detecção automática na primeira abertura, escolha guardada no contêiner, reteste após atualizar o Wine e teste próprio na lista honesta do M8 antes de anunciar; limite dito antes (D-22/D-31) |
 | Base fixada sai de suporte (15.2 até 30/09/2027) | Sistema sem correção do fabricante | Acompanhar a série 15 (até 31/12/2029), trocar a base registrada em `versoes.md` com volta atrás |
 | Nossa camada/módulos/remendos “grudam” na base e impedem trocar a base | Viramos mantenedores de fork sem querer | Camada e módulos separados/reaplicáveis; remendo mínimo inventariado com plano de saída; teste automático “base nova + peças” a cada versão e publicação só verde (D-03/D-23) |
 | Home isolada vaza ou perde dados | Segurança/confiança | Isolamento dois sentidos; sincronizar tudo/parte antes de destruir; recuperação só pela porta oficial; testes de vazamento/perda |

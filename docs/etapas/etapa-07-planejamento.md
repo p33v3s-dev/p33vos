@@ -30,7 +30,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
 ## 1. Como as entregas funcionam
@@ -139,14 +139,16 @@ e ponto de volta provados; lista confere com testes
 ### Entrega 5.1 — Windows por Wine invisível + lista honesta (M8)
 
 Wine escondido na camada e configurado de fábrica, dois cliques em
-`.exe`/`.msi` instalando isolado no contêiner e criando ícone, janela via
-**Xwayland** na sessão Wayland do M6, nenhuma tela/erro do Wine para leigo,
+`.exe`/`.msi` instalando isolado no contêiner e criando ícone, janela em **Wayland direto por padrão** na sessão Wayland do
+M6 — Perfil KDE, com **Xwayland automático só se o programa exigir**
+(detecção na primeira abertura, escolha guardada no contêiner, reteste após
+atualizar o Wine), nenhuma tela/erro do Wine para leigo,
 mensagem simples antes quando não funcionar, **lista honesta** publicada
-com **teste próprio de Xwayland** (compartilhamento de tela, GPU e captura),
+com **teste próprio de Wayland direto/Xwayland automático** (compartilhamento de tela, GPU e captura),
 VM Windows só com licença do usuário (nunca distribuir Microsoft), terminal
 avançado atrás de confirmação com ponto de volta. **Aceite:** `.exe`/`.msi`
 de teste da lista instala e abre só com dois cliques sem mencionar Wine,
-via Xwayland provado; fora da lista barra antes; contêiner não vê home
+via Wayland direto/Xwayland automático provados; fora da lista barra antes; contêiner não vê home
 oficial; desinstalar sem resto; inventário sem material Microsoft
 (RF-53…RF-57, RF-68).
 
@@ -241,7 +243,7 @@ Regras do plano em partes:
 | Programa Linux importante não funcionar | Lista honesta desde a entrega 5; instalação por dois cliques barra com explicação; nunca prometer "roda tudo". |
 | Home isolada complicar o uso | Janela de sincronização simples (tela 4 do conceito) e aceite de simplicidade na entrega 4; se complicar, redesenhar a tela, não furar a fronteira. |
 | Perfil KDE quebrar ao atualizar o KDE | Perfil é configuração versionada, não fork (ADR-002); e2e confere o desktop Wayland a cada atualização. |
-| Programa X11/Wine estranhar o Xwayland (tela/GPU/captura) | Teste próprio na lista honesta do M8 antes de anunciar (RF-68); limite dito antes, nunca surpresa. |
+| Programa Windows estranhar Wayland direto ou exigir Xwayland (tela/GPU/captura) | Detecção automática, escolha no contêiner, reteste após atualizar o Wine e teste próprio na lista honesta do M8 antes de anunciar (RF-68/RF-76); limite dito antes, nunca surpresa. |
 | Base fixada sair de suporte | Acompanhar datas oficiais (15.2 até 30/09/2027; série 15 até 31/12/2029), trocar a base pelo pkgbase registrada em `versoes.md`, com ponto de volta (RNF-19). |
 | Nome final colidir com marca existente | Checagem de colisão/marca antes de apresentar nome como viável; provisório continua até fechar. |
 | Empresa pesar no escopo inicial | D-18: foco no usuário comum; empresa só futuro registrado no circuito 09, entrega própria com decisão nova. |

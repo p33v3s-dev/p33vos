@@ -36,7 +36,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
 
 
 ## Diagrama
@@ -91,8 +91,8 @@ normal, nunca terminal exigido do usuário comum.
 - Nunca prometer esconder a tela do firmware (RI-19): a promessa vale da
   abertura da nossa camada em diante.
 - Nenhum módulo altera binário de bootloader/kernel; só configuração.
-- Nunca prometer sessão X11: login/desktop são Wayland; X11/Wine só via
-  Xwayland provado na lista honesta (RI-27).
+- Nunca prometer sessão X11: login/desktop são Wayland; X11 antigo via Xwayland; Wine em Wayland direto por padrão,
+  Xwayland automático se exigir, provados na lista honesta (RI-27).
 
 ## Rastreabilidade
 

@@ -34,8 +34,8 @@ ainda não prova.
   próprio. Isso é a evolução imediata do MVP, sem esconder o estado atual.
 - Premissas de 2026-12-29 (D23) valem para a evolução, não para este MVP já
   gerado: instalar/atualizar a base por **pkgbase** como caminho principal
-  e desktop em **sessão Wayland** (SDDM sob KWin Wayland; X11/Wine via
-  Xwayland testado). Nada disso foi provado nesta ISO ainda.
+  e desktop em **sessão Wayland** (SDDM sob KWin Wayland; X11 antigo via Xwayland; Wine em Wayland direto por padrão,
+  Xwayland automático se exigir, testados). Nada disso foi provado nesta ISO ainda.
 
 ```mermaid
 flowchart LR

@@ -15,7 +15,7 @@ Qualidade aqui é prova, não adjetivo: nada publica sem teste registrado e volt
 | Teste de circuito | Fluxo inteiro: instalar, entrar, dois cliques, sincronizar, atualizar e voltar | Toda entrega que toca o circuito |
 | Teste em VM | ISO real liga e entra; atualização quebrada volta atrás | Toda release |
 | Roteiro leigo | Pessoa sem informática instala/abre/desinstala sem ajuda técnica | Toda tela nova ou mudada |
-| Lista honesta | Linux/Windows/hardware: só entra o provado, incluindo Xwayland (tela/GPU/captura) | Toda release |
+| Lista honesta | Linux/Windows/hardware: só entra o provado, incluindo Wayland direto e Xwayland automático (tela/GPU/captura) | Toda release |
 | Premissas oficiais | Método da base (pkgbase), sessão gráfica (Wayland) e datas de suporte reconferidos nas fontes oficiais | Toda troca de base (RNF-19) |
 | Troca de base do fork suave | Base oficial nova + camada + módulos separados + remendos ainda justificados; boot, circuitos e regressão automáticos; inventário sem divergência silenciosa | Toda base/correção oficial (RF-69/RF-70) |
 

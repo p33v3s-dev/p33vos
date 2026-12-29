@@ -92,7 +92,7 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 
 ```mermaid
 flowchart TB
-    U["Usuário comum<br/>uma conta só, dois cliques"] --> C["Nossa camada<br/>instalador pkgbase · KDE Wayland · sem loja<br/>Guardião · Linux/Windows invisíveis (Xwayland)"]
+    U["Usuário comum<br/>uma conta só, dois cliques"] --> C["Nossa camada<br/>instalador pkgbase · KDE Wayland · sem loja<br/>Guardião · Linux/Windows invisíveis (Wine em Wayland direto)"]
     C --> B["Base FreeBSD oficial<br/>kernel/bootloader originais · pkgbase<br/>correção oficial troca a base"]
     C --> H[("Home oficial — o cofre")]
     C --> I[("Programas isolados<br/>sem admin, sem ver o cofre")]
@@ -115,7 +115,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](src/m5-guardiao/README.md) | [03 home isolada](docs/circuitos/03-home-isolada-guardiao.md) · [04 sincronização](docs/circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](src/m7-linux/README.md) | [06 Linux](docs/circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](src/m8-windows/README.md) | [08 Windows](docs/circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](src/m8-windows/README.md) | [08 Windows](docs/circuitos/08-windows.md) |
 
 
 ## Estrutura do projeto
@@ -188,7 +188,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   duas vezes e o sistema instala isolado e cria o ícone — o **Wine fica
   escondido, configurado de fábrica**, e você nunca vê tela ou erro dele.
   Acompanha **lista honesta**; VM Windows só com a sua própria licença, o
-  P4UOS nunca distribui Windows. A janela roda via **Xwayland**, com teste
+  P4UOS nunca distribui Windows. A janela roda em **Wayland direto por padrão**, com Xwayland automático só se o programa exigir (D34), com teste
   próprio na lista honesta (compartilhamento de tela, GPU e captura).
   Detalhe no [circuito Windows](docs/circuitos/08-windows.md).
 - **Uma conta só, segura sem complicar**: você cria nome e senha na

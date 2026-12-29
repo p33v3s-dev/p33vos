@@ -38,7 +38,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
 ## 1. Módulos
@@ -53,7 +53,7 @@ flowchart TB
         guardiao["M5 · Guardião da home isolada"]
         perfil["M6 · Perfil KDE<br/>desktop limpo · sessão Wayland"]
         linux["M7 · Linux por VM invisível<br/>Debian + contêineres"]
-        windows["M8 · Windows por Wine invisível<br/>contêiner por aplicação · Xwayland"]
+        windows["M8 · Windows por Wine invisível<br/>contêiner por aplicação · Wayland direto"]
     end
     base["Base oficial FreeBSD<br/>kernel · bootloader · sistema-base · pacotes oficiais"]
     modsep["Módulos separados nossos<br/>portas oficiais do kernel"]
@@ -201,9 +201,12 @@ pessoa comum. Mantém a **lista honesta** Windows e barra antes, com mensagem
 simples, o que não funciona. **VM Windows invisível só com licença do
 próprio usuário — nunca distribuir Windows/Microsoft.** Terminal avançado do
 contêiner atrás de confirmação, sem alcançar a home oficial, com ponto de
-volta. A janela do programa roda via **Xwayland** na sessão Wayland do M6
-(D-22/RF-68), com **teste próprio na lista honesta** — compartilhamento de
-tela, GPU e captura são os pontos sensíveis desse caminho. Circuito
+volta. A janela do programa roda em **Wayland direto por padrão** na sessão
+Wayland do M6 — Perfil KDE; **Xwayland só quando o programa exigir**, com
+detecção automática na primeira abertura, escolha guardada no contêiner e
+reteste após atualização do Wine, sem a pessoa ver a escolha (D-31/RF-76).
+**Teste próprio na lista honesta** — compartilhamento de tela, GPU e captura
+são os pontos sensíveis dos dois caminhos. Circuito
 completo: `docs/circuitos/08-windows.md`.
 
 ## 2. Interfaces entre módulos (contratos)
@@ -223,7 +226,7 @@ completo: `docs/circuitos/08-windows.md`.
 | Qualquer módulo → base oficial | Configuração, pacote, canal oficial ou módulo separado nas portas oficiais. Remendo só mínimo isolado/inventariado de D-23; nunca divergência silenciosa. |
 | Build/testes → base nova | Montar base oficial nova + camada + módulos + remendos ainda justificados; teste automático de boot/circuitos/regressão; publicar só verde (RF-70). |
 | M2/M4 → base oficial | Instalar/atualizar a base por **pkgbase** (caminho principal); `freebsd-update` só transição registrada; M4 cria **ponto de volta ZFS antes** (RF-67). |
-| M6/M8 → sessão gráfica | Sessão **Wayland** (SDDM sob KWin Wayland); M8/X11 só via **Xwayland** testado na lista honesta; nunca sessão X11 (RF-68). |
+| M6/M8 → sessão gráfica | Sessão **Wayland** (SDDM sob KWin Wayland); M8 em **Wayland direto por padrão** (Xwayland automático se exigir); X11 antigo só via **Xwayland** testado na lista honesta; nunca sessão X11 (RF-68). |
 | M2/M1/M6 → contas (D-18) | M2 cria a conta única comum; M1 fixa a política (elevação curta, `root` trancado); M6 desenha login e janela de elevação com frase simples. Programa isolado não tem canal de elevação. |
 
 Regras dos contratos: nenhum módulo escreve na home real exceto o Guardião, e
@@ -430,14 +433,15 @@ do fabricante reforçado, base continua do fabricante, em fork suave; datas de s
 migrar depois — seria nascer no caminho que o fabricante já aposentou como
 recomendação.
 
-**ADR-011 — Sessão Wayland desde o nascimento; X11/Wine via Xwayland
+**ADR-011 — Sessão Wayland desde o nascimento; X11 antigo via Xwayland; Wine em Wayland direto por padrão, Xwayland automático se exigir
 (2026-12-29, D-22).** Contexto: nenhum documento dizia qual é a sessão
 gráfica; o relatório KDE on FreeBSD 2026Q3 registra Plasma 6.7 como último
 com sessão X11 e **6.8 exclusivo Wayland**, SDDM já corrigido para login sob
 KWin Wayland, e os ports já entregam **Plasma 6.8.4** (01/12/2026). Decisão:
-M6 nasce em **sessão Wayland** com login **SDDM sob KWin Wayland**; M8/Wine
-e programas X11 antigos rodam via **Xwayland**, com **teste próprio na
-lista honesta** (compartilhamento de tela, GPU e captura). Consequências:
+M6 nasce em **sessão Wayland** com login **SDDM sob KWin Wayland**; programas X11 antigos rodam via **Xwayland**; M8/Wine roda em **Wayland
+direto por padrão**, com Xwayland automático só se o programa exigir
+(ADR-016/D-31/RF-76), com **teste próprio na lista honesta**
+(compartilhamento de tela, GPU e captura). Consequências:
 nunca prometer sessão X11 (RI-27); captura/compartilhamento de tela e GPU
 viram item provado, não surpresa. Alternativa descartada: fixar Plasma 6.7
 para manter X11 — seria nascer numa versão que o pacote oficial já deixou
@@ -510,7 +514,7 @@ circuitos garantem:
 | Home isolada | UC-07; RF-47, HI-RF-13 | leitura negada + HI-CA-14 (zero sensível) |
 | Sincronização | UC-07 | e2e marcar/aprovar/histórico nos dois sentidos |
 | Linux | UC-06; D10/D11/D16/D18; RF-58, RNF-15/RNF-16 | fluxo leigo Instalar→Pronto! sem jargão; medições de leveza; programa da lista abre; barrado explica simples |
-| Windows | UC-10; D17; RF-53…RF-57, RF-68 | .exe/.msi da lista abre sem ver Wine, via Xwayland (tela/GPU/captura na lista honesta); fora da lista barra antes; sem material Microsoft |
+| Windows | UC-10; D17/D34; RF-53…RF-57, RF-68, RF-76 | .exe/.msi da lista abre sem ver Wine, em Wayland direto por padrão e Xwayland automático se exigir (tela/GPU/captura na lista honesta); fora da lista barra antes; sem material Microsoft |
 | Contas e segurança | UC-11; D19; RF-59…RF-63, RNF-17, RI-25 | conta única comum; elevação só da ação; root recusado; programa sem admin; família/cofres; sem empresa no escopo inicial |
 | Base oficial | RN-01, RN-02; ADR-001/ADR-012 | hash oficial como regra; divergência só inventariada e testada |
 
@@ -530,3 +534,5 @@ não publica base nova sem repetir o teste de boot/menu/recuperação.
 **ADR-014 — Ciclo de vida da base Linux (2026-12-29, D-25):** **M7 — Linux invisível** inventaria versão/suporte/correções de Debian, usa só origem oficial verificada, atualiza no lugar quando seguro e refaz VM/base com ponto de volta/migração/teste quando houver nova versão, correção crítica ou fim de suporte. Base velha vulnerável nunca fica esquecida.
 
 **ADR-015 — Defesa em camadas contra vírus (D30):** contenção por contêiner/caixa do M5 — Guardião (e M7/M8 nos seus mundos), base lacrada, menor poder do M1/M6, remoção inteira, ponto de volta e atualização rápida do M4 — Atualizador. Alternativa rejeitada: prometer antivírus/impossível absoluto (RI-32). Requisitos RF-74/RNF-21/CU-17, risco R-16.
+
+**ADR-016 — Wine em Wayland direto por padrão; Xwayland automático (2026-12-29, D-31):** M8 nasce todo programa Windows em Wayland direto; detecção automática na primeira abertura, troca para Xwayland só se o programa exigir, escolha guardada no contêiner, reteste após atualização do Wine e pessoa comum sem ver/escolher o caminho. Alternativa rejeitada: Xwayland como padrão para tudo. Requisitos RF-76/RI-34/CU-18, risco R-17, circuito 08.

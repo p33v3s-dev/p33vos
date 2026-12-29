@@ -35,7 +35,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](../circuitos/08-windows.md) |
 
 
 ## 1. Tecnologias e versões a fixar
@@ -52,7 +52,7 @@ e com volta atrás — nunca "pega a mais nova e torce".
 | Mudanças complexas próprias | Camada **M1 — Configuração** a **M8 — Wine invisível**, módulos separados nas portas oficiais e contribuição ao fabricante; remendo mínimo isolado só quando inevitável (D-23) | Inventário por release; módulo/remendo recompilado e testado a cada base |
 | Desktop | KDE Plasma pelos pacotes oficiais da base + perfil nosso (M6), **sessão Wayland exclusiva** (D-22/RF-68) | **Plasma 6.8.4** nos ports desde 01/12/2026; registrada em `versoes.md` |
 | Login gráfico | **SDDM sob KWin Wayland** (pacotes oficiais), com tema nosso; nunca sessão X11 | Idem |
-| Programas X11 antigos / Wine (M8) | Via **Xwayland** dentro da sessão Wayland, com teste próprio na lista honesta (compartilhamento de tela, GPU e captura) | Provado na entrega do M8; item fora da lista não é anunciado |
+| Programas X11 antigos / Wine (M8) | X11 antigo via **Xwayland**; Wine em **Wayland direto por padrão**, com **Xwayland automático só se o programa exigir**, detecção na primeira abertura, escolha no contêiner e reteste após atualizar o Wine; teste próprio na lista honesta (tela/GPU/captura) | Provado na entrega do M8; item fora da lista não é anunciado |
 | Pacotes/programas | Canais oficiais de pacotes da base — **o mesmo `pkg` da base (pkgbase) e dos programas** (programas de fábrica M3 e atualizador M4 sobre eles; sem loja, D-29; ponto de volta ZFS antes de atualizar) | Conjunto registrado por entrega (lista de pacotes versionada) |
 | Compatibilidade Windows | **Wine invisível** (M8) configurado de fábrica, contêiner isolado por aplicação, lista honesta; VM Windows só com licença do usuário, **nunca distribuir Microsoft** | Versão do Wine fixada em `versoes.md` na entrega; lista honesta provada nessa versão |
 | Compatibilidade Linux | **VM invisível** (M7) com base **Debian mínima** compartilhada dormindo e contêiner isolado por aplicação; Linuxulator oficial como caminho leve complementar. **Leveza (D-17/RNF-15):** base fora da ISO, baixada só no primeiro uso, compartilhada, dormindo e liberando memória, compressão/deduplicação, limpeza automática, desinstalar devolve o espaço; medições disco/memória por release | Versão da base fixada em `versoes.md` na entrega; lista honesta provada nessa versão |
@@ -74,7 +74,7 @@ flowchart TB
         M3["M3 Programas opcional"] --> M5["M5 Guardião"]
         M4["M4 Atualizador · pkgbase"] --> M1
         M7["M7 Linux invisível"] --> M5
-        M8["M8 Wine invisível · Xwayland"] --> M5
+        M8["M8 Wine invisível · Wayland direto<br/>Xwayland automático se exigir"] --> M5
     end
     camada --> B["Base FreeBSD oficial"]
     camada --> MOD["Módulos separados<br/>portas oficiais"] --> B
@@ -188,7 +188,7 @@ quiser, baixa da fonte oficial e instala por dois cliques — já isolado pelo G
   Peça nossa incompatível é corrigida/desligada/removida, nunca segura a
   correção de segurança.
 - **Sessão gráfica Wayland**: login SDDM sob KWin Wayland e desktop Plasma
-  6.8 em sessão Wayland; programa X11/Wine só via Xwayland provado na lista
+  6.8 em sessão Wayland; programa X11 antigo via Xwayland e Wine em Wayland direto/Xwayland automático provados na lista
   honesta (tela/GPU/captura) — nunca prometer sessão X11 (RI-27).
 - **Contas — usuário comum primeiro (D-18):** uma conta só criada na
   instalação, **comum no dia a dia**; ação administrativa pede a senha
@@ -248,8 +248,8 @@ com rastreabilidade requisito → teste e CI verde antes de qualquer merge:
 | Nível | O que prova | Exemplos |
 |-------|-------------|----------|
 | **Unitários** (`tests/unitarios/`) | Peças nossas isoladas | Regras do Guardião (o que pode atravessar), filtro da lista de sensíveis na cópia da estrutura (sensível marcado nunca copia; estrutura copia), leitura da lista honesta na instalação por dois cliques, idempotência da camada |
-| **Integração** (`tests/integracao/`) | Módulos conversando pelos contratos da etapa 5 | Dois cliques instala → Guardião cria pasta isolada; atualizador cria ponto de volta ZFS, atualiza pelo pkgbase e volta atrás; login SDDM sob KWin Wayland e programa X11/Wine via Xwayland |
-| **E2E na ISO** (`tests/e2e/`) | O circuito inteiro, como o usuário vive | Sobe a ISO: boot silencioso → Esc mostra detalhes → login na conta única comum (SDDM sob KWin Wayland) → desktop limpo em sessão Wayland → dois cliques abre programa isolado sem admin → sincroniza arquivo → dois cliques instala programa da fonte oficial isolado → ação admin pede senha com frase simples e o poder acaba → atualiza pelo pkgbase com ponto de volta ZFS → programa X11/Wine de teste abre via Xwayland (tela/GPU/captura conferidos); login direto como root recusado |
+| **Integração** (`tests/integracao/`) | Módulos conversando pelos contratos da etapa 5 | Dois cliques instala → Guardião cria pasta isolada; atualizador cria ponto de volta ZFS, atualiza pelo pkgbase e volta atrás; login SDDM sob KWin Wayland e programa X11 antigo via Xwayland; Wine em Wayland direto por padrão, com Xwayland automático só se o programa exigir |
+| **E2E na ISO** (`tests/e2e/`) | O circuito inteiro, como o usuário vive | Sobe a ISO: boot silencioso → Esc mostra detalhes → login na conta única comum (SDDM sob KWin Wayland) → desktop limpo em sessão Wayland → dois cliques abre programa isolado sem admin → sincroniza arquivo → dois cliques instala programa da fonte oficial isolado → ação admin pede senha com frase simples e o poder acaba → atualiza pelo pkgbase com ponto de volta ZFS → programa Windows de teste abre em Wayland direto por padrão, com Xwayland automático se exigir (tela/GPU/captura conferidos); login direto como root recusado |
 | **Conferências de build** | Fronteira da base e artefato íntegro | Inventário base/camada/módulos/remendos; hash oficial como regra; SHA256 da ISO; links e mapa conferidos |
 | **Troca de base** | Atualização oficial do fork suave | Base nova + peças reaplicadas; boot/circuitos/regressão automáticos; verde publica, vermelho bloqueia (RF-70) |
 | **Teste do criador** | A experiência real, no painel e/ou na máquina dele | Abrir, ver, parar, reiniciar o painel; instalar e usar; só publica com o "pode" dele |

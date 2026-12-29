@@ -10,7 +10,7 @@ Princípios: menor poder sempre, isolamento por padrão, nenhum dado sai da máq
 
 - **Contas:** usuário comum no dia a dia, elevação curta com frase simples, `root` sem login direto (circuito 09).
 - **Isolamento:** cada programa na sua caixa, home oficial como cofre, sincronização só aprovada (circuitos 03/04).
-- **Pacotes de fora:** `.deb`/`.exe`/`.msi` nascem isolados, sem admin, removíveis com o contêiner (circuitos 06/08). Janela de programa X11/Wine roda via Xwayland na sessão Wayland, com captura/compartilhamento de tela provados na lista honesta antes de anunciar (RF-68) — nada de captura escondida como “funciona”.
+- **Pacotes de fora:** `.deb`/`.exe`/`.msi` nascem isolados, sem admin, removíveis com o contêiner (circuitos 06/08). Janela de programa X11 antigo roda via Xwayland; Wine roda em Wayland direto por padrão, com Xwayland automático só se o programa exigir na sessão Wayland, com captura/compartilhamento de tela provados na lista honesta antes de anunciar (RF-68) — nada de captura escondida como “funciona”.
 - **Rede e telemetria:** nenhum envio escondido; o que conecta, conecta por função visível (atualizar, baixar base no primeiro uso) e está listado no manual.
 - **Segredos:** senha é da pessoa, nunca no repositório, nunca pedida em chat; nome/dado pessoal fora dos documentos públicos, exceção só a LICENSE.
 - **Correção oficial:** brecha corrigida pelo fabricante entra trocando a base e reaplicando nossas peças com teste automático; peça nossa incompatível é corrigida, desligada com aviso ou removida, nunca vira motivo para ficar vulnerável (D24/RI-28).

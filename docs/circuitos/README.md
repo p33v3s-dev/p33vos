@@ -29,7 +29,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
 
 
 ## Índice dos circuitos
@@ -44,7 +44,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | 05 | [Atualização](05-atualizacao.md) | um clique pelo pkgbase, ponto de volta ZFS antes, base oficial nova + peças com teste automático verde, volta atrás se não subir |
 | 06 | [Linux](06-linux.md) | VM invisível leve (base mínima sob demanda), contêiner por aplicação, fluxo super leigo Instalar→Pronto!, sem loja, terminais avançados |
 | 07 | [Contratos e fronteiras](07-contratos-e-fronteiras.md) | contratos entre módulos, o que nunca pode, fronteiras de viabilidade |
-| 08 | [Windows](08-windows.md) | Wine invisível configurado de fábrica via Xwayland, dois cliques em .exe/.msi, contêiner isolado, lista honesta com teste de Xwayland, VM só com licença do usuário |
+| 08 | [Windows](08-windows.md) | Wine invisível configurado de fábrica em Wayland direto por padrão, com Xwayland automático só se o programa exigir, dois cliques em .exe/.msi, contêiner isolado, lista honesta com teste de Wayland direto/Xwayland automático, VM só com licença do usuário |
 | 09 | [Contas e segurança](09-contas-e-seguranca.md) | usuário comum primeiro: uma conta só comum no dia a dia, elevação com senha só no momento certo, root trancado, programa sem admin; família opcional, empresa futuro |
 
 ```mermaid

@@ -6,7 +6,7 @@
 > **Em uma frase:** como provar que cada promessa do projeto funciona de verdade.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-Pirâmide: unitários, integração e ponta a ponta (boot no QEMU). Cada requisito com teste correspondente; rastreabilidade requisito→teste. Inclui, desde a conferência de premissas de 2026-12-29 (D23): instalar/atualizar por **pkgbase** com **ponto de volta ZFS** e volta atrás (RF-67), login **SDDM sob KWin Wayland** e desktop em **sessão Wayland** conferidos como Wayland, e programa X11/Wine via **Xwayland** com tela/GPU/captura na lista honesta (RF-68).
+Pirâmide: unitários, integração e ponta a ponta (boot no QEMU). Cada requisito com teste correspondente; rastreabilidade requisito→teste. Inclui, desde a conferência de premissas de 2026-12-29 (D23): instalar/atualizar por **pkgbase** com **ponto de volta ZFS** e volta atrás (RF-67), login **SDDM sob KWin Wayland** e desktop em **sessão Wayland** conferidos como Wayland, e programa X11 antigo via **Xwayland**; Wine em **Wayland direto por padrão**, com Xwayland automático só se o programa exigir com tela/GPU/captura na lista honesta (RF-68).
 
 ```mermaid
 flowchart TB

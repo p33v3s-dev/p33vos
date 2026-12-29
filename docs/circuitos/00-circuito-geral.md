@@ -33,7 +33,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M5** | **Guardião da home isolada** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE (desktop e login)** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux por VM invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
-| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; janela via **Xwayland** | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
+| **M8** | **Windows por Wine invisível** | programa Windows (.exe/.msi) com dois cliques, isolado, sem a pessoa ver o Wine; **Wayland direto por padrão**, Xwayland automático só se o programa exigir | [`src/m8-windows/`](../../src/m8-windows/README.md) | [08 Windows](08-windows.md) |
 
 
 ## Diagrama
@@ -51,7 +51,7 @@ flowchart TB
     M6 --> M5["M5 Guardião"]
     M3 --> M5
     M3 --> M7["M7 Linux VM invisível<br/>Debian + contêineres"]
-    M6 --> M8["M8 Windows Wine invisível<br/>contêiner por aplicação · Xwayland"]
+    M6 --> M8["M8 Windows Wine invisível<br/>contêiner por aplicação · Wayland direto"]
     M5 --> H[("Home oficial — o cofre")]
     M5 --> C[("Homes isoladas<br/>cópia sem o sensível")]
     M7 --> B
@@ -77,8 +77,8 @@ flowchart TB
    avisa limite antes.
 5. Programa Windows: dois cliques no .exe/.msi e o Wine invisível (M8),
    configurado de fábrica, instala isolado no contêiner e cria ícone, com a
-   janela via **Xwayland** na sessão Wayland do M6 — sem nenhuma tela/erro
-   do Wine para leigo; lista honesta (com teste de Xwayland: tela/GPU/
+   janela em **Wayland direto por padrão** na sessão Wayland do M6 — Perfil KDE, com Xwayland automático só se o programa exigir — sem nenhuma tela/erro
+   do Wine para leigo; lista honesta (com teste de Wayland direto/Xwayland automático: tela/GPU/
    captura) avisa limite antes e VM Windows só com licença do usuário.
 6. Contas (circuito 09): uma conta só, comum no dia a dia; administrador
    só com senha no momento certo e frase simples, poder acabando ao
