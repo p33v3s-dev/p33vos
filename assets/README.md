@@ -6,7 +6,7 @@
 > **Em uma frase:** aqui moram as artes próprias do P33VOS, sempre em arquivos novos, nunca substituindo as antigas.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-![Imagem conceitual do P33VOS — as 4 telas](conceito/conceito-p4uos-v3.png)
+![Imagem conceitual do P33VOS — as 4 telas](conceito/conceito-p33vos-v3.png)
 
 Artes próprias do P33VOS. Regra: arte nova é arquivo novo, nunca substituir; link no README principal.
 

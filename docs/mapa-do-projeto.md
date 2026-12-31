@@ -67,7 +67,7 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `assets/conceito/bootloader-amigavel-v1.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/circuito-completo-v5.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/conceito-home-isolada.png` | arte conceitual própria (nunca substituir) | sim |
-| `assets/conceito/conceito-p4uos-v3.png` | arte conceitual própria (nunca substituir) | sim |
+| `assets/conceito/conceito-p33vos-v3.png` | arte conceitual própria (nunca substituir) | sim |
 | `docs/README.md` | guia da pasta | sim |
 | `docs/arquitetura/README.md` | guia da pasta | sim |
 | `docs/arquitetura/circuitos-logicos.md` | arquitetura e modelo de fork suave (sistema derivado) | sim |
@@ -111,8 +111,8 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `scripts/gerar-iso-mvp.sh` | automação comentada em português | sim |
 | `src/README.md` | guia da pasta | sim |
 | `src/m1-configuracao/README.md` | guia da pasta | sim |
-| `src/m1-configuracao/camada/boot/loader.conf.d/p4uos.conf` | módulo da nossa camada | sim |
-| `src/m1-configuracao/camada/etc/rc.conf.d/p4uos` | módulo da nossa camada | sim |
+| `src/m1-configuracao/camada/boot/loader.conf.d/p33vos.conf` | módulo da nossa camada | sim |
+| `src/m1-configuracao/camada/etc/rc.conf.d/p33vos` | módulo da nossa camada | sim |
 | `src/m2-instalador/README.md` | guia da pasta | sim |
 | `src/m3-programas/README.md` | guia da pasta | sim |
 | `src/m4-atualizador/README.md` | guia da pasta | sim |

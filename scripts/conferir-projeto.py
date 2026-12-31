@@ -317,7 +317,7 @@ def conferir_sem_marca_terceiro(files):
         for m in marcas:
             if m.lower() in texto.lower():
                 problemas.append(f"{f}: marca de terceiro como referencia (D35)")
-    for arte in ("assets/conceito/circuito-completo-v5.png","assets/conceito/conceito-p4uos-v3.png"):
+    for arte in ("assets/conceito/circuito-completo-v5.png","assets/conceito/conceito-p33vos-v3.png"):
         if arte not in files:
             problemas.append(f"{arte}: arte atual sem marca ausente (D35)")
     return problemas

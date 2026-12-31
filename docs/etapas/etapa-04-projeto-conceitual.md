@@ -349,7 +349,7 @@ sequenceDiagram
 
 ## 9. Experiência e imagem conceitual
 
-![Imagem conceitual do P33VOS — as 4 telas](../../assets/conceito/conceito-p4uos-v3.png)
+![Imagem conceitual do P33VOS — as 4 telas](../../assets/conceito/conceito-p33vos-v3.png)
 
 1. **Liga sem susto** — bootloader amigável: logo animada própria, nenhum
    log no uso normal; **Esc** mostra detalhes e menu simples (Continuar,

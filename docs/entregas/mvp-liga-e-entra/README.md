@@ -24,7 +24,9 @@ ainda não prova.
 - ISO gerada: `p4uos-mvp-liga-e-entra.iso`, 1,4 GB, SHA256
   `1ff8ea97ed812e8067dbcb9a635cc3705f5366ae6beb2c8df15d20c863314199`
   (artefato local em `build/`, fora do repositório; release só após o
-  teste do criador e o "pode").
+  teste do criador e o "pode"). O nome acima é o do artefato histórico
+  de 2026-12-28, preservado com seu SHA256; builds novos do script geram
+  `p33vos-mvp-liga-e-entra.iso`.
 - Base oficial conferida: SHA256 da ISO oficial e do `.xz` iguais aos
   publicados pelo projeto FreeBSD; kernel/bootloader com hash idêntico
   antes/depois da camada (prova no build).

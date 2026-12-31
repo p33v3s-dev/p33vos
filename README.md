@@ -12,7 +12,7 @@
 > aguarda leitura/análise e aprovação das etapas 5–7. Decisão do criador: **só criar o sistema depois que estiver
 > tudo redondo** — primeiro ele lê, analisa e ajuda. MVP "liga e entra"
 > local, boot provado em QEMU, aguardando teste; nenhuma implementação
-> nova antes dessa leitura e aprovação. **P33VOS é o codinome forte** da família P33V3S (D41): o **nome oficial elegante está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório não é renomeado agora.
+> nova antes dessa leitura e aprovação. **P33VOS é o codinome forte** da família P33V3S (D41): o **nome oficial elegante está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório é `p33v3s-dev/p33vos` (renomeado em 2026-12-31 por ordem do criador; o endereço antigo redireciona).
 
 Um sistema de desktop para o dia a dia, **simples para quem só quer usar**, construído
 como **fork suave (sistema derivado) do FreeBSD oficial**: cópia nossa sempre
@@ -55,7 +55,7 @@ O propósito é duplo: **aprender** (é um projeto de aprendizado, não um produ
 para vender) e **popularizar o FreeBSD** com um sistema que qualquer pessoa
 consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 
-![Imagem conceitual do P33VOS — as 4 telas](assets/conceito/conceito-p4uos-v3.png)
+![Imagem conceitual do P33VOS — as 4 telas](assets/conceito/conceito-p33vos-v3.png)
 
 > **📐 Projeto conceitual:** [etapa 4 — projeto conceitual](docs/etapas/etapa-04-projeto-conceitual.md)
 > — o **centro do projeto** (refeito em 2026-12-29, D32): sumário executivo,
@@ -148,7 +148,7 @@ com README próprio — mapa completo em
 
 ## O codinome forte: P33VOS
 
-**P33VOS é o codinome forte** da família P33V3S (D41): o **nome oficial elegante está em aberto**, para escolha futura do criador, digno de distribuição, bonito e comercial, com **checagem formal de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório não é renomeado agora.
+**P33VOS é o codinome forte** da família P33V3S (D41): o **nome oficial elegante está em aberto**, para escolha futura do criador, digno de distribuição, bonito e comercial, com **checagem formal de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório é `p33v3s-dev/p33vos` (renomeado em 2026-12-31 por ordem do criador; o endereço antigo redireciona).
 
 **P33VOS** lê-se a partir de **P33V3S**: o começo da família em leetspeak com **OS** integrado. É codinome/edição forte, não o nome oficial comercial: a grafia com número é difícil de ditar para pessoa comum e a pronúncia pretendida mora perto de marca de terceiro, por isso o nome oficial será elegante e próprio. Checagem de colisão em 2026-12-31 não achou uso exato em software/sistema, com GitHub e `.com` aparentemente livres; busca limpa não é liberação jurídica. O codinome anterior, P4UOS, fica só como registro histórico (D13/D37).
 Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.

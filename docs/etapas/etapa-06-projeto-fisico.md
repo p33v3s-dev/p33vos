@@ -89,7 +89,7 @@ pastas e README em cada pasta principal. Cada pasta e arquivo entram no
 serve, quem gera e se pode editar à mão.
 
 ```text
-p4uos/
+p33vos/
 ├── README.md · LICENSE · AGENTS.md · CHANGELOG.md · versoes.md
 ├── docs/
 │   ├── etapas/        # etapas 1 a 7 da metodologia

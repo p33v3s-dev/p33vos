@@ -9,7 +9,9 @@
 1. Confira o SHA256 da ISO com o arquivo `.sha256` ao lado dela.
 2. Crie uma VM UEFI (VirtualBox: Ativar EFI; VMware: Firmware UEFI;
    QEMU: OVMF), Secure Boot desligado, 4 GB de RAM ou mais.
-3. Anexe `p4uos-mvp-liga-e-entra.iso` como CD e ligue.
+3. Anexe `p33vos-mvp-liga-e-entra.iso` como CD e ligue. (A ISO
+   histórica de 2026-12-28 foi gerada com o codinome anterior no nome
+   do arquivo; builds novos usam o nome acima.)
 4. Esperado: boot da base oficial com a camada P33VOS, sem tocar em
    kernel/bootloader. Esc no boot mostra detalhes do loader oficial.
 

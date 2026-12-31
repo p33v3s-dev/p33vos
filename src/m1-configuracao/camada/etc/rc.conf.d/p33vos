@@ -1,4 +1,4 @@
 # P33VOS (M1): ajustes declarativos sobre a base oficial.
 # Configuração oficial da base; mudança complexa segue os degraus D24.
-hostname="p4uos"
+hostname="p33vos"
 keymap="br"

@@ -44,15 +44,15 @@ hash_base > hashes-base-antes.txt
 cat hashes-base-antes.txt
 
 # 5) nossa camada, só configuração
-mkdir -p arvore/etc/rc.conf.d arvore/boot/loader.conf.d arvore/usr/local/etc/p4uos
-cp "$RAIZ/src/m1-configuracao/camada/etc/rc.conf.d/p4uos" arvore/etc/rc.conf.d/p4uos
-cp "$RAIZ/src/m1-configuracao/camada/boot/loader.conf.d/p4uos.conf" arvore/boot/loader.conf.d/p4uos.conf
-cat > arvore/usr/local/etc/p4uos/identidade.txt <<'EOF'
+mkdir -p arvore/etc/rc.conf.d arvore/boot/loader.conf.d arvore/usr/local/etc/p33vos
+cp "$RAIZ/src/m1-configuracao/camada/etc/rc.conf.d/p33vos" arvore/etc/rc.conf.d/p33vos
+cp "$RAIZ/src/m1-configuracao/camada/boot/loader.conf.d/p33vos.conf" arvore/boot/loader.conf.d/p33vos.conf
+cat > arvore/usr/local/etc/p33vos/identidade.txt <<'EOF'
 P33VOS — codinome forte (MVP liga e entra)
 Base: FreeBSD 15.2-RELEASE oficial, nunca fork divergente (D24).
 Camada: M1 configuração + M6 perfil KDE (demonstração).
 EOF
-cp "$RAIZ/assets/conceito/conceito-p4uos-v3.png" arvore/usr/local/etc/p4uos/conceito-p4uos-v3.png
+cp "$RAIZ/assets/conceito/conceito-p33vos-v3.png" arvore/usr/local/etc/p33vos/conceito-p33vos-v3.png
 
 # 6) neste MVP, kernel/bootloader continuam idênticos aos oficiais?
 hash_base > hashes-base-depois.txt
@@ -62,9 +62,9 @@ echo "BASE SEM FORK: kernel/bootloader idênticos aos oficiais neste MVP"
 # 7) ISO bootável preservando o boot oficial (BIOS cdboot + imagem EFI
 #    extraída byte a byte da ISO oficial; bootloader amigável é entrega futura D25)
 dd if="$ISO_BASE" of=arvore/boot/efiboot.img bs=2048 skip=20 count=1024 status=none
-rm -f p4uos-mvp-liga-e-entra.iso
+rm -f p33vos-mvp-liga-e-entra.iso
 xorriso -as mkisofs -R -J -V 15_2_RELEASE_AMD64_CD -b boot/cdboot -no-emul-boot \
   -eltorito-alt-boot -e boot/efiboot.img -no-emul-boot -isohybrid-gpt-basdat \
-  -o p4uos-mvp-liga-e-entra.iso arvore >/dev/null 2>&1
-sha256sum p4uos-mvp-liga-e-entra.iso | tee p4uos-mvp-liga-e-entra.iso.sha256
-ls -lh p4uos-mvp-liga-e-entra.iso
+  -o p33vos-mvp-liga-e-entra.iso arvore >/dev/null 2>&1
+sha256sum p33vos-mvp-liga-e-entra.iso | tee p33vos-mvp-liga-e-entra.iso.sha256
+ls -lh p33vos-mvp-liga-e-entra.iso
