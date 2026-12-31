@@ -61,16 +61,24 @@ flowchart TB
 ## Passo a passo
 
 1. Aviso simples de atualização disponível, em lugar visível.
-2. **Antes** de atualizar, cria o **ponto de volta ZFS** (ambiente de
+2. **Conferência antes de mexer:** origem oficial e assinatura/hash, espaço
+   livre para baixar e manter o ponto de volta, energia suficiente e
+   inventário das peças nossas e de eventual instalação do especialista.
+   Sem espaço ou sem origem verificada, adia com explicação simples; nunca
+   apaga ponto de volta antigo para “caber” sem avisar.
+3. **Antes** de atualizar, cria o **ponto de volta ZFS** (ambiente de
    boot/snapshot) — sem ele, não atualiza.
-3. Base e programas atualizam juntos pelo **pkgbase** (mesmo `pkg`, módulo
+4. Base e programas atualizam juntos pelo **pkgbase** (mesmo `pkg`, módulo
    gráfico casando com o kernel); camada, módulos separados e remendos
    excepcionais ainda justificados são reaplicados de forma idempotente.
-4. **Teste automático** de boot, circuitos e regressão roda na combinação
+5. **Teste automático** de boot, circuitos e regressão roda na combinação
    nova; publicar/entregar só verde. Peça nossa incompatível é corrigida,
    desligada com aviso ou removida — nunca segura correção oficial.
-5. Se subiu e entrou, confirma e limpa o ponto antigo.
-6. Se não subiu, volta atrás sozinho com a home oficial intacta, avisa em
+6. Se subiu, entrou e o desktop respondeu na primeira entrada, confirma a
+   versão nova. O ponto de volta anterior é mantido por janela curta e
+   registrada de arrependimento; só depois é limpo, sem apagar cofre, caixas
+   permanentes nem arquivos sincronizados depois da atualização.
+7. Se não subiu, volta atrás sozinho com a home oficial intacta, avisa em
    linguagem simples e registra o motivo.
 
 ## Falhas e volta atrás
@@ -78,6 +86,15 @@ flowchart TB
 Volta atrás é requisito, não favor: atualização quebrada simulada tem de
 restaurar o estado anterior. Nunca prometer atualização que nunca reinicia
 ou nunca quebra (RI-21) — a promessa é o ponto de volta funcionando.
+Teste antes de reiniciar prova pacotes, camada e circuitos que não exigem
+boot; a prova de boot/login acontece na primeira entrada e só ela confirma a
+troca. Queda de energia durante baixar/preparar mantém a versão atual;
+durante a primeira entrada, o boot seguinte oferece a versão anterior.
+Instalação feita pela porta do especialista não some em silêncio nem segura
+correção oficial: ela é inventariada, reaplicada só se continuar compatível
+e, se não for, desativada com aviso e registro. Atualização da base Debian
+(M7) e do Wine (M8) tem ciclo próprio nos circuitos 06/08 e não é confundida
+com a troca da casca FreeBSD.
 
 ## Contratos e o que nunca pode
 

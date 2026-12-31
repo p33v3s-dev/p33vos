@@ -83,16 +83,31 @@ sequenceDiagram
 
 Se a camada gráfica não subir, o caminho de recuperação é o detalhe com
 Esc e o ponto de volta da atualização — nunca log cru como experiência
-normal, nunca terminal exigido do usuário comum.
+normal, nunca terminal exigido do usuário comum. Se não houver versão
+anterior (primeira instalação), o menu oferece reparo pela mídia de
+instalação/recuperação, sem prometer um ponto de volta inexistente.
+Senha errada repetida tem espera crescente e mensagem simples, sem revelar
+se o nome da conta existe; bloquear a tela não encerra programas nem caixas,
+e voltar exige a mesma conta que bloqueou (ou troca de conta da família).
 
 ## Contratos e o que nunca pode
 
 - Nunca log de inicialização visível no uso normal (RI-04).
 - Nunca prometer esconder a tela do firmware (RI-19): a promessa vale da
   abertura da nossa camada em diante.
-- Nenhum módulo altera binário de bootloader/kernel; só configuração.
+- Nenhum módulo altera binário de bootloader/kernel por caminho comum;
+  configuração/tema oficiais primeiro, peça separada testada depois e
+  remendo só pela exceção inventariada D24.
 - Nunca prometer sessão X11: login/desktop são Wayland; X11 antigo via Xwayland; Wine em Wayland direto por padrão,
   Xwayland automático se exigir, provados na lista honesta (RI-27).
+
+- **Esc tem dois momentos, sem confusão:** antes do kernel assumir, Esc abre
+  o menu simples do bootloader amigável; durante a subida dos serviços, Esc
+  alterna logo/detalhes. Nos dois casos, continuar é sempre alcançável por
+  teclado e nenhuma escolha destrutiva é o padrão focado.
+- **Primeira entrada após atualizar** só confirma a versão nova depois de
+  login e desktop responderem; se isso não acontecer, o próximo boot oferece
+  voltar à versão anterior (circuito 05), preservando cofre e caixas.
 
 ## Rastreabilidade
 

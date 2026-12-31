@@ -78,6 +78,11 @@ flowchart TB
    se prepara nessa mesma barrinha amigável. A VM nunca aparece como VM.
 3. Cria o contêiner isolado da aplicação e instala dentro dele tudo que ela
    pedir — ambiente de execução, bibliotecas, o que for — sem sujar o resto do sistema.
+   A base Debian compartilhada é **somente leitura** para as aplicações: o
+   que um `.deb` escreve, inclusive scripts de instalação, fica na camada
+   gravável do contêiner dele e não altera a base nem o vizinho. Arquitetura
+   incompatível, dependência sem origem confiável ou pedido de acesso fora
+   da caixa barra antes, em linguagem simples.
 4. No fim: **Pronto!**, com botão **Abrir agora**; o ícone já está na área de
    trabalho/menu e o programa abre como qualquer outro. **Não há loja**
    (D-29): o `.deb` vem da fonte oficial do programa; descobrir programa
@@ -87,15 +92,22 @@ flowchart TB
 5. A aplicação não enxerga outras aplicações nem a home oficial; arquivo só
    atravessa pela sincronização aprovada (circuito 04).
 6. **Desinstalar é remover o contêiner**: programa, dependências e sujeira
-   somem juntos e o **espaço inteiro volta**. Antes, pergunta simples:
-   guardar os arquivos salvos ou apagar tudo?
+   somem juntos e o espaço **daquele contêiner** volta; a base Debian
+   compartilhada só é removida quando nenhum programa Linux restar e a pessoa
+   confirmar liberar esse espaço. Antes, pergunta simples: guardar os
+   arquivos salvos ou apagar tudo?
+   Instalar de novo ou atualizar pelo novo `.deb` reconhece o mesmo programa:
+   mostra que é atualização/reinstalação, preserva arquivos e caixa conforme
+   a escolha da pessoa e nunca cria dois ícones divergentes do mesmo dono.
 7. Último programa Linux fechado: a base **dorme e libera a memória**.
 
 ## Usuário avançado: terminais específicos
 
 Atrás de confirmação explícita, nunca por acidente:
 
-- **Terminal do sistema** — FreeBSD oficial, para suporte e curiosidade.
+- **Terminal do sistema** — FreeBSD oficial, para suporte e curiosidade,
+  sem virar atalho para instalar na casca: escrita na base continua só pela
+  porta do especialista (circuito 09).
 - **Terminal Debian** — dentro da base dos `.deb`.
 - **Terminal da aplicação** — dentro do contêiner de um programa, para
   investigar problema dele sem tocar no resto.
@@ -103,6 +115,13 @@ Atrás de confirmação explícita, nunca por acidente:
 Proteções: terminal de contêiner/base **não alcança a home oficial**; existe
 **ponto de volta** do contêiner para desfazer mexida de suporte sem
 reinstalar nada.
+
+Rede e dispositivos seguem a mesma regra das portas do circuito 03:
+fechados por padrão até decisão própria; quando uma porta for aprovada, ela
+vale só para aquele contêiner, sem alcançar home oficial, outros contêineres
+nem serviços locais do hospedeiro por conveniência. Programa que precise de
+serviço sempre ligado não mantém a VM acordada escondido: ou entra na lista
+honesta com esse custo visível, ou dorme junto com o último programa.
 
 ## Falhas e volta atrás
 

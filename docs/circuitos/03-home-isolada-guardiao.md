@@ -49,7 +49,10 @@ stateDiagram-v2
     AguardandoEscolha --> Sincronizando: usuário marca o que atravessa
     Sincronizando --> Isolada: travessia registrada no histórico
     AguardandoEscolha --> Destruida: temporária sem aprovar nada
+    AguardandoEscolha --> Permanente: usuário marca permanente
     Isolada --> Permanente: usuário marca permanente
+    Rodando --> AguardandoEscolha: travamento ou energia caiu
+    Permanente --> AguardandoEscolha: fecha ou usuário pede
     Permanente --> Rodando: reabre como está
     Permanente --> Destruida: usuário manda destruir
     Destruida --> [*]
@@ -72,7 +75,19 @@ stateDiagram-v2
 Recuperação só pela porta oficial: sincronizar/restaurar passa pelo fluxo
 visível ao usuário, nunca por atalho que fure o isolamento. O estado de
 cada programa (temporário/permanente, o que será destruído) é explicado em
-linguagem simples antes de confirmar.
+linguagem simples antes de confirmar. Travamento, fechamento forçado ou
+queda de energia **não destroem em silêncio**: na próxima abertura, a caixa
+volta a **AguardandoEscolha** para a pessoa decidir sincronizar, manter ou
+destruir. Abrir o mesmo programa duas vezes usa a mesma caixa com uma só
+instância escrevendo por vez (ou janelas da mesma instância), nunca duas
+cópias divergindo. Atualizar o programa preserva a caixa permanente e a
+identidade dela; desinstalar pergunta guardar arquivos antes de remover
+programa e caixa. Caixa cheia ou disco sem espaço gera aviso simples e
+bloqueia escrita nova sem apagar arquivo antigo por conta própria.
+Portas futuras (rede, área de transferência, som, câmera, pendrive e
+impressão) continuam **fechadas por padrão** até decisão própria do criador;
+programa que não funciona sem uma delas entra na lista honesta, sem furar a
+parede em silêncio.
 
 ## Contratos e o que nunca pode
 

@@ -64,13 +64,27 @@ sequenceDiagram
 ## Falhas e volta atrás
 
 Nada aprovado, nada atravessa — esse é o estado seguro padrão. O histórico
-permite auditar o que entrou no cofre e quando; sincronizar por engano
-continua responsabilidade visível do usuário, e a interface deixa isso
-claro sem assustar.
+permite auditar o que entrou e saiu do cofre e quando; sincronizar por
+engano continua responsabilidade visível do usuário, e a interface deixa
+isso claro sem assustar. O mesmo circuito vale nos dois sentidos: levar um
+arquivo do cofre para o programa também é escolha explícita, copia só o
+item aprovado e não transforma a pasta inteira em acesso permanente.
 
 ## Contratos e o que nunca pode
 
-- Nunca copiar sem aprovação item a item; nunca sincronizar em silêncio.
+- Nunca copiar sem aprovação visível: item a item ou “tudo” marcado sobre a
+  lista completa mostrada à pessoa; nunca sincronizar em silêncio.
+- Conflito nunca sobrescreve calado: se o destino mudou desde a cópia, a
+  janela mostra os dois lados e oferece manter o do cofre, trazer o da caixa
+  como cópia com nome claro ou cancelar aquele item. Exclusão e renomeação
+  são itens próprios da lista, nunca efeito escondido de “sincronizar”.
+- Caminho é conferido antes de copiar: atalho/link que aponte para fora da
+  caixa ou do cofre é recusado, e nome que tente escapar da pasta de destino
+  não atravessa. Arquivo executável ou de origem desconhecida recebe aviso
+  simples antes de entrar no cofre; aprovar continua sendo decisão da pessoa.
+- Falha no meio não finge sucesso: cada item termina copiado e conferido ou
+  fica marcado como não atravessado, com opção de tentar de novo; o histórico
+  registra sucesso e falha separadamente.
 - Nunca caminho alternativo que exponha a home real ao programa (RF-34).
 - Sincronização não pede senha de novo e nenhum módulo guarda senha.
 

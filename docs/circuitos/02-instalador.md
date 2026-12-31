@@ -45,16 +45,21 @@ flowchart LR
     A["Idioma e teclado"] --> B["Disco<br/>aviso claro do que será apagado"]
     B --> C["Usuário e senha"]
     C --> D["Instala base oficial<br/>por pkgbase (recomendado)"]
-    D --> E["Aplica a camada<br/>M1 + M6 + M7 + programas"]
+    D --> E["Aplica a camada<br/>M1–M8, sem baixar base Debian"]
     E --> F["Reinicia no login Wayland<br/>do sistema instalado"]
     B -.->|cancelar antes de escrever| Z["Nada muda no disco"]
 ```
 
 ## Passo a passo
 
-1. Idioma/teclado e rede em linguagem simples — só o necessário.
-2. Escolha do disco com **aviso antes de apagar**: qual disco e o que
-   será perdido, confirmação clara; cancelar aqui não altera nada.
+1. Idioma/teclado e rede em linguagem simples — só o necessário. Rede é
+   opcional quando a mídia já traz o sistema; sem rede, o instalador diz o
+   que continua possível e o que só será baixado depois, sem travar a pessoa.
+2. **Conferência antes de apagar:** disco reconhecido, espaço suficiente,
+   saúde/leitura básica e hardware essencial são conferidos antes da
+   confirmação. Escolha do disco mostra **aviso antes de apagar**: qual
+   disco, tamanho e o que será perdido; confirmação clara, com cancelar
+   visível. Cancelar aqui não altera nada.
 3. Avisos de fronteira antes do ponto de não retorno: hardware sem
    suporte conhecido e Secure Boot são avisados **antes** de concluir.
 4. **Uma conta só** (nome e senha definidos pela pessoa, nunca senha
@@ -64,7 +69,9 @@ flowchart LR
 5. Base oficial instalada **por pkgbase** (caminho principal;
    `freebsd-update` não é caminho de instalação nova), com ZFS e ambientes
    de boot por padrão para o ponto de volta das atualizações; depois a
-   camada aplicada de forma idempotente (M1 + M6 + M7 + programas).
+   camada aplicada de forma idempotente (**M1–M8**). M7 entra só como
+   mecanismo/configuração: a base Debian continua fora da ISO e só desce no
+   primeiro `.deb` (circuito 06), sem contradição com a leveza.
 6. Reinicia e cai na tela de login gráfica (**SDDM sob KWin Wayland**),
    pronta, sem pós-configuração.
 
@@ -72,6 +79,12 @@ flowchart LR
 
 Erro vira mensagem em linguagem simples, com detalhe técnico guardado para
 quem quiser ver. Antes de escrever no disco, tudo é cancelável sem efeito.
+Depois do ponto de não retorno, falha de energia/disco/pacote nunca deixa
+“meio sistema” dado como pronto: ao reabrir o instalador, ele reconhece a
+tentativa incompleta e oferece **tentar de novo do zero no mesmo disco** ou
+cancelar, explicando que a instalação anterior não foi concluída. Sucesso só
+é declarado após conferir boot/login do sistema instalado ou, quando isso
+exigir reiniciar, após a primeira entrada confirmada (circuito 01).
 
 ## Contratos e o que nunca pode
 

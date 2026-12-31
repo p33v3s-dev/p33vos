@@ -43,6 +43,11 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | M2/M1/M6 → contas | conta única comum; elevação só da ação com frase simples; root trancado | sessão admin aberta; login direto como root; programa pedindo senha |
 | Qualquer → base | mecanismo oficial ou módulo separado nas portas oficiais | remendo espalhado/sem inventário; fork divergente |
 | Build/testes → publicação | base oficial nova + camada + módulos + remendos justificados, teste automático verde | publicar vermelho; segurar correção oficial |
+| M6 → M7/M8 | arquivo reconhecido pela extensão/conteúdo e entregue ao módulo dono; identidade do programa conferida antes de instalar/atualizar | abrir instalador no módulo errado; duplicar ícone/caixa do mesmo programa |
+| M7/M8 → M5 | arquivo só entra/sai da caixa pela sincronização aprovada; contêiner não conhece caminho da home oficial | montar home oficial, atalho ou pasta compartilhada permanente |
+| M4 → M7/M8 | avisar troca de casca e exigir reteste de compatibilidade; ciclo Debian/Wine continua nos circuitos 06/08 | atualizar base e declarar compatibilidade sem retestar |
+| Especialista → base | caminho técnico deliberado, mensagem clara, cancelar visível, confirmação expressa, registro e ponto de volta (D38) | programa disparar a porta; instalação comum escrever na casca |
+| ZFS → circuitos | ambientes de boot/datasets separam casca, cofre e caixas; ponto de volta de sistema não apaga arquivo novo do cofre | tratar snapshot como backup; volta de sistema apagar dado da pessoa |
 
 ## Fronteiras de viabilidade (matriz da etapa 4, §14)
 
@@ -50,7 +55,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 flowchart LR
     FW["Firmware da máquina<br/>⛔ não controlamos"] --> BL["Bootloader oficial<br/>⚠️ só configuração"]
     BL --> BASE["Kernel + base oficiais<br/>fabricante manda"]
-    BASE --> CAMADA["Nossa camada M1–M8<br/>✅ instalador, login, KDE,<br/>sem programas de fábrica, Guardião, Linux VM invisível, compatibilidade isolada"]
+    BASE --> CAMADA["Nossa camada M1–M8<br/>✅ instalador, login, KDE,<br/>poucos programas de fábrica, Guardião, Linux VM invisível, compatibilidade isolada"]
     CAMADA -.->|"limite declarado:<br/>hardware, Linux e .exe/.msi parcial,<br/>Secure Boot, Wayland/Xwayland tela/GPU/captura"| AVISO["Aviso honesto ao usuário<br/>antes, nunca depois"]
 ```
 

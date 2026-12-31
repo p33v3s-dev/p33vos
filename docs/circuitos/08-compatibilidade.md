@@ -70,6 +70,12 @@ flowchart TB
 3. O Wine, escondido e já configurado, instala o programa **isolado no
    contêiner da aplicação**: ele não enxerga outras aplicações nem a home
    oficial; arquivo só atravessa pela sincronização aprovada (circuito 04).
+   Instalador que peça driver, serviço interno, reinício do sistema de
+   terceiro ou acesso fora da caixa não recebe esses poderes: ou funciona
+   contido, ou a lista honesta barra antes com explicação simples.
+   Arquitetura incompatível e instalador corrompido também barram antes de
+   criar ícone. Atualizar/reinstalar reconhece o mesmo programa e preserva
+   arquivos/caixa conforme a escolha da pessoa, sem duplicar dono.
 4. Cria o ícone (área de trabalho/menu) e abre como qualquer outro programa.
    Por trás, nasce em **Wayland direto por padrão**; na **primeira abertura**
    o sistema detecta sozinho se janela, tela e resposta funcionam. Se o
@@ -119,8 +125,12 @@ pelo nome.
 
 ## Falhas e volta atrás
 
-- Programa que não funciona no Wine: mensagem simples antes de bagunçar,
-  sem erro técnico cru; nada fica instalado pela metade.
+- Programa que não funciona ou ainda não foi testado no Wine: mensagem
+  simples antes de bagunçar, sem erro técnico cru e sem prometer que vai
+  funcionar; nada fica instalado pela metade. “Não testado” nunca é
+  apresentado como “funciona”, conforme RF-55.
+- Rede e dispositivos seguem portas fechadas por padrão (circuito 03);
+  quando aprovados, valem só para aquele contêiner.
 - Instalação interrompida: contêiner incompleto é removido ou restaurado do
   ponto de volta; o sistema continua usável.
 - Limites honestos: compatibilidade do Wine é parcial por natureza — jogo

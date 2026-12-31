@@ -66,8 +66,8 @@ flowchart TB
    própria senha.
 2. **Uso diário:** entrar, navegar, abrir programa e salvar arquivo
    acontecem **sem poder de administrador** e sem pedido de senha.
-3. **Momento certo:** instalar para todos, atualizar o sistema ou mudar
-   configuração do sistema abre uma janelinha **do sistema** com frase
+3. **Momento certo:** atualizar o sistema ou mudar configuração do sistema
+   abre uma janelinha **do sistema** com frase
    simples — por exemplo, “Para atualizar o sistema, digite sua senha” —
    e botões claros de confirmar e cancelar.
 4. **Poder curto:** a senha libera **só aquela ação**. Terminou, o poder
@@ -113,7 +113,16 @@ a vez, entra como decisão e entrega próprias, aprovadas pelo criador.
   pedir elevação nem para fingir a janela do sistema.
 - Esqueceu a senha: recuperação guiada pela porta oficial, sem atalho que
   entregue a máquina a quem estiver na frente dela; o limite é declarado
-  no manual, sem promessa milagrosa.
+  no manual, sem promessa milagrosa. Se houver criptografia de disco com
+  chave ligada à senha, a recuperação precisa dizer antes o que pode ser
+  irrecuperável, sem prometer abrir cofre sem a chave.
+- Elevação comum não é porta do especialista: aprovar uma ação do sistema
+  não autoriza instalar programa na casca. Essa escrita continua exigindo o
+  caminho técnico deliberado, aviso de risco, registro e ponto de volta
+  da seção D38; terminal do sistema também não contorna essa regra.
+- Família: caixas, contêineres, histórico de sincronização e ícones são por
+  conta; trocar de conta bloqueia a anterior e não entrega janela, arquivo
+  nem poder de elevação de uma pessoa para outra.
 - Limite honesto: conta comum + elevação curta + isolamento reduzem o
   estrago, mas não são antivírus nem cofre absoluto — senha fraca e
   aprovação sem ler continuam risco, e a janela precisa deixar isso claro

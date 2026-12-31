@@ -77,7 +77,13 @@ flowchart TB
 6. **Menor poder sempre:** conta comum no dia a dia, elevação só da ação
    aprovada com frase simples, `root` sem login direto e programa isolado
    sem admin (circuito 09).
-7. **Aviso antes do ponto de não retorno:** toda linha ⚠️/⛔ da matriz de
+7. **Identidade e dono únicos:** programa, caixa/contêiner, conta e ponto de
+   volta têm dono e identidade estáveis; atualizar/reinstalar não duplica nem
+   mistura estado, e módulo nenhum escreve no estado de outro sem contrato.
+8. **Portas fechadas por padrão:** rede, área de transferência, som, câmera,
+   pendrive e impressão só existem após decisão própria, por programa/conta,
+   nunca como conveniência silenciosa.
+9. **Aviso antes do ponto de não retorno:** toda linha ⚠️/⛔ da matriz de
    viabilidade tem aviso correspondente **antes** (hardware/Secure Boot
    antes de apagar disco; Linux antes de instalar; ponto de volta antes de
    atualizar). Limite que só aparece depois é defeito do circuito.

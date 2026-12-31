@@ -18,7 +18,7 @@ Mostrar, em um único desenho, como o usuário, os módulos da nossa camada
 (M1 configuração, M2 instalador, M3 programas de fábrica, M4 atualizador, M5 Guardião,
 M6 perfil KDE, M7 Linux, M8 .exe/.msi/compatibilidade isolada) e a base FreeBSD oficial se relacionam — e onde
 ficam as duas fronteiras sagradas: a **home oficial (o cofre)** e a
-**base oficial do fork suave divergente**.
+**base oficial do fork suave, nunca divergente**.
 
 ## Referência dos módulos (M1–M8) — o que é cada M
 
@@ -42,7 +42,8 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 flowchart TB
     U["Usuário comum"] -->|dois cliques| M6["M6 Perfil KDE<br/>sessão Wayland"]
     U -->|instala| M2["M2 Instalador<br/>base por pkgbase"]
-    U -->|um clique| M3["M3 Programas"]
+    U -->|abre programa de fábrica| M6
+    M6 --> M3["M3 Programas<br/>seleção de fábrica"]
     U -->|um clique| M4["M4 Atualizador<br/>pkgbase + ponto de volta ZFS"]
     M2 --> M1["M1 Configuração"]
     M4 --> M1
@@ -50,12 +51,12 @@ flowchart TB
     M1 --> MOD["Módulos separados<br/>portas oficiais"] --> B
     M6 --> M5["M5 Guardião"]
     M3 --> M5
-    M3 --> M7["M7 Linux VM invisível<br/>Debian + contêineres"]
+    M6 -->|dois cliques .deb| M7["M7 Linux VM invisível<br/>Debian + contêineres"]
     M6 --> M8["M8 programas .exe/.msi compatibilidade isolada<br/>contêiner por aplicação · Wayland direto"]
     M5 --> H[("Home oficial — o cofre")]
     M5 --> C[("Homes isoladas<br/>cópia sem o sensível")]
-    M7 --> B
-    M8 --> B
+    M7 --> M5
+    M8 --> M5
 ```
 
 ## Passo a passo (leitura do desenho)
@@ -97,6 +98,22 @@ com escolha explícita do usuário. Todo o resto fala com a base por
 mecanismo oficial ou módulo separado nas portas oficiais; remendo só pela
 exceção inventariada de D24. Detalhe em
 [contratos e fronteiras](07-contratos-e-fronteiras.md).
+
+### Fechamento lógico do desenho inteiro
+
+- **Identidade antes de ação:** cada programa instalado tem identidade estável
+  (origem, versão e contêiner/caixa); atualizar, reinstalar ou desinstalar nunca
+  mistura arquivos de dois programas nem reaproveita caixa de outro dono.
+- **Um dono por estado:** base/camada pertencem a M1/M4; cofre e caixas ao M5;
+  sessão e janelas ao M6; contêineres Linux ao M7 e de compatibilidade ao M8.
+  Módulo nenhum escreve no estado de outro sem contrato explícito do circuito 07.
+- **Toda travessia tem porta nomeada:** arquivo atravessa só pelo M5, poder de
+  administrador só pela janela do sistema (09), instalação na casca só pela
+  porta do especialista (09) e atualização só pelo M4 (05). Atalho novo é
+  decisão nova, nunca conveniência silenciosa.
+- **Falha não vira meio-estado:** instalação, sincronização, atualização e
+  reconstrução de base ou terminam conferidas, ou voltam ao estado anterior
+  utilizável, com aviso simples e registro do motivo.
 
 ## Circuitos filhos
 
