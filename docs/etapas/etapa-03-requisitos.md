@@ -6,7 +6,7 @@
 > **Em uma frase:** tudo que o sistema tem que fazer, não pode fazer e como provar que fez.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-> **Projeto:** **P4UOS** (*Private for you OS*), sistema baseado em FreeBSD;
+> **Projeto:** **P33VOS** (codinome forte da família P33V3S), sistema baseado em FreeBSD;
 > nome fechado pelo criador em 2026-12-28.
 > **Estado:** especificação publicada; nada implementado ainda.
 > **Fontes:** decisões D-01…D-22 da etapa 1 (24–29/12/2026) e evidências da
@@ -59,8 +59,8 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RN-03 | Atualizar = **trocar a base oficial** + reaplicar a camada | D-02 | Teste de atualização em VM: base nova + camada reaplicada + dados intactos |
 | RN-11 | **Caminho oficial recomendado manda:** base instalada/atualizada por **pkgbase** (método recomendado do fabricante na 15.2) e desktop em **sessão Wayland** (única do Plasma 6.8); `freebsd-update` só transição e sessão X11 nunca prometida | D-22 | RF-67/RF-68 provados; varredura da documentação sem premissa velha (conferidor) |
 | RN-04 | Recurso novo sobe os **degraus**: camada → módulo separado nas portas oficiais → pacote oficial/contribuir ao fabricante → remendo mínimo isolado inevitável; **fork divergente proibido** | D-03, D-23 | Cada recurso registra degrau, alternativa descartada e prova |
-| RN-05 | O nome é **P4UOS** (*Private for you OS*): amigável, curto, super comercial, bonito de falar/ver, inglês estilo código, **OS integrado**, **sem BSD**, sem semelhança com marca de terceiro, significado ligando facilidade e isolamento | D-11, D-12 | Checagem de colisão registrada (2026-12-28); busca limpa não é liberação jurídica |
-| RN-06 | **P4UOS** é o único nome oficial do sistema; candidatos antigos não são usados como nome | D-12 | Documentos e artefatos usam só P4UOS |
+| RN-05 | **P33VOS** é o codinome forte da família P33V3S (D41); o **nome oficial** será elegante, bonito, comercial e digno de distribuição, ainda em aberto, sem semelhança com marca de terceiro | D-11, D-35 | Checagem formal de marca antes de fechar; busca limpa não é liberação jurídica |
+| RN-06 | Nenhum candidato é nome oficial antes da escolha do criador e da checagem formal de marca; P4UOS é só codinome histórico | D-35 | Documentos usam P33VOS como codinome e declaram nome oficial elegante em aberto |
 | RN-07 | Projeto de **aprendizado, não vender** | D-13 | README/manual declaram o propósito; nenhum canal de venda |
 | RN-08 | Publicar só com aprovação do criador, mostrando antes; ISO como asset de release **sem compactar**, com SHA256 e guia de teste | D-10, D-14 | Checklist de publicação conferido item a item |
 | RN-09 | No GitHub vai **só o trabalho próprio (< 1 GB)**; ISO de release respeita o **limite de 2 GiB** por arquivo | D-10 | Tamanho do repositório e da ISO medidos e registrados a cada release |
@@ -137,7 +137,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | RF-53 | **Wine escondido na camada, configurado de fábrica**: a pessoa comum nunca vê tela, nome ou erro do Wine | Essencial | D-16, D-05 | Instalar/abrir programa de teste: nenhuma tela ou mensagem menciona Wine |
 | RF-54 | **Dois cliques** num `.exe`/`.msi` instala **isolado no contêiner da aplicação**, cria ícone e abre como programa comum; desinstalar remove o contêiner perguntando guardar arquivos | Essencial | D-16, D-09 | Pacote de teste instala e abre só com dois cliques; contêiner não vê home oficial nem vizinho; desinstalar sem resto |
 | RF-55 | **Lista honesta de programas .exe/.msi** (funciona/ressalva/não funciona/não testado, versão e data); fora dela, **mensagem simples antes**, sem erro técnico cru | Essencial | D-16 | Programa fora da lista é barrado antes com mensagem leiga; lista confere com testes |
-| RF-56 | **VM de sistema proprietário de terceiro só com licença do próprio usuário**; o P4UOS nunca distribui sistema proprietário de terceiro, chave ou material do fabricante de terceiro | Essencial | D-16 | Inventário da ISO/repositório sem material do fabricante de terceiro; fluxo de VM pede a licença da pessoa |
+| RF-56 | **VM de sistema proprietário de terceiro só com licença do próprio usuário**; o P33VOS nunca distribui sistema proprietário de terceiro, chave ou material do fabricante de terceiro | Essencial | D-16 | Inventário da ISO/repositório sem material do fabricante de terceiro; fluxo de VM pede a licença da pessoa |
 | RF-57 | Terminal avançado do contêiner .exe/.msi atrás de confirmação, sem alcançar a home oficial e com **ponto de volta** | Importante | D-16 | Abrir pede confirmação; dentro não se alcança a home oficial; restaurar desfaz mexida de teste |
 
 ### 3.6 Home isolada por programa (D-09)
@@ -274,7 +274,7 @@ flowchart LR
 | RI-18 | …copiar o sensível (documentos, fotos, senhas, chaves, histórico, arquivos pessoais) para a home isolada por padrão, ou fazer a cópia da estrutura virar atalho/espelho vivo da home principal | D-09 (ajuste de 27/12/2026) | RF-47 |
 | RI-10 | …copiar arte, ícone, nome ou marca do sistema proprietário de terceiro (nem de terceiros) | D-05, D-11 | Revisão visual e de nomes antes de publicar |
 | RI-11 | …usar nome com “BSD”, parecido com marca de terceiro, ou P33V3S como nome do sistema | D-11 | RN-05/RN-06 |
-| RI-12 | …trocar o nome **P4UOS** ou tratar candidato antigo como nome oficial sem aprovação do criador | D-12 | RN-06 |
+| RI-12 | …trocar o codinome **P33VOS** ou tratar candidato como nome oficial sem aprovação do criador e checagem formal de marca | D-35 | RN-06 |
 | RI-13 | …ser vendido como produto | D-13 | RN-07 |
 | RI-14 | …publicar nome/dado pessoal do criador fora da exceção aprovada | D-14 | RN-10 |
 | RI-15 | …publicar arte/documento/ISO sem mostrar antes e ter aprovação; nem substituir arte existente | D-14 | RN-08; arte nova = arquivo novo |
@@ -349,7 +349,7 @@ flowchart LR
   canal aprovado pelo criador, nunca compactando nem enfiando no repositório.
 - **Hardware-alvo inicial:** PC comum amd64 com hardware da lista suportada;
   outros hardwares entram pela lista honesta, testados um a um.
-- **Nome:** **P4UOS** (RN-05/RN-06), fechado em 2026-12-28.
+- **Nome:** codinome forte **P33VOS** (RN-05/RN-06); nome oficial elegante em aberto.
 
 ## 8. Rastreabilidade (decisão → requisitos)
 

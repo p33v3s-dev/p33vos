@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Conferência do projeto P4UOS, passo a passo:
+# Conferência do projeto P33VOS, passo a passo:
 # 1) gera docs/mapa-do-projeto.md com cobertura total de pastas/arquivos;
 # 2) confere todos os links internos dos Markdown;
 # 3) confere vazamento: nome do criador só na LICENSE, sem e-mail/credencial;
@@ -59,7 +59,7 @@ def gerar_mapa(files):
         ("M8", "Compatibilidade isolada", "programa .exe/.msi com dois cliques, isolado, sem a pessoa ver o Wine; Wayland direto por padrão, Xwayland automático só se o programa exigir", "../src/m8-compatibilidade/README.md", "circuitos/08-compatibilidade.md"),
     ]
     legenda = " · ".join(f"[{c} — {n.split(' (')[0]}]({s})" for c, n, _, s, _ in modulos)
-    L = ["# Mapa completo do projeto P4UOS", "",
+    L = ["# Mapa completo do projeto P33VOS", "",
          f"> **Referência dos módulos (M1–M8):** {legenda}. "
          "Tabela completa com função e circuito no [índice de circuitos](circuitos/README.md).", "",
          "> [!TIP]",
@@ -377,13 +377,13 @@ def conferir_ambiente_grafico(files):
     return problemas
 
 def conferir_codinome(files):
-    # D37: P4UOS e codinome provisorio; nome oficial em aberto.
+    # D41: P33VOS e codinome forte; nome oficial elegante em aberto.
     problemas=[]
     for f in ("README.md","AGENTS.md","docs/etapas/etapa-04-projeto-conceitual.md","docs/manual/README.md"):
         texto=" ".join((R/f).read_text(errors="ignore").lower().split())
-        for termo in ("codinome provisório","nome oficial","em aberto","checagem de marca"):
+        for termo in ("p33vos","codinome forte","nome oficial elegante","em aberto","checagem formal de marca"):
             if termo not in texto:
-                problemas.append(f"{f}: sem codinome provisório D37 ({termo})")
+                problemas.append(f"{f}: sem codinome forte D41 ({termo})")
     return problemas
 
 if __name__ == "__main__":

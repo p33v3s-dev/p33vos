@@ -1,4 +1,4 @@
-# Circuitos do P4UOS — parte dedicada
+# Circuitos do P33VOS — parte dedicada
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
 
@@ -6,7 +6,7 @@
 > **Em uma frase:** cada circuito mostra, em desenho e passo a passo, como uma parte do sistema conversa com a outra.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-![Circuito completo do P4UOS](../../assets/conceito/circuito-completo-v5.png)
+![Circuito completo do P33VOS](../../assets/conceito/circuito-completo-v5.png)
 
 > Pedido do criador em 2026-12-28: **uma parte só para os circuitos do
 > projeto**. Aqui fica cada circuito em documento próprio — quem fala com

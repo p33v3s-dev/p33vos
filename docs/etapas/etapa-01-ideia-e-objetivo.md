@@ -7,8 +7,7 @@
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
 > **Projeto:** sistema baseado em FreeBSD
-> **Codinome provisório:** **P4UOS** (*Private for you OS* — “privado para você”), fechado como codinome
-> pelo criador em 2026-12-28 depois de checagem de colisão.
+> **Codinome forte:** **P33VOS** (família P33V3S, D41); **nome oficial elegante em aberto**, com checagem formal de marca antes de fechar.
 > **Estado:** especificação publicada; nada implementado ainda.
 > **Data das decisões registradas:** 24/12/2026.
 > **Metodologia:** etapa 1 de 12 do P33V3S (ideia e objetivo).
@@ -115,7 +114,7 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-09 | **Home isolada por programa:** temporária por padrão, permanente opcional; isolamento **nos dois sentidos**; **sincronizar tudo ou parte antes de destruir**; recuperação **pela porta oficial** (nunca por atalho que fure o isolamento). **Ajuste de 27/12/2026:** a home isolada nasce como **cópia da estrutura da home principal** (pastas, configurações comuns, fontes, tema, idioma) **sem compartilhar o sensível** — documentos, fotos, senhas, chaves, histórico e arquivos pessoais nunca copiam por padrão, por lista segura de fábrica ajustável pelo usuário; escrita fica na cópia até a sincronização aprovada. |
 | D-10 | **Disco cabe:** 147 GB livres medidos no ambiente de trabalho; projeto estimado em 30–50 GB. No GitHub vai **só o trabalho próprio (< 1 GB)**; a ISO da release tem **limite de 2 GiB por arquivo** a resolver na etapa física/publicação (imagem menor, baixar pacotes na instalação ou outro canal aprovado — decisão futura; ISO sempre sem compactar, como asset da release). |
 | D-11 | **Critérios do nome:** amigável para pessoa comum; curto; super comercial; bonito de falar, pronunciar e ver escrito; inglês ou letras e números estilo código; **“OS” integrado** ao nome; **sem “BSD”** no nome; **sem semelhança com marca de terceiro**; significado em uma frase ligando facilidade e isolamento. |
-| D-12 | **Codinome histórico: P4UOS** (*Private for you OS*), escolhido pelo criador em 2026-12-28 após checagem de colisão (nenhum uso exato em SO/software; busca limpa não é liberação jurídica). **P**rivate = isolamento, **4U** (*for you*) = facilidade, **OS** integrado. Em 2026-12-29 o criador declarou P4UOS **codinome provisório** (D37): nome oficial em aberto, com checagem de marca antes de fechar; desenho não depende do nome. |
+| D-12 | **Codinome histórico: P4UOS** (*Private for you OS*), escolhido pelo criador em 2026-12-28 após checagem de colisão. Declarado provisório em 2026-12-29 (D37) e substituído como codinome por **P33VOS** em 2026-12-31 (D41/D-35); nome oficial elegante em aberto. |
 | D-13 | **Aprendizado, não vender.** Aprendizado pessoal do criador e público para quem quiser aproveitar. |
 | D-14 | **Documentação completa para leigo:** manual fora do código, **mapa de pastas/arquivos**, código comentado passo a passo, **telas no README**, **login/senha de teste** (demonstração) no README, **limitações e requisitos** também no README. |
 | D-15 | **Linux por máquina virtual invisível (2026-12-28):** em vez de depender só do Linuxulator, uma base compartilhada — **Debian para `.deb`** — dormindo até ser chamada, **cada aplicação em contêiner isolado** dentro da base. Dois cliques no pacote instala tudo sozinho (dependências e ambiente de execução dentro do contêiner), cria ícone, **sem loja** (D-29); desinstalar = remover o contêiner perguntando guardar arquivos. **Terminais específicos** para usuário avançado (FreeBSD, Debian e contêiner) atrás de confirmação, sem alcançar a home oficial, com ponto de volta. |
@@ -138,6 +137,7 @@ etapa 3 aponta para uma ou mais decisões daqui.
 | D-32 | **Porta do especialista: base é casca lacrada (2026-12-29):** a base FreeBSD oficial é só a **casca lacrada** do sistema; **usuário comum não instala nada nela** (tudo isolado por cima), e pessoa experiente só instala na base por **caminho técnico deliberado**, com **ação humana consciente** que nenhum programa/vírus explora sozinho, **mensagem clara com risco e cancelar visível** antes e **confirmação expressa** — sem ela, nada entra (D38). |
 | D-33 | **ZFS resiliente como grande diferencial (2026-12-29):** o ZFS fica **ativo por padrão** como fundação de integridade do sistema: gravação transacional (copy-on-write) e somas de verificação conferem os dados, de modo que corrupção silenciosa seja detectada em vez de entregue como se estivesse boa; após **desligamentos bruscos repetidos**, o sistema deve acordar no **último estado íntegro confirmado**, sem tela de reparo nem pergunta técnica para a pessoa comum. **Pontos de volta** automáticos antes de atualização e de mudança arriscada permitem voltar ao estado limpo sem perder o cofre. Isso não é promessa absoluta: trabalho ainda não salvo por um programa pode se perder, falha física do disco pode exigir cópia de segurança externa e snapshot não substitui backup. Desempenho é critério, não enfeite: **compressão leve**, **cache inteligente** em memória, **verificação profunda em hora ociosa** e **desempenho medido e publicado por entrega**; proteção que custe velocidade perceptível deve ser ajustada e explicada, nunca escondida. (D39). |
 | D-34 | **Ambiente gráfico único e original (2026-12-29, D40/RF-79):** por baixo continua o **KDE oficial** dos pacotes do fabricante, com suporte dele e sessão Wayland (D23); por cima, tudo nosso e criado do zero — **tema de janelas desenhado só para este projeto, ícones originais, fontes, cores, tela de login, menu de programas e animações** com identidade própria, diferente de tudo e super agradável para quem só quer usar. **Nada de copiar arte, ícone, nome ou marca de terceiro** (D14/D35): originalidade é desenho e proteção jurídica. O caminho é obrigatório: **conceito visual aprovado pelo criador tela por tela** (login, área de trabalho, janelas, menu de programas e ícones) **antes** de virar tema de verdade; depois, tema sobre o KDE oficial provado com **captura real** comparada ao conceito aprovado **antes de publicar** — visual nunca declarado pronto sem o veredito do criador e sem captura real. Acessibilidade faz parte da beleza: fonte legível/ampliável, contraste, nada só por cor e teclado nas telas principais (RNF-13/RNF-23). (D40). |
+| D-35 | **P33VOS é o codinome forte; nome oficial elegante em aberto (2026-12-31, D41):** P33VOS substitui P4UOS como codinome atual/edição da família P33V3S; nome oficial será elegante, bonito, comercial e digno de distribuição, escolhido pelo criador com checagem formal de marca antes de fechar. P33VOS não é nome oficial comercial. Repositório não renomeado agora. |
 
 > Observação de privacidade: documentos públicos falam apenas “o criador”,
 > sem nome pessoal. A única exceção aprovada no P33V3S é o copyright da
@@ -179,7 +179,7 @@ reaplica a nossa camada — em vez de manter um kernel remendado por nós.
 
 ```mermaid
 flowchart TB
-    U["Pessoa comum<br/>só quer usar"] --> P["P4UOS<br/>nossa camada simples e privada"]
+    U["Pessoa comum<br/>só quer usar"] --> P["P33VOS<br/>nossa camada simples e privada"]
     P --> F["FreeBSD oficial, em fork suave<br/>suporte do fabricante"]
     P --> H[("Home oficial — cofre")]
     P --> I[("Cada programa isolado<br/>sem admin")]
@@ -232,7 +232,7 @@ Não é “extra”: é parte da entrega.
   riscos na etapa 2.
 - **Linux:** a compatibilidade é oficial, mas incompleta por natureza
   (D-04). Programas concretos entram na lista honesta, testados um a um.
-- **Nome:** **P4UOS** (D-11, D-12), fechado em 2026-12-28.
+- **Nome:** codinome forte **P33VOS** (D-35/D41); nome oficial elegante em aberto.
 
 ## 11. Como saberemos que deu certo (sinais de sucesso)
 

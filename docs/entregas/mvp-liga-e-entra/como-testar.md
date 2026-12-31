@@ -10,14 +10,14 @@
 2. Crie uma VM UEFI (VirtualBox: Ativar EFI; VMware: Firmware UEFI;
    QEMU: OVMF), Secure Boot desligado, 4 GB de RAM ou mais.
 3. Anexe `p4uos-mvp-liga-e-entra.iso` como CD e ligue.
-4. Esperado: boot da base oficial com a camada P4UOS, sem tocar em
+4. Esperado: boot da base oficial com a camada P33VOS, sem tocar em
    kernel/bootloader. Esc no boot mostra detalhes do loader oficial.
 
 ```mermaid
 flowchart LR
     N0["Conferir SHA256"] --> N1["VM UEFI sem Secure Boot"]
     N1 --> N2["Anexar ISO e ligar"]
-    N2 --> N3["Boot com camada P4UOS"]
+    N2 --> N3["Boot com camada P33VOS"]
 ```
 
 Este MVP histórico ainda não prova o bootloader amigável D25; a captura mostra o instalador oficial.

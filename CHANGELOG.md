@@ -6,10 +6,12 @@
 > **Em uma frase:** aqui fica a história do projeto, mudança por mudança, para nada se perder.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-Todas as mudanças relevantes do P4UOS, no formato Keep a Changelog e
+Todas as mudanças relevantes do P33VOS (codinome forte; nome oficial elegante em aberto), no formato Keep a Changelog e
 versionamento semântico.
 
 ## [Não lançado]
+
+- **P33VOS é o codinome forte; nome oficial elegante em aberto**, decisão do criador em 2026-12-31 (D41/D-35): P33VOS substitui P4UOS como codinome atual/edição da família P33V3S; o nome oficial será elegante, bonito, comercial e digno de distribuição, ainda em aberto para escolha do criador com **checagem formal de marca antes de fechar**. P33VOS não é apresentado como nome oficial comercial; repositório não renomeado agora; P4UOS fica só como registro histórico. Varredura do projeto inteiro e conferidor com trava D41. Nada implementado ainda.
 
 - **Revisão geral de inconsistências**, a pedido do criador em 2026-12-29: decisões D1–D40 e D-01–D-34 reordenadas numericamente; D13/D-12 marcados como codinome histórico superado por D37; nomes canônicos dos módulos M1–M8 padronizados em tabelas, títulos, diagramas, mapa e conferidor; duplicação do enunciado D40 removida; aprovação do conceitual esclarecida (original em 2026-12-28, ajustes posteriores um a um, versão atual aguardando leitura/análise e aprovação das etapas 5–7); estrutura do README completada com governança, entregas e `versoes.md`; frases antigas de base/kernel/bootloader intocados alinhadas ao fork suave. Conferência: 69 arquivos, 58 Markdown, 120 diagramas Mermaid, 5 imagens, 1.211 links internos, 0 quebrados. Nada implementado ainda.
 

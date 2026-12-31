@@ -1,4 +1,4 @@
-# Manual do P4UOS — para pessoa leiga
+# Manual do P33VOS — para pessoa leiga
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
@@ -6,25 +6,24 @@
 > **Em uma frase:** o manual para quem não sabe informática: o que é, como vai funcionar e o que não promete.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-![Imagem conceitual do P4UOS — as 4 telas](../../assets/conceito/conceito-p4uos-v3.png)
+![Imagem conceitual do P33VOS — as 4 telas](../../assets/conceito/conceito-p4uos-v3.png)
 
-> Este manual explica o P4UOS em linguagem simples: o que ele é, como vai
+> Este manual explica o P33VOS em linguagem simples: o que ele é, como vai
 > funcionar e o que ele **não** promete. É documento de especificação:
 > o sistema só será criado depois que estiver tudo redondo e o criador
 > aprovar. Onde algo ainda não existe, o manual diz que não existe.
 
-## 1. O que é o P4UOS, em uma frase
+## 1. O que é o P33VOS, em uma frase
 
-**P4UOS — *Private for you OS*, “privado para você”** é o **codinome
-provisório** do projeto: o nome oficial ainda está em aberto e só fecha
-depois da escolha do criador e da checagem de marca. É um sistema de desktop
+**P33VOS** é o **codinome forte** do projeto: o nome oficial elegante ainda está em aberto e só fecha
+depois da escolha do criador e da checagem formal de marca. É um sistema de desktop
 simples para quem só quer usar, construído por cima do FreeBSD oficial, em fork suave,
 com cada programa isolado da sua pasta pessoal.
 
 Analogia: o FreeBSD oficial é o motor, feito e mantido pelo fabricante.
-O P4UOS é o carro por cima: carroceria, painel, bancos e o cofre. Nós não
+O P33VOS é o carro por cima: carroceria, painel, bancos e o cofre. Nós não
 abrimos o motor para reinventá-lo — assim o suporte do fabricante continua
-valendo. O P4UOS pode ter mudanças complexas próprias no carro e em peças
+valendo. O P33VOS pode ter mudanças complexas próprias no carro e em peças
 separadas encaixadas nas portas oficiais; se um ajuste mínimo for inevitável,
 ele fica separado, anotado e testado a cada atualização. E usamos
 os caminhos que o próprio fabricante recomenda hoje: a base instala e
@@ -110,15 +109,15 @@ Empresa — regras para todos os computadores, aprovação pelo setor de
 informática, cadastro central — fica registrada como **futuro**: não entra
 agora e não complica a vida de quem só quer usar em casa.
 
-## 4. O que o P4UOS não faz (honestidade)
+## 4. O que o P33VOS não faz (honestidade)
 
 - Não altera kernel nem bootloader: hardware sem driver oficial continua
   sem driver — a gente avisa antes, não promete milagre.
 - Não roda “tudo de Linux” nem “tudo em .exe/.msi”: existem listas honestas,
   programa a programa — incluindo o teste do caminho direto e da ponte automática
-  (compartilhar tela, GPU e captura). O P4UOS nunca distribui sistema proprietário de terceiro.
+  (compartilhar tela, GPU e captura). O P33VOS nunca distribui sistema proprietário de terceiro.
 - Não promete a sessão gráfica antiga (X11): o KDE atual é só Wayland, e é
-  assim que o P4UOS nasce.
+  assim que o P33VOS nasce.
 - Não esconde a tela inicial da máquina (firmware): isso é do hardware,
   nem sistema de terceiro esconde. Nossa promessa vale da tela do instalador em diante.
 - Secure Boot de fábrica é limite declarado, com passo a passo.
@@ -159,9 +158,9 @@ flowchart LR
     G --> C["Circuitos 00–09"]
 ```
 
-**Bootloader amigável:** ao ligar, a tela da máquina pode aparecer primeiro; depois vem a logo animada do P4UOS, sem textos técnicos. Apertar **Esc** mostra detalhes e um menu simples — Continuar, Ver detalhes, Voltar à versão anterior ou Desligar. Sem apertar nada, ele entra limpo na tela de login.
+**Bootloader amigável:** ao ligar, a tela da máquina pode aparecer primeiro; depois vem a logo animada do P33VOS, sem textos técnicos. Apertar **Esc** mostra detalhes e um menu simples — Continuar, Ver detalhes, Voltar à versão anterior ou Desligar. Sem apertar nada, ele entra limpo na tela de login.
 
-**Programas Linux sempre seguros:** a base invisível Debian vem da origem oficial verificada. Quando sair versão nova ou correção crítica, o P4UOS atualiza ou refaz essa base com ponto de volta, preserva seus programas e avisa em frase simples. Base velha e vulnerável nunca fica esquecida.
+**Programas Linux sempre seguros:** a base invisível Debian vem da origem oficial verificada. Quando sair versão nova ou correção crítica, o P33VOS atualiza ou refaz essa base com ponto de volta, preserva seus programas e avisa em frase simples. Base velha e vulnerável nunca fica esquecida.
 
 ## E se eu instalar um vírus sem querer? (defesa em camadas, D30)
 

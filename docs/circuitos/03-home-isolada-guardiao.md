@@ -6,7 +6,7 @@
 > **Em uma frase:** cada programa vive na sua caixa e só encontra seus arquivos pela porta oficial do Guardião.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-> Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
+> Parte dedicada de circuitos do P33VOS — [índice de circuitos](README.md).
 > Estados da caixa de cada programa, do nascimento à destruição.
 > Documento-mãe: [etapa 5 — projeto lógico](../etapas/etapa-05-projeto-logico.md);
 > requisitos em [etapa 3](../etapas/etapa-03-requisitos.md); fronteiras do

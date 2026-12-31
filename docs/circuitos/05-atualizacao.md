@@ -6,7 +6,7 @@
 > **Em uma frase:** atualizar é um clique, com ponto de volta guardado antes de qualquer troca.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-> Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
+> Parte dedicada de circuitos do P33VOS — [índice de circuitos](README.md).
 > Um clique, ponto de volta antes, volta atrás sozinho se não subir.
 > Documento-mãe: [etapa 5 — projeto lógico](../etapas/etapa-05-projeto-logico.md);
 > requisitos em [etapa 3](../etapas/etapa-03-requisitos.md); fronteiras do

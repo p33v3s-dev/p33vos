@@ -6,7 +6,7 @@
 > **Em uma frase:** uma conta comum para o dia a dia, senha só no momento certo e programa sem poder de chefe.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-> Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
+> Parte dedicada de circuitos do P33VOS — [índice de circuitos](README.md).
 > Desenho aprovado pelo criador em 2026-12-28 (decisão D19 no `AGENTS.md`,
 > D-18 na etapa 1): **foco inicial no usuário comum**; família é opção e
 > empresa é futuro registrado, fora do escopo inicial.

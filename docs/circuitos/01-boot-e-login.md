@@ -6,7 +6,7 @@
 > **Em uma frase:** ligou, abriu bonito e entrou — sem log na cara, com Esc para quem quer ver os detalhes.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-> Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
+> Parte dedicada de circuitos do P33VOS — [índice de circuitos](README.md).
 > Do botão de ligar ao desktop limpo, sem log na tela e com Esc para detalhes.
 > Documento-mãe: [etapa 5 — projeto lógico](../etapas/etapa-05-projeto-logico.md);
 > requisitos em [etapa 3](../etapas/etapa-03-requisitos.md); fronteiras do
@@ -115,9 +115,9 @@ stateDiagram-v2
 
 ## Bootloader amigável (D25/RF-71)
 
-![Bootloader amigável do P4UOS](../../assets/conceito/bootloader-amigavel-v1.png)
+![Bootloader amigável do P33VOS](../../assets/conceito/bootloader-amigavel-v1.png)
 
-1. **Firmware primeiro:** a tela da máquina pode aparecer antes do P4UOS.
+1. **Firmware primeiro:** a tela da máquina pode aparecer antes do P33VOS.
    Isso é limite declarado, nunca promessa escondida.
 2. **Cara nossa sobre o oficial:** logo animada própria, fundo limpo,
    nenhum log no uso normal e nenhuma pergunta técnica.

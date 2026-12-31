@@ -1,9 +1,9 @@
-# P4UOS (codinome provisório) — Private for you OS
+# P33VOS (codinome forte) — nome oficial elegante em aberto
 
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](src/m1-configuracao/README.md) · [M2 — Instalador](src/m2-instalador/README.md) · [M3 — Programas](src/m3-programas/README.md) · [M4 — Atualizador](src/m4-atualizador/README.md) · [M5 — Guardião](src/m5-guardiao/README.md) · [M6 — Perfil KDE](src/m6-perfil-kde/README.md) · [M7 — Linux invisível](src/m7-linux/README.md) · [M8 — Compatibilidade isolada](src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](docs/circuitos/README.md).
 
 > [!TIP]
-> **Em uma frase:** o P4UOS é um sistema simples para quem só quer usar, privado por desenho e nosso sem perder o suporte do FreeBSD oficial.
+> **Em uma frase:** o P33VOS é um sistema simples para quem só quer usar, privado por desenho e nosso sem perder o suporte do FreeBSD oficial.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
 > **Estado: documentação completa para leitura.** Etapas 1 a 7 escritas e
@@ -12,7 +12,7 @@
 > aguarda leitura/análise e aprovação das etapas 5–7. Decisão do criador: **só criar o sistema depois que estiver
 > tudo redondo** — primeiro ele lê, analisa e ajuda. MVP "liga e entra"
 > local, boot provado em QEMU, aguardando teste; nenhuma implementação
-> nova antes dessa leitura e aprovação. **P4UOS é codinome provisório** (D37): o **nome oficial está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório não é renomeado agora.
+> nova antes dessa leitura e aprovação. **P33VOS é o codinome forte** da família P33V3S (D41): o **nome oficial elegante está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório não é renomeado agora.
 
 Um sistema de desktop para o dia a dia, **simples para quem só quer usar**, construído
 como **fork suave (sistema derivado) do FreeBSD oficial**: cópia nossa sempre
@@ -55,7 +55,7 @@ O propósito é duplo: **aprender** (é um projeto de aprendizado, não um produ
 para vender) e **popularizar o FreeBSD** com um sistema que qualquer pessoa
 consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 
-![Imagem conceitual do P4UOS — as 4 telas](assets/conceito/conceito-p4uos-v3.png)
+![Imagem conceitual do P33VOS — as 4 telas](assets/conceito/conceito-p4uos-v3.png)
 
 > **📐 Projeto conceitual:** [etapa 4 — projeto conceitual](docs/etapas/etapa-04-projeto-conceitual.md)
 > — o **centro do projeto** (refeito em 2026-12-29, D32): sumário executivo,
@@ -91,12 +91,12 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 > só quando inevitável, contribuição ao fabricante e correção oficial
 > trocando a base com teste automático, em fork suave, sem suporte eterno.
 >
-> **📖 Manual para leigo:** [manual do P4UOS](docs/manual/README.md) —
+> **📖 Manual para leigo:** [manual do P33VOS](docs/manual/README.md) —
 > o sistema explicado em linguagem simples, com ordem de leitura.
 
-![Circuito completo do P4UOS](assets/conceito/circuito-completo-v5.png)
+![Circuito completo do P33VOS](assets/conceito/circuito-completo-v5.png)
 
-![Bootloader amigável do P4UOS](assets/conceito/bootloader-amigavel-v1.png)
+![Bootloader amigável do P33VOS](assets/conceito/bootloader-amigavel-v1.png)
 
 ## O sistema em um desenho
 
@@ -146,15 +146,11 @@ com README próprio — mapa completo em
 - [`assets/conceito/`](assets/conceito/README.md) — imagens conceituais
 - [`scripts/`](scripts/README.md) · [`tests/`](tests/README.md) · [`.github/`](.github/COMUNIDADE.md)
 
-## O codinome provisório: P4UOS
+## O codinome forte: P33VOS
 
-**P4UOS é codinome provisório** (D37): o **nome oficial está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório não é renomeado agora.
+**P33VOS é o codinome forte** da família P33V3S (D41): o **nome oficial elegante está em aberto**, para escolha futura do criador, digno de distribuição, bonito e comercial, com **checagem formal de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório não é renomeado agora.
 
-**P4UOS** pronuncia-se *pee-fór-iu-ós* e significa **Private for you OS** —
-“privado para você”: a home do usuário é o cofre, cada programa roda isolado
-fora dele, e para a pessoa é só clicar e usar. O **P** de *Private* diz o
-isolamento; o **4U** (*for you*) diz a facilidade; o **OS** fecha como
-sistema, integrado ao nome. O codinome foi escolhido pelo criador em 2026-12-28 depois de checagem de colisão (nenhum uso exato encontrado em sistema operacional ou software; busca limpa não é liberação jurídica) e declarado provisório em 2026-12-29 (D37), porque o nome oficial ainda será escolhido.
+**P33VOS** lê-se a partir de **P33V3S**: o começo da família em leetspeak com **OS** integrado. É codinome/edição forte, não o nome oficial comercial: a grafia com número é difícil de ditar para pessoa comum e a pronúncia pretendida mora perto de marca de terceiro, por isso o nome oficial será elegante e próprio. Checagem de colisão em 2026-12-31 não achou uso exato em software/sistema, com GitHub e `.com` aparentemente livres; busca limpa não é liberação jurídica. O codinome anterior, P4UOS, fica só como registro histórico (D13/D37).
 Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 
 ## O que o sistema faz (projetado)
@@ -200,7 +196,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   duas vezes e o sistema instala isolado e cria o ícone — o **Wine fica
   escondido, configurado de fábrica**, e você nunca vê tela ou erro dele.
   Acompanha **lista honesta**; VM de sistema proprietário de terceiro só com a sua própria licença, o
-  P4UOS nunca distribui sistema proprietário de terceiro. A janela roda em **Wayland direto por padrão**, com Xwayland automático só se o programa exigir (D34), com teste
+  P33VOS nunca distribui sistema proprietário de terceiro. A janela roda em **Wayland direto por padrão**, com Xwayland automático só se o programa exigir (D34), com teste
   próprio na lista honesta (compartilhamento de tela, GPU e captura).
   Detalhe no [circuito de compatibilidade](docs/circuitos/08-compatibilidade.md).
 - **Uma conta só, segura sem complicar**: você cria nome e senha na
@@ -261,7 +257,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   comprometidos, mas **não é antivírus nem cofre absoluto**: senha fraca, arquivo
   sincronizado por engano e programa com permissão concedida continuam sendo
   responsabilidade do usuário — a interface precisa deixar isso claro sem assustar.
-- **P4UOS é codinome provisório** (D37); o nome oficial está em aberto e
+- **P33VOS é o codinome forte** (D41); o nome oficial elegante está em aberto e
   só fecha após escolha do criador e checagem de marca — busca limpa de
   colisão não é liberação jurídica.
 - A **matriz de viabilidade** (etapa 4, seção 14) separa o que dá só com a

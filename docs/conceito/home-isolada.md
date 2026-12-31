@@ -6,7 +6,7 @@
 > **Em uma frase:** seus arquivos moram num cofre; cada programa recebe uma cópia da estrutura, sem o sensível.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-> **Status:** documento de conceito (desenho) do **P4UOS**. Nada aqui foi
+> **Status:** documento de conceito (desenho) do **P33VOS**. Nada aqui foi
 > implementado ainda.
 >
 > **Data dos requisitos:** 24/12/2026, definidos pelo criador.

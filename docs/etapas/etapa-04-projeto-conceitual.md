@@ -3,7 +3,7 @@
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
-> **Em uma frase:** o centro do projeto: o que o P4UOS é, para quem é e o que ele promete — e o que não promete.
+> **Em uma frase:** o centro do projeto: o que o P33VOS é, para quem é e o que ele promete — e o que não promete.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
 > **Governança e qualidade (D22/RF-66):** riscos, testes/portões, segurança/privacidade, acessibilidade/idiomas, suporte/manutenção, versionamento/releases/rollback e rastreabilidade completa em [`docs/governanca-e-qualidade/`](../governanca-e-qualidade/README.md) — padrão de grande empresa, nada inventado, limite honesto declarado.
@@ -57,7 +57,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 ## 1. Sumário executivo: a promessa
 
-O **P4UOS — Private for you OS** (codinome provisório, D37; nome oficial
+O **P33VOS** (codinome forte, D41; nome oficial elegante
 em aberto para escolha futura do criador com checagem de marca) é um
 sistema de desktop para o dia a dia,
 **simples para quem só quer usar para quem usa** e **privado por desenho**: a home
@@ -77,7 +77,7 @@ divergente nem assumir suporte eterno da base.
 
 ```mermaid
 flowchart TB
-    P["Pessoa comum<br/>liga · entra · dois cliques"] --> C["P4UOS — nossa camada M1–M8<br/>instalador · desktop KDE Wayland · Guardião<br/>Linux Debian e Wine invisíveis · sem loja"]
+    P["Pessoa comum<br/>liga · entra · dois cliques"] --> C["P33VOS — nossa camada M1–M8<br/>instalador · desktop KDE Wayland · Guardião<br/>Linux Debian e Wine invisíveis · sem loja"]
     C --> B["FreeBSD oficial<br/>kernel, bootloader e base do fabricante<br/>pkgbase · atualização oficial reaplica e testa"]
     C --> H[("Home oficial<br/>o cofre")]
     C --> I[("Caixa de cada programa<br/>isolada, sem admin, sem ver o cofre")]
@@ -106,7 +106,7 @@ criador ler, analisar, ajudar e aprovar as etapas 5–7.
 O FreeBSD é sólido, mas sai da caixa feito para quem já sabe montar o
 próprio desktop: instalação por texto, ambiente gráfico por escolha e
 montagem, programas Linux com configuração manual. Para a pessoa comum,
-isso é uma parede. O domínio do P4UOS é **a experiência de desktop de uso
+isso é uma parede. O domínio do P33VOS é **a experiência de desktop de uso
 diário por cima da base oficial**: tudo entre “o sistema ligou” e “a pessoa
 está trabalhando sem pensar no sistema”.
 
@@ -169,7 +169,7 @@ saber onde passa o cano; quem constrói não derruba a estrutura.
 | **Conta única comum** | A conta criada na instalação: uma só para tudo, **comum no dia a dia** e autorizada a aprovar administrador com a própria senha (D-18). |
 | **Elevação** | Liberar poder de administrador **só para uma ação**, com senha em janela do sistema e frase simples; terminou a ação, o poder acaba. |
 | **Root trancado** | O chefe do sistema (`root`) sem login direto no uso normal; ninguém entra como chefe. |
-| **P4UOS** | *Private for you OS* — “privado para você”: **codinome provisório** do sistema (D37); nome oficial em aberto, para escolha futura do criador com checagem de marca antes de fechar. O desenho não depende do nome. **P**rivate = isolamento, **4U** = facilidade, **OS** integrado. |
+| **P33VOS** | **Codinome forte** do sistema, da família P33V3S (D41); **nome oficial elegante em aberto**, para escolha futura do criador com checagem formal de marca antes de fechar. O desenho não depende do nome. Codinome anterior P4UOS é só registro histórico. |
 
 ## 6. Contexto e contêineres (C4)
 
@@ -177,7 +177,7 @@ saber onde passa o cano; quem constrói não derruba a estrutura.
 
 ```mermaid
 flowchart TB
-    U["Usuário comum<br/>liga, entra, dois cliques"] --> S["P4UOS<br/>desktop simples e privado"]
+    U["Usuário comum<br/>liga, entra, dois cliques"] --> S["P33VOS<br/>desktop simples e privado"]
     CR["O criador<br/>aprova, testa, autoriza publicar"] --> S
     S --> F["FreeBSD oficial<br/>kernel, bootloader, pacotes, correções"]
     S --> HW["Hardware suportado<br/>vídeo, rede, som, disco"]
@@ -235,7 +235,7 @@ classDiagram
 flowchart LR
     U["Usuário comum"]
     A["Administrador da casa"]
-    subgraph S["P4UOS"]
+    subgraph S["P33VOS"]
         UC1["UC-01 Ligar e entrar"]
         UC2["UC-02 Instalar o sistema"]
         UC3["UC-03 Abrir com dois cliques"]
@@ -349,7 +349,7 @@ sequenceDiagram
 
 ## 9. Experiência e imagem conceitual
 
-![Imagem conceitual do P4UOS — as 4 telas](../../assets/conceito/conceito-p4uos-v3.png)
+![Imagem conceitual do P33VOS — as 4 telas](../../assets/conceito/conceito-p4uos-v3.png)
 
 1. **Liga sem susto** — bootloader amigável: logo animada própria, nenhum
    log no uso normal; **Esc** mostra detalhes e menu simples (Continuar,
@@ -362,9 +362,9 @@ sequenceDiagram
 4. **Seus arquivos no cofre** — home oficial no centro, programas fora
    dela; só entra e sai o que a pessoa aprovar na sincronização.
 
-![Circuito completo do P4UOS](../../assets/conceito/circuito-completo-v5.png)
+![Circuito completo do P33VOS](../../assets/conceito/circuito-completo-v5.png)
 
-![Bootloader amigável do P4UOS](../../assets/conceito/bootloader-amigavel-v1.png)
+![Bootloader amigável do P33VOS](../../assets/conceito/bootloader-amigavel-v1.png)
 
 Arte é referência do conceito aprovado: arte real, fonte suave, nada de
 desenho quadrado por código. Arte nova é arquivo novo com nome novo e link
@@ -473,7 +473,7 @@ assume em diante**. Antes disso manda o firmware da máquina — nenhum sistema 
 | **Instalador simples e guiado** (próximo, próximo, concluir) | ✅ Só nossa camada | O instalador oficial `bsdinstall` é em modo texto e roteirizável por alvos separados (etapa 2, §2.7); o nosso é um programa gráfico da camada sobre as ferramentas oficiais de particionamento/instalação. Não alteramos o instalador do fabricante: simplesmente não o usamos como interface. | Precisa de vídeo/teclado/mouse funcionando no ambiente de instalação; em hardware sem driver gráfico, a tela pode cair para modo básico. | Instalador nosso em tela cheia; se o gráfico falhar, caminho de reserva simples e aviso claro — nunca terminal para o usuário comum (RI-03). |
 | **Boot silencioso** (nenhum log visível) | ✅ Só nossa camada | `boot_mute` suprime a saída do console do kernel e é variável oficial do carregador (etapa 2, §2.3); `rc_startmsgs`/`rc_info` calam os serviços; menu e espera são configuração do `loader`. | Silenciar não é o mesmo que animar: a abertura bonita começa quando a nossa camada assume a tela. | Configuração oficial + tela própria assim que possível; critério RF-07 gravado em VM. |
 | **Logo animado na abertura** | ⚠️ Possível com limite | A animação é arte e programa nossos, exibidos pela camada depois que a base sobe o suficiente para desenhar. O carregador oficial não tem animação simples e familiar de fábrica (etapa 2, §2.3). | Os primeiros instantes (firmware + janela do carregador) não têm a nossa animação. Prometer "logo desde o botão de ligar" seria falso. | Logo animado da nossa camada o mais cedo que a base permitir; medir e registrar esse tempo em hardware de referência. |
-| **Esc mostra detalhes / Esc volta** | ⚠️ Possível com limite | Durante a nossa tela de abertura, a tecla é nossa: alternamos logo ↔ mensagens reais registradas. Antes disso, quem lê o teclado é o firmware/carregador oficial. | Esc nos primeiríssimos instantes pode abrir menu do firmware ou do carregador, fora do nosso controle. | Esc vale na abertura da camada (UC-08/RF-08); documentar que Esc muito cedo é da máquina, não do P4UOS. |
+| **Esc mostra detalhes / Esc volta** | ⚠️ Possível com limite | Durante a nossa tela de abertura, a tecla é nossa: alternamos logo ↔ mensagens reais registradas. Antes disso, quem lê o teclado é o firmware/carregador oficial. | Esc nos primeiríssimos instantes pode abrir menu do firmware ou do carregador, fora do nosso controle. | Esc vale na abertura da camada (UC-08/RF-08); documentar que Esc muito cedo é da máquina, não do P33VOS. |
 | **Login gráfico simples** | ✅ Só nossa camada | O Handbook instrui pacotes oficiais; o gerenciador de login preferido do KDE é o SDDM, instalado por `pkg` e ligado no `rc.conf` (etapa 2, §2.2), já com correções para iniciar **sob KWin Wayland**. Tema e textos são nossos. | Depende do driver gráfico suportado; sem ele, modo básico. Login em sessão X11 não existe mais no Plasma 6.8. | SDDM sob KWin Wayland com tema próprio roxo/preto, arte nossa, sem copiar tela de terceiros (RI-10, RF-68). |
 | **Desktop KDE limpo** | ✅ Só nossa camada | KDE Plasma é ambiente suportado por pacote oficial, inclusive instalação mínima (etapa 2, §2.2); o **Plasma 6.8.4 é exclusivo Wayland** (6.7 foi o último com sessão X11). Perfil, barra, ícones e programas são seleção e configuração nossas. | KDE é pesado para máquina muito fraca; efeitos dependem da GPU suportada. **Sessão X11 não é entregável** pelo pacote oficial — programa X11 roda via Xwayland. | Instalação mínima + perfil nosso em **sessão Wayland desde o nascimento**; efeitos desligados por padrão em hardware fraco; Wayland direto/Xwayland automático testados na lista honesta (tela/GPU/captura). |
 | **Dois cliques abre tudo** | ✅ Só nossa camada | Associações de arquivo, ícones e menu são configuração do perfil KDE (M6). | Arquivo de tipo desconhecido continua desconhecido; programa que não funciona isolado segue a regra do Guardião. | Um programa certo por tipo comum (RF-12); tipo desconhecido explica em linguagem simples. |
@@ -486,7 +486,7 @@ assume em diante**. Antes disso manda o firmware da máquina — nenhum sistema 
 | **Driver para hardware não suportado** | ⛔ Não possível sem o fabricante | Driver é código de kernel; escrevê-lo ou remendar o kernel quebra D1/D2 e nos torna mantenedores. | — | Contribuir ao projeto FreeBSD ou esperar o suporte oficial (degraus RN-04); enquanto isso, avisar e, quando houver, modo de reserva (ex.: rede cabeada, vídeo básico). |
 | **Secure Boot ligado, como sai da fábrica** | ⛔ Não possível só com a camada (hoje) | A Fundação FreeBSD documenta que, no processo regular (`boot1.efi` → `loader.efi` → kernel), não há verificação criptográfica entre as etapas; o método descrito combina carregador+kernel num objeto único assinado com chaves próprias, o que altera a forma da base e exige cadastrar chaves na máquina. Isso não é "só configuração" nem vem pronto para o usuário comum. | Máquina com Secure Boot ligado pode recusar a ISO/instalação não assinada por autoridade reconhecida. | Decisão recomendada: declarar o limite no guia de teste/instalação (desligar o Secure Boot ou cadastrar chave, com passo a passo), acompanhar o suporte oficial e só prometer quando o fabricante entregar caminho pronto. Nunca esconder (RI-17). |
 | **Assinatura reconhecida de fábrica** (ISO que qualquer PC aceita sem mexer na BIOS) | ⛔ Não possível sem processo externo | Assinatura reconhecida depende de autoridade de certificação/programa de assinatura e de chaves cadastradas nos firmwares — não é algo que a camada produza sozinha. | Custo, processo e manutenção de chaves fora do escopo de aprendizado atual. | SHA256 publicado para conferir a ISO (integridade), sem fingir que isso é assinatura de Secure Boot. Reavaliar só se o projeto mudar de natureza, com aprovação do criador. |
-| **Esconder a tela inicial do firmware** (logo do fabricante, mensagens da máquina) | ⛔ Não possível sem o fabricante da máquina | Quem desenha antes do sistema é o firmware do computador; nenhum sistema operacional controla isso, nem sistema de terceiro. | Algumas máquinas permitem trocar/ocultar o logo nas opções do firmware, uma a uma, manualmente. | Não prometer; documentar como parte da máquina, fora do P4UOS (RI-19). |
+| **Esconder a tela inicial do firmware** (logo do fabricante, mensagens da máquina) | ⛔ Não possível sem o fabricante da máquina | Quem desenha antes do sistema é o firmware do computador; nenhum sistema operacional controla isso, nem sistema de terceiro. | Algumas máquinas permitem trocar/ocultar o logo nas opções do firmware, uma a uma, manualmente. | Não prometer; documentar como parte da máquina, fora do P33VOS (RI-19). |
 | **Desempenho igual ou melhor que sistema de terceiro em tudo** | ⚠️ Possível com limite | Base enxuta, poucos programas e perfil limpo ajudam; KDE e home isolada têm custo, e driver gráfico/Wi-Fi mandam no resultado real. | Emulação de teste sem aceleração e hardware fraco distorcem qualquer número; programa Linux/isolado pode ser mais lento. | Medir em hardware de referência suportado e publicar os tempos (RNF-12); prometer só o medido. |
 | **Suspender, bateria, impressora, Bluetooth, câmera** | ⚠️ Possível com limite | São serviços e drivers oficiais configuráveis pela camada quando o hardware é suportado. | Cada modelo é um caso: suspensão e Bluetooth em notebook recente são historicamente os pontos fracos fora do sistema proprietário de terceiro. | Entrar na lista honesta de hardware, testados modelo a modelo; botão visível só para o que foi provado (RF-13/RF-23). |
 | **Atualizar sem nunca reiniciar / sem nunca quebrar** | ⛔ Não possível prometer | Troca de kernel/base exige reiniciar para valer; qualquer atualização pode falhar. O que existe oficialmente é o ponto de volta (ambientes de boot). | — | Prometer o que dá: aviso simples, ponto de volta antes, volta atrás em poucos cliques (RF-36/RF-37). Nunca "nunca quebra". |

@@ -6,7 +6,7 @@
 > **Em uma frase:** aqui estão as promessas entre as peças e as fronteiras que nenhuma delas pode atravessar.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-> Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
+> Parte dedicada de circuitos do P33VOS — [índice de circuitos](README.md).
 > Quem pode falar com quem, o que nunca pode e onde a nossa camada termina.
 > Documento-mãe: [etapa 5 — projeto lógico](../etapas/etapa-05-projeto-logico.md);
 > requisitos em [etapa 3](../etapas/etapa-03-requisitos.md); fronteiras do

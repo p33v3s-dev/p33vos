@@ -6,7 +6,7 @@
 > **Em uma frase:** instalar é clicar, responder o básico e esperar a barrinha; o motor oficial faz o trabalho perigoso.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-> Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
+> Parte dedicada de circuitos do P33VOS — [índice de circuitos](README.md).
 > Telas guiadas simples e guiado: cara nossa do zero, motor oficial por baixo.
 > Documento-mãe: [etapa 5 — projeto lógico](../etapas/etapa-05-projeto-logico.md);
 > requisitos em [etapa 3](../etapas/etapa-03-requisitos.md); fronteiras do

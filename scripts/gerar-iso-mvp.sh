@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build da ISO do MVP "liga e entra" do P4UOS, passo a passo:
+# Build da ISO do MVP "liga e entra" do P33VOS, passo a passo:
 #
 # 1. Baixa a ISO oficial do FreeBSD fixada em versoes.md (se ainda não tiver).
 #    Sem fonte oficial, o build para — nunca usa imagem de terceiro.
@@ -48,7 +48,7 @@ mkdir -p arvore/etc/rc.conf.d arvore/boot/loader.conf.d arvore/usr/local/etc/p4u
 cp "$RAIZ/src/m1-configuracao/camada/etc/rc.conf.d/p4uos" arvore/etc/rc.conf.d/p4uos
 cp "$RAIZ/src/m1-configuracao/camada/boot/loader.conf.d/p4uos.conf" arvore/boot/loader.conf.d/p4uos.conf
 cat > arvore/usr/local/etc/p4uos/identidade.txt <<'EOF'
-P4UOS — Private for you OS (MVP liga e entra)
+P33VOS — codinome forte (MVP liga e entra)
 Base: FreeBSD 15.2-RELEASE oficial, nunca fork divergente (D24).
 Camada: M1 configuração + M6 perfil KDE (demonstração).
 EOF

@@ -6,7 +6,7 @@
 > **Em uma frase:** programa .exe/.msi instala com dois cliques, isolado, sem você nunca ver o Wine.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-> Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
+> Parte dedicada de circuitos do P33VOS — [índice de circuitos](README.md).
 > Desenho aprovado pelo criador em 2026-12-28 (decisão D17 no `AGENTS.md`,
 D-16 na etapa 1); caminho gráfico aprovado em 2026-12-29 (D34/D-31):
 **Wayland direto por padrão, Xwayland automático só se o programa exigir**. Documento-mãe: [etapa 5](../etapas/etapa-05-projeto-logico.md);
@@ -105,7 +105,7 @@ flowchart TB
 
 Compatibilidade quase total pede esse sistema de verdade em VM invisível, igual
 ao circuito Linux — mas esse sistema é pago e licenciado pelo fabricante dele.
-**Nunca distribuímos sistema proprietário de terceiro nem material do fabricante dele** dentro do P4UOS. Quem
+**Nunca distribuímos sistema proprietário de terceiro nem material do fabricante dele** dentro do P33VOS. Quem
 tiver a própria licença pode usá-la nesse caminho, com o sistema ajudando a
 instalar; sem licença, vale o compatibilidade isolada com a lista honesta.
 

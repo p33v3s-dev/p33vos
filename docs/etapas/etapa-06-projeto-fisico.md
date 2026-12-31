@@ -146,7 +146,7 @@ qualquer conferência não bater — nunca gera ISO "mais ou menos".
 sequenceDiagram
     participant B as Build
     participant F as Fonte oficial FreeBSD
-    participant I as ISO P4UOS
+    participant I as ISO P33VOS
     B->>F: baixa base fixada e confere hash
     B->>I: embute só a nossa camada
     B->>I: inventaria base, camada, módulos e remendos

@@ -1,4 +1,4 @@
-# P4UOS (M1): ajustes declarativos sobre a base oficial.
+# P33VOS (M1): ajustes declarativos sobre a base oficial.
 # Configuração oficial da base; mudança complexa segue os degraus D24.
 hostname="p4uos"
 keymap="br"

@@ -6,7 +6,7 @@
 > **Em uma frase:** o que as fontes oficiais dizem hoje, para o desenho não nascer desatualizado.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-> **Projeto:** **P4UOS** (*Private for you OS*), sistema baseado em FreeBSD;
+> **Projeto:** **P33VOS** (codinome forte da família P33V3S), sistema baseado em FreeBSD;
 > nome fechado pelo criador em 2026-12-28.
 > **Estado:** especificação publicada; nada implementado ainda.
 > **Decisões de referência:** D-01…D-14 da etapa 1 (24/12/2026), com
@@ -80,7 +80,7 @@ ISO com KDE não cabe em 2 GiB sem estratégia.
   (base em conjuntos de distribuição; pode criar ambiente de boot ao aplicar
   correções) e Git são descritos no Handbook, e ambientes de boot ZFS
   (`bectl`) permitem atualizar sem interromper e voltar atrás. No desenho do
-  P4UOS, `freebsd-update` é **só caminho de transição registrado** — nunca o
+  P33VOS, `freebsd-update` é **só caminho de transição registrado** — nunca o
   principal (RI-27).
 - **Conclusão:** “não dar suporte ao kernel” é sustentável se (a) usarmos
   kernel/base oficiais sem modificação, (b) nossa camada viver em
@@ -288,7 +288,7 @@ flowchart TB
 | Base fixada sai de suporte (15.2 até 30/09/2027) | Sistema sem correção do fabricante | Acompanhar a série 15 (até 31/12/2029), trocar a base registrada em `versoes.md` com volta atrás |
 | Nossa camada/módulos/remendos “grudam” na base e impedem trocar a base | Viramos mantenedores de fork sem querer | Camada e módulos separados/reaplicáveis; remendo mínimo inventariado com plano de saída; teste automático “base nova + peças” a cada versão e publicação só verde (D-03/D-23) |
 | Home isolada vaza ou perde dados | Segurança/confiança | Isolamento dois sentidos; sincronizar tudo/parte antes de destruir; recuperação só pela porta oficial; testes de vazamento/perda |
-| Nome colide com marca/produto | Ter que renomear tudo | Checagem de colisão feita antes de fechar **P4UOS** (D-11/D-12); busca formal de marca antes de qualquer registro comercial |
+| Nome colide com marca/produto | Ter que renomear tudo | Checagem de colisão do codinome histórico e do P33VOS registrada; busca formal de marca antes de fechar o nome oficial elegante |
 | Escopo cresce (programas demais) | Sistema pesado, manutenção infinita | Um de cada (D-07); recurso novo sobe os degraus de D-03 |
 | Disco do ambiente de trabalho | Travar o projeto | Medido: 147 GB livres; projeto 30–50 GB; GitHub só trabalho próprio < 1 GB (D-10) |
 
@@ -376,7 +376,7 @@ flowchart LR
 ## Ambiente gráfico único e original — evidência e limite (D40/RF-79)
 
 **Ambiente gráfico único e original (D40/RF-79):** por baixo continua o **KDE oficial** dos pacotes do fabricante, com suporte dele e sessão Wayland (D23); por cima, tudo nosso e criado do zero — **tema de janelas desenhado só para este projeto, ícones originais, fontes, cores, tela de login, menu de programas e animações** com identidade própria, diferente de tudo e super agradável para quem só quer usar. **Nada de copiar arte, ícone, nome ou marca de terceiro** (D14/D35): originalidade é desenho e proteção jurídica. O caminho é obrigatório: **conceito visual aprovado pelo criador tela por tela** (login, área de trabalho, janelas, menu de programas e ícones) **antes** de virar tema de verdade; depois, tema sobre o KDE oficial provado com **captura real** comparada ao conceito aprovado **antes de publicar** — visual nunca declarado pronto sem o veredito do criador e sem captura real. Acessibilidade faz parte da beleza: fonte legível/ampliável, contraste, nada só por cor e teclado nas telas principais (RNF-13/RNF-23).
-Evidência do desenho: tema, ícones, fontes, cores, login e menu são camada nossa sobre pacotes oficiais — não exigem fork do ambiente gráfico nem suporte eterno; o que o pacote oficial não permitir tematizar entra pelos degraus D24, nunca por cópia de arte de terceiro. Limite honesto: originalidade reduz risco de marca, sem garantia jurídica absoluta; nome oficial continua em aberto com checagem de marca (D37).
+Evidência do desenho: tema, ícones, fontes, cores, login e menu são camada nossa sobre pacotes oficiais — não exigem fork do ambiente gráfico nem suporte eterno; o que o pacote oficial não permitir tematizar entra pelos degraus D24, nunca por cópia de arte de terceiro. Limite honesto: originalidade reduz risco de marca, sem garantia jurídica absoluta; nome oficial elegante continua em aberto com checagem formal de marca (D41).
 ```mermaid
 flowchart LR
     C["Conceito visual<br/>tela por tela"] --> A{"Criador<br/>aprovou?"}

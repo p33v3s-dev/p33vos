@@ -3,11 +3,11 @@
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](../circuitos/README.md).
 
 > [!TIP]
-> **Em uma frase:** o P4UOS é nosso, mas anda colado no FreeBSD oficial para a correção de segurança nunca ficar presa.
+> **Em uma frase:** o P33VOS é nosso, mas anda colado no FreeBSD oficial para a correção de segurança nunca ficar presa.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
 > Decisões **D24** (desenho) e **D27** (nome), aprovadas pelo criador em
-> 2026-12-29. O P4UOS é um **fork suave (sistema derivado)**: cópia nossa,
+> 2026-12-29. O P33VOS é um **fork suave (sistema derivado)**: cópia nossa,
 > com identidade e mudanças complexas próprias, **sempre colada na base
 > oficial do FreeBSD**. Correção de segurança e versão nova do fabricante
 > são trazidas para dentro, nossas peças são reaplicadas e testadas, e o
@@ -31,7 +31,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 ## A ideia em linguagem simples
 
-Pense no kernel oficial como o **motor lacrado do fabricante**. O P4UOS é
+Pense no kernel oficial como o **motor lacrado do fabricante**. O P33VOS é
 um carro próprio derivado dele — carroceria, painel, conforto, segurança e
 experiência nossos — sem abrir o motor para reinventá-lo e sem se afastar
 do fabricante: cada motor novo dele entra, nossas peças reaplicam e
@@ -56,7 +56,7 @@ testam. Mudança complexa mora, nesta ordem:
 
 ```mermaid
 flowchart TB
-    U["Pessoa usuária<br/>experiência P4UOS"] --> CAMADA["Camada própria M1–M8<br/>mudanças complexas nossas"]
+    U["Pessoa usuária<br/>experiência P33VOS"] --> CAMADA["Camada própria M1–M8<br/>mudanças complexas nossas"]
     CAMADA --> MOD["Módulos separados nossos<br/>portas oficiais do kernel"]
     MOD --> K["Kernel e base FreeBSD oficiais<br/>motor do fabricante"]
     CAMADA --> K
@@ -115,7 +115,7 @@ flowchart TD
     D -->|sim| E["Módulo nosso<br/>recompilar/testar a cada base"]
     D -->|não| F{"É genérico e útil<br/>para todos?"}
     F -->|sim| G["Contribuir ao fabricante<br/>virar oficial"]
-    F -->|não| H{"É inevitável<br/>para o P4UOS?"}
+    F -->|não| H{"É inevitável<br/>para o P33VOS?"}
     H -->|sim| I["Remendo mínimo isolado<br/>inventário, dono, teste,<br/>revisão e plano de saída"]
     H -->|não| J["Não faz / declara limite<br/>nunca fork divergente disfarçado"]
 ```
@@ -148,10 +148,10 @@ flowchart TD
 | Peça | Dono do suporte | Como atualiza |
 |---|---|---|
 | Kernel, bootloader e base oficiais | Fabricante FreeBSD | Trocar a base oficial e reaplicar nossas peças |
-| Camada **M1 — Configuração** a **M8 — Compatibilidade isolada** | Projeto P4UOS | Release nossa, testada sobre a base fixada |
-| Módulo separado nosso | Projeto P4UOS, até virar oficial | Recompilar/testar a cada base; contribuir quando genérico |
-| Remendo excepcional | Projeto P4UOS, com prazo de revisão | Reaplicar/testar a cada base; remover ou contribuir |
-| Programa de terceiros | Quem fez o programa | Canal oficial do programa, isolado pelo P4UOS |
+| Camada **M1 — Configuração** a **M8 — Compatibilidade isolada** | Projeto P33VOS | Release nossa, testada sobre a base fixada |
+| Módulo separado nosso | Projeto P33VOS, até virar oficial | Recompilar/testar a cada base; contribuir quando genérico |
+| Remendo excepcional | Projeto P33VOS, com prazo de revisão | Reaplicar/testar a cada base; remover ou contribuir |
+| Programa de terceiros | Quem fez o programa | Canal oficial do programa, isolado pelo P33VOS |
 
 ## O que este modelo não autoriza
 

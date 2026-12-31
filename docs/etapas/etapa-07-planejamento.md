@@ -255,9 +255,9 @@ Regras do plano em partes:
    mapa) e ajudar nos ajustes. A etapa 4 foi aprovada em 2026-12-28;
    aprovar as etapas 5–7 é o "pode" que libera criar o sistema.
 2. ~~Confirmar a ordem~~ — plano em partes aprovado em 2026-12-28 (seção 2.1): instalador → bootloader só configurado → kernel só configurado, base completa e oficial, sem suporte nosso à base.
-3. ~~Fechar o nome final~~ — feito em 2026-12-28: **P4UOS** (*Private for you OS*), com checagem de colisão registrada.
+3. ~~Fechar o nome final~~ — codinome histórico P4UOS em 2026-12-28; codinome forte atual **P33VOS** (D41, 2026-12-31) e nome oficial elegante em aberto, com checagem formal de marca antes de fechar.
 4. ~~Autorizar criar o repositório próprio e publicar a especificação~~ —
-   autorizado pelo criador em 2026-12-28, junto com o fechamento do nome P4UOS.
+   autorizado pelo criador em 2026-12-28, junto com o fechamento do codinome histórico P4UOS.
 
 **Estado em 2026-12-28:** especificação completa publicada; MVP "liga e
 entra" local gerado e bootado em QEMU, aguardando teste do criador, sem

@@ -6,7 +6,7 @@
 > **Em uma frase:** programa Linux Debian instala com dois cliques, isolado, sem você ver a máquina virtual por trás.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-> Parte dedicada de circuitos do P4UOS — [índice de circuitos](README.md).
+> Parte dedicada de circuitos do P33VOS — [índice de circuitos](README.md).
 > Desenho aprovado pelo criador em 2026-12-28 (decisões D16/D18 no `AGENTS.md`,
 > D-15/D-17 na etapa 1). Documento-mãe: [etapa 5](../etapas/etapa-05-projeto-logico.md);
 > requisitos RF-25…RF-28, RF-48…RF-52, RF-58 e RNF-15/RNF-16 na [etapa 3](../etapas/etapa-03-requisitos.md);
@@ -140,7 +140,7 @@ reinstalar nada.
 ```mermaid
 sequenceDiagram
     actor U as Pessoa leiga
-    participant S as P4UOS
+    participant S as P33VOS
     participant B as Base Debian
     participant C as Contêiner da aplicação
     U->>S: dois cliques no pacote

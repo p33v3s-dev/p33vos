@@ -11,8 +11,8 @@ Quem cuida do quê, para o suporte nunca cair no colo errado: base oficial é do
 | Peça | Quem dá suporte | Como a pessoa percebe |
 |---|---|---|
 | Kernel, drivers, base | Projeto FreeBSD (fabricante) — 15.2 até 30/09/2027, série 15 até 31/12/2029 | Atualização pelo pkgbase traz a correção oficial |
-| Nossa camada M1–M8 e módulos separados | Projeto P4UOS, até módulo genérico virar oficial | Atualização com ponto de volta; recompilar/testar a cada base |
-| Remendo mínimo excepcional | Projeto P4UOS, com revisão e plano de saída | Reaplicar/testar a cada base; remover ou contribuir ao fabricante |
+| Nossa camada M1–M8 e módulos separados | Projeto P33VOS, até módulo genérico virar oficial | Atualização com ponto de volta; recompilar/testar a cada base |
+| Remendo mínimo excepcional | Projeto P33VOS, com revisão e plano de saída | Reaplicar/testar a cada base; remover ou contribuir ao fabricante |
 | Programa Linux ou .exe/.msi | Quem fez o programa | Lista honesta diz o estado conhecido |
 | Conta, arquivos, sincronização | A própria pessoa, com o manual | Mensagem simples e volta atrás |
 
@@ -21,7 +21,7 @@ Manutenção: acompanhar releases/correções oficiais da base e suas **datas de
 ```mermaid
 sequenceDiagram
     participant P as Pessoa
-    participant S as P4UOS
+    participant S as P33VOS
     participant F as Fabricante da base
     P->>S: problema aparece
     S->>S: é da nossa camada?
