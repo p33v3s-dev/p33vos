@@ -47,3 +47,5 @@ D40/RF-79/RNF-23/RI-37/CU-21/ADR-019/R-20 rastreiam o ambiente gráfico único e
 D42/RF-80/RI-38/CU-22/ADR-020/R-21 rastreiam atualização automática total sem senha e Debian já na instalação da decisão aos circuitos 02/05/06, fluxograma, módulos M2/M3/M4/M7 e provas dos três ciclos, falha com volta sozinha e primeiro `.deb` sem baixar a base.
 
 D43/RF-81/RI-39/CU-23/ADR-021/R-22 rastreiam o ícone discreto de atualização da decisão aos circuitos 01/05, fluxograma, módulos M4/M6 e prova de foco intacto, aviso de poucos segundos e ícone só durante a atualização.
+
+D44/RF-82/RI-40/CU-24/ADR-022/R-23 rastreiam o ícone discreto também na atualização da VM Debian da decisão aos circuitos 05/06, fluxograma, módulos M4/M6/M7 e prova de detecção/acompanhamento por trás, um só sinal, foco intacto e ícone só durante a atualização.

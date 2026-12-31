@@ -101,6 +101,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 | D42 | **Atualização automática total sem senha; Debian já na instalação** | Aprovado pelo criador em 2026-12-31: **Atualização automática total e Debian já na instalação (D42/RF-80):** tudo atualiza **sozinho, sem senha, sem forçar e sem a pessoa precisar ver ou clicar** — **base FreeBSD oficial**, **programas oficiais instalados** e **VM Debian** — em **ciclos separados**, só de origem oficial verificada, com **ponto de volta** antes, teste e **falha voltando sozinha** com aviso simples depois. Quem executa é serviço do sistema com poder estreito e registrado, nunca programa de fora nem elevação aberta; reinício nunca é forçado no meio do trabalho — quando a troca exigir boot, ela é preparada e confirmada na próxima entrada natural. A **VM/base Debian mínima verificada já vem junto na mídia/instalação, pronta de fábrica**, para o primeiro `.deb` não esperar baixar; ISO/disco maiores são o limite honesto, medido por entrega. Se a Debian instalada estiver atrás de correção crítica, ela atualiza automaticamente em segundo plano e uso novo inseguro é barrado com frase simples até ficar segura. Detalhe: circuitos 02/05/06, fluxograma completo, RF-80/RI-38/CU-22, ADR-020, risco R-21. Nada implementado ainda. |
 | D43 | **Ícone discreto de atualização** | Aprovado pelo criador em 2026-12-31: **Ícone discreto de atualização (D43/RF-81):** durante a atualização automática (D42), aparece **um único ícone ao lado do relógio** na barra, para a pessoa saber que eventual lentidão de rede ou desempenho vem da atualização — sem precisar abrir nada nem fazer nada. Ao começar, um **aviso rápido de poucos segundos** surge na **parte inferior da tela, bem escondido**, em frase simples (“Atualizando o sistema…”), **sem roubar o foco**, sem botão obrigatório e sem interromper o trabalho; ele some sozinho. O ícone fica só enquanto atualiza e **desaparece ao terminar**; clicar nele é opcional e mostra só frase simples do estado, nunca palavra técnica, senha ou pedido de ação. Falha continua avisada depois, em frase simples, sem travar o uso (D42). Nada de janela no meio da tela, som ou insistência: ciência discreta, trabalho intacto. Detalhe: circuitos 01/05, fluxograma completo, manual, RF-81/RI-39/CU-23, ADR-021, risco R-22. Nada implementado ainda. |
+| D44 | **Ícone discreto também na atualização da VM Debian** | Aprovado pelo criador em 2026-12-31: **Ícone discreto também na atualização da VM Debian (D44/RF-82):** o sistema sabe, por trás, quando a **VM Debian** precisa atualizar — nova versão, correção comum ou crítica e fim de suporte — e **acompanha o andamento** da atualização automática dela (D42) sem a pessoa precisar ver, clicar ou pôr senha. Para a pessoa, é **o mesmo sinal único** de qualquer atualização: **um único ícone ao lado do relógio** enquanto atualiza e **aviso rápido de poucos segundos** na **parte inferior da tela, bem escondido**, em frase simples (“Atualizando o sistema…”), **sem roubar o foco** nem interromper o trabalho; o ícone **desaparece ao terminar**. Nunca ícone separado, palavra técnica, nome de máquina virtual, senha ou pedido de ação: a pessoa só sabe que eventual lentidão de rede ou desempenho vem de uma atualização. Falha ou reconstrução volta atrás sozinha e avisa depois em frase simples, sem travar o uso. Detalhe: circuitos 05/06, fluxograma completo, manual, RF-82/RI-40/CU-24, ADR-022, risco R-23. Nada implementado ainda. |
 
 ## 3. Proibições (nunca fazer)
 
@@ -199,6 +200,8 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 25. **Não esconder nem exagerar a atualização** (D43): durante a atualização automática, um único ícone discreto ao lado do relógio e aviso de poucos segundos na parte inferior, bem escondido, sem roubar foco, sem botão obrigatório e sem interromper o trabalho; ícone some ao terminar. Nunca janela no meio da tela, som, insistência, senha ou pedido de ação por causa de atualização.
 
+26. **Não criar sinal separado para a atualização Debian** (D44): o sistema sabe quando a VM Debian precisa atualizar e acompanha o andamento por trás, mas a pessoa vê só o mesmo sinal único — um único ícone ao lado do relógio e aviso de poucos segundos na parte inferior, bem escondido, sem roubar foco. Nunca ícone separado, palavra técnica, nome de máquina virtual, senha ou pedido de ação; ícone desaparece ao terminar.
+
 ## 4. Codinome forte: P33VOS (nome oficial elegante em aberto)
 
 **P33VOS é o codinome forte** da família P33V3S (D41): o **nome oficial elegante está em aberto**, para escolha futura do criador, digno de distribuição, bonito e comercial, com **checagem formal de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório é `p33v3s-dev/p33vos` (renomeado em 2026-12-31 por ordem do criador; o endereço antigo redireciona).
@@ -229,7 +232,7 @@ flowchart LR
     L -.->|"aprendizado vira<br/>próxima ideia"| A
 ```
 
-Estado neste projeto: decisões D1–D43 registradas; etapas 1–7 escritas nesta especificação, com a versão atual aguardando leitura/análise e aprovação das etapas 5–7; etapa 8 em diante **só depois do "pode" do criador**.
+Estado neste projeto: decisões D1–D44 registradas; etapas 1–7 escritas nesta especificação, com a versão atual aguardando leitura/análise e aprovação das etapas 5–7; etapa 8 em diante **só depois do "pode" do criador**.
 
 Regras de execução dentro da metodologia:
 
@@ -342,7 +345,7 @@ Um agente que replicar o P33VOS deve, nesta ordem, sem reinterpretar:
 
 1. Ler `README.md`, este arquivo, etapas 1–7, `docs/circuitos/README.md` e
    **todos** os circuitos `00`–`09`, `docs/conceito/home-isolada.md` e o mapa.
-2. Conferir as decisões D1–D42 acima; em conflito entre documentos, vale a
+2. Conferir as decisões D1–D44 acima; em conflito entre documentos, vale a
    decisão mais recente do criador registrada aqui, e o documento desatualizado
    deve ser corrigido na mesma entrega (nada fica desatualizado).
 3. Base FreeBSD oficial fixada em `versoes.md`; inventário separa base,
@@ -424,7 +427,8 @@ Um agente que replicar o P33VOS deve, nesta ordem, sem reinterpretar:
     legível/ampliável, contraste, nada só por cor e teclado nas telas
     principais provados junto.
 17. Atualização automática total (D42/RF-80) exatamente como circuitos 02/05/06: base FreeBSD, programas oficiais instalados e VM Debian atualizam sozinhos, sem senha, sem clique e sem forçar reinício, em ciclos separados, origem oficial verificada, ponto de volta, teste e volta atrás sozinha; VM/base Debian mínima já vem junto na instalação, pronta de fábrica, ISO maior medida e primeiro `.deb` sem baixar a base.
-18. Antes de publicar: inventário, links internos, mapa com cobertura total,
+18. Ícone discreto também na atualização da VM Debian (D44/RF-82) exatamente como circuitos 05/06: M7 sabe quando a VM Debian precisa atualizar, M4 acompanha o andamento por trás e M6 mostra o mesmo sinal único ao lado do relógio, sem palavra técnica nem ícone separado; ícone desaparece ao terminar.
+19. Antes de publicar: inventário, links internos, mapa com cobertura total,
    vazamento (nome do criador só onde autorizado), diferença zero local/remoto
    e relatório listando código, documentação e artefato.
 

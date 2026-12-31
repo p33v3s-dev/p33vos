@@ -252,7 +252,7 @@ flowchart TB
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
 |---|---|---|---|---|
-| RF-81 | **Ícone discreto de atualização:** durante a atualização automática, um único ícone ao lado do relógio; aviso de poucos segundos na parte inferior, bem escondido, sem roubar foco nem interromper o trabalho; ícone desaparece ao terminar e clique opcional mostra só frase simples | Essencial | D-37 | Em VM, disparar atualização simulada digitando em outro programa: foco não muda, aviso some em segundos, ícone fica só durante e some ao fim; falha avisa depois sem travar |
+| RF-81 | **Ícone discreto de atualização:** durante a atualização automática, um único ícone ao lado do relógio; aviso de poucos segundos na parte inferior, bem escondido, sem roubar o foco nem interromper o trabalho; ícone desaparece ao terminar e clique opcional mostra só frase simples | Essencial | D-37 | Em VM, disparar atualização simulada digitando em outro programa: foco não muda, aviso some em segundos, ícone fica só durante e some ao fim; falha avisa depois sem travar |
 
 ```mermaid
 flowchart LR
@@ -264,6 +264,23 @@ flowchart LR
     T -->|"sim"| F["Ícone desaparece<br/>trabalho intacto"]
 ```
 
+
+### 3.13 Ícone discreto também na atualização da VM Debian (D-38/D44)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-82 | **Ícone discreto também na atualização da VM Debian:** sistema sabe quando a VM Debian precisa atualizar e acompanha o andamento por trás; pessoa vê o mesmo sinal único — um único ícone ao lado do relógio e aviso de poucos segundos na parte inferior, bem escondido, sem roubar o foco, palavra técnica ou ícone separado; ícone desaparece ao terminar | Essencial | D-38 | Em VM, simular correção comum, crítica e reconstrução Debian digitando em outro programa: sistema detecta/acompanha, foco não muda, um só ícone aparece durante e some ao fim; falha volta atrás e avisa depois em frase simples |
+
+```mermaid
+flowchart LR
+    M7["M7 — Linux invisível<br/>sabe que a VM Debian<br/>precisa atualizar"] --> M4["M4 — Atualizador<br/>acompanha o andamento<br/>por trás"]
+    M4 --> M6["M6 — Perfil KDE<br/>mesmo sinal único"]
+    M6 --> I["Um único ícone<br/>ao lado do relógio"]
+    M6 --> A["Aviso de poucos segundos<br/>parte inferior, escondido"]
+    I --> T{"Terminou?"}
+    T -->|"não"| I
+    T -->|"sim"| F["Ícone desaparece<br/>trabalho intacto"]
+```
 
 ## 4. Requisitos não funcionais (RNF)
 
@@ -335,6 +352,7 @@ flowchart LR
 | RI-37 | …copiar arte, ícone, tema, nome ou marca de terceiro; declarar visual pronto sem conceito aprovado tela por tela e captura real; substituir arte existente; ou fazer ambiente gráfico próprio do zero assumindo suporte eterno | D-34 | RF-79/RNF-23: inventário de artes próprias, aprovação registrada e captura real antes de publicar |
 | RI-38 | …pedir senha/clique para atualizar base, programas oficiais ou Debian; forçar reinício; atualizar de origem não verificada ou sem ponto de volta; dar poder de atualização a programa de fora; ou fazer o primeiro `.deb` baixar a base Debian que já devia vir instalada | D-36 | RF-80: roteiros dos três ciclos, falha forçada, origem recusada e instalação nova com primeiro `.deb` offline da base |
 | RI-39 | …esconder a atualização a ponto de a pessoa não saber da lentidão, ou exagerar com janela no meio da tela, som, insistência, roubo de foco, botão obrigatório, senha ou pedido de ação por causa de atualização | D-37 | RF-81: roteiro com trabalho aberto, foco conferido e ícone presente só durante |
+| RI-40 | …criar ícone/aviso separado para a VM Debian, mostrar palavra técnica ou nome de máquina virtual à pessoa comum, não saber/acompanhar a atualização Debian por trás, ou deixar o sinal visível depois de terminar | D-38 | RF-82: roteiros de correção comum/crítica/reconstrução com um só sinal, foco intacto e ícone só durante |
 | RI-24 | …encher a ISO/disco com base Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -363,6 +381,7 @@ flowchart LR
 | CU-21 | Ver, aprovar tela por tela e usar o ambiente gráfico único e original | Criador/pessoa comum | RF-79, RNF-23 |
 | CU-22 | Sistema se mantém atualizado sozinho e primeiro `.deb` abre sem baixar a base | Pessoa comum | RF-80, RI-38 |
 | CU-23 | Perceber pelo ícone discreto que a lentidão é atualização e continuar trabalhando | Pessoa comum | RF-81, RI-39 |
+| CU-24 | Perceber pelo mesmo ícone discreto que a atualização Debian está acontecendo e continuar trabalhando | Pessoa comum | RF-82, RI-40 |
 | CU-20 | Energia cai várias vezes durante uso/atualização; sistema acorda íntegro e pessoa continua sem reparo técnico | Pessoa comum | RF-78, RNF-22 |
 
 ```mermaid

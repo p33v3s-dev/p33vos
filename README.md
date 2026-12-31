@@ -336,3 +336,18 @@ flowchart LR
     T -->|"não"| I
     T -->|"sim"| F["Ícone desaparece<br/>trabalho intacto"]
 ```
+
+## Ícone discreto também na atualização da VM Debian (D44/RF-82)
+
+**Ícone discreto também na atualização da VM Debian (D44/RF-82):** o sistema sabe, por trás, quando a **VM Debian** precisa atualizar — nova versão, correção comum ou crítica e fim de suporte — e **acompanha o andamento** da atualização automática dela (D42) sem a pessoa precisar ver, clicar ou pôr senha. Para a pessoa, é **o mesmo sinal único** de qualquer atualização: **um único ícone ao lado do relógio** enquanto atualiza e **aviso rápido de poucos segundos** na **parte inferior da tela, bem escondido**, em frase simples (“Atualizando o sistema…”), **sem roubar o foco** nem interromper o trabalho; o ícone **desaparece ao terminar**. Nunca ícone separado, palavra técnica, nome de máquina virtual, senha ou pedido de ação: a pessoa só sabe que eventual lentidão de rede ou desempenho vem de uma atualização. Falha ou reconstrução volta atrás sozinha e avisa depois em frase simples, sem travar o uso.
+
+```mermaid
+flowchart LR
+    M7["M7 — Linux invisível<br/>sabe que a VM Debian<br/>precisa atualizar"] --> M4["M4 — Atualizador<br/>acompanha o andamento<br/>por trás"]
+    M4 --> M6["M6 — Perfil KDE<br/>mesmo sinal único"]
+    M6 --> I["Um único ícone<br/>ao lado do relógio"]
+    M6 --> A["Aviso de poucos segundos<br/>parte inferior, escondido"]
+    I --> T{"Terminou?"}
+    T -->|"não"| I
+    T -->|"sim"| F["Ícone desaparece<br/>trabalho intacto"]
+```

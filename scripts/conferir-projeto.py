@@ -28,6 +28,8 @@
 # 14) confere ambiente gráfico único e original (D40/RF-79/RNF-23/RI-37):
 #    KDE oficial por baixo, identidade nossa do zero, conceito aprovado
 #    tela por tela e captura real antes de publicar.
+# 15) confere ícone discreto também na VM Debian (D44/RF-82):
+#    sistema sabe/acompanha por trás, mesmo sinal único sem jargão.
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
 from pathlib import Path
@@ -424,11 +426,27 @@ def conferir_icone_discreto(files):
                 problemas.append(f"{f}: sem icone discreto D43 ({termo})")
     return problemas
 
+def conferir_icone_debian(files):
+    # D44: mesmo icone discreto tambem na atualizacao da VM Debian.
+    problemas=[]
+    chave=("AGENTS.md","README.md","docs/etapas/etapa-03-requisitos.md",
+           "docs/etapas/etapa-04-projeto-conceitual.md",
+           "docs/circuitos/05-atualizacao.md","docs/circuitos/06-linux.md",
+           "docs/circuitos/fluxograma-completo.md","docs/manual/README.md",
+           "src/m4-atualizador/README.md","src/m6-perfil-kde/README.md",
+           "src/m7-linux/README.md")
+    for f in chave:
+        texto=" ".join((R/f).read_text(errors="ignore").lower().split())
+        for termo in ("d44","rf-82","vm debian","precisa atualizar","acompanha o andamento","mesmo sinal único","um único ícone","ao lado do relógio","poucos segundos","parte inferior","bem escondido","sem roubar o foco","desaparece ao terminar","palavra técnica"):
+            if termo not in texto:
+                problemas.append(f"{f}: sem icone Debian D44 ({termo})")
+    return problemas
+
 if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files) + conferir_atualizacao_automatica(files) + conferir_icone_discreto(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files) + conferir_atualizacao_automatica(files) + conferir_icone_discreto(files) + conferir_icone_debian(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)
