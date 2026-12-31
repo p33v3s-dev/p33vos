@@ -248,6 +248,23 @@ flowchart TB
     T -->|"não"| V["Volta atrás sozinho<br/>aviso simples depois"]
 ```
 
+### 3.12 Ícone discreto de atualização (D-37/D43)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-81 | **Ícone discreto de atualização:** durante a atualização automática, um único ícone ao lado do relógio; aviso de poucos segundos na parte inferior, bem escondido, sem roubar foco nem interromper o trabalho; ícone desaparece ao terminar e clique opcional mostra só frase simples | Essencial | D-37 | Em VM, disparar atualização simulada digitando em outro programa: foco não muda, aviso some em segundos, ícone fica só durante e some ao fim; falha avisa depois sem travar |
+
+```mermaid
+flowchart LR
+    A["Atualização automática<br/>começou (D42)"] --> I["Ícone ao lado<br/>do relógio"]
+    A --> P["Aviso de poucos segundos<br/>parte inferior, escondido"]
+    P --> S["Some sozinho<br/>sem roubar foco"]
+    I --> T{"Terminou?"}
+    T -->|"não"| I
+    T -->|"sim"| F["Ícone desaparece<br/>trabalho intacto"]
+```
+
+
 ## 4. Requisitos não funcionais (RNF)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
@@ -317,6 +334,7 @@ flowchart TB
 | RI-36 | …prometer sistema incorruptível, snapshot como backup, recuperação de falha física sem cópia externa ou resiliência sem custo/medida de desempenho | D-33 | RF-78/RNF-22 e limites honestos no manual/README |
 | RI-37 | …copiar arte, ícone, tema, nome ou marca de terceiro; declarar visual pronto sem conceito aprovado tela por tela e captura real; substituir arte existente; ou fazer ambiente gráfico próprio do zero assumindo suporte eterno | D-34 | RF-79/RNF-23: inventário de artes próprias, aprovação registrada e captura real antes de publicar |
 | RI-38 | …pedir senha/clique para atualizar base, programas oficiais ou Debian; forçar reinício; atualizar de origem não verificada ou sem ponto de volta; dar poder de atualização a programa de fora; ou fazer o primeiro `.deb` baixar a base Debian que já devia vir instalada | D-36 | RF-80: roteiros dos três ciclos, falha forçada, origem recusada e instalação nova com primeiro `.deb` offline da base |
+| RI-39 | …esconder a atualização a ponto de a pessoa não saber da lentidão, ou exagerar com janela no meio da tela, som, insistência, roubo de foco, botão obrigatório, senha ou pedido de ação por causa de atualização | D-37 | RF-81: roteiro com trabalho aberto, foco conferido e ícone presente só durante |
 | RI-24 | …encher a ISO/disco com base Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -344,6 +362,7 @@ flowchart TB
 | CU-19 | Instalar algo na base pela porta do especialista, com aviso claro e confirmação expressa | Pessoa experiente | RF-77, RI-35 |
 | CU-21 | Ver, aprovar tela por tela e usar o ambiente gráfico único e original | Criador/pessoa comum | RF-79, RNF-23 |
 | CU-22 | Sistema se mantém atualizado sozinho e primeiro `.deb` abre sem baixar a base | Pessoa comum | RF-80, RI-38 |
+| CU-23 | Perceber pelo ícone discreto que a lentidão é atualização e continuar trabalhando | Pessoa comum | RF-81, RI-39 |
 | CU-20 | Energia cai várias vezes durante uso/atualização; sistema acorda íntegro e pessoa continua sem reparo técnico | Pessoa comum | RF-78, RNF-22 |
 
 ```mermaid

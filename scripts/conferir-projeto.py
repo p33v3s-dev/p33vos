@@ -409,11 +409,26 @@ def conferir_atualizacao_automatica(files):
                 problemas.append(f"{f}: frase superada por D42 ({termo})")
     return problemas
 
+def conferir_icone_discreto(files):
+    # D43: icone discreto de atualizacao ao lado do relogio.
+    problemas=[]
+    chave=("AGENTS.md","README.md","docs/etapas/etapa-03-requisitos.md",
+           "docs/etapas/etapa-04-projeto-conceitual.md",
+           "docs/circuitos/01-boot-e-login.md","docs/circuitos/05-atualizacao.md",
+           "docs/circuitos/fluxograma-completo.md","docs/manual/README.md",
+           "src/m4-atualizador/README.md","src/m6-perfil-kde/README.md")
+    for f in chave:
+        texto=" ".join((R/f).read_text(errors="ignore").lower().split())
+        for termo in ("d43","rf-81","ícone","ao lado do relógio","poucos segundos","parte inferior","bem escondido","sem roubar o foco","desaparece ao terminar"):
+            if termo not in texto:
+                problemas.append(f"{f}: sem icone discreto D43 ({termo})")
+    return problemas
+
 if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files) + conferir_atualizacao_automatica(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files) + conferir_atualizacao_automatica(files) + conferir_icone_discreto(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)
