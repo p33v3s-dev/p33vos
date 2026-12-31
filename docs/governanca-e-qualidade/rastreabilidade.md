@@ -49,3 +49,5 @@ D42/RF-80/RI-38/CU-22/ADR-020/R-21 rastreiam atualização automática total sem
 D43/RF-81/RI-39/CU-23/ADR-021/R-22 rastreiam o ícone discreto de atualização da decisão aos circuitos 01/05, fluxograma, módulos M4/M6 e prova de foco intacto, aviso de poucos segundos e ícone só durante a atualização.
 
 D44/RF-82/RI-40/CU-24/ADR-022/R-23 rastreiam o ícone discreto também na atualização da VM Debian da decisão aos circuitos 05/06, fluxograma, módulos M4/M6/M7 e prova de detecção/acompanhamento por trás, um só sinal, foco intacto e ícone só durante a atualização.
+
+D45/RF-83/RNF-24/RI-41/CU-25/ADR-023/R-24 rastreiam o Debian enxuto na instalação da decisão aos circuitos 02/05/06, fluxograma, módulos M2/M4/M7 e provas de tamanho medido da mídia/base/disco, primeiro `.deb` sem baixar a base, dependência compartilhada uma vez só, desinstalar devolvendo espaço e limites offline/programa pesado declarados.

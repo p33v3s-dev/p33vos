@@ -282,6 +282,24 @@ flowchart LR
     T -->|"sim"| F["Ícone desaparece<br/>trabalho intacto"]
 ```
 
+### 3.14 Debian enxuto na instalação, funcional e completo (D-39/D45)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-83 | **Debian enxuto na instalação, funcional e completo:** base Debian mínima oficial sem desktop já vem instalada e compactada (referência de cerca de 220–330 MiB, medida por entrega), compartilhada somente leitura entre contêineres, em disco virtual esparso sobre ZFS comprimido; dependências sob demanda uma vez só da fonte oficial; cache/logs limpos, descarte periódico, pontos de volta expirados e desinstalar devolvendo espaço; completo é acesso ao repositório, não tudo pré-instalado | Essencial | D-39 | Build mede mídia, base instalada e disco após instalação; primeiro `.deb` comum abre sem baixar a base; dois programas compartilham dependência uma vez só; desinstalar devolve espaço medido; variante menor só entra com boot/teste no bhyve; limite offline e de programa pesado declarados |
+
+```mermaid
+flowchart TB
+    M["Mídia de instalação<br/>base Debian mínima compactada<br/>cerca de 220–330 MiB de referência"] --> B["Base Debian compartilhada<br/>somente leitura, sem desktop"]
+    B --> Z["Disco virtual esparso<br/>ZFS comprimido"]
+    Z --> C1["Contêiner do programa A<br/>só a camada dele"]
+    Z --> C2["Contêiner do programa B<br/>só a camada dele"]
+    D["Dependência que falta"] -->|"sob demanda, uma vez só<br/>fonte oficial Debian"| B
+    C1 -->|"desinstalar"| L["Espaço devolvido<br/>cache limpo"]
+    C2 -->|"desinstalar"| L
+```
+
+
 ## 4. Requisitos não funcionais (RNF)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
@@ -301,13 +319,14 @@ flowchart LR
 | RNF-12 | **Desempenho aceitável** em hardware comum suportado (abrir programa e navegar sem sofrimento) | Importante | D-05 | Roteiro de tempos em VM/hardware de referência, registrado por release |
 | RNF-13 | **Acessibilidade e idiomas:** fonte legível/ampliável, contraste, nada só por cor, teclado nas telas principais; português claro de origem, textos traduzíveis, espanhol próximo idioma | Importante | D-05, D-21 | Conferência das telas principais com teclado e fonte ampliada |
 | RNF-14 | **Rastreabilidade:** requisito → teste → evidência, sem requisito órfão | Importante | D-14 | Matriz requisito→teste atualizada a cada entrega |
-| RNF-15 | **Leveza Linux mensurável:** base Debian **mínima** (só o essencial), **já vem junto na instalação, pronta de fábrica**, **compartilhada** entre contêineres (cada aplicação guarda só o que é dela), **dormindo e liberando memória** ao fechar o último programa, **compressão/deduplicação**, **limpeza automática** de cache/temporários e **desinstalar devolve o espaço inteiro** | Essencial | D-17 | Medir ISO com a base Debian pronta (maior), disco após instalação e após 1º `.deb` sem baixar a base, após 10 aplicações e após desinstalar; memória com base dormindo × acordada; números registrados por release |
+| RNF-15 | **Leveza Linux mensurável:** base Debian **mínima** (só o essencial), **já vem junto na instalação, pronta de fábrica**, **compartilhada** entre contêineres (cada aplicação guarda só o que é dela), **dormindo e liberando memória** ao fechar o último programa, **compressão e base compartilhada (sem deduplicação padrão, D45)**, **limpeza automática** de cache/temporários e **desinstalar devolve o espaço inteiro** | Essencial | D-17 | Medir ISO com a base Debian pronta (maior), disco após instalação e após 1º `.deb` sem baixar a base, após 10 aplicações e após desinstalar; memória com base dormindo × acordada; números registrados por release |
 | RNF-17 | **Menor poder sempre:** conta comum no dia a dia, elevação curta só para a ação aprovada, `root` sem login direto e programa isolado sem admin — segurança sem complicar o usuário comum | Essencial | D-18 | RF-59…RF-62 provados juntos; nenhuma sessão admin persistente; nenhum programa com canal de elevação |
 | RNF-18 | **Qualidade provada, não declarada:** toda promessa pública tem teste/evidência registrados; limitação conhecida declarada; publicar só com portões verdes e rollback conhecido | Essencial | D-21 | `docs/governanca-e-qualidade/qualidade-e-testes.md` conferido a cada release |
 | RNF-20 | **Sem suporte eterno por inércia:** divergência em relação à base é pequena, visível e decrescente; crescimento/espalhamento de remendos ou atraso de correção oficial é defeito que bloqueia release | Essencial | D-23 | Inventário por release compara remendos e tempo de integração da correção oficial |
 | RNF-21 | **Vírus preso, sistema íntegro:** mesmo com instalação por usuário leigo, o estrago fica contido no contêiner do programa; sistema, cofre e outras caixas permanecem íntegros e removíveis/voltáveis sem ajuda técnica | Essencial | D-28 | RF-74 provado em conjunto; roteiro leigo desinstala e volta atrás sem terminal |
 | RNF-22 | **Resiliência sem perder muito desempenho:** compressão leve, cache inteligente, verificação profunda em hora ociosa e desempenho medido/publicado por entrega; regressão perceptível bloqueia ou exige ajuste explicado | Essencial | D-33 | Medições repetíveis de boot, abertura de programa, gravação/leitura e atualização publicadas por entrega, comparadas à entrega anterior |
 | RNF-23 | **Beleza acessível e leve:** identidade visual original super agradável sem custar desempenho perceptível; fonte legível/ampliável, contraste, nada só por cor, teclado nas telas principais e animações leves | Essencial | D-34 | Capturas reais com fonte ampliada/contraste/teclado conferidos; desempenho medido/publicado por entrega sem regressão perceptível |
+| RNF-24 | **Debian pequeno sem deixar de ser completo:** incremento inicial da base na mídia na faixa de referência de cerca de 220–330 MiB compactados (medido por entrega, sem promessa de cabeça), sem desktop Debian, sem base duplicada por programa e sem deduplicação ZFS padrão; crescimento por programas/atualizações medido, limpo no seguro e declarado | Essencial | D-39 | Medições de mídia/base/disco por entrega; inventário sem desktop nem duplicação; teste de crescimento e limpeza com números publicados |
 | RNF-16 | **Zero jargão para o super leigo:** telas de instalar/abrir/desinstalar programa Linux usam só palavras de gente; detalhe técnico só atrás da porta do usuário avançado | Essencial | D-17, D-05 | Revisão das telas RF-58 com lista de palavras proibidas; roteiro leigo sem ajuda técnica |
 
 ## 5. Requisitos inversos (RI) — o que **não** fazer nem prometer
@@ -353,6 +372,7 @@ flowchart LR
 | RI-38 | …pedir senha/clique para atualizar base, programas oficiais ou Debian; forçar reinício; atualizar de origem não verificada ou sem ponto de volta; dar poder de atualização a programa de fora; ou fazer o primeiro `.deb` baixar a base Debian que já devia vir instalada | D-36 | RF-80: roteiros dos três ciclos, falha forçada, origem recusada e instalação nova com primeiro `.deb` offline da base |
 | RI-39 | …esconder a atualização a ponto de a pessoa não saber da lentidão, ou exagerar com janela no meio da tela, som, insistência, roubo de foco, botão obrigatório, senha ou pedido de ação por causa de atualização | D-37 | RF-81: roteiro com trabalho aberto, foco conferido e ícone presente só durante |
 | RI-40 | …criar ícone/aviso separado para a VM Debian, mostrar palavra técnica ou nome de máquina virtual à pessoa comum, não saber/acompanhar a atualização Debian por trás, ou deixar o sinal visível depois de terminar | D-38 | RF-82: roteiros de correção comum/crítica/reconstrução com um só sinal, foco intacto e ícone só durante |
+| RI-41 | …encher a mídia/disco com desktop Debian, ISO instaladora como se fosse a VM, base duplicada por programa, dependência “por precaução”, deduplicação ZFS padrão, ponto de volta eterno, ou prometer tamanho final/offline total sem medida e limite declarado | D-39 | RF-83/RNF-24: inventário e medições por entrega; boot/teste da variante; roteiro offline declarando o que falta |
 | RI-24 | …encher a ISO/disco com base Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -382,6 +402,7 @@ flowchart LR
 | CU-22 | Sistema se mantém atualizado sozinho e primeiro `.deb` abre sem baixar a base | Pessoa comum | RF-80, RI-38 |
 | CU-23 | Perceber pelo ícone discreto que a lentidão é atualização e continuar trabalhando | Pessoa comum | RF-81, RI-39 |
 | CU-24 | Perceber pelo mesmo ícone discreto que a atualização Debian está acontecendo e continuar trabalhando | Pessoa comum | RF-82, RI-40 |
+| CU-25 | Instalar o sistema sem mídia gigante e abrir o primeiro `.deb` sem baixar a base Debian | Pessoa comum | RF-83, RNF-24, RI-41 |
 | CU-20 | Energia cai várias vezes durante uso/atualização; sistema acorda íntegro e pessoa continua sem reparo técnico | Pessoa comum | RF-78, RNF-22 |
 
 ```mermaid
@@ -456,3 +477,5 @@ sempre mostrando ao criador e só implementando depois do “pode”.
 
 > D38: porta do especialista — RF-77/RI-35/CU-19; base é casca lacrada, usuário comum não instala nela, sem confirmação expressa nada entra.
 > D39: ZFS resiliente — RF-78/RNF-22/RI-36/CU-20; integridade conferida, desligamentos bruscos repetidos, ponto de volta e desempenho medido/publicado por entrega.
+
+> D45: Debian enxuto na instalação — RF-83/RNF-24/RI-41/CU-25; base mínima sem desktop, cerca de 220–330 MiB de referência, compartilhada somente leitura, disco esparso ZFS comprimido e dependências sob demanda.

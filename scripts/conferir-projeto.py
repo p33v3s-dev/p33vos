@@ -30,6 +30,9 @@
 #    tela por tela e captura real antes de publicar.
 # 15) confere ícone discreto também na VM Debian (D44/RF-82):
 #    sistema sabe/acompanha por trás, mesmo sinal único sem jargão.
+# 16) confere Debian enxuto (D45/RF-83): base mínima sem desktop,
+#    cerca de 220-330 MiB, compartilhada somente leitura, disco
+#    esparso ZFS comprimido e dependências sob demanda.
 # Se algo falhar, sai com erro claro — nunca "quase certo".
 import re, subprocess, sys
 from pathlib import Path
@@ -442,11 +445,44 @@ def conferir_icone_debian(files):
                 problemas.append(f"{f}: sem icone Debian D44 ({termo})")
     return problemas
 
+def conferir_debian_enxuto(files):
+    # D45/RF-83: Debian enxuto presente nos documentos-chave.
+    chave = ["AGENTS.md", "README.md", "CHANGELOG.md",
+             "docs/circuitos/02-instalador.md",
+             "docs/circuitos/05-atualizacao.md",
+             "docs/circuitos/06-linux.md",
+             "docs/circuitos/fluxograma-completo.md",
+             "docs/etapas/etapa-01-ideia-e-objetivo.md",
+             "docs/etapas/etapa-02-pesquisa.md",
+             "docs/etapas/etapa-03-requisitos.md",
+             "docs/etapas/etapa-04-projeto-conceitual.md",
+             "docs/etapas/etapa-05-projeto-logico.md",
+             "docs/etapas/etapa-06-projeto-fisico.md",
+             "docs/etapas/etapa-07-planejamento.md",
+             "docs/manual/README.md",
+             "src/m2-instalador/README.md",
+             "src/m4-atualizador/README.md",
+             "src/m7-linux/README.md",
+             "tests/README.md"]
+    problemas = []
+    for f in chave:
+        txt = (R / f).read_text(errors="ignore")
+        for termo in ("D45", "RF-83", "220–330 MiB", "sem desktop",
+                      "somente leitura", "esparso", "sob demanda"):
+            if termo not in txt:
+                problemas.append(f"{f}: sem Debian enxuto D45 ({termo})")
+    for f in files:
+        if f.endswith(".md") and f != "CHANGELOG.md":
+            txt = (R / f).read_text(errors="ignore")
+            if "compressão/deduplicação" in txt:
+                problemas.append(f"{f}: deduplicação como padrão, superado por D45")
+    return problemas
+
 if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files) + conferir_atualizacao_automatica(files) + conferir_icone_discreto(files) + conferir_icone_debian(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files) + conferir_atualizacao_automatica(files) + conferir_icone_discreto(files) + conferir_icone_debian(files) + conferir_debian_enxuto(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)
