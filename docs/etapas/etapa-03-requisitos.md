@@ -31,7 +31,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
 | **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar tudo automaticamente pelo **pkgbase**, sem senha nem clique, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
@@ -230,6 +230,24 @@ flowchart LR
     P -->|"publicar"| F["Entrega com<br/>identidade própria"]
 ```
 
+### 3.11 Atualização automática total e Debian na instalação (D-36/D42)
+
+| ID | Requisito | Prioridade | Origem | Critério de aceite |
+|---|---|---|---|---|
+| RF-80 | **Atualização automática total sem senha e Debian pronta de fábrica:** base FreeBSD oficial, programas oficiais instalados e VM Debian atualizam sozinhos em ciclos separados, sem senha, clique ou reinício forçado; origem oficial verificada, ponto de volta, teste, volta atrás sozinha e aviso simples depois de falha. VM/base Debian mínima verificada já vem junto na mídia/instalação, pronta de fábrica, e o primeiro `.deb` não baixa a base | Essencial | D-36 | Em VM, publicar atualizações simuladas dos três ciclos sem pedir senha/clique; falha forçada volta sozinha; trabalho aberto não é interrompido; instalação nova abre o primeiro `.deb` sem baixar a base; tamanhos ISO/disco medidos |
+
+```mermaid
+flowchart TB
+    S["Serviço do sistema<br/>sem senha nem clique"] --> B["Base FreeBSD oficial<br/>pkgbase + ponto de volta"]
+    S --> P["Programas oficiais instalados<br/>mesmo pkg"]
+    S --> D["VM Debian já instalada<br/>ciclo próprio"]
+    B --> T{"Teste verde?"}
+    P --> T
+    D --> T
+    T -->|"sim"| OK["Confirma sozinho"]
+    T -->|"não"| V["Volta atrás sozinho<br/>aviso simples depois"]
+```
+
 ## 4. Requisitos não funcionais (RNF)
 
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
@@ -249,7 +267,7 @@ flowchart LR
 | RNF-12 | **Desempenho aceitável** em hardware comum suportado (abrir programa e navegar sem sofrimento) | Importante | D-05 | Roteiro de tempos em VM/hardware de referência, registrado por release |
 | RNF-13 | **Acessibilidade e idiomas:** fonte legível/ampliável, contraste, nada só por cor, teclado nas telas principais; português claro de origem, textos traduzíveis, espanhol próximo idioma | Importante | D-05, D-21 | Conferência das telas principais com teclado e fonte ampliada |
 | RNF-14 | **Rastreabilidade:** requisito → teste → evidência, sem requisito órfão | Importante | D-14 | Matriz requisito→teste atualizada a cada entrega |
-| RNF-15 | **Leveza Linux mensurável:** base Debian **mínima** (só o essencial), **baixada só no primeiro uso**, **compartilhada** entre contêineres (cada aplicação guarda só o que é dela), **dormindo e liberando memória** ao fechar o último programa, **compressão/deduplicação**, **limpeza automática** de cache/temporários e **desinstalar devolve o espaço inteiro** | Essencial | D-17 | Medir ISO sem a base, disco após 1º `.deb`, após 10 aplicações e após desinstalar; memória com base dormindo × acordada; números registrados por release |
+| RNF-15 | **Leveza Linux mensurável:** base Debian **mínima** (só o essencial), **já vem junto na instalação, pronta de fábrica**, **compartilhada** entre contêineres (cada aplicação guarda só o que é dela), **dormindo e liberando memória** ao fechar o último programa, **compressão/deduplicação**, **limpeza automática** de cache/temporários e **desinstalar devolve o espaço inteiro** | Essencial | D-17 | Medir ISO com a base Debian pronta (maior), disco após instalação e após 1º `.deb` sem baixar a base, após 10 aplicações e após desinstalar; memória com base dormindo × acordada; números registrados por release |
 | RNF-17 | **Menor poder sempre:** conta comum no dia a dia, elevação curta só para a ação aprovada, `root` sem login direto e programa isolado sem admin — segurança sem complicar o usuário comum | Essencial | D-18 | RF-59…RF-62 provados juntos; nenhuma sessão admin persistente; nenhum programa com canal de elevação |
 | RNF-18 | **Qualidade provada, não declarada:** toda promessa pública tem teste/evidência registrados; limitação conhecida declarada; publicar só com portões verdes e rollback conhecido | Essencial | D-21 | `docs/governanca-e-qualidade/qualidade-e-testes.md` conferido a cada release |
 | RNF-20 | **Sem suporte eterno por inércia:** divergência em relação à base é pequena, visível e decrescente; crescimento/espalhamento de remendos ou atraso de correção oficial é defeito que bloqueia release | Essencial | D-23 | Inventário por release compara remendos e tempo de integração da correção oficial |
@@ -298,6 +316,7 @@ flowchart LR
 | RI-35 | …instalar na base/casca pelo caminho comum, esconder ou automatizar a porta do especialista, instalar sem mensagem clara com risco e cancelar visível, ou deixar programa/vírus disparar instalação na base sem ação humana consciente e confirmação expressa | D-32 | RF-77: roteiros comum/especialista/cancelar e teste de programa tentando disparar a porta |
 | RI-36 | …prometer sistema incorruptível, snapshot como backup, recuperação de falha física sem cópia externa ou resiliência sem custo/medida de desempenho | D-33 | RF-78/RNF-22 e limites honestos no manual/README |
 | RI-37 | …copiar arte, ícone, tema, nome ou marca de terceiro; declarar visual pronto sem conceito aprovado tela por tela e captura real; substituir arte existente; ou fazer ambiente gráfico próprio do zero assumindo suporte eterno | D-34 | RF-79/RNF-23: inventário de artes próprias, aprovação registrada e captura real antes de publicar |
+| RI-38 | …pedir senha/clique para atualizar base, programas oficiais ou Debian; forçar reinício; atualizar de origem não verificada ou sem ponto de volta; dar poder de atualização a programa de fora; ou fazer o primeiro `.deb` baixar a base Debian que já devia vir instalada | D-36 | RF-80: roteiros dos três ciclos, falha forçada, origem recusada e instalação nova com primeiro `.deb` offline da base |
 | RI-24 | …encher a ISO/disco com base Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -324,6 +343,7 @@ flowchart LR
 | CU-18 | Abrir programa .exe/.msi que exige a ponte, sem saber que ela existe | Pessoa usuária | RF-53…RF-57, RF-68, RF-76, RI-34 |
 | CU-19 | Instalar algo na base pela porta do especialista, com aviso claro e confirmação expressa | Pessoa experiente | RF-77, RI-35 |
 | CU-21 | Ver, aprovar tela por tela e usar o ambiente gráfico único e original | Criador/pessoa comum | RF-79, RNF-23 |
+| CU-22 | Sistema se mantém atualizado sozinho e primeiro `.deb` abre sem baixar a base | Pessoa comum | RF-80, RI-38 |
 | CU-20 | Energia cai várias vezes durante uso/atualização; sistema acorda íntegro e pessoa continua sem reparo técnico | Pessoa comum | RF-78, RNF-22 |
 
 ```mermaid

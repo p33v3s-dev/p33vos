@@ -52,7 +52,7 @@ def gerar_mapa(files):
         ("M1", "Configuração", "ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta", "../src/m1-configuracao/README.md", "circuitos/01-boot-e-login.md"),
         ("M2", "Instalador", "telas guiadas que instalam o sistema (base por pkgbase) e criam a conta única comum", "../src/m2-instalador/README.md", "circuitos/02-instalador.md"),
         ("M3", "Programas", "poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial", "../src/m3-programas/README.md", "circuitos/05-atualizacao.md"),
-        ("M4", "Atualizador", "atualizar com um clique pelo pkgbase, com ponto de volta ZFS e volta atrás", "../src/m4-atualizador/README.md", "circuitos/05-atualizacao.md"),
+        ("M4", "Atualizador", "atualizar tudo automaticamente pelo pkgbase, sem senha nem clique, com ponto de volta ZFS e volta atrás", "../src/m4-atualizador/README.md", "circuitos/05-atualizacao.md"),
         ("M5", "Guardião", "caixa isolada de cada programa e única porta do cofre (sincronização aprovada)", "../src/m5-guardiao/README.md", "circuitos/03-home-isolada-guardiao.md"),
         ("M6", "Perfil KDE", "desktop limpo em sessão Wayland (SDDM sob KWin Wayland), login e janela de elevação com frase simples; dois cliques abre", "../src/m6-perfil-kde/README.md", "circuitos/01-boot-e-login.md"),
         ("M7", "Linux invisível", "programa Linux (.deb) com dois cliques, em contêiner isolado", "../src/m7-linux/README.md", "circuitos/06-linux.md"),
@@ -386,11 +386,34 @@ def conferir_codinome(files):
                 problemas.append(f"{f}: sem codinome forte D41 ({termo})")
     return problemas
 
+def conferir_atualizacao_automatica(files):
+    # D42: atualizacao total sem senha e Debian ja na instalacao.
+    problemas=[]
+    chave=("AGENTS.md","README.md","docs/etapas/etapa-03-requisitos.md",
+           "docs/etapas/etapa-04-projeto-conceitual.md",
+           "docs/circuitos/02-instalador.md","docs/circuitos/05-atualizacao.md",
+           "docs/circuitos/06-linux.md","docs/circuitos/fluxograma-completo.md",
+           "docs/manual/README.md","src/m4-atualizador/README.md","src/m7-linux/README.md")
+    for f in chave:
+        texto=" ".join((R/f).read_text(errors="ignore").lower().split())
+        for termo in ("d42","rf-80","atualização automática total","sem senha","base freebsd","programas oficiais instalados","vm debian","ciclos separados","ponto de volta","já vem junto","pronta de fábrica","primeiro `.deb`"):
+            if termo not in texto:
+                problemas.append(f"{f}: sem atualizacao automatica D42 ({termo})")
+    proibidas=("atualizar com um clique","atualização com um clique","baixada só no primeiro uso","base debian continua fora da iso","iso sem a base","sem baixar base debian")
+    for f in files:
+        if f=="CHANGELOG.md" or not f.endswith(".md"):
+            continue
+        texto=" ".join((R/f).read_text(errors="ignore").lower().split())
+        for termo in proibidas:
+            if termo in texto:
+                problemas.append(f"{f}: frase superada por D42 ({termo})")
+    return problemas
+
 if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files) + conferir_atualizacao_automatica(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

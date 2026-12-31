@@ -3,7 +3,7 @@
 > **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
 
 > [!TIP]
-> **Em uma frase:** atualizar é um clique, com ponto de volta guardado antes de qualquer troca.
+> **Em uma frase:** tudo atualiza sozinho, sem senha nem clique, com ponto de volta guardado antes de qualquer troca.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
 > Parte dedicada de circuitos do P33VOS — [índice de circuitos](README.md).
@@ -14,8 +14,7 @@
 
 ## Propósito
 
-Atualizar sistema e programas com aviso visível, poucos cliques e
-progresso claro — pelo **pkgbase**, o método recomendado do fabricante na
+Atualizar tudo automaticamente, sem senha, sem clique e sem a pessoa precisar ver — pelo **pkgbase**, o método recomendado do fabricante na
 15.2 (D23/RF-67): **base e programas juntos pelo mesmo gerenciador `pkg`**,
 trocando a **base oficial** pela versão nova e reaplicando a nossa camada,
 sem perder dados da pessoa e sem suporte eterno nosso à base. Mudanças
@@ -38,7 +37,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
 | **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar tudo automaticamente pelo **pkgbase**, sem senha nem clique, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
@@ -49,7 +48,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 ```mermaid
 flowchart TB
-    A["Atualização disponível"] --> B["Cria ponto de volta ZFS<br/>(ambiente de boot)"]
+    A["Atualização oficial percebida<br/>sozinha, sem senha nem clique"] --> B["Cria ponto de volta ZFS<br/>(ambiente de boot)"]
     B --> C["Atualiza base e programas<br/>pelo pkgbase (mesmo pkg)<br/>e reaplica a camada"]
     C --> T["Teste automático<br/>boot, circuitos e regressão"]
     T --> D{"Tudo verde, subiu<br/>e entrou?"}
@@ -60,7 +59,7 @@ flowchart TB
 
 ## Passo a passo
 
-1. Aviso simples de atualização disponível, em lugar visível.
+1. O serviço do sistema percebe atualização oficial sozinho, em segundo plano; nenhum aviso exige ação, senha ou clique da pessoa comum.
 2. **Conferência antes de mexer:** origem oficial e assinatura/hash, espaço
    livre para baixar e manter o ponto de volta, energia suficiente e
    inventário das peças nossas e de eventual instalação do especialista.
@@ -110,14 +109,14 @@ com a troca da casca FreeBSD.
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RF-18, RF-19, RF-36…RF-40, RF-67, RF-69, RF-70; UC-04, UC-05, UC-09; CU-09, CU-10, CU-16 | atualizar em VM pelo pkgbase com ponto de volta ZFS; base nova + peças reaplicadas e teste automático verde/vermelho; falha forçada volta atrás sem perder home; offline explica sem travar |
+| RF-18, RF-19, RF-36…RF-40, RF-67, RF-69, RF-70, RF-80; UC-04, UC-05, UC-09; CU-09, CU-10, CU-16, CU-22 | atualizar em VM pelo pkgbase com ponto de volta ZFS; base nova + peças reaplicadas e teste automático verde/vermelho; falha forçada volta atrás sem perder home; offline explica sem travar |
 
 ## Estados da atualização
 
 ```mermaid
 stateDiagram-v2
     [*] --> Atual: sistema funcionando
-    Atual --> PontoDeVolta: um clique em atualizar
+    Atual --> PontoDeVolta: serviço percebe atualização oficial
     PontoDeVolta --> Atualizando: base nova pelo pkgbase + peças
     Atualizando --> Testando: teste automático
     Testando --> Atual: verde, subiu e conferiu
@@ -140,4 +139,20 @@ flowchart LR
     C -->|"energia caiu"| U["Último estado<br/>íntegro confirmado"]
     A --> P["Ponto de volta<br/>antes de risco"]
     P --> V["Voltar sem<br/>perder o cofre"]
+```
+
+## Atualização automática total, sem senha (D42/RF-80)
+
+**Atualização automática total e Debian já na instalação (D42/RF-80):** tudo atualiza **sozinho, sem senha, sem forçar e sem a pessoa precisar ver ou clicar** — **base FreeBSD oficial**, **programas oficiais instalados** e **VM Debian** — em **ciclos separados**, só de origem oficial verificada, com **ponto de volta** antes, teste e **falha voltando sozinha** com aviso simples depois. Quem executa é serviço do sistema com poder estreito e registrado, nunca programa de fora nem elevação aberta; reinício nunca é forçado no meio do trabalho — quando a troca exigir boot, ela é preparada e confirmada na próxima entrada natural. A **VM/base Debian mínima verificada já vem junto na mídia/instalação, pronta de fábrica**, para o primeiro `.deb` não esperar baixar; ISO/disco maiores são o limite honesto, medido por entrega. Se a Debian instalada estiver atrás de correção crítica, ela atualiza automaticamente em segundo plano e uso novo inseguro é barrado com frase simples até ficar segura.
+
+```mermaid
+flowchart TB
+    S["Serviço do sistema<br/>sem senha nem clique"] --> B["Base FreeBSD oficial<br/>pkgbase + ponto de volta"]
+    S --> P["Programas oficiais instalados<br/>mesmo pkg"]
+    S --> D["VM Debian já instalada<br/>ciclo próprio"]
+    B --> T{"Teste verde?"}
+    P --> T
+    D --> T
+    T -->|"sim"| OK["Confirma sozinho"]
+    T -->|"não"| V["Volta atrás sozinho<br/>aviso simples depois"]
 ```

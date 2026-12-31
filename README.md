@@ -24,7 +24,7 @@ separados nas portas oficiais do kernel; remendo só mínimo, isolado e
 inevitável, inventariado e testado a cada base nova. A nossa parte é uma
 camada por cima: configuração pronta, desktop KDE limpo em
 **sessão Wayland**, instalador gráfico que instala a base por **pkgbase**
-(método recomendado do fabricante), atualização com um clique pelo
+(método recomendado do fabricante), atualização automática total, sem senha pelo
 mesmo caminho, programas selecionados de fábrica (**sem loja** — D31),
 compatibilidade com programas Linux já configurada e a **home isolada**, que
 protege os arquivos do usuário de cada programa.
@@ -121,7 +121,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](src/m1-configuracao/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
 | **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**, método recomendado) e criam a conta única comum | [`src/m2-instalador/`](src/m2-instalador/README.md) | [02 instalador](docs/circuitos/02-instalador.md) |
 | **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](src/m3-programas/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](src/m4-atualizador/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar tudo automaticamente pelo **pkgbase**, sem senha nem clique, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](src/m4-atualizador/README.md) | [05 atualização](docs/circuitos/05-atualizacao.md) |
 | **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](src/m5-guardiao/README.md) | [03 home isolada](docs/circuitos/03-home-isolada-guardiao.md) · [04 sincronização](docs/circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](src/m6-perfil-kde/README.md) | [01 boot e login](docs/circuitos/01-boot-e-login.md) · [09 contas](docs/circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](src/m7-linux/README.md) | [06 Linux](docs/circuitos/06-linux.md) |
@@ -170,7 +170,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
 - **Poucos programas, selecionados a dedo** para o dia a dia (navegador,
   arquivos, documentos, mídia etc. — sem loja), sem entulho pré-instalado.
 - **Pessoa comum confortável, sem loja (D31)**: quer programa .exe/.msi, baixa da fonte oficial e instala por dois cliques no `.exe`/`.msi`; quer programa do Linux Debian, baixa da fonte oficial e instala por dois cliques no `.deb` — sempre isolado, sem palavra técnica, sem catálogo/servidor/curadoria nossos para manter.
-- **Sem loja; atualização com um clique**: base e programas atualizam juntos
+- **Sem loja; atualização automática total, sem senha**: base e programas atualizam juntos
   pelo **pkgbase** (o método recomendado do fabricante), com **ponto de
   volta ZFS antes** e volta atrás se algo der errado. Correção de segurança
   oficial entra trocando a base e reaplicando nossas peças, com teste
@@ -182,7 +182,7 @@ Critérios e registro no [`AGENTS.md`](AGENTS.md), seção 4.
   programa com um botão grande **Instalar**; barrinha com frases de gente,
   **Pronto!**/**Abrir agora** e ícone criado — nenhuma palavra técnica.
   Por trás, máquina virtual Linux invisível **só com Debian** (base
-  **mínima, baixada só no primeiro uso**, compartilhada
+  **mínima, já vem junto na instalação, pronta de fábrica**, compartilhada
   e dormindo sem gastar memória; outro formato de pacote fora do desenho inicial, sem promessa); cada aplicação isolada no seu contêiner,
   **sem loja** (D-29). Desinstalar remove o contêiner **devolvendo o espaço**,
   perguntando guardar os arquivos. Acompanha **lista honesta** do
@@ -306,3 +306,19 @@ pastas locais com Git/terminal, evitando navegador; ISO só como asset da
 release, sem compactar; e sincronização permanente com o repositório
 principal do P33V3S quando uma mudança afetar os padrões de todos os projetos.
 O texto completo e sem ambiguidade está no [`AGENTS.md`](AGENTS.md).
+
+## Atualização automática total e Debian já na instalação (D42/RF-80)
+
+**Atualização automática total e Debian já na instalação (D42/RF-80):** tudo atualiza **sozinho, sem senha, sem forçar e sem a pessoa precisar ver ou clicar** — **base FreeBSD oficial**, **programas oficiais instalados** e **VM Debian** — em **ciclos separados**, só de origem oficial verificada, com **ponto de volta** antes, teste e **falha voltando sozinha** com aviso simples depois. Quem executa é serviço do sistema com poder estreito e registrado, nunca programa de fora nem elevação aberta; reinício nunca é forçado no meio do trabalho — quando a troca exigir boot, ela é preparada e confirmada na próxima entrada natural. A **VM/base Debian mínima verificada já vem junto na mídia/instalação, pronta de fábrica**, para o primeiro `.deb` não esperar baixar; ISO/disco maiores são o limite honesto, medido por entrega. Se a Debian instalada estiver atrás de correção crítica, ela atualiza automaticamente em segundo plano e uso novo inseguro é barrado com frase simples até ficar segura.
+
+```mermaid
+flowchart TB
+    S["Serviço do sistema<br/>sem senha nem clique"] --> B["Base FreeBSD oficial<br/>pkgbase + ponto de volta"]
+    S --> P["Programas oficiais instalados<br/>mesmo pkg"]
+    S --> D["VM Debian já instalada<br/>ciclo próprio"]
+    B --> T{"Teste verde?"}
+    P --> T
+    D --> T
+    T -->|"sim"| OK["Confirma sozinho"]
+    T -->|"não"| V["Volta atrás sozinho<br/>aviso simples depois"]
+```

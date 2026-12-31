@@ -31,7 +31,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
 | **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar tudo automaticamente pelo **pkgbase**, sem senha nem clique, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
@@ -55,7 +55,7 @@ e com volta atrás — nunca "pega a mais nova e torce".
 | Programas X11 antigos / Wine (M8) | X11 antigo via **Xwayland**; Wine em **Wayland direto por padrão**, com **Xwayland automático só se o programa exigir**, detecção na primeira abertura, escolha no contêiner e reteste após atualizar o Wine; teste próprio na lista honesta (tela/GPU/captura) | Provado na entrega do M8; item fora da lista não é anunciado |
 | Pacotes/programas | Canais oficiais de pacotes da base — **o mesmo `pkg` da base (pkgbase) e dos programas** (programas de fábrica M3 e atualizador M4 sobre eles; sem loja, D-29; ponto de volta ZFS antes de atualizar) | Conjunto registrado por entrega (lista de pacotes versionada) |
 | Compatibilidade .exe/.msi | **compatibilidade isolada** (M8) configurado de fábrica, contêiner isolado por aplicação, lista honesta; VM de sistema proprietário de terceiro só com licença do usuário, **nunca distribuir material de fabricante de terceiro** | Versão do Wine fixada em `versoes.md` na entrega; lista honesta provada nessa versão |
-| Compatibilidade Linux | **VM invisível** (M7) com base **Debian mínima** compartilhada dormindo e contêiner isolado por aplicação; Linuxulator oficial como caminho leve complementar. **Leveza (D-17/RNF-15):** base fora da ISO, baixada só no primeiro uso, compartilhada, dormindo e liberando memória, compressão/deduplicação, limpeza automática, desinstalar devolve o espaço; medições disco/memória por release | Versão da base fixada em `versoes.md` na entrega; lista honesta provada nessa versão |
+| Compatibilidade Linux | **VM invisível** (M7) com base **Debian mínima** compartilhada dormindo e contêiner isolado por aplicação; Linuxulator oficial como caminho leve complementar. **Leveza (D-17/RNF-15):** base já na instalação, pronta de fábrica (ISO maior, medido), compartilhada, dormindo e liberando memória, compressão/deduplicação, limpeza automática, desinstalar devolve o espaço; medições disco/memória por release | Versão da base fixada em `versoes.md` na entrega; lista honesta provada nessa versão |
 | Contas e elevação | Conta única comum criada pelo instalador (M2), política declarativa no M1 e janela de elevação do M6 sobre mecanismos oficiais de contas/permissões da base; `root` trancado sem login direto; família opcional com cofres separados; empresa futuro registrado (D-18) | Mecanismo oficial da base fixada; prova RF-59…RF-63 na entrega correspondente |
 | Isolamento da home | Mecanismo oficial da base a escolher entre os candidatos avaliados na entrega do Guardião (ex.: jail, Capsicum, permissões/usuários dedicados — decisão registrada em ADR novo, com prova) | A da base fixada |
 | Instalador (M2), programas de fábrica (M3), atualizador (M4), Guardião (M5) | Programas nossos, linguagem a fixar na entrega de cada um (critério: simples de manter, didático no código, boa integração com KDE) | Versão do próprio projeto (SemVer) |
@@ -168,7 +168,7 @@ lista viva versionada junto do projeto; o desenho inicial é:
 | Navegador | Um navegador web dos pacotes oficiais | A função nº 1 do dia a dia |
 | Documentos | Suíte de escritório dos pacotes oficiais | Abrir/editar documento e planilha |
 | Mídia | Um reprodutor de áudio/vídeo e um visualizador de imagens/PDF | Foto, vídeo e PDF sem instalar nada |
-| Programas/atualização | M3 (seleção) + M4 nossos | Fábrica dos pacotes oficiais; atualizar com um clique; sem loja |
+| Programas/atualização | M3 (seleção) + M4 nossos | Fábrica dos pacotes oficiais; atualizar tudo automaticamente, sem senha; sem loja |
 | Proteção | M5 Guardião (home isolada) | A fronteira dos programas |
 | Compatibilidade | M7 Linux + M8 compatibilidade isolada configurados | Programa Linux ou .exe/.msi pronto para usar, sem ver a engrenagem |
 | Utilidades mínimas | Editor de texto simples, calculadora, captura de tela, descompactador | O básico que todo mundo procura |
@@ -315,4 +315,20 @@ flowchart LR
     R --> P{"Veredito do<br/>criador?"}
     P -->|"ajustar"| C
     P -->|"publicar"| F["Entrega com<br/>identidade própria"]
+```
+
+## Atualização automática e Debian na mídia, no físico (D42/RF-80)
+
+**Atualização automática total e Debian já na instalação (D42/RF-80):** tudo atualiza **sozinho, sem senha, sem forçar e sem a pessoa precisar ver ou clicar** — **base FreeBSD oficial**, **programas oficiais instalados** e **VM Debian** — em **ciclos separados**, só de origem oficial verificada, com **ponto de volta** antes, teste e **falha voltando sozinha** com aviso simples depois. Quem executa é serviço do sistema com poder estreito e registrado, nunca programa de fora nem elevação aberta; reinício nunca é forçado no meio do trabalho — quando a troca exigir boot, ela é preparada e confirmada na próxima entrada natural. A **VM/base Debian mínima verificada já vem junto na mídia/instalação, pronta de fábrica**, para o primeiro `.deb` não esperar baixar; ISO/disco maiores são o limite honesto, medido por entrega. Se a Debian instalada estiver atrás de correção crítica, ela atualiza automaticamente em segundo plano e uso novo inseguro é barrado com frase simples até ficar segura.
+
+```mermaid
+flowchart TB
+    S["Serviço do sistema<br/>sem senha nem clique"] --> B["Base FreeBSD oficial<br/>pkgbase + ponto de volta"]
+    S --> P["Programas oficiais instalados<br/>mesmo pkg"]
+    S --> D["VM Debian já instalada<br/>ciclo próprio"]
+    B --> T{"Teste verde?"}
+    P --> T
+    D --> T
+    T -->|"sim"| OK["Confirma sozinho"]
+    T -->|"não"| V["Volta atrás sozinho<br/>aviso simples depois"]
 ```

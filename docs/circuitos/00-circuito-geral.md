@@ -29,7 +29,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
 | **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar tudo automaticamente pelo **pkgbase**, sem senha nem clique, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
@@ -44,7 +44,7 @@ flowchart TB
     U -->|instala| M2["M2 Instalador<br/>base por pkgbase"]
     U -->|abre programa de fábrica| M6
     M6 --> M3["M3 Programas<br/>seleção de fábrica"]
-    U -->|um clique| M4["M4 Atualizador<br/>pkgbase + ponto de volta ZFS"]
+    S["Serviço do sistema"] -->|automático, sem senha| M4["M4 Atualizador<br/>pkgbase + ponto de volta ZFS"]
     M2 --> M1["M1 Configuração"]
     M4 --> M1
     M1 --> B["Base FreeBSD oficial<br/>kernel + bootloader originais"]
@@ -62,7 +62,7 @@ flowchart TB
 ## Passo a passo (leitura do desenho)
 
 1. O usuário só conversa com a nossa camada: desktop (M6), instalador
-   (M2), programas de fábrica (M3) e atualizador (M4) — sempre dois cliques / um clique,
+   (M2), programas de fábrica (M3) e atualizador (M4) — dois cliques para abrir/instalar; atualizar é automático sem senha,
    nunca terminal.
 2. Instalador e atualizador não mexem na base diretamente: o M2 instala e
    o M4 atualiza a base por **pkgbase** (método recomendado do fabricante;
@@ -173,4 +173,20 @@ flowchart LR
     R --> P{"Veredito do<br/>criador?"}
     P -->|"ajustar"| C
     P -->|"publicar"| F["Entrega com<br/>identidade própria"]
+```
+
+## Atualização automática total neste circuito (D42/RF-80)
+
+**Atualização automática total e Debian já na instalação (D42/RF-80):** tudo atualiza **sozinho, sem senha, sem forçar e sem a pessoa precisar ver ou clicar** — **base FreeBSD oficial**, **programas oficiais instalados** e **VM Debian** — em **ciclos separados**, só de origem oficial verificada, com **ponto de volta** antes, teste e **falha voltando sozinha** com aviso simples depois. Quem executa é serviço do sistema com poder estreito e registrado, nunca programa de fora nem elevação aberta; reinício nunca é forçado no meio do trabalho — quando a troca exigir boot, ela é preparada e confirmada na próxima entrada natural. A **VM/base Debian mínima verificada já vem junto na mídia/instalação, pronta de fábrica**, para o primeiro `.deb` não esperar baixar; ISO/disco maiores são o limite honesto, medido por entrega. Se a Debian instalada estiver atrás de correção crítica, ela atualiza automaticamente em segundo plano e uso novo inseguro é barrado com frase simples até ficar segura.
+
+```mermaid
+flowchart TB
+    S["Serviço do sistema<br/>sem senha nem clique"] --> B["Base FreeBSD oficial<br/>pkgbase + ponto de volta"]
+    S --> P["Programas oficiais instalados<br/>mesmo pkg"]
+    S --> D["VM Debian já instalada<br/>ciclo próprio"]
+    B --> T{"Teste verde?"}
+    P --> T
+    D --> T
+    T -->|"sim"| OK["Confirma sozinho"]
+    T -->|"não"| V["Volta atrás sozinho<br/>aviso simples depois"]
 ```

@@ -27,9 +27,7 @@ X11) é item provado na **lista honesta**, nunca promessa genérica.
 
 **Estratégia de leveza (D18/D28):** a base é **mínima** — só o essencial
 para rodar programa, sem área de trabalho nem programas repetidos dela — e
-**não vai na ISO**: é **baixada só no primeiro uso**
-(o primeiro `.deb` traz a Debian; quem nunca
-usa pacote Linux nunca paga esse peso). A base é **compartilhada** por todos
+**já vem junto na mídia/instalação, pronta de fábrica** (D42): o primeiro `.deb` não espera baixar a base; o preço honesto é ISO/disco maiores, medidos por entrega. A base é **compartilhada** por todos
 os contêineres — dez programas não são dez sistemas, cada
 aplicação guarda só o que é dela. Fechou o último programa Linux, a
 base **dorme e libera a memória**. O armazenamento usa **compressão e
@@ -45,7 +43,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](02-instalador.md) |
 | **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar tudo automaticamente pelo **pkgbase**, sem senha nem clique, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](05-atualizacao.md) |
 | **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](03-home-isolada-guardiao.md) · [04 sincronização](04-sincronizacao.md) |
 | **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](06-linux.md) |
@@ -74,8 +72,7 @@ flowchart TB
    Nenhuma pergunta técnica.
 2. A pessoa clica em **Instalar** e vê uma barrinha com **frases de gente**
    — “preparando”, “instalando”, “quase lá”. Por trás, o sistema reconhece
-   o pacote e acorda a base Debian. Se é a **primeira vez**, a base mínima desce e
-   se prepara nessa mesma barrinha amigável. A VM nunca aparece como VM.
+   o pacote e acorda a base Debian. A base Debian já veio instalada pronta de fábrica (D42); no primeiro `.deb`, ela só acorda, sem baixar a base. A VM nunca aparece como VM.
 3. Cria o contêiner isolado da aplicação e instala dentro dele tudo que ela
    pedir — ambiente de execução, bibliotecas, o que for — sem sujar o resto do sistema.
    A base Debian compartilhada é **somente leitura** para as aplicações: o
@@ -131,8 +128,7 @@ honesta com esse custo visível, ou dorme junto com o último programa.
 - Instalação interrompida: contêiner incompleto é removido ou restaurado do
   ponto de volta; o sistema continua usável.
 - Limites honestos, mitigados pela leveza (D18/D28): disco só da base mínima
-  Debian, memória só da base acordada; primeira instalação
-  pode demorar baixando a base, GPU pesada/jogo e hardware especial
+  Debian, memória só da base acordada; primeiro `.deb` não espera baixar a base (já instalada), mas ISO/disco são maiores; GPU pesada/jogo e hardware especial
   sofrem. Medições de disco/memória por release (RNF-15).
   **Lista honesta** (funciona / ressalva / não funciona / não testado, com
   versão e data) continua obrigatória; nunca prometer "todo pacote do mundo".
@@ -142,7 +138,7 @@ honesta com esse custo visível, ou dorme junto com o último programa.
 - Nunca exigir terminal, loja ou conhecimento de informática da pessoa comum.
 - Nunca mostrar jargão (dependência, repositório, contêiner, VM) nem código
   de erro ao usuário super leigo; detalhe técnico só na porta avançada.
-- Nunca encher a ISO/disco com base completa ou duplicada por aplicação,
+- Nunca encher a ISO/disco com base completa ou duplicada por aplicação — a Debian que vem junto é mínima, única e compartilhada (D42) —,
   nem manter base acordada sem programa aberto (RNF-15/RI-24).
 - Nunca instalar dependência fora do contêiner da aplicação.
 - Nunca furar o cofre: contêiner e terminais não alcançam a home oficial.
@@ -152,7 +148,7 @@ honesta com esse custo visível, ou dorme junto com o último programa.
 
 | Requisitos / casos | Prova prevista |
 |---|---|
-| RF-25…RF-28, RF-46, RF-48…RF-52, RF-58, RNF-15, RNF-16; UC-06 | `.deb` de teste com dependência instalam pelo fluxo Instalar → frases de gente → Pronto!/Abrir agora, zero jargão, ícone criado; ISO sem a base, base mínima só no 1º uso e compartilhada, dormindo sem gastar memória, desinstalar devolve o espaço (medições registradas); contêiner não vê home oficial nem vizinho; terminais pedem confirmação e ponto de volta restaura; lista honesta confere com testes |
+| RF-25…RF-28, RF-46, RF-48…RF-52, RF-58, RF-80, RNF-15, RNF-16; UC-06, CU-22 | `.deb` de teste com dependência instalam pelo fluxo Instalar → frases de gente → Pronto!/Abrir agora, zero jargão, ícone criado; ISO com a base Debian pronta de fábrica (maior, medido), base mínima compartilhada e primeiro `.deb` sem baixar a base, dormindo sem gastar memória, desinstalar devolve o espaço (medições registradas); contêiner não vê home oficial nem vizinho; terminais pedem confirmação e ponto de volta restaura; lista honesta confere com testes |
 
 ## Sequência dos dois cliques
 
@@ -211,3 +207,19 @@ simulação de nova versão/correção crítica, migração e volta atrás.
 > D26: origem oficial verificada; nunca VM velha vulnerável esquecida.
 
 Defesa em camadas (D30/RF-74): `.deb` malicioso fica no contêiner Debian dele, sem cofre/admin/base; desinstalar remove contêiner e vírus junto.
+
+## Debian já instalada e atualização automática (D42/RF-80)
+
+**Atualização automática total e Debian já na instalação (D42/RF-80):** tudo atualiza **sozinho, sem senha, sem forçar e sem a pessoa precisar ver ou clicar** — **base FreeBSD oficial**, **programas oficiais instalados** e **VM Debian** — em **ciclos separados**, só de origem oficial verificada, com **ponto de volta** antes, teste e **falha voltando sozinha** com aviso simples depois. Quem executa é serviço do sistema com poder estreito e registrado, nunca programa de fora nem elevação aberta; reinício nunca é forçado no meio do trabalho — quando a troca exigir boot, ela é preparada e confirmada na próxima entrada natural. A **VM/base Debian mínima verificada já vem junto na mídia/instalação, pronta de fábrica**, para o primeiro `.deb` não esperar baixar; ISO/disco maiores são o limite honesto, medido por entrega. Se a Debian instalada estiver atrás de correção crítica, ela atualiza automaticamente em segundo plano e uso novo inseguro é barrado com frase simples até ficar segura.
+
+```mermaid
+flowchart TB
+    S["Serviço do sistema<br/>sem senha nem clique"] --> B["Base FreeBSD oficial<br/>pkgbase + ponto de volta"]
+    S --> P["Programas oficiais instalados<br/>mesmo pkg"]
+    S --> D["VM Debian já instalada<br/>ciclo próprio"]
+    B --> T{"Teste verde?"}
+    P --> T
+    D --> T
+    T -->|"sim"| OK["Confirma sozinho"]
+    T -->|"não"| V["Volta atrás sozinho<br/>aviso simples depois"]
+```

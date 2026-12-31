@@ -26,7 +26,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
 | **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar tudo automaticamente pelo **pkgbase**, sem senha nem clique, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
@@ -100,7 +100,7 @@ admin, elevação só da ação e root recusado (RF-59…RF-62).
 ### Entrega 3 — Programas e atualizador, sem loja (M3 + M4)
 
 Seleção enxuta de fábrica dos pacotes oficiais (M3, **sem loja/catálogo/
-servidor/curadoria** — D-29) e atualizador com um clique pelo **pkgbase** (base e
+servidor/curadoria** — D-29) e atualizador automático total, sem senha pelo **pkgbase** (base e
 programas pelo mesmo `pkg`; `freebsd-update` só transição registrada),
 **ponto de volta ZFS antes**, aviso claro de reinício e **volta atrás**
 provada (UC-09, D-22/RF-67). **Aceite:** programas de fábrica presentes dos pacotes oficiais e programa de teste instalado/removido
@@ -124,14 +124,14 @@ confere com `docs/conceito/home-isolada.md`.
 ### Entrega 5 — Linux invisível + lista honesta (M7)
 
 VM invisível com base Debian (`.deb`) **mínima**,
-**baixada só no primeiro uso** e **compartilhada**
+**já vem junto na instalação, pronta de fábrica** e **compartilhada**
 dormindo, contêiner isolado por aplicação, fluxo **super leigo** (janela
 nome/desenho/botão **Instalar** → barra com frases de gente → **Pronto!**/
 **Abrir agora**, ícone, zero jargão), desinstalar removendo o contêiner
 **devolvendo o espaço** e perguntando guardar arquivos, terminais
 avançados atrás de confirmação com ponto de volta, e **lista honesta**
 publicada. **Aceite:** `.deb` de teste com dependência instalam e
-abrem só pelo fluxo leigo; ISO sem a base e medições de leveza registradas
+abrem só pelo fluxo leigo; ISO com Debian pronto de fábrica (maior) e medições de leveza registradas
 (RNF-15); contêiner não vê home oficial; desinstalar sem resto; terminais
 e ponto de volta provados; lista confere com testes
 (RF-48…RF-52, RF-58, RNF-15/RNF-16).
@@ -295,4 +295,20 @@ flowchart LR
     R --> P{"Veredito do<br/>criador?"}
     P -->|"ajustar"| C
     P -->|"publicar"| F["Entrega com<br/>identidade própria"]
+```
+
+## Atualização automática total como critério de aceite (D42/RF-80)
+
+**Atualização automática total e Debian já na instalação (D42/RF-80):** tudo atualiza **sozinho, sem senha, sem forçar e sem a pessoa precisar ver ou clicar** — **base FreeBSD oficial**, **programas oficiais instalados** e **VM Debian** — em **ciclos separados**, só de origem oficial verificada, com **ponto de volta** antes, teste e **falha voltando sozinha** com aviso simples depois. Quem executa é serviço do sistema com poder estreito e registrado, nunca programa de fora nem elevação aberta; reinício nunca é forçado no meio do trabalho — quando a troca exigir boot, ela é preparada e confirmada na próxima entrada natural. A **VM/base Debian mínima verificada já vem junto na mídia/instalação, pronta de fábrica**, para o primeiro `.deb` não esperar baixar; ISO/disco maiores são o limite honesto, medido por entrega. Se a Debian instalada estiver atrás de correção crítica, ela atualiza automaticamente em segundo plano e uso novo inseguro é barrado com frase simples até ficar segura.
+
+```mermaid
+flowchart TB
+    S["Serviço do sistema<br/>sem senha nem clique"] --> B["Base FreeBSD oficial<br/>pkgbase + ponto de volta"]
+    S --> P["Programas oficiais instalados<br/>mesmo pkg"]
+    S --> D["VM Debian já instalada<br/>ciclo próprio"]
+    B --> T{"Teste verde?"}
+    P --> T
+    D --> T
+    T -->|"sim"| OK["Confirma sozinho"]
+    T -->|"não"| V["Volta atrás sozinho<br/>aviso simples depois"]
 ```

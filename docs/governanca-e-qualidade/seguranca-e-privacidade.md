@@ -11,7 +11,7 @@ Princípios: menor poder sempre, isolamento por padrão, nenhum dado sai da máq
 - **Contas:** usuário comum no dia a dia, elevação curta com frase simples, `root` sem login direto (circuito 09).
 - **Isolamento:** cada programa na sua caixa, home oficial como cofre, sincronização só aprovada (circuitos 03/04).
 - **Pacotes de fora:** `.deb`/`.exe`/`.msi` nascem isolados, sem admin, removíveis com o contêiner (circuitos 06/08). Janela de programa X11 antigo roda via Xwayland; Wine roda em Wayland direto por padrão, com Xwayland automático só se o programa exigir na sessão Wayland, com captura/compartilhamento de tela provados na lista honesta antes de anunciar (RF-68) — nada de captura escondida como “funciona”.
-- **Rede e telemetria:** nenhum envio escondido; o que conecta, conecta por função visível (atualizar, baixar base no primeiro uso) e está listado no manual.
+- **Rede e telemetria:** nenhum envio escondido; o que conecta, conecta por função visível (atualizar automaticamente base, programas oficiais e Debian já instalada) e está listado no manual.
 - **Segredos:** senha é da pessoa, nunca no repositório, nunca pedida em chat; nome/dado pessoal fora dos documentos públicos, exceção só a LICENSE.
 - **Correção oficial:** brecha corrigida pelo fabricante entra trocando a base e reaplicando nossas peças com teste automático; peça nossa incompatível é corrigida, desligada com aviso ou removida, nunca vira motivo para ficar vulnerável (D24/RI-28).
 - **Incidente:** vazamento ou quebra de isolamento é avisado ao criador imediatamente, com contenção (voltar atrás/desativar caminho) antes de qualquer explicação longa.
@@ -60,4 +60,20 @@ flowchart LR
     C -->|"energia caiu"| U["Último estado<br/>íntegro confirmado"]
     A --> P["Ponto de volta<br/>antes de risco"]
     P --> V["Voltar sem<br/>perder o cofre"]
+```
+
+## Segurança da atualização sem senha (D42/RF-80)
+
+**Atualização automática total e Debian já na instalação (D42/RF-80):** tudo atualiza **sozinho, sem senha, sem forçar e sem a pessoa precisar ver ou clicar** — **base FreeBSD oficial**, **programas oficiais instalados** e **VM Debian** — em **ciclos separados**, só de origem oficial verificada, com **ponto de volta** antes, teste e **falha voltando sozinha** com aviso simples depois. Quem executa é serviço do sistema com poder estreito e registrado, nunca programa de fora nem elevação aberta; reinício nunca é forçado no meio do trabalho — quando a troca exigir boot, ela é preparada e confirmada na próxima entrada natural. A **VM/base Debian mínima verificada já vem junto na mídia/instalação, pronta de fábrica**, para o primeiro `.deb` não esperar baixar; ISO/disco maiores são o limite honesto, medido por entrega. Se a Debian instalada estiver atrás de correção crítica, ela atualiza automaticamente em segundo plano e uso novo inseguro é barrado com frase simples até ficar segura.
+
+```mermaid
+flowchart TB
+    S["Serviço do sistema<br/>sem senha nem clique"] --> B["Base FreeBSD oficial<br/>pkgbase + ponto de volta"]
+    S --> P["Programas oficiais instalados<br/>mesmo pkg"]
+    S --> D["VM Debian já instalada<br/>ciclo próprio"]
+    B --> T{"Teste verde?"}
+    P --> T
+    D --> T
+    T -->|"sim"| OK["Confirma sozinho"]
+    T -->|"não"| V["Volta atrás sozinho<br/>aviso simples depois"]
 ```

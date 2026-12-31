@@ -41,7 +41,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**, método recomendado) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
 | **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar tudo automaticamente pelo **pkgbase**, sem senha nem clique, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
@@ -67,8 +67,8 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
    Programa .exe/.msi nasce no caminho gráfico atual e, se precisar da
    ponte, o sistema troca sozinho e lembra da escolha — você nunca precisa
    saber nem escolher nada disso.
-5. **Instalar programa (sem loja)**: você não precisa de loja nenhuma. Quer um programa .exe/.msi? Baixe do site oficial dele e clique duas vezes no `.exe`. Quer um do Linux Debian? Baixe do site oficial e clique duas vezes no `.deb`. O sistema instala isolado, sem palavra técnica — para a **pessoa comum confortável** (D31), sem precisar reaprender nada. No detalhe: dois cliques num `.deb` e aparece só o nome e o desenho do programa com um botão grande **Instalar**; barrinha com frases simples (“preparando”, “instalando”, “quase lá”), **Pronto!** e **Abrir agora**, com ícone criado (sem loja, sem terminal e sem palavra técnica). O sistema é leve: a base do `.deb` é mínima, só desce na primeira vez que você usa programa Linux, é compartilhada e dorme sem gastar memória. Desinstalar remove o contêiner do programa devolvendo o espaço, perguntando guardar os arquivos.
-6. **Atualizar**: um clique — sistema e programas juntos, com a correção
+5. **Instalar programa (sem loja)**: você não precisa de loja nenhuma. Quer um programa .exe/.msi? Baixe do site oficial dele e clique duas vezes no `.exe`. Quer um do Linux Debian? Baixe do site oficial e clique duas vezes no `.deb`. O sistema instala isolado, sem palavra técnica — para a **pessoa comum confortável** (D31), sem precisar reaprender nada. No detalhe: dois cliques num `.deb` e aparece só o nome e o desenho do programa com um botão grande **Instalar**; barrinha com frases simples (“preparando”, “instalando”, “quase lá”), **Pronto!** e **Abrir agora**, com ícone criado (sem loja, sem terminal e sem palavra técnica). O sistema é leve: a base do `.deb` é mínima, já vem instalada pronta de fábrica, é compartilhada e dorme sem gastar memória. Desinstalar remove o contêiner do programa devolvendo o espaço, perguntando guardar os arquivos.
+6. **Atualizar**: sozinho, sem senha nem clique — base, programas oficiais e Debian, com a correção
    oficial do fabricante e teste automático antes de entregar, pelo caminho
    recomendado do fabricante (pkgbase), com **ponto de volta criado antes**
    e volta atrás se algo der errado. A base atual (FreeBSD 15.2) tem
@@ -191,4 +191,20 @@ flowchart LR
     R --> P{"Veredito do<br/>criador?"}
     P -->|"ajustar"| C
     P -->|"publicar"| F["Entrega com<br/>identidade própria"]
+```
+
+## Atualizar sem senha e Debian já pronta (D42/RF-80)
+
+**Atualização automática total e Debian já na instalação (D42/RF-80):** tudo atualiza **sozinho, sem senha, sem forçar e sem a pessoa precisar ver ou clicar** — **base FreeBSD oficial**, **programas oficiais instalados** e **VM Debian** — em **ciclos separados**, só de origem oficial verificada, com **ponto de volta** antes, teste e **falha voltando sozinha** com aviso simples depois. Quem executa é serviço do sistema com poder estreito e registrado, nunca programa de fora nem elevação aberta; reinício nunca é forçado no meio do trabalho — quando a troca exigir boot, ela é preparada e confirmada na próxima entrada natural. A **VM/base Debian mínima verificada já vem junto na mídia/instalação, pronta de fábrica**, para o primeiro `.deb` não esperar baixar; ISO/disco maiores são o limite honesto, medido por entrega. Se a Debian instalada estiver atrás de correção crítica, ela atualiza automaticamente em segundo plano e uso novo inseguro é barrado com frase simples até ficar segura.
+
+```mermaid
+flowchart TB
+    S["Serviço do sistema<br/>sem senha nem clique"] --> B["Base FreeBSD oficial<br/>pkgbase + ponto de volta"]
+    S --> P["Programas oficiais instalados<br/>mesmo pkg"]
+    S --> D["VM Debian já instalada<br/>ciclo próprio"]
+    B --> T{"Teste verde?"}
+    P --> T
+    D --> T
+    T -->|"sim"| OK["Confirma sozinho"]
+    T -->|"não"| V["Volta atrás sozinho<br/>aviso simples depois"]
 ```

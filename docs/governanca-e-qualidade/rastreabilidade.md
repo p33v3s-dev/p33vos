@@ -43,3 +43,5 @@ D38/RF-77/RI-35/CU-19/ADR-017/R-18 rastreiam a porta do especialista do requisit
 D39/RF-78/RNF-22/RI-36/CU-20/ADR-018/R-19 rastreiam o ZFS resiliente do requisito aos circuitos 00/01/02/05/07/09, módulos M1/M2/M4/M5 e provas de desligamento brusco repetido, corrupção detectada, volta ao ponto limpo e desempenho medido/publicado.
 
 D40/RF-79/RNF-23/RI-37/CU-21/ADR-019/R-20 rastreiam o ambiente gráfico único e original do requisito à etapa 4 §9, circuito 01, módulo M6 e provas de conceito aprovado tela por tela, captura real, acessibilidade e desempenho medido.
+
+D42/RF-80/RI-38/CU-22/ADR-020/R-21 rastreiam atualização automática total sem senha e Debian já na instalação da decisão aos circuitos 02/05/06, fluxograma, módulos M2/M3/M4/M7 e provas dos três ciclos, falha com volta sozinha e primeiro `.deb` sem baixar a base.

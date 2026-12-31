@@ -31,7 +31,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 | **M1** | **Configuração** | ajustes prontos sobre a base oficial: boot silencioso, política de contas e elevação curta | [`src/m1-configuracao/`](../../src/m1-configuracao/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M2** | **Instalador** | telas guiadas que instalam o sistema (base por **pkgbase**) e criam a conta única comum | [`src/m2-instalador/`](../../src/m2-instalador/README.md) | [02 instalador](../circuitos/02-instalador.md) |
 | **M3** | **Programas** | poucos programas selecionados de fábrica, dos pacotes oficiais; sem loja — o resto entra por dois cliques da fonte oficial | [`src/m3-programas/`](../../src/m3-programas/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
-| **M4** | **Atualizador** | atualizar com um clique pelo **pkgbase**, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
+| **M4** | **Atualizador** | atualizar tudo automaticamente pelo **pkgbase**, sem senha nem clique, com ponto de volta ZFS e volta atrás se algo der errado | [`src/m4-atualizador/`](../../src/m4-atualizador/README.md) | [05 atualização](../circuitos/05-atualizacao.md) |
 | **M5** | **Guardião** | criar a caixa isolada de cada programa e controlar a única porta do cofre (sincronização aprovada) | [`src/m5-guardiao/`](../../src/m5-guardiao/README.md) | [03 home isolada](../circuitos/03-home-isolada-guardiao.md) · [04 sincronização](../circuitos/04-sincronizacao.md) |
 | **M6** | **Perfil KDE** | desktop limpo em **sessão Wayland** (SDDM sob KWin Wayland), tela de login e janela de elevação com frase simples; **tema, janelas e ícones originais nossos** (D40); dois cliques abre | [`src/m6-perfil-kde/`](../../src/m6-perfil-kde/README.md) | [01 boot e login](../circuitos/01-boot-e-login.md) · [09 contas](../circuitos/09-contas-e-seguranca.md) |
 | **M7** | **Linux invisível** | programa Linux (.deb) com dois cliques, em contêiner isolado, sem a pessoa ver a engrenagem | [`src/m7-linux/`](../../src/m7-linux/README.md) | [06 Linux](../circuitos/06-linux.md) |
@@ -112,7 +112,7 @@ está trabalhando sem pensar no sistema”.
 
 Dentro do domínio: instalar por telas guiadas; ligar e entrar sem susto
 (bootloader amigável, login simples); desktop KDE limpo em sessão Wayland;
-poucos programas selecionados; instalar programas .exe/.msi e Debian por dois cliques, sem loja; atualizar com um clique e volta atrás; home isolada; contas simples e
+poucos programas selecionados; instalar programas .exe/.msi e Debian por dois cliques, sem loja; atualizar tudo automaticamente, sem senha e volta atrás; home isolada; contas simples e
 seguras para o usuário comum; defesa em camadas mesmo se o leigo instalar
 um vírus.
 
@@ -132,7 +132,7 @@ saber onde passa o cano; quem constrói não derruba a estrutura.
 |------|--------|-------------------------|
 | **Usuário comum** | Pessoa que usa computador no dia a dia e só quer usar sem complicação | Ligar, entrar, dois cliques, tudo funcionando; nunca ver terminal nem mensagem assustadora |
 | **O criador** | Dono do projeto; aprova escopo, testa artefato e autoriza publicar | Ver funcionando de verdade antes de publicar; aprender construindo; usar em casa no futuro |
-| **Administrador da casa** | Quem instala e cuida do computador da família (pode ser o próprio usuário, na mesma conta única) | Instalador claro, atualização com um clique e volta atrás, senha definida na instalação; aprova administrador só no momento certo |
+| **Administrador da casa** | Quem instala e cuida do computador da família (pode ser o próprio usuário, na mesma conta única) | Instalador claro, atualização automática total, sem senha e volta atrás, senha definida na instalação; aprova administrador só no momento certo |
 | **Família (opcional)** | Outras pessoas da casa, cada uma com sua conta | Cofre próprio sem enxergar o dos outros; só a conta designada aprova administrador |
 | **Empresa (futuro)** | Funcionários e setor de informática | Registrado para depois (contas, regras, aprovação remota, cadastro central, suporte registrado); fora do escopo inicial |
 | **Programa (aplicativo)** | Cada programa instalado, inclusive programas Linux | Rodar e guardar seus arquivos **na sua pasta isolada**, sem enxergar a home real |
@@ -163,7 +163,7 @@ saber onde passa o cano; quem constrói não derruba a estrutura.
 | **Programas (M3)** | Poucos programas selecionados que já vêm instalados, dos pacotes oficiais. **Não há loja** (D31): programa novo entra por dois cliques no arquivo da fonte oficial, isolado. |
 | **Base Linux** | Debian compartilhado dentro da VM invisível, dormindo até um programa Linux ser chamado. |
 | **Contêiner da aplicação** | Caixa isolada de um programa Linux dentro da base: dependências e arquivos dele moram nela; desinstalar remove a caixa. |
-| **Atualizador** | O componente que atualiza sistema e programas com um clique — base e programas juntos pelo **pkgbase**, ponto de volta ZFS antes — e sabe voltar atrás. |
+| **Atualizador** | O componente que atualiza tudo sozinho, sem senha nem clique — base, programas oficiais instalados e VM Debian em ciclos separados pelo **pkgbase**, ponto de volta ZFS antes — e sabe voltar atrás. |
 | **ISO testável** | A imagem bootável de cada release, asset da release sem compactar, com SHA256 e guia de teste. |
 | **Painel de teste** | Ambiente que roda a ISO de verdade (tela e controles) para o criador testar antes de publicar. |
 | **Conta única comum** | A conta criada na instalação: uma só para tudo, **comum no dia a dia** e autorizada a aprovar administrador com a própria senha (D-18). |
@@ -240,7 +240,7 @@ flowchart LR
         UC2["UC-02 Instalar o sistema"]
         UC3["UC-03 Abrir com dois cliques"]
         UC4["UC-04 Instalar por dois cliques<br/>sem loja"]
-        UC5["UC-05 Atualizar com um clique"]
+        UC5["UC-05 Atualizar tudo automaticamente, sem senha"]
         UC6["UC-06 Rodar programa Linux<br/>Debian invisível"]
         UC7["UC-07 Sincronizar arquivos<br/>escolhidos"]
         UC8["UC-08 Ver detalhes<br/>Esc"]
@@ -279,8 +279,8 @@ programa aparece no menu/desktop, já isolado. Não há loja, catálogo,
 servidor nem curadoria nossos. Remover apaga o contêiner/caixa dele,
 perguntando se guarda os arquivos aprovados.
 
-**UC-05 — Atualizar com um clique.** Fluxo: aviso discreto de atualização →
-um clique → sistema e programas atualizam → se precisar reiniciar, avisa em
+**UC-05 — Atualizar tudo automaticamente, sem senha.** Fluxo: o sistema percebe sozinho →
+sem senha nem clique → base, programas oficiais e Debian atualizam em ciclos separados → se precisar reiniciar, prepara sem forçar e confirma na próxima entrada natural, avisando em
 linguagem clara e volta pelo boot silencioso. A base continua sendo a oficial
 atualizada pelos canais oficiais; nossa camada se atualiza junto, sem
 reescrever a base.
@@ -296,8 +296,8 @@ leigo (D-17):** a janela mostra só nome e desenho do programa e um botão
 grande **Instalar**; a barra fala como gente (“preparando”, “instalando”,
 “quase lá”); no fim, **Pronto!** e **Abrir agora**, com ícone criado —
 nenhuma palavra técnica (dependência, repositório, contêiner, VM) e erro
-só em linguagem simples. **Leveza:** base mínima baixada só no primeiro
-uso do `.deb`, compartilhada, dormindo e liberando memória,
+só em linguagem simples. **Leveza:** base mínima já instalada pronta de fábrica,
+para o primeiro `.deb` não esperar baixar, compartilhada, dormindo e liberando memória,
 compressão/deduplicação, limpeza automática e desinstalar devolvendo o
 espaço (RNF-15).
 
@@ -434,7 +434,7 @@ futuro registrado, fora do escopo inicial. Circuito:
 | Privacidade | programa de teste não lê a home oficial; sincronização só do aprovado |
 | Defesa em camadas | vírus de teste preso na caixa, sem cofre/admin/base; desinstalar apaga tudo (RF-74) |
 | Suporte do fabricante | inventário base/camada/módulos/remendos; correção oficial reaplica e testa, publica só verde |
-| Leveza | base Debian mínima fora da ISO, só no primeiro uso, compartilhada, dormindo; desinstalar devolve o espaço — medido |
+| Leveza | base Debian mínima já na instalação, pronta de fábrica, compartilhada, dormindo; desinstalar devolve o espaço — medido |
 | Honestidade | lista honesta só com o provado; limitações no README e neste conceitual |
 | Reversibilidade | atualização que falha volta atrás sem perder o cofre |
 | Aprendizagem | cada peça explicável pelo criador; código e documentação didáticos |
@@ -480,7 +480,7 @@ assume em diante**. Antes disso manda o firmware da máquina — nenhum sistema 
 | **Sem loja de instalação (D-29)** | ✅ Só nossa camada | Decisão do criador: sem tempo de manter loja/catálogo/servidor/curadoria. Programas dos pacotes oficiais (`pkg`/pkgbase); resto por dois cliques da fonte oficial, isolado (M7/M8). | Descobrir programa é fora do sistema (site oficial de quem faz); não prometemos catálogo nosso. | M3 só seleção de fábrica versionada; instalação por dois cliques; lista honesta decide o que é anunciado (RF-18/RF-39/RF-75). |
 | **Atualização simples com volta atrás** | ✅ Só nossa camada | O **pkgbase** (base empacotada) é o **método de instalação recomendado** do fabricante na 15.2 (etapa 2, §2.1): base e programas atualizam pelo mesmo `pkg`. Ambientes de boot ZFS (`bectl`) são clones inicializáveis que preservam o sistema anterior e são selecionáveis no carregador. Nossa parte é a janela simples e a ordem segura: **ponto de volta ZFS → base+pacotes juntos pelo pkgbase → confirmar**. `freebsd-update` fica só como transição registrada. | Volta atrás exige ZFS com ambientes de boot configurados; disco cheio limita quantos pontos cabem. | Instalador (M2) instala por pkgbase e cria ZFS com ambientes de boot por padrão; atualizador (M4) nunca atualiza base sem pacotes (módulo gráfico casa com o kernel, etapa 2, §2.8) nem sem ponto de volta (RF-67). |
 | **Home isolada: cópia da estrutura sem o sensível** | ✅ Só nossa camada | Peças oficiais existem: datasets/snapshots ZFS por programa e jails/contêineres para isolar processo e rede (etapa 2, §2.5). A cópia filtrada pela lista de sensíveis, a sincronização escolhida e o Guardião são desenho nosso (RF-47). | Programa que espera a home inteira, fala com outro programa ou precisa de rede/som/câmera pode estranhar; cópia de arquivos grandes custa tempo/espaço. Níveis de confiança e portas futuras são decisão do usuário, nada em silêncio. | Temporária por padrão, permanente opcional, sincronizar tudo/parte antes de destruir; teste de vazamento a cada entrega (RF-29…RF-35). |
-| **Linux invisível (.deb, dois cliques)** | ⚠️ Possível com limite | Linux de verdade dentro de VM invisível sobre a base oficial do fork suave: base Debian compartilhada dormindo, contêiner isolado por aplicação, dependências instaladas dentro do contêiner; sem loja. Linuxulator pode ser caminho leve complementar. | Custo honesto mitigado pela estratégia de leveza (D-17/RNF-15): base **mínima**, **baixada só no primeiro uso**, **compartilhada** entre contêineres, **dormindo e liberando memória**, **compressão/deduplicação** e **limpeza automática**; resta primeira abertura/baixa da base poder demorar, GPU pesada/jogo e hardware especial sofrerem e pacote quebrado ser possível. Nunca prometer "todo pacote do mundo". | Janela super leiga nome/desenho/**Instalar** → barra com frases de gente → **Pronto!**/**Abrir agora** e ícone, zero jargão (RF-58); desinstalar remove o contêiner **devolvendo o espaço**, perguntando guardar arquivos; terminais avançados atrás de confirmação; **lista honesta testada**; limite explicado antes (RF-48…RF-52, RF-58, RNF-15/RNF-16, RI-05, RI-24). |
+| **Linux invisível (.deb, dois cliques)** | ⚠️ Possível com limite | Linux de verdade dentro de VM invisível sobre a base oficial do fork suave: base Debian compartilhada dormindo, contêiner isolado por aplicação, dependências instaladas dentro do contêiner; sem loja. Linuxulator pode ser caminho leve complementar. | Custo honesto mitigado pela estratégia de leveza (D-17/RNF-15): base **mínima**, **já vem junto na instalação, pronta de fábrica**, **compartilhada** entre contêineres, **dormindo e liberando memória**, **compressão/deduplicação** e **limpeza automática**; resta primeira abertura/baixa da base poder demorar, GPU pesada/jogo e hardware especial sofrerem e pacote quebrado ser possível. Nunca prometer "todo pacote do mundo". | Janela super leiga nome/desenho/**Instalar** → barra com frases de gente → **Pronto!**/**Abrir agora** e ícone, zero jargão (RF-58); desinstalar remove o contêiner **devolvendo o espaço**, perguntando guardar arquivos; terminais avançados atrás de confirmação; **lista honesta testada**; limite explicado antes (RF-48…RF-52, RF-58, RNF-15/RNF-16, RI-05, RI-24). |
 | **Programas selecionados, um de cada** | ✅ Só nossa camada | Seleção mínima de pacotes oficiais com justificativa registrada (RF-14…RF-20). | Programa favorito de alguém pode não ter pacote oficial ou não rodar isolado/Linux; entra por dois cliques da fonte oficial/lista honesta, não por promessa. | Um de cada para o dia a dia; o resto por dois cliques, sem loja. |
 | **Hardware se resolve sozinho** | ⚠️ Possível com limite | Dentro do hardware suportado, detectar e configurar é camada nossa: pacotes oficiais de driver gráfico (`drm-kmod` casado com o kernel), Wi-Fi por chip, som, USB (etapa 2, §2.8). A lista oficial de hardware compatível da versão é a referência. | Chip sem driver do fabricante/comunidade não ganha driver por configuração. Wi-Fi/GPU/Bluetooth recentes são o risco principal. | Lista de hardware suportado/testado no README; instalador detecta e **avisa antes** (RF-04); fora da lista, resposta honesta, não surpresa. |
 | **Driver para hardware não suportado** | ⛔ Não possível sem o fabricante | Driver é código de kernel; escrevê-lo ou remendar o kernel quebra D1/D2 e nos torna mantenedores. | — | Contribuir ao projeto FreeBSD ou esperar o suporte oficial (degraus RN-04); enquanto isso, avisar e, quando houver, modo de reserva (ex.: rede cabeada, vídeo básico). |
@@ -619,4 +619,20 @@ flowchart LR
     R --> P{"Veredito do<br/>criador?"}
     P -->|"ajustar"| C
     P -->|"publicar"| F["Entrega com<br/>identidade própria"]
+```
+
+## Atualização automática total e Debian já na instalação (D42/RF-80)
+
+**Atualização automática total e Debian já na instalação (D42/RF-80):** tudo atualiza **sozinho, sem senha, sem forçar e sem a pessoa precisar ver ou clicar** — **base FreeBSD oficial**, **programas oficiais instalados** e **VM Debian** — em **ciclos separados**, só de origem oficial verificada, com **ponto de volta** antes, teste e **falha voltando sozinha** com aviso simples depois. Quem executa é serviço do sistema com poder estreito e registrado, nunca programa de fora nem elevação aberta; reinício nunca é forçado no meio do trabalho — quando a troca exigir boot, ela é preparada e confirmada na próxima entrada natural. A **VM/base Debian mínima verificada já vem junto na mídia/instalação, pronta de fábrica**, para o primeiro `.deb` não esperar baixar; ISO/disco maiores são o limite honesto, medido por entrega. Se a Debian instalada estiver atrás de correção crítica, ela atualiza automaticamente em segundo plano e uso novo inseguro é barrado com frase simples até ficar segura.
+
+```mermaid
+flowchart TB
+    S["Serviço do sistema<br/>sem senha nem clique"] --> B["Base FreeBSD oficial<br/>pkgbase + ponto de volta"]
+    S --> P["Programas oficiais instalados<br/>mesmo pkg"]
+    S --> D["VM Debian já instalada<br/>ciclo próprio"]
+    B --> T{"Teste verde?"}
+    P --> T
+    D --> T
+    T -->|"sim"| OK["Confirma sozinho"]
+    T -->|"não"| V["Volta atrás sozinho<br/>aviso simples depois"]
 ```

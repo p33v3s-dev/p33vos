@@ -20,7 +20,7 @@ circuito detalhado correspondente.
 flowchart TB
     LIGA["1 · Ligou o computador<br/>bootloader amigável (M1 — Configuração): logo, sem log na tela<br/>Esc mostra detalhes e recuperação"]
     LIGA --> INSTALADO{"Já está instalado?"}
-    INSTALADO -->|"não"| INSTALADOR["2 · Instalador (M2 — Instalador)<br/>confere disco e hardware · aviso claro antes de apagar<br/>base oficial por pkgbase · conta comum · ZFS ativo<br/>sem baixar Debian na ISO"]
+    INSTALADO -->|"não"| INSTALADOR["2 · Instalador (M2 — Instalador)<br/>confere disco e hardware · aviso claro antes de apagar<br/>base oficial por pkgbase · conta comum · ZFS ativo<br/>VM Debian já vem junto, pronta de fábrica"]
     INSTALADO -->|"sim"| LOGIN["3 · Login (M6 — Perfil KDE)<br/>tela de login nossa, sessão Wayland<br/>conta comum no dia a dia · root trancado"]
     INSTALADOR --> LOGIN
     LOGIN --> SENHA{"Senha certa?"}
@@ -30,14 +30,15 @@ flowchart TB
     QUER --> FABRICA["Programa de fábrica (M3 — Programas)<br/>poucos programas oficiais, sem loja<br/>dois cliques e abre"]
     QUER --> DEB[".deb da fonte oficial (M7 — Linux invisível)<br/>Debian invisível, contêiner isolado<br/>sem palavra técnica"]
     QUER --> EXE[".exe/.msi da fonte oficial (M8 — Compatibilidade isolada)<br/>Wayland direto por padrão<br/>Xwayland automático só se o programa exigir"]
-    QUER --> ATUALIZA["Atualizar o sistema (M4 — Atualizador)<br/>um clique · base oficial nova por pkgbase<br/>peças reaplicadas e testadas"]
+    AUTO["Atualização automática total (M4 — Atualizador + M7 — Linux invisível)<br/>sem senha nem clique · base FreeBSD, programas oficiais e VM Debian<br/>ciclos separados · ponto de volta · falha volta sozinha"]
+    DESKTOP -.->|"em segundo plano"| AUTO
     FABRICA --> GUARDIAO["5 · Guardião (M5 — Guardião) — caixa isolada<br/>cada programa nasce isolado, cópia da estrutura<br/>da home sem o sensível · sem home oficial<br/>sem admin · sem tocar a base"]
     DEB --> GUARDIAO
     EXE --> GUARDIAO
     GUARDIAO --> COFRE{"Guardar no cofre?"}
     COFRE -->|"sim, aprova"| SINCRONIZA["Sincronização aprovada item a item,<br/>com histórico — só atravessa<br/>o que a pessoa aprovar"]
     COFRE -->|"não aprova"| DESTROI["Caixa temporária é destruída<br/>nada entra no cofre sem aprovação"]
-    ATUALIZA --> PONTO["Ponto de volta ZFS<br/>antes de atualizar, ponto de volta limpo<br/>base nova + peças, teste automático"]
+    AUTO --> PONTO["Ponto de volta ZFS<br/>antes de atualizar, ponto de volta limpo<br/>base nova + peças, teste automático"]
     PONTO --> SUBIU{"Subiu bem?"}
     SUBIU -->|"sim"| PRONTO["Pronto — sistema atualizado<br/>correção de segurança nunca fica presa"]
     SUBIU -->|"não"| VOLTA["Volta atrás sozinho<br/>para o ponto de volta limpo"]
@@ -45,7 +46,7 @@ flowchart TB
     PRONTO --> DESKTOP
     BASE["Base = casca lacrada · ZFS resiliente · porta do especialista<br/>usuário comum não instala nada na base FreeBSD oficial<br/>especialista só por caminho técnico deliberado, com mensagem<br/>clara, cancelar visível e confirmação expressa<br/>ZFS confere integridade, sobrevive a desligamentos bruscos<br/>repetidos e mantém desempenho medido"]
     GUARDIAO -.->|"nunca toca"| BASE
-    ATUALIZA -.->|"troca a casca pela oficial nova"| BASE
+    AUTO -.->|"troca a casca pela oficial nova"| BASE
 ```
 
 ## Passo a passo, em linguagem simples
@@ -53,7 +54,7 @@ flowchart TB
 | Passo | O que acontece | Quem faz | Circuito detalhado |
 |---|---|---|---|
 | 1. Ligou | Logo na tela, sem log; Esc mostra detalhes e recuperação | M1 — Configuração | [01 boot e login](01-boot-e-login.md) |
-| 2. Instalar (só na primeira vez) | Confere disco/hardware, avisa antes de apagar, instala base oficial por pkgbase, cria conta comum, ZFS ativo | M2 — Instalador | [02 instalador](02-instalador.md) |
+| 2. Instalar (só na primeira vez) | Confere disco/hardware, avisa antes de apagar, instala base oficial por pkgbase e VM Debian pronta de fábrica, cria conta comum, ZFS ativo | M2 — Instalador | [02 instalador](02-instalador.md) |
 | 3. Login | Tela nossa em Wayland; conta comum; root trancado | M6 — Perfil KDE | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
 | 4. Área de trabalho | Desktop limpo e original; senha só no momento certo | M6 — Perfil KDE | [09 contas](09-contas-e-seguranca.md) |
 | 5a. Programa de fábrica | Poucos programas oficiais, sem loja; dois cliques e abre | M3 — Programas | [05 atualização](05-atualizacao.md) |
@@ -61,7 +62,7 @@ flowchart TB
 | 5c. Programa .exe/.msi | Compatibilidade isolada, Wayland direto, Xwayland automático se exigir | M8 — Compatibilidade isolada | [08 compatibilidade](08-compatibilidade.md) |
 | 6. Caixa isolada | Todo programa nasce isolado pelo Guardião, cópia sem o sensível | M5 — Guardião | [03 home isolada](03-home-isolada-guardiao.md) |
 | 7. Guardar no cofre? | Só sincroniza o que a pessoa aprovar; o resto é destruído | M5 — Guardião | [04 sincronização](04-sincronizacao.md) |
-| 8. Atualizar | Ponto de volta ZFS, base oficial nova, peças testadas; se não subir, volta atrás | M4 — Atualizador | [05 atualização](05-atualizacao.md) |
+| 8. Atualizar sozinho | Sem senha nem clique: base FreeBSD, programas oficiais e VM Debian em ciclos separados; ponto de volta ZFS, teste e volta atrás sozinha | M4 — Atualizador · M7 — Linux invisível | [05 atualização](05-atualizacao.md) |
 | Sempre | Base é casca lacrada; especialista só pela porta técnica com aviso; ZFS íntegro sem matar desempenho | M1 — Configuração | [07 contratos](07-contratos-e-fronteiras.md) · [09 contas](09-contas-e-seguranca.md) |
 
 ## As três regras que o desenho inteiro obedece
@@ -79,3 +80,19 @@ flowchart TB
 Nada implementado ainda — este fluxograma é a especificação publicada em
 desenho; a criação continua esperando leitura, análise e o “pode” das
 etapas 5–7.
+
+## Atualização automática total e Debian já na instalação (D42/RF-80)
+
+**Atualização automática total e Debian já na instalação (D42/RF-80):** tudo atualiza **sozinho, sem senha, sem forçar e sem a pessoa precisar ver ou clicar** — **base FreeBSD oficial**, **programas oficiais instalados** e **VM Debian** — em **ciclos separados**, só de origem oficial verificada, com **ponto de volta** antes, teste e **falha voltando sozinha** com aviso simples depois. Quem executa é serviço do sistema com poder estreito e registrado, nunca programa de fora nem elevação aberta; reinício nunca é forçado no meio do trabalho — quando a troca exigir boot, ela é preparada e confirmada na próxima entrada natural. A **VM/base Debian mínima verificada já vem junto na mídia/instalação, pronta de fábrica**, para o primeiro `.deb` não esperar baixar; ISO/disco maiores são o limite honesto, medido por entrega. Se a Debian instalada estiver atrás de correção crítica, ela atualiza automaticamente em segundo plano e uso novo inseguro é barrado com frase simples até ficar segura.
+
+```mermaid
+flowchart TB
+    S["Serviço do sistema<br/>sem senha nem clique"] --> B["Base FreeBSD oficial<br/>pkgbase + ponto de volta"]
+    S --> P["Programas oficiais instalados<br/>mesmo pkg"]
+    S --> D["VM Debian já instalada<br/>ciclo próprio"]
+    B --> T{"Teste verde?"}
+    P --> T
+    D --> T
+    T -->|"sim"| OK["Confirma sozinho"]
+    T -->|"não"| V["Volta atrás sozinho<br/>aviso simples depois"]
+```
