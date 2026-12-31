@@ -180,7 +180,7 @@ O sistema foi desenhado para acordar no último estado íntegro, sem tela de rep
 
 ## A cara do sistema é só nossa? (ambiente gráfico único e original, D40)
 
-Sim: por baixo fica o ambiente gráfico oficial, com suporte do fabricante; por cima, tema de janelas, ícones, fontes, cores, login, menu de programas e animações desenhados só para este projeto, do zero e super agradáveis. Nada é copiado de outro sistema. Antes de virar realidade, cada tela é mostrada e aprovada pelo criador, e o resultado é provado com captura real — bonito de verdade, não só no desenho (D40/RF-79).
+Sim: por baixo fica o ambiente gráfico oficial, com suporte do fabricante; por cima, tema de janelas, ícones, fontes, cores, login, menu de programas e animações desenhados só para este projeto, do zero e super agradáveis. Nada é copiado de outro sistema. Antes de virar realidade, cada tela é mostrada e aprovada pelo criador, e o resultado é provado com captura real antes de publicar — bonito de verdade, não só no desenho (D40/RF-79).
 
 ```mermaid
 flowchart LR

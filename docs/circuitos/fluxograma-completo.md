@@ -1,0 +1,81 @@
+# Fluxograma completo do P33VOS — o sistema inteiro em um desenho
+
+> **Referência dos módulos (M1–M8):** [M1 — Configuração](../../src/m1-configuracao/README.md) · [M2 — Instalador](../../src/m2-instalador/README.md) · [M3 — Programas](../../src/m3-programas/README.md) · [M4 — Atualizador](../../src/m4-atualizador/README.md) · [M5 — Guardião](../../src/m5-guardiao/README.md) · [M6 — Perfil KDE](../../src/m6-perfil-kde/README.md) · [M7 — Linux invisível](../../src/m7-linux/README.md) · [M8 — Compatibilidade isolada](../../src/m8-compatibilidade/README.md). Tabela completa com função e circuito no [índice de circuitos](README.md).
+
+> [!TIP]
+> **Em uma frase:** ligou, entrou, clicou duas vezes e abriu — e cada programa roda na sua caixa, sem tocar no cofre nem na base.
+> **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
+
+![Fluxograma completo do P33VOS](../../assets/conceito/fluxograma-completo-v1.png)
+
+Pedido do criador em 2026-12-31: **todo o circuito de forma lógica e
+compreensível, como um fluxograma**. Este documento junta os circuitos
+[00–09](README.md) em um único fluxo, do ligar o computador até guardar
+(ou não) um arquivo no cofre. Cada caixa do desenho aponta para o
+circuito detalhado correspondente.
+
+## O fluxograma
+
+```mermaid
+flowchart TB
+    LIGA["1 · Ligou o computador<br/>bootloader amigável (M1 — Configuração): logo, sem log na tela<br/>Esc mostra detalhes e recuperação"]
+    LIGA --> INSTALADO{"Já está instalado?"}
+    INSTALADO -->|"não"| INSTALADOR["2 · Instalador (M2 — Instalador)<br/>confere disco e hardware · aviso claro antes de apagar<br/>base oficial por pkgbase · conta comum · ZFS ativo<br/>sem baixar Debian na ISO"]
+    INSTALADO -->|"sim"| LOGIN["3 · Login (M6 — Perfil KDE)<br/>tela de login nossa, sessão Wayland<br/>conta comum no dia a dia · root trancado"]
+    INSTALADOR --> LOGIN
+    LOGIN --> SENHA{"Senha certa?"}
+    SENHA -->|"não"| LOGIN
+    SENHA -->|"sim"| DESKTOP["4 · Área de trabalho (M6 — Perfil KDE)<br/>desktop limpo e original<br/>elevação com senha só no momento certo"]
+    DESKTOP --> QUER{"O que a pessoa quer fazer?"}
+    QUER --> FABRICA["Programa de fábrica (M3 — Programas)<br/>poucos programas oficiais, sem loja<br/>dois cliques e abre"]
+    QUER --> DEB[".deb da fonte oficial (M7 — Linux invisível)<br/>Debian invisível, contêiner isolado<br/>sem palavra técnica"]
+    QUER --> EXE[".exe/.msi da fonte oficial (M8 — Compatibilidade isolada)<br/>Wayland direto por padrão<br/>Xwayland automático só se o programa exigir"]
+    QUER --> ATUALIZA["Atualizar o sistema (M4 — Atualizador)<br/>um clique · base oficial nova por pkgbase<br/>peças reaplicadas e testadas"]
+    FABRICA --> GUARDIAO["5 · Guardião (M5 — Guardião) — caixa isolada<br/>cada programa nasce isolado, cópia da estrutura<br/>da home sem o sensível · sem home oficial<br/>sem admin · sem tocar a base"]
+    DEB --> GUARDIAO
+    EXE --> GUARDIAO
+    GUARDIAO --> COFRE{"Guardar no cofre?"}
+    COFRE -->|"sim, aprova"| SINCRONIZA["Sincronização aprovada item a item,<br/>com histórico — só atravessa<br/>o que a pessoa aprovar"]
+    COFRE -->|"não aprova"| DESTROI["Caixa temporária é destruída<br/>nada entra no cofre sem aprovação"]
+    ATUALIZA --> PONTO["Ponto de volta ZFS<br/>antes de atualizar, ponto de volta limpo<br/>base nova + peças, teste automático"]
+    PONTO --> SUBIU{"Subiu bem?"}
+    SUBIU -->|"sim"| PRONTO["Pronto — sistema atualizado<br/>correção de segurança nunca fica presa"]
+    SUBIU -->|"não"| VOLTA["Volta atrás sozinho<br/>para o ponto de volta limpo"]
+    VOLTA --> DESKTOP
+    PRONTO --> DESKTOP
+    BASE["Base = casca lacrada · ZFS resiliente · porta do especialista<br/>usuário comum não instala nada na base FreeBSD oficial<br/>especialista só por caminho técnico deliberado, com mensagem<br/>clara, cancelar visível e confirmação expressa<br/>ZFS confere integridade, sobrevive a desligamentos bruscos<br/>repetidos e mantém desempenho medido"]
+    GUARDIAO -.->|"nunca toca"| BASE
+    ATUALIZA -.->|"troca a casca pela oficial nova"| BASE
+```
+
+## Passo a passo, em linguagem simples
+
+| Passo | O que acontece | Quem faz | Circuito detalhado |
+|---|---|---|---|
+| 1. Ligou | Logo na tela, sem log; Esc mostra detalhes e recuperação | M1 — Configuração | [01 boot e login](01-boot-e-login.md) |
+| 2. Instalar (só na primeira vez) | Confere disco/hardware, avisa antes de apagar, instala base oficial por pkgbase, cria conta comum, ZFS ativo | M2 — Instalador | [02 instalador](02-instalador.md) |
+| 3. Login | Tela nossa em Wayland; conta comum; root trancado | M6 — Perfil KDE | [01 boot e login](01-boot-e-login.md) · [09 contas](09-contas-e-seguranca.md) |
+| 4. Área de trabalho | Desktop limpo e original; senha só no momento certo | M6 — Perfil KDE | [09 contas](09-contas-e-seguranca.md) |
+| 5a. Programa de fábrica | Poucos programas oficiais, sem loja; dois cliques e abre | M3 — Programas | [05 atualização](05-atualizacao.md) |
+| 5b. Programa .deb | Debian invisível em contêiner isolado, sem palavra técnica | M7 — Linux invisível | [06 Linux](06-linux.md) |
+| 5c. Programa .exe/.msi | Compatibilidade isolada, Wayland direto, Xwayland automático se exigir | M8 — Compatibilidade isolada | [08 compatibilidade](08-compatibilidade.md) |
+| 6. Caixa isolada | Todo programa nasce isolado pelo Guardião, cópia sem o sensível | M5 — Guardião | [03 home isolada](03-home-isolada-guardiao.md) |
+| 7. Guardar no cofre? | Só sincroniza o que a pessoa aprovar; o resto é destruído | M5 — Guardião | [04 sincronização](04-sincronizacao.md) |
+| 8. Atualizar | Ponto de volta ZFS, base oficial nova, peças testadas; se não subir, volta atrás | M4 — Atualizador | [05 atualização](05-atualizacao.md) |
+| Sempre | Base é casca lacrada; especialista só pela porta técnica com aviso; ZFS íntegro sem matar desempenho | M1 — Configuração | [07 contratos](07-contratos-e-fronteiras.md) · [09 contas](09-contas-e-seguranca.md) |
+
+## As três regras que o desenho inteiro obedece
+
+1. **Nada toca o cofre sem aprovação:** a única porta da home oficial é o
+   M5 — Guardião, com sincronização aprovada item a item e histórico.
+2. **Nada toca a base no uso comum:** a base FreeBSD oficial é a casca
+   lacrada; programa de fora nasce isolado e, ao desinstalar, leva a
+   caixa junto. Especialista só pela porta técnica deliberada, com
+   mensagem clara, cancelar visível e confirmação expressa.
+3. **Tudo tem volta:** ponto de volta ZFS antes de atualizar e de mudança
+   arriscada; desligamento brusco repetido acorda no último estado
+   íntegro; atualização que não sobe volta atrás sozinha.
+
+Nada implementado ainda — este fluxograma é a especificação publicada em
+desenho; a criação continua esperando leitura, análise e o “pode” das
+etapas 5–7.

@@ -36,6 +36,7 @@ Sempre que um documento citar **M1, M2 … M8**, é um destes módulos da nossa 
 
 | # | Circuito | O que ele garante |
 |---|----------|-------------------|
+| — | [Fluxograma completo](fluxograma-completo.md) | todo o circuito em um fluxograma lógico e compreensível, do ligar ao cofre |
 | 00 | [Circuito geral](00-circuito-geral.md) | o sistema inteiro em um desenho; regra de ouro do cofre |
 | 01 | [Boot e login](01-boot-e-login.md) | liga e entra: logo sem log, Esc mostra detalhes, login SDDM sob KWin Wayland, desktop Wayland |
 | 02 | [Instalador](02-instalador.md) | telas guiadas simples e guiado; cara nossa, motor oficial, base por pkgbase; aviso antes de apagar |
