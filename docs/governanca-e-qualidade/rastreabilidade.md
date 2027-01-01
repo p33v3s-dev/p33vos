@@ -53,3 +53,5 @@ D44/RF-82/RI-40/CU-24/ADR-022/R-23 rastreiam o ícone discreto também na atuali
 D45/RF-83/RNF-24/RI-41/CU-25/ADR-023/R-24 rastreiam o Debian enxuto na instalação da decisão aos circuitos 02/05/06, fluxograma, módulos M2/M4/M7 e provas de tamanho medido da mídia/base/disco, primeiro `.deb` sem baixar a base, dependência compartilhada uma vez só, desinstalar devolvendo espaço e limites offline/programa pesado declarados.
 
 D46/RF-84/RI-42/CU-26/ADR-024/R-25 rastreiam as cinco decisões da home isolada da decisão aos circuitos 03/04, fluxograma, módulos M5/M6/M7/M8 e provas de arrependimento de 30 dias, privilégio sensível perguntado antes de passar e revogável, limite flexível com aviso, pontos de volta de 30 dias, permanente por tempo indefinido e sem isolamento só com permissão expressa.
+
+D47/RF-85/RI-43/CU-27/ADR-025/R-26 rastreiam os pontos de volta pontuais da decisão aos circuitos 03/05, fluxograma, módulos M4/M5 e provas de boot sem mudança sem ponto novo, mudança real com ponto antes e expiração de 30 dias liberando espaço.

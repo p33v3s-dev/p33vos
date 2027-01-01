@@ -288,6 +288,7 @@ flowchart LR
 |---|---|---|---|---|
 | RF-83 | **Debian enxuto na instalação, funcional e completo:** base Debian mínima oficial sem desktop já vem instalada e compactada (referência de cerca de 220–330 MiB, medida por entrega), compartilhada somente leitura entre contêineres, em disco virtual esparso sobre ZFS comprimido; dependências sob demanda uma vez só da fonte oficial; cache/logs limpos, descarte periódico, pontos de volta expirados e desinstalar devolvendo espaço; completo é acesso ao repositório, não tudo pré-instalado | Essencial | D-39 | Build mede mídia, base instalada e disco após instalação; primeiro `.deb` comum abre sem baixar a base; dois programas compartilham dependência uma vez só; desinstalar devolve espaço medido; variante menor só entra com boot/teste no bhyve; limite offline e de programa pesado declarados |
 | RF-84 | **Cinco decisões da home isolada:** arrependimento de 30 dias com caixa lacrada; privilégios por programa como em celular (primeira vez pergunta, básico rede/som liberado, sensível microfone/câmera/área de transferência/pendrive/impressão só com permissão na hora, revogável, identificação pelo uso real barrado antes de passar); limite de espaço flexível com aviso de crescimento; pontos de volta da permanente dos últimos 30 dias; programa que não funciona na temporária ganha home permanente por tempo indefinido e, se nem assim, uso sem isolamento só com aviso simples, risco explicado, permissão expressa e cancelar visível | Essencial | D-40 | Fechar sem guardar e recuperar no dia 29, destruído após 30; primeira tentativa de microfone pergunta antes de passar e revogar vale; caixa cresce com aviso sem apagar antigo; voltar a ponto de 29 dias e expirar o de 31; programa incompatível com temporária roda na permanente; sem isolamento nunca sem permissão expressa registrada |
+| RF-85 | **Pontos de volta pontuais:** ponto só antes de mudança real no sistema/home (atualização, instalação/desinstalação, configuração importante, sincronização relevante, sem isolamento, porta do especialista); ligar/desligar/entrar/abrir programa sem mudança não cria ponto nem duplicado; retenção de 30 dias com expiração automática | Essencial | D-41 | Ligar 7 dias sem mudança e nenhum ponto novo; atualizar cria um ponto antes; ponto de 31 dias expira e libera espaço medido |
 
 ```mermaid
 flowchart TB
@@ -375,6 +376,7 @@ flowchart TB
 | RI-40 | …criar ícone/aviso separado para a VM Debian, mostrar palavra técnica ou nome de máquina virtual à pessoa comum, não saber/acompanhar a atualização Debian por trás, ou deixar o sinal visível depois de terminar | D-38 | RF-82: roteiros de correção comum/crítica/reconstrução com um só sinal, foco intacto e ícone só durante |
 | RI-41 | …encher a mídia/disco com desktop Debian, ISO instaladora como se fosse a VM, base duplicada por programa, dependência “por precaução”, deduplicação ZFS padrão, ponto de volta eterno, ou prometer tamanho final/offline total sem medida e limite declarado | D-39 | RF-83/RNF-24: inventário e medições por entrega; boot/teste da variante; roteiro offline declarando o que falta |
 | RI-42 | …destruir a caixa sem os 30 dias de arrependimento, deixar privilégio sensível passar em silêncio ou sem revogação, teto fixo que quebre programa legítimo, ponto de volta eterno, ou instalar sem isolamento sem aviso simples, permissão expressa e cancelar visível | D-40 | RF-84: testes de prazo, primeira tentativa, revogação, crescimento, expiração e permissão expressa |
+| RI-43 | …criar ponto de volta por calendário, todo dia ou a cada vez que ligar o computador, duplicar ponto sem mudança, ou guardar ponto além de 30 dias enchendo o disco | D-41 | RF-85: roteiro de boots sem mudança, mudança real e expiração com espaço medido |
 | RI-24 | …encher a ISO/disco com base Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -406,6 +408,7 @@ flowchart TB
 | CU-24 | Perceber pelo mesmo ícone discreto que a atualização Debian está acontecendo e continuar trabalhando | Pessoa comum | RF-82, RI-40 |
 | CU-25 | Instalar o sistema sem mídia gigante e abrir o primeiro `.deb` sem baixar a base Debian | Pessoa comum | RF-83, RNF-24, RI-41 |
 | CU-26 | Usar programa isolado com privilégios perguntados, arrependimento e pontos de volta de 30 dias, e decidir sobre uso sem isolamento | Pessoa comum | RF-84, RI-42 |
+| CU-27 | Ligar o computador todo dia sem encher o disco de pontos de volta, e voltar atrás quando uma mudança real der errado | Pessoa comum | RF-85, RI-43 |
 | CU-20 | Energia cai várias vezes durante uso/atualização; sistema acorda íntegro e pessoa continua sem reparo técnico | Pessoa comum | RF-78, RNF-22 |
 
 ```mermaid
@@ -505,3 +508,19 @@ flowchart TD
 ```
 
 Em uma frase: arrependimento e pontos de volta de 30 dias, privilégios perguntados na primeira vez e revogáveis, espaço flexível com aviso, e sem isolamento só com aviso e permissão expressa.
+
+## Pontos de volta pontuais, só em mudanças reais (D47/RF-85)
+
+**Pontos de volta pontuais, só em mudanças reais (D47/RF-85):** aprovado pelo criador em 2027-01-01. Ponto de volta **não nasce por calendário nem por ligar o computador**: ele é criado **pontualmente, só antes de mudança real** no sistema ou na home — atualização da base/programas/Debian, instalação, desinstalação ou atualização de programa, mudança importante de configuração, sincronização relevante para o cofre, instalação sem isolamento e porta do especialista. Ligar, desligar, entrar na conta, abrir/fechar programa sem mudança relevante e passar o dia **não criam ponto novo**, para economizar espaço. Se nada mudou desde o último ponto, nenhum ponto duplicado é criado. A **retenção continua de 30 dias** (D46): pontos de mudanças reais dos últimos 30 dias ficam guardados e os mais antigos expiram sozinhos, liberando o espaço; voltar no tempo é só dentro do sistema/home afetado, sem tocar no cofre. Detalhe: circuitos 03/05, fluxograma completo, RF-85/RI-43/CU-27, ADR-025, risco R-26. Nada implementado ainda.
+
+```mermaid
+flowchart TD
+    A[Ligou o computador / entrou na conta] --> B{Houve mudança real?}
+    B -->|não: só ligou, abriu ou fechou| C[Nenhum ponto novo<br/>espaço economizado]
+    B -->|sim: atualização, instalação,<br/>configuração, sincronização relevante| D[Cria ponto de volta<br/>antes da mudança]
+    D --> E[Mudança acontece e é provada]
+    E --> F[Ponto guardado por 30 dias]
+    F --> G[Mais de 30 dias: expira sozinho<br/>e libera o espaço]
+```
+
+Em uma frase: ponto de volta só em mudança real, nunca por ligar o computador, guardado por 30 dias.
