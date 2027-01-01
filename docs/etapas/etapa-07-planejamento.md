@@ -218,7 +218,7 @@ Regras do plano em partes:
 2. **Circuito completo verde** no e2e da etapa 6, na parte que a entrega toca
    (e sem regredir o resto).
 3. **Visual idêntico ao conceito:** captura real comparada com
-   `assets/conceito/conceito-p33vos-v3.png`; arte em altíssima qualidade, sem corte, sem
+   `assets/conceito/conceito-p33vos-v4.png`; arte em altíssima qualidade, sem corte, sem
    serrilhado, sem texto cortado; arte nova é arquivo novo com link no README.
 4. **Simplicidade provada:** nenhum passo do caminho do usuário comum exige
    terminal, nome técnico de pacote ou conhecimento de partição; conta

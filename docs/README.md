@@ -6,7 +6,7 @@
 > **Em uma frase:** esta é a porta de entrada da documentação: simples primeiro, profundo logo depois.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-![Circuito completo do P33VOS](../assets/conceito/circuito-completo-v5.png)
+![Circuito completo do P33VOS](../assets/conceito/circuito-completo-v6.png)
 
 Documentação por tipo: `etapas/` (metodologia 1–7), `conceito/` (home isolada), `circuitos/` (parte dedicada de circuitos, um documento por circuito), `arquitetura/` (modelo de fork suave (sistema derivado) e apontamento), `governanca-e-qualidade/` (riscos, qualidade, segurança, acessibilidade, suporte, releases, rastreabilidade), `manual/` (manual para leigo), `entregas/` (prova/guia por entrega) e `mapa-do-projeto.md` (cada pasta e arquivo). Raiz limpa, README espelhando as pastas. Comece pelo [manual](manual/README.md) para ler em linguagem simples.
 

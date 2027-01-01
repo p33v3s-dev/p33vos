@@ -6,7 +6,7 @@
 > **Em uma frase:** aqui está como as peças se encaixam sem virar uma bagunça impossível de manter.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-![Circuito completo do P33VOS](../../assets/conceito/circuito-completo-v5.png)
+![Circuito completo do P33VOS](../../assets/conceito/circuito-completo-v6.png)
 
 A visão de circuitos ganhou **parte dedicada** em
 [`docs/circuitos/`](../circuitos/README.md) (um documento por circuito:

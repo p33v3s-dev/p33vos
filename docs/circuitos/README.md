@@ -6,7 +6,7 @@
 > **Em uma frase:** cada circuito mostra, em desenho e passo a passo, como uma parte do sistema conversa com a outra.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-![Circuito completo do P33VOS](../../assets/conceito/circuito-completo-v5.png)
+![Circuito completo do P33VOS](../../assets/conceito/circuito-completo-v6.png)
 
 > Pedido do criador em 2026-12-28: **uma parte só para os circuitos do
 > projeto**. Aqui fica cada circuito em documento próprio — quem fala com
@@ -97,7 +97,7 @@ circuito → requisito/caso → prova. Requisitos e critérios de aceite na
 [etapa 3](../etapas/etapa-03-requisitos.md); detalhe da home isolada em
 [`docs/conceito/home-isolada.md`](../conceito/home-isolada.md); imagem do
 circuito completo em
-[`assets/conceito/circuito-completo-v5.png`](../../assets/conceito/circuito-completo-v5.png).
+[`assets/conceito/circuito-completo-v6.png`](../../assets/conceito/circuito-completo-v6.png).
 
 Qualidade, riscos, suporte, releases e rastreabilidade do projeto inteiro: [governança e qualidade](../governanca-e-qualidade/README.md). Fork suave (sistema derivado): [modelo de fork suave (sistema derivado)](../arquitetura/modelo-sistema-proprio.md).
 

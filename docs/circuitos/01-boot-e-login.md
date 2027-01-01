@@ -130,7 +130,7 @@ stateDiagram-v2
 
 ## Bootloader amigável (D25/RF-71)
 
-![Bootloader amigável do P33VOS](../../assets/conceito/bootloader-amigavel-v1.png)
+![Bootloader amigável do P33VOS](../../assets/conceito/bootloader-amigavel-v2.png)
 
 1. **Firmware primeiro:** a tela da máquina pode aparecer antes do P33VOS.
    Isso é limite declarado, nunca promessa escondida.

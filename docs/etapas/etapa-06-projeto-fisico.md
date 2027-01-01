@@ -279,7 +279,7 @@ não publica, com rollback para a última tag boa se algo já tiver ido ao ar.
 Bootloader amigável (D-24): arquivos de configuração/tema em
 **M1 — Configuração**, peça separada versionada somente se necessária,
 teste automático de boot/Esc/menu/voltar versão/login a cada base nova e
-captura real comparada à arte `bootloader-amigavel-v1.png`.
+captura real comparada à arte `bootloader-amigavel-v2.png`.
 
 Base Linux: imagens oficiais verificadas por assinatura/hash, inventário de versão/suporte, monitoramento de correções, reconstrução com snapshot/ponto de volta, migração de contêineres e teste antes da troca (D-25/RF-72).
 

@@ -65,9 +65,12 @@ Cada pasta e cada arquivo: o que é, para que serve, quem gera e se pode editar 
 | `assets/README.md` | guia da pasta | sim |
 | `assets/conceito/README.md` | guia da pasta | sim |
 | `assets/conceito/bootloader-amigavel-v1.png` | arte conceitual própria (nunca substituir) | sim |
+| `assets/conceito/bootloader-amigavel-v2.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/circuito-completo-v5.png` | arte conceitual própria (nunca substituir) | sim |
+| `assets/conceito/circuito-completo-v6.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/conceito-home-isolada.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/conceito-p33vos-v3.png` | arte conceitual própria (nunca substituir) | sim |
+| `assets/conceito/conceito-p33vos-v4.png` | arte conceitual própria (nunca substituir) | sim |
 | `assets/conceito/fluxograma-completo-v1.png` | arte conceitual própria (nunca substituir) | sim |
 | `docs/README.md` | guia da pasta | sim |
 | `docs/arquitetura/README.md` | guia da pasta | sim |
@@ -137,4 +140,4 @@ flowchart TB
     S --> B["Base FreeBSD oficial — correção troca a base"]
 ```
 
-Total: 71 arquivos, 26 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).
+Total: 74 arquivos, 26 pastas (contando a raiz). Fora do repositório de propósito: `build/` e ISO (asset de release, sem compactar).

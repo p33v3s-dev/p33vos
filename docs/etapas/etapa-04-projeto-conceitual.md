@@ -349,7 +349,7 @@ sequenceDiagram
 
 ## 9. Experiência e imagem conceitual
 
-![Imagem conceitual do P33VOS — as 4 telas](../../assets/conceito/conceito-p33vos-v3.png)
+![Imagem conceitual do P33VOS — as 4 telas](../../assets/conceito/conceito-p33vos-v4.png)
 
 1. **Liga sem susto** — bootloader amigável: logo animada própria, nenhum
    log no uso normal; **Esc** mostra detalhes e menu simples (Continuar,
@@ -362,9 +362,9 @@ sequenceDiagram
 4. **Seus arquivos no cofre** — home oficial no centro, programas fora
    dela; só entra e sai o que a pessoa aprovar na sincronização.
 
-![Circuito completo do P33VOS](../../assets/conceito/circuito-completo-v5.png)
+![Circuito completo do P33VOS](../../assets/conceito/circuito-completo-v6.png)
 
-![Bootloader amigável do P33VOS](../../assets/conceito/bootloader-amigavel-v1.png)
+![Bootloader amigável do P33VOS](../../assets/conceito/bootloader-amigavel-v2.png)
 
 Arte é referência do conceito aprovado: arte real, fonte suave, nada de
 desenho quadrado por código. Arte nova é arquivo novo com nome novo e link

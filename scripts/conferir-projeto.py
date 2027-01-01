@@ -195,8 +195,8 @@ def conferir_sistema_proprio(files):
         for termo in ("bootloader amigável", "Esc", "menu simples"):
             if termo not in txt:
                 problemas.append(f"{f}: sem bootloader amigável {termo} (D25)")
-    for arte in ("assets/conceito/circuito-completo-v5.png",
-                 "assets/conceito/bootloader-amigavel-v1.png"):
+    for arte in ("assets/conceito/circuito-completo-v6.png",
+                 "assets/conceito/bootloader-amigavel-v2.png"):
         if not (R / arte).exists() or arte not in (R / "README.md").read_text(errors="ignore"):
             problemas.append(f"{arte}: arte atual ausente ou sem link no README")
     # D26/RF-72: ciclo de vida seguro das bases Linux.
@@ -322,7 +322,7 @@ def conferir_sem_marca_terceiro(files):
         for m in marcas:
             if m.lower() in texto.lower():
                 problemas.append(f"{f}: marca de terceiro como referencia (D35)")
-    for arte in ("assets/conceito/circuito-completo-v5.png","assets/conceito/conceito-p33vos-v3.png"):
+    for arte in ("assets/conceito/circuito-completo-v6.png","assets/conceito/conceito-p33vos-v4.png"):
         if arte not in files:
             problemas.append(f"{arte}: arte atual sem marca ausente (D35)")
     return problemas

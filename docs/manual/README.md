@@ -6,7 +6,7 @@
 > **Em uma frase:** o manual para quem não sabe informática: o que é, como vai funcionar e o que não promete.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-![Imagem conceitual do P33VOS — as 4 telas](../../assets/conceito/conceito-p33vos-v3.png)
+![Imagem conceitual do P33VOS — as 4 telas](../../assets/conceito/conceito-p33vos-v4.png)
 
 > Este manual explica o P33VOS em linguagem simples: o que ele é, como vai
 > funcionar e o que ele **não** promete. É documento de especificação:

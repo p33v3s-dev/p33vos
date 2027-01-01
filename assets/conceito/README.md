@@ -6,9 +6,9 @@
 > **Em uma frase:** estas são as imagens que mostram a cara e os circuitos do sistema antes de ele existir.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-![Imagem conceitual do P33VOS — as 4 telas](conceito-p33vos-v3.png)
+![Imagem conceitual do P33VOS — as 4 telas](conceito-p33vos-v4.png)
 
-Imagem conceitual das 4 telas (v2 é a atual), circuito completo e conceito da home isolada. Versões antigas ficam guardadas, nunca apagadas.
+Artes atuais: imagem conceitual das 4 telas (`conceito-p33vos-v4.png`), circuito completo (`circuito-completo-v6.png`), bootloader amigável (`bootloader-amigavel-v2.png`), fluxograma completo e conceito da home isolada — todas com o codinome P33VOS desenhado, aprovadas pelo criador em 2026-12-31. Versões antigas ficam guardadas, nunca apagadas nem substituídas.
 
 ```mermaid
 flowchart LR
