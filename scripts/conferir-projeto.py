@@ -478,11 +478,44 @@ def conferir_debian_enxuto(files):
                 problemas.append(f"{f}: deduplicação como padrão, superado por D45")
     return problemas
 
+
+def conferir_home_decisoes(files):
+    # D46/RF-84: cinco decisões da home isolada nos documentos-chave.
+    chave = ["AGENTS.md", "README.md", "CHANGELOG.md",
+             "docs/conceito/home-isolada.md",
+             "docs/circuitos/03-home-isolada-guardiao.md",
+             "docs/circuitos/04-sincronizacao.md",
+             "docs/circuitos/fluxograma-completo.md",
+             "docs/etapas/etapa-03-requisitos.md",
+             "docs/etapas/etapa-04-projeto-conceitual.md",
+             "docs/etapas/etapa-05-projeto-logico.md",
+             "docs/manual/README.md",
+             "src/m5-guardiao/README.md",
+             "src/m6-perfil-kde/README.md",
+             "tests/README.md"]
+    problemas = []
+    for f in chave:
+        texto = " ".join((R / f).read_text(errors="ignore").lower().split())
+        for termo in ("d46", "rf-84", "30 dias", "arrependimento",
+                      "privilégios por programa", "primeira vez",
+                      "microfone", "revog", "limite de espaço flexível",
+                      "pontos de volta", "tempo indefinido",
+                      "sem isolamento", "permissão expressa",
+                      "cancelar visível"):
+            if termo not in texto:
+                problemas.append(f"{f}: sem decisões da home D46 ({termo})")
+    for f in files:
+        if f.endswith(".md") and f != "CHANGELOG.md":
+            txt = (R / f).read_text(errors="ignore")
+            if "decisões em aberto (para o criador" in txt or "portas futuras" in txt.lower():
+                problemas.append(f"{f}: decisão da home ainda em aberto, superado por D46")
+    return problemas
+
 if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files) + conferir_atualizacao_automatica(files) + conferir_icone_discreto(files) + conferir_icone_debian(files) + conferir_debian_enxuto(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files) + conferir_atualizacao_automatica(files) + conferir_icone_discreto(files) + conferir_icone_debian(files) + conferir_debian_enxuto(files) + conferir_home_decisoes(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

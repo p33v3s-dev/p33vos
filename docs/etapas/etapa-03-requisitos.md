@@ -287,6 +287,7 @@ flowchart LR
 | ID | Requisito | Prioridade | Origem | Critério de aceite |
 |---|---|---|---|---|
 | RF-83 | **Debian enxuto na instalação, funcional e completo:** base Debian mínima oficial sem desktop já vem instalada e compactada (referência de cerca de 220–330 MiB, medida por entrega), compartilhada somente leitura entre contêineres, em disco virtual esparso sobre ZFS comprimido; dependências sob demanda uma vez só da fonte oficial; cache/logs limpos, descarte periódico, pontos de volta expirados e desinstalar devolvendo espaço; completo é acesso ao repositório, não tudo pré-instalado | Essencial | D-39 | Build mede mídia, base instalada e disco após instalação; primeiro `.deb` comum abre sem baixar a base; dois programas compartilham dependência uma vez só; desinstalar devolve espaço medido; variante menor só entra com boot/teste no bhyve; limite offline e de programa pesado declarados |
+| RF-84 | **Cinco decisões da home isolada:** arrependimento de 30 dias com caixa lacrada; privilégios por programa como em celular (primeira vez pergunta, básico rede/som liberado, sensível microfone/câmera/área de transferência/pendrive/impressão só com permissão na hora, revogável, identificação pelo uso real barrado antes de passar); limite de espaço flexível com aviso de crescimento; pontos de volta da permanente dos últimos 30 dias; programa que não funciona na temporária ganha home permanente por tempo indefinido e, se nem assim, uso sem isolamento só com aviso simples, risco explicado, permissão expressa e cancelar visível | Essencial | D-40 | Fechar sem guardar e recuperar no dia 29, destruído após 30; primeira tentativa de microfone pergunta antes de passar e revogar vale; caixa cresce com aviso sem apagar antigo; voltar a ponto de 29 dias e expirar o de 31; programa incompatível com temporária roda na permanente; sem isolamento nunca sem permissão expressa registrada |
 
 ```mermaid
 flowchart TB
@@ -373,6 +374,7 @@ flowchart TB
 | RI-39 | …esconder a atualização a ponto de a pessoa não saber da lentidão, ou exagerar com janela no meio da tela, som, insistência, roubo de foco, botão obrigatório, senha ou pedido de ação por causa de atualização | D-37 | RF-81: roteiro com trabalho aberto, foco conferido e ícone presente só durante |
 | RI-40 | …criar ícone/aviso separado para a VM Debian, mostrar palavra técnica ou nome de máquina virtual à pessoa comum, não saber/acompanhar a atualização Debian por trás, ou deixar o sinal visível depois de terminar | D-38 | RF-82: roteiros de correção comum/crítica/reconstrução com um só sinal, foco intacto e ícone só durante |
 | RI-41 | …encher a mídia/disco com desktop Debian, ISO instaladora como se fosse a VM, base duplicada por programa, dependência “por precaução”, deduplicação ZFS padrão, ponto de volta eterno, ou prometer tamanho final/offline total sem medida e limite declarado | D-39 | RF-83/RNF-24: inventário e medições por entrega; boot/teste da variante; roteiro offline declarando o que falta |
+| RI-42 | …destruir a caixa sem os 30 dias de arrependimento, deixar privilégio sensível passar em silêncio ou sem revogação, teto fixo que quebre programa legítimo, ponto de volta eterno, ou instalar sem isolamento sem aviso simples, permissão expressa e cancelar visível | D-40 | RF-84: testes de prazo, primeira tentativa, revogação, crescimento, expiração e permissão expressa |
 | RI-24 | …encher a ISO/disco com base Linux completas ou duplicadas por aplicação, manter base acordada sem programa aberto, ou mostrar jargão/código de erro ao usuário super leigo | D-17 | RNF-15/RNF-16: medições de disco/memória e revisão das telas RF-58 |
 
 ## 6. Casos de uso (resumo)
@@ -403,6 +405,7 @@ flowchart TB
 | CU-23 | Perceber pelo ícone discreto que a lentidão é atualização e continuar trabalhando | Pessoa comum | RF-81, RI-39 |
 | CU-24 | Perceber pelo mesmo ícone discreto que a atualização Debian está acontecendo e continuar trabalhando | Pessoa comum | RF-82, RI-40 |
 | CU-25 | Instalar o sistema sem mídia gigante e abrir o primeiro `.deb` sem baixar a base Debian | Pessoa comum | RF-83, RNF-24, RI-41 |
+| CU-26 | Usar programa isolado com privilégios perguntados, arrependimento e pontos de volta de 30 dias, e decidir sobre uso sem isolamento | Pessoa comum | RF-84, RI-42 |
 | CU-20 | Energia cai várias vezes durante uso/atualização; sistema acorda íntegro e pessoa continua sem reparo técnico | Pessoa comum | RF-78, RNF-22 |
 
 ```mermaid
@@ -478,4 +481,27 @@ sempre mostrando ao criador e só implementando depois do “pode”.
 > D38: porta do especialista — RF-77/RI-35/CU-19; base é casca lacrada, usuário comum não instala nela, sem confirmação expressa nada entra.
 > D39: ZFS resiliente — RF-78/RNF-22/RI-36/CU-20; integridade conferida, desligamentos bruscos repetidos, ponto de volta e desempenho medido/publicado por entrega.
 
+> D46: cinco decisões da home isolada — RF-84/RI-42/CU-26; 30 dias de arrependimento e de pontos de volta, privilégios como em celular revogáveis, limite flexível e sem isolamento só com permissão expressa.
 > D45: Debian enxuto na instalação — RF-83/RNF-24/RI-41/CU-25; base mínima sem desktop, cerca de 220–330 MiB de referência, compartilhada somente leitura, disco esparso ZFS comprimido e dependências sob demanda.
+
+## Cinco decisões da home isolada fechadas (D46/RF-84)
+
+**Cinco decisões da home isolada fechadas (D46/RF-84):** aprovado pelo criador em 2027-01-01, fechando as cinco decisões que estavam em aberto na home isolada. **1) Arrependimento de 30 dias:** ao fechar um programa sem guardar nada no cofre, a caixa temporária fica **lacrada por 30 dias** para arrependimento — reaberta só pelo Guardião, só para a pessoa escolher o que sincronizar — e depois é destruída de vez, liberando o espaço. **2) Privilégios por programa, como em celular:** na primeira vez que o programa usa um privilégio, o sistema pergunta em linguagem simples se aceita; o básico (rede e som) nasce liberado por padrão, e o sensível (microfone, câmera, área de transferência, pendrive e impressão) só passa com permissão da pessoa na hora, revogáveis, podendo dar e tirar privilégios depois, por programa e por conta. A identificação é **pelo uso real**: a tentativa é barrada antes de passar e o pedido aparece na primeira tentativa, pois programa de fora nem sempre declara tudo antes — nada passa em silêncio. **3) Limite de espaço flexível:** a caixa cresce conforme o programa precisa, sem teto fixo que quebre programa legítimo; se crescer demais, o sistema avisa em linguagem simples e a pessoa pode apertar ou soltar o limite por programa, sem apagar arquivo antigo por conta própria. **4) Pontos de volta de 30 dias:** a home permanente guarda pontos de volta dos **últimos 30 dias**; os mais antigos expiram sozinhos para não encher o disco, e voltar no tempo é só dentro daquela caixa, sem tocar no cofre nem no resto. **5) Programa que não funciona isolado:** primeiro ganha **home isolada permanente, por tempo indefinido** — mesma casa sempre, configurações e arquivos lá dentro, continuando sem enxergar o cofre nem o sistema; se nem assim funcionar, o sistema avisa em linguagem simples que será necessário usar **sem isolamento**, explica o risco e só instala assim com **permissão expressa** da pessoa, com **cancelar visível**, registro e ponto de volta — nunca em silêncio, nunca como plano B automático do Guardião. Detalhe: `docs/conceito/home-isolada.md` §11.4, circuitos 03/04, RF-84/RI-42/CU-26, ADR-024, risco R-25. Nada implementado ainda.
+
+```mermaid
+flowchart TD
+    A[Programa abre na caixa isolada] --> B{Precisa de privilégio sensível?}
+    B -->|primeira vez| C[Sistema pergunta em linguagem simples]
+    C -->|aceita| D[Privilégio vale só para este programa]
+    C -->|nega| E[Continua sem o privilégio]
+    B -->|básico: rede e som| D
+    A --> F{Funciona isolado?}
+    F -->|temporária não| G[Home permanente por tempo indefinido]
+    G -->|nem assim| H[Aviso simples: uso sem isolamento]
+    H -->|permissão expressa| I[Instala sem isolamento, registrado]
+    H -->|cancelar| J[Não instala]
+    A --> K[Fecha sem guardar: caixa lacrada 30 dias]
+    G --> L[Pontos de volta dos últimos 30 dias]
+```
+
+Em uma frase: arrependimento e pontos de volta de 30 dias, privilégios perguntados na primeira vez e revogáveis, espaço flexível com aviso, e sem isolamento só com aviso e permissão expressa.

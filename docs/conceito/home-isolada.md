@@ -344,7 +344,7 @@ Recuperar é trazer algo de volta **sem quebrar a parede**. Os caminhos oficiais
 
 | Situação | Caminho de recuperação |
 |---|---|
-| Você fechou e sincronizou "nada", mas se arrependeu logo depois | Se houver retenção lacrada pós-destruição (decisão a tomar, seção 11.4), o Guardião reabre a caixa retida **só para você escolher o que sincronizar**, e destrói em seguida. Sem retenção, não há o que recuperar — e a tela de destruição precisa ter dito isso antes. |
+| Você fechou e sincronizou "nada", mas se arrependeu logo depois | Há retenção lacrada de **30 dias** (D46, seção 11.4): o Guardião reabre a caixa retida **só para você escolher o que sincronizar**, e destrói em seguida. Passados os 30 dias, não há o que recuperar — e a tela de destruição precisa ter dito isso antes. |
 | O programa travou com trabalho não salvo | O Guardião encerra o programa (seção 3.10), lacra a caixa e oferece a sincronização do que estava lá dentro, como num fechamento normal. |
 | A máquina desligou no meio (queda de energia, travamento do sistema) | Na próxima inicialização, o Guardião encontra as caixas que ficaram abertas, lacra todas e apresenta cada uma para você decidir: sincronizar, manter ou destruir. **Nenhuma é destruída automaticamente na inicialização.** |
 | Uma home permanente ficou corrompida ou o programa não abre mais nela | O Guardião pode voltar a caixa a um estado anterior guardado (snapshot, seção 6) ou criar uma caixa nova e oferecer sincronizar os arquivos da antiga para a home oficial antes de destruí-la. |
@@ -573,16 +573,16 @@ parede. Pense em camadas: se uma falhar, a próxima ainda segura.
 |---|---|---|
 | **Jails** | A parede principal. Cada programa roda dentro de uma jail cuja raiz de arquivos é a caixa dele: de dentro, o "mundo" termina na parede da jail. É o mecanismo oficial do FreeBSD para isolar processos e o sistema de arquivos que eles enxergam. | As paredes e a porta do quarto |
 | **Usuários dedicados** | Cada caixa roda com um usuário do sistema próprio, sem privilégios, diferente do seu usuário e dos outros programas. Mesmo que algo escape da jail, não é "você" perante o sistema de arquivos. | A chave do quarto não abre a sua casa |
-| **ZFS datasets** | Cada home isolada é um dataset próprio: nasce, cresce com limite (quota), é destruída como uma unidade só, sem misturar com a home oficial nem com outras caixas. | O quarto como unidade: entrega e devolução inteiras |
+| **ZFS datasets** | Cada home isolada é um dataset próprio: nasce, cresce com limite flexível (quota ajustável, D46), é destruída como uma unidade só, sem misturar com a home oficial nem com outras caixas. | O quarto como unidade: entrega e devolução inteiras |
 | **ZFS snapshots** | Fotografias instantâneas do estado da caixa, guardadas pelo Guardião, para recuperação e para voltar uma permanente a um estado bom. Snapshot não é visível nem alcançável de dentro da caixa. | A foto do quarto na entrada, guardada na recepção |
 | **`nullfs` somente leitura** | É assim que a pasta de leitura liberada entra na caixa: montada dentro dela com a opção de somente leitura, de modo que nem o programa nem um erro dele consigam escrever na pasta original. | A janela de vidro: vê, não toca |
 | **Capsicum** | Onde o programa colaborar (ou onde o lançador conseguir aplicar), o modo de capacidades restringe ainda mais o que o processo pode fazer: ele só usa os acessos que recebeu explicitamente, sem poder abrir caminhos novos pelo nome. | Dentro do quarto, só as gavetas entregues na mão |
 | **MAC (Mandatory Access Control)** | Políticas obrigatórias do sistema que valem mesmo contra processos que tentem contornar as permissões comuns: uma camada de regra "da casa" que nem o programa nem um usuário comum desligam. | O regulamento do prédio, acima da vontade do hóspede |
-| **`rctl`** | Limites de recursos por caixa/programa (memória, processos, uso de disco via quota do dataset etc.), para um programa não derrubar nem encher a máquina dos outros. | O disjuntor e o limite de bagagem do quarto |
+| **`rctl`** | Limites de recursos por caixa/programa (memória, processos, uso de disco via quota flexível do dataset, D46, etc.), para um programa não derrubar nem encher a máquina dos outros. | O disjuntor e o limite de bagagem do quarto |
 
 ### 6.3. Como as peças se encaixam, passo a passo técnico
 
-1. **Criar:** o Guardião cria um dataset ZFS novo para a caixa (com quota),
+1. **Criar:** o Guardião cria um dataset ZFS novo para a caixa (com quota flexível, D46),
    povoa a caixa com a **cópia da estrutura** da home principal filtrada pela
    lista de sensíveis (seção 3.1.1) — cópia comum de arquivos feita pelo
    Guardião, nunca montagem nem atalho para a home oficial —, cria/associa o
@@ -596,7 +596,7 @@ parede. Pense em camadas: se uma falhar, a próxima ainda segura.
 3. **Lançar:** o Guardião inicia a jail com raiz na caixa, usuário dedicado,
    limites `rctl` aplicados e, onde aplicável, Capsicum/MAC reforçando. O
    programa nasce dentro; nunca houve um instante solto.
-4. **Trabalhar:** o programa escreve no dataset dele. A quota segura o tamanho;
+4. **Trabalhar:** o programa escreve no dataset dele. A quota flexível acompanha o crescimento e avisa se crescer demais (D46);
    o `rctl` segura os demais recursos; a jail segura a visão de mundo.
 5. **Fechar:** o Guardião aguarda o fim de todos os processos da jail, desmonta
    as leituras liberadas e lacra o dataset (ninguém monta aquilo fora do Guardião).
@@ -676,7 +676,7 @@ dentro de uma caixa**. Não é pessimismo: é o motivo de a caixa existir.
 | **Alterar/apagar seus arquivos** | Escrever ou apagar na home oficial | Escrita só dentro da caixa; saída só pela sincronização aprovada, item a item |
 | **Deixar armadilha para a sincronização** | Salvar executável/script disfarçado de documento, esperando você sincronizar e abrir | Sincronizado chega sem permissão de execução, com aviso quando tem cara de executável; você decide item a item |
 | **Caminho traiçoeiro** | Link/atalho apontando para fora do destino, nome com `../` | O Guardião não segue link da caixa para fora; recusa ou neutraliza caminho que escape do destino aprovado |
-| **Encher o disco** | Gravar sem parar até travar a máquina | Quota do dataset por caixa + `rctl`; erro de "sem espaço" fica dentro do mundo dele |
+| **Encher o disco** | Gravar sem parar até travar a máquina | Quota flexível do dataset por caixa, com aviso de crescimento (D46), + `rctl`; erro de "sem espaço" fica dentro do mundo dele |
 | **Travar a máquina / os outros programas** | Consumir memória/CPU/processos sem limite | Limites `rctl` por caixa; encerrar o programa não afeta os demais |
 | **Fingir ser o Guardião** | Desenhar janela falsa de permissão/sincronização para você clicar | A pergunta é desenhada pelo sistema, fora do alcance do programa; programa dentro da caixa não controla a interface do Guardião |
 | **Sobreviver ao fechamento** | Deixar processo escondido rodando após fechar a janela | O Guardião só lacra/sincroniza/destrói após confirmar que **todos** os processos da jail terminaram |
@@ -739,8 +739,9 @@ O que este recurso **não** promete — dito antes, para ninguém descobrir depo
    isolado.** Ela resolve o programa que estranha home vazia, mas programa que
    exige falar com outro programa, portas do sistema (rede, som, câmera) ou
    escrever fora da home continua podendo não funcionar — a resposta segue
-   sendo a lista honesta e a decisão em aberto 5 da seção 11.4, nunca furar a
-   parede em silêncio. E a lista de sensíveis é uma classificação: se um
+   sendo a lista honesta e a decisão 5 da seção 11.4 (D46: permanente por tempo
+   indefinido e, se nem assim, sem isolamento só com permissão expressa),
+   nunca furar a parede em silêncio. E a lista de sensíveis é uma classificação: se um
    arquivo sensível estiver guardado num lugar de configuração comum, a
    fábrica pode não reconhecê-lo — por isso "na dúvida, não copia" e o ajuste
    da lista é seu.
@@ -784,7 +785,7 @@ requisito → critério de aceite → teste.
 | HI-RNF-01 | **Base oficial do fork suave:** bootloader e kernel do fabricante, em fork suave; mecanismos oficiais primeiro e remendo só pela exceção D24. |
 | HI-RNF-02 | **Simples para quem só quer usar:** abrir, usar e fechar programa sem terminal, sem jargão e sem perguntas durante o uso; perguntas só ao abrir (permissão) e ao fechar (sincronização). |
 | HI-RNF-03 | **Desempenho em máquina comum:** abrir e fechar programa com caixa não pode ser perceptivelmente lento a ponto de incentivar desligar o recurso (medir e registrar os tempos). |
-| HI-RNF-04 | **Contenção de recursos:** cada caixa tem quota de disco e limites de recursos; um programa não enche o disco nem trava os outros. |
+| HI-RNF-04 | **Contenção de recursos:** cada caixa tem quota de disco flexível com aviso de crescimento (D46) e limites de recursos; um programa não enche o disco nem trava os outros. |
 | HI-RNF-05 | **Falha segura:** qualquer falha para num estado lacrado e chama você para decidir; nunca destrói, sincroniza ou abre atalho em silêncio. |
 | HI-RNF-06 | **Guardião mínimo:** componente pequeno, privilégio estrito, sem função supérflua, com registro auditável. |
 | HI-RNF-07 | **Linguagem simples:** toda pergunta e aviso em português claro, dizendo quem pede, o quê, para onde e por quanto tempo. |
@@ -804,20 +805,31 @@ requisito → critério de aceite → teste.
 | HI-RI-08 | Não prometer compatibilidade ou isolamento que não foi testado programa por programa. |
 | HI-RI-09 | Não copiar item da lista de sensíveis para a caixa por padrão, nem transformar a cópia da estrutura em atalho/espelho vivo da home oficial. |
 
-### 11.4. Decisões em aberto (para o criador, antes de implementar)
+### 11.4. Cinco decisões fechadas pelo criador (D46/RF-84, 2027-01-01)
 
-1. **Retenção pós-destruição:** existe um prazo curto de arrependimento com a
-   caixa retida e lacrada, ou destruir é imediato e definitivo? (Afeta HI-RF-10
-   e a recuperação da seção 3.9.)
-2. **Rede, área de transferência, som, impressão, câmera, pendrive:** quais
-   portas existirão, com que permissão e qual o padrão de cada uma?
-3. **Tamanho padrão da quota** por caixa e o que acontece com programa que
-   legitimamente precisa de muito espaço (editor de vídeo, por exemplo).
-4. **Snapshot de permanente:** quantos guardar, por quanto tempo, e a tela de
-   voltar no tempo é para o usuário comum ou só para recuperação guiada?
-5. **Programa que não funciona isolado:** fica fora da seleção, entra com aviso
-   honesto ou ganha modo especial aprovado caso a caso? (Nunca furo silencioso.)
+1. **Retenção pós-destruição: 30 dias de arrependimento.** Caixa temporária
+   fechada sem sincronizar fica lacrada por 30 dias, reaberta só pelo
+   Guardião para a pessoa escolher o que sincronizar; depois, destruição
+   definitiva e espaço liberado.
+2. **Privilégios por programa, como em celular.** Primeira vez que o programa
+   usa um privilégio, o sistema pergunta em linguagem simples; básico
+   (rede e som) liberado por padrão; sensível (microfone, câmera, área de
+   transferência, pendrive, impressão) só com permissão na hora, dando e
+   tirando privilégios depois, por programa e por conta. Identificação pelo
+   uso real: a tentativa é barrada antes de passar, pois programa de fora
+   nem sempre declara tudo antes.
+3. **Limite de espaço flexível.** Sem teto fixo que quebre programa legítimo;
+   a caixa cresce conforme precisa, o sistema avisa em linguagem simples se
+   crescer demais e a pessoa aperta ou solta o limite por programa.
+4. **Pontos de volta de 30 dias.** A home permanente guarda os pontos de
+   volta dos últimos 30 dias; os antigos expiram sozinhos.
+5. **Programa que não funciona isolado.** Primeiro ganha home isolada
+   permanente, por tempo indefinido; se nem assim funcionar, aviso em
+   linguagem simples de que será necessário usar sem isolamento, risco
+   explicado e instalação assim só com permissão expressa, cancelar
+   visível, registro e ponto de volta. Nunca furo silencioso.
 
+**Cinco decisões da home isolada fechadas (D46/RF-84):** aprovado pelo criador em 2027-01-01, fechando as cinco decisões que estavam em aberto na home isolada. **1) Arrependimento de 30 dias:** ao fechar um programa sem guardar nada no cofre, a caixa temporária fica **lacrada por 30 dias** para arrependimento — reaberta só pelo Guardião, só para a pessoa escolher o que sincronizar — e depois é destruída de vez, liberando o espaço. **2) Privilégios por programa, como em celular:** na primeira vez que o programa usa um privilégio, o sistema pergunta em linguagem simples se aceita; o básico (rede e som) nasce liberado por padrão, e o sensível (microfone, câmera, área de transferência, pendrive e impressão) só passa com permissão da pessoa na hora, revogáveis, podendo dar e tirar privilégios depois, por programa e por conta. A identificação é **pelo uso real**: a tentativa é barrada antes de passar e o pedido aparece na primeira tentativa, pois programa de fora nem sempre declara tudo antes — nada passa em silêncio. **3) Limite de espaço flexível:** a caixa cresce conforme o programa precisa, sem teto fixo que quebre programa legítimo; se crescer demais, o sistema avisa em linguagem simples e a pessoa pode apertar ou soltar o limite por programa, sem apagar arquivo antigo por conta própria. **4) Pontos de volta de 30 dias:** a home permanente guarda pontos de volta dos **últimos 30 dias**; os mais antigos expiram sozinhos para não encher o disco, e voltar no tempo é só dentro daquela caixa, sem tocar no cofre nem no resto. **5) Programa que não funciona isolado:** primeiro ganha **home isolada permanente, por tempo indefinido** — mesma casa sempre, configurações e arquivos lá dentro, continuando sem enxergar o cofre nem o sistema; se nem assim funcionar, o sistema avisa em linguagem simples que será necessário usar **sem isolamento**, explica o risco e só instala assim com **permissão expressa** da pessoa, com **cancelar visível**, registro e ponto de volta — nunca em silêncio, nunca como plano B automático do Guardião. Detalhe: `docs/conceito/home-isolada.md` §11.4, circuitos 03/04, RF-84/RI-42/CU-26, ADR-024, risco R-25. Nada implementado ainda.
 
 ---
 
