@@ -12,7 +12,6 @@
 | Instalação/atualização da base | **pkgbase** (sistema base empacotado) — método recomendado do fabricante na 15.2; `freebsd-update` só transição (D23/RF-67) | https://lists.freebsd.org/archives/freebsd-announce/2026-December/000375.html | M2/M4 nascem com pkgbase principal + ponto de volta ZFS; prova na entrega correspondente |
 | Desktop (M6) | KDE Plasma **6.8.4**, sessão **Wayland** exclusiva (6.7 foi o último com X11); login SDDM sob KWin Wayland; X11 antigo via Xwayland; Wine em Wayland direto por padrão, Xwayland automático se exigir (D23/D34, RF-68/RF-76) | https://www.freebsd.org/status/report-2026-07-2026-09/kde/ · https://cgit.freebsd.org/ports/commit/?id=a9ddf21755d34dcf9b4f63567baf4e010a68ee48 | Versão conferida na árvore de ports em 01/12/2026; sessão e Wayland direto/Xwayland automático provados na entrega do M6/M8 |
 | ISO base (disc1) | FreeBSD-15.2-RELEASE-amd64-disc1.iso | https://download.freebsd.org/ftp/releases/amd64/amd64/ISO-IMAGES/15.2/ | `ca434b4ab155ac8d68938ef19bcbbda18041dd7b67e3c9ce2ffa5ac2d5185b7a` |
-
 | Wine (M8) | a fixar na entrega 5.1 | fonte oficial do Wine/FreeBSD ports | lista honesta provada nessa versão |
 | Base Debian (M7) | ISO/base correta a fixar na entrega 5; vigiar nova versão/correção crítica/fim de suporte (D26/RF-72) | origens oficiais Debian, assinatura/hash verificados | lista honesta + reconstrução/migração/volta atrás provadas; nunca VM velha vulnerável esquecida |
 
