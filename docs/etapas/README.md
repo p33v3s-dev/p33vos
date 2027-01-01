@@ -6,7 +6,7 @@
 > **Em uma frase:** o projeto anda em etapas, uma de cada vez, para nenhuma decisão nascer no escuro.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-1 ideia · 2 pesquisa · 3 requisitos · 4 conceitual (aprovado em 2026-12-28) · 5 lógico · 6 físico · 7 planejamento. Ler em ordem; cada etapa alimenta a seguinte. Premissas conferidas nas fontes oficiais em 2026-12-29 (D-22/D23): base por **pkgbase** como caminho principal e desktop em **sessão Wayland**; fork suave (sistema derivado) com atualizações oficiais (D-23/D24) — varrido nas 7 etapas. Só criar o sistema depois que estiver tudo redondo e aprovado pelo criador.
+1 ideia · 2 pesquisa · 3 requisitos · 4 conceitual (**versão atual aprovada em 2027-01-01, D48 — só o conceitual; criação ainda não, etapas 5–7 esperando “pode” separado**) · 5 lógico · 6 físico · 7 planejamento. Ler em ordem; cada etapa alimenta a seguinte. Premissas conferidas nas fontes oficiais em 2026-12-29 (D-22/D23): base por **pkgbase** como caminho principal e desktop em **sessão Wayland**; fork suave (sistema derivado) com atualizações oficiais (D-23/D24) — varrido nas 7 etapas. Só criar o sistema depois que estiver tudo redondo e aprovado pelo criador.
 
 ```mermaid
 flowchart LR

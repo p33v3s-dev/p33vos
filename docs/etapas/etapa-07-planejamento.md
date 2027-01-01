@@ -251,19 +251,20 @@ Regras do plano em partes:
 
 ## 5. O que falta para começar (decisões do criador)
 
-1. Ler e analisar a documentação completa (etapas 1–7, circuitos, manual,
-   mapa) e ajudar nos ajustes. A etapa 4 foi aprovada em 2026-12-28;
-   aprovar as etapas 5–7 é o "pode" que libera criar o sistema.
+1. ~~Ler e aprovar o conceitual~~ — **projeto conceitual atual aprovado
+   pelo criador em 2027-01-01 (D48), só o conceitual; criação ainda
+   não.** Falta o **"pode" separado** sobre as etapas 5–7, que é o que
+   libera criar o sistema.
 2. ~~Confirmar a ordem~~ — plano em partes aprovado em 2026-12-28 (seção 2.1): instalador → bootloader só configurado → kernel só configurado, base completa e oficial, sem suporte nosso à base.
 3. ~~Fechar o nome final~~ — codinome histórico P4UOS em 2026-12-28; codinome forte atual **P33VOS** (D41, 2026-12-31) e nome oficial elegante em aberto, com checagem formal de marca antes de fechar.
 4. ~~Autorizar criar o repositório próprio e publicar a especificação~~ —
    autorizado pelo criador em 2026-12-28, junto com o fechamento do codinome histórico P4UOS.
 
-**Estado em 2026-12-28:** especificação completa publicada; MVP "liga e
-entra" local gerado e bootado em QEMU, aguardando teste do criador, sem
-release. **Decisão do criador: só criar o sistema depois que estiver tudo
-redondo** — primeiro ele lê, analisa e ajuda sobre esta documentação.
-Nenhuma entrega nova começa antes disso e do "pode" dele.
+**Estado em 2027-01-01:** especificação completa publicada e **projeto
+conceitual atual aprovado (D48), só o conceitual; criação ainda não**;
+MVP "liga e entra" local gerado e bootado em QEMU, aguardando teste do
+criador, sem release. Nenhuma entrega nova começa antes do **"pode"
+separado** do criador sobre as etapas 5–7.
 
 Parte 2 detalhada (D-24): bootloader amigável em entrega testável própria —
 logo animada silenciosa, Esc/menu simples, recuperação visível, passagem

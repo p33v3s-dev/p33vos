@@ -6,13 +6,13 @@
 > **Em uma frase:** o P33VOS é um sistema simples para quem só quer usar, privado por desenho e nosso sem perder o suporte do FreeBSD oficial.
 > **Como ler:** primeiro a ideia simples, depois o desenho, e só então a profundidade técnica — simples para usar, fácil de entender, profundo para replicar.
 
-> **Estado: documentação completa para leitura.** Etapas 1 a 7 escritas e
-> coerentes; projeto conceitual (etapa 4) **aprovado pelo criador em
-> 2026-12-28**, com ajustes posteriores aprovados um a um; a versão atual
-> aguarda leitura/análise e aprovação das etapas 5–7. Decisão do criador: **só criar o sistema depois que estiver
-> tudo redondo** — primeiro ele lê, analisa e ajuda. MVP "liga e entra"
+> **Estado: projeto conceitual atual aprovado; criação ainda não.** Etapas 1 a 7 escritas e
+> coerentes; o criador aprovou **só o projeto conceitual atual em
+> 2027-01-01 (D48)** — aprovação original em 2026-12-28 e ajustes
+> posteriores aprovados um a um. As **etapas 5–7 e a criação do sistema
+> continuam esperando um “pode” separado** do criador. MVP "liga e entra"
 > local, boot provado em QEMU, aguardando teste; nenhuma implementação
-> nova antes dessa leitura e aprovação. **P33VOS é o codinome forte** da família P33V3S (D41): o **nome oficial elegante está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório é `p33v3s-dev/p33vos` (renomeado em 2026-12-31 por ordem do criador; o endereço antigo redireciona).
+> nova antes desse “pode” separado. **P33VOS é o codinome forte** da família P33V3S (D41): o **nome oficial elegante está em aberto**, para escolha futura do criador com **checagem de marca antes de fechar**. O desenho não depende do nome — circuitos, módulos e segurança continuam os mesmos quando o nome definitivo chegar; o repositório é `p33v3s-dev/p33vos` (renomeado em 2026-12-31 por ordem do criador; o endereço antigo redireciona).
 
 Um sistema de desktop para o dia a dia, **simples para quem só quer usar**, construído
 como **fork suave (sistema derivado) do FreeBSD oficial**: cópia nossa sempre
@@ -61,7 +61,7 @@ consiga instalar e usar em casa, do jeito que já conhece de um desktop comum.
 > — o **centro do projeto** (refeito em 2026-12-29, D32): sumário executivo,
 > princípios, domínio, atores, glossário, C4, casos de uso, experiência,
 > home isolada/defesa em camadas, compatibilidade sem loja e a matriz
-> honesta de viabilidade. **Aprovado pelo criador em 2026-12-28.**
+> honesta de viabilidade. **Versão atual aprovada pelo criador em 2027-01-01 (D48), só o conceitual; criação ainda não, etapas 5–7 esperando “pode” separado.**
 >
 > **🧩 Projeto lógico:** [etapa 5 — projeto lógico](docs/etapas/etapa-05-projeto-logico.md)
 > — módulos M1–M8, contratos, fluxos, ADRs e

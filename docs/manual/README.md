@@ -131,7 +131,7 @@ Detalhe completo na matriz de viabilidade da
 1. [Etapa 1 — ideia e objetivo](../etapas/etapa-01-ideia-e-objetivo.md)
 2. [Etapa 2 — pesquisa](../etapas/etapa-02-pesquisa.md)
 3. [Etapa 3 — requisitos](../etapas/etapa-03-requisitos.md)
-4. [Etapa 4 — projeto conceitual](../etapas/etapa-04-projeto-conceitual.md) ✅ aprovado em 2026-12-28
+4. [Etapa 4 — projeto conceitual](../etapas/etapa-04-projeto-conceitual.md) ✅ **versão atual aprovada em 2027-01-01 (D48), só o conceitual; criação ainda não**
 5. [Etapa 5 — projeto lógico](../etapas/etapa-05-projeto-logico.md)
 6. [Etapa 6 — projeto físico](../etapas/etapa-06-projeto-fisico.md)
 7. [Etapa 7 — planejamento](../etapas/etapa-07-planejamento.md)
@@ -141,12 +141,12 @@ Detalhe completo na matriz de viabilidade da
 
 ## 6. Estado atual, sem maquiagem
 
-Especificação completa publicada para leitura e análise do criador.
-Existe um MVP “liga e entra” local, com boot provado em emulação,
-aguardando teste — ver
+**Projeto conceitual atual aprovado pelo criador em 2027-01-01 (D48),
+só o conceitual; criação ainda não.** Existe um MVP “liga e entra”
+local, com boot provado em emulação, aguardando teste — ver
 [entrega do MVP](../entregas/mvp-liga-e-entra/como-testar.md).
-**Nenhuma implementação nova começa antes de estar tudo redondo** e de o
-criador ler, analisar, ajudar e aprovar.
+**Nenhuma implementação nova começa** antes do **“pode” separado** do
+criador sobre as etapas 5–7.
 
 ## Para quem quer o padrão profissional inteiro
 

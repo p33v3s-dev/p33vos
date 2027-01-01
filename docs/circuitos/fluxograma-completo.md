@@ -77,9 +77,9 @@ flowchart TB
    arriscada; desligamento brusco repetido acorda no último estado
    íntegro; atualização que não sobe volta atrás sozinha.
 
-Nada implementado ainda — este fluxograma é a especificação publicada em
-desenho; a criação continua esperando leitura, análise e o “pode” das
-etapas 5–7.
+Nada implementado ainda — **projeto conceitual atual aprovado em
+2027-01-01 (D48), só o conceitual; criação ainda não**. Etapas 5–7 e
+criação continuam esperando um “pode” separado do criador.
 
 ## Atualização automática total e Debian já na instalação (D42/RF-80)
 

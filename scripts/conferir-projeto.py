@@ -532,11 +532,39 @@ def conferir_pontos_pontuais(files):
                 problemas.append(f"{f}: sem pontos pontuais D47 ({termo})")
     return problemas
 
+
+def conferir_aprovacao_conceitual(files):
+    # D48: conceitual atual aprovado em 2027-01-01, só o conceitual;
+    # etapas 5-7 e criação esperando "pode" separado.
+    chave = ["AGENTS.md", "README.md", "CHANGELOG.md",
+             "docs/etapas/README.md",
+             "docs/etapas/etapa-04-projeto-conceitual.md",
+             "docs/etapas/etapa-07-planejamento.md",
+             "docs/manual/README.md",
+             "docs/circuitos/fluxograma-completo.md"]
+    problemas = []
+    for f in chave:
+        texto = " ".join((R / f).read_text(errors="ignore").lower().split())
+        for termo in ("d48", "2027-01-01", "só o",
+                      "criação ainda não", "etapas 5–7", "separado"):
+            if termo not in texto:
+                problemas.append(f"{f}: sem aprovação conceitual D48 ({termo})")
+    for f in files:
+        if f.endswith(".md") and f != "CHANGELOG.md":
+            txt = (R / f).read_text(errors="ignore")
+            for velha in ("versão atual aguardando leitura",
+                          "versão atual aguarda leitura",
+                          "criação continua esperando leitura",
+                          "criação espera o\ncriador ler"):
+                if velha in txt:
+                    problemas.append(f"{f}: estado antigo pré-D48 ({velha})")
+    return problemas
+
 if __name__ == "__main__":
     files = arquivos()
     dirs = gerar_mapa(files)
     total, quebrados = conferir_links(files)
-    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files) + conferir_atualizacao_automatica(files) + conferir_icone_discreto(files) + conferir_icone_debian(files) + conferir_debian_enxuto(files) + conferir_home_decisoes(files) + conferir_pontos_pontuais(files)
+    vaz = conferir_vazamento(files) + conferir_referencia_modulos(files) + conferir_diagramas(files) + conferir_premissas(files) + conferir_sistema_proprio(files) + conferir_defesa_camadas(files) + conferir_sem_loja(files) + conferir_conceitual(files) + conferir_abertura_simples(files) + conferir_wine_wayland(files) + conferir_sem_marca_terceiro(files) + conferir_codinome(files) + conferir_porta_especialista(files) + conferir_zfs_resiliente(files) + conferir_ambiente_grafico(files) + conferir_atualizacao_automatica(files) + conferir_icone_discreto(files) + conferir_icone_debian(files) + conferir_debian_enxuto(files) + conferir_home_decisoes(files) + conferir_pontos_pontuais(files) + conferir_aprovacao_conceitual(files)
     print(f"arquivos={len(files)} pastas={len(dirs)} links={total} quebrados={len(quebrados)} vazamento={len(vaz)}")
     for q in quebrados + vaz: print("PROBLEMA:", q)
     sys.exit(1 if quebrados or vaz else 0)

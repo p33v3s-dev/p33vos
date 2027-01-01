@@ -14,8 +14,10 @@
 > sistema — o que ele é, para quem, com que palavras e com que cara — antes de
 > qualquer desenho técnico (etapa 5) ou tecnologia (etapa 6).
 >
-> **Aprovado pelo criador em 2026-12-28**, incluindo a matriz de
-> viabilidade da seção 14. **Refação conceitual de 2026-12-29 (D32):**
+> **Versão atual aprovada pelo criador em 2027-01-01 (D48), só o
+> conceitual; criação ainda não.** Aprovação original em 2026-12-28,
+> incluindo a matriz de viabilidade da seção 14. Etapas 5–7 continuam
+> esperando um “pode” separado. **Refação conceitual de 2026-12-29 (D32):**
 > documento reestruturado como centro do projeto, sem seções duplicadas,
 > com casos de uso, experiência, defesa em camadas e rastreabilidade
 > coerentes; nenhuma decisão anterior foi apagada. Aprovação não tranca o documento: ajustes
@@ -84,9 +86,10 @@ flowchart TB
     H -.->|"só o que a pessoa aprovar"| I
 ```
 
-**Estado honesto:** isto é o projeto conceitual aprovado e a especificação
-completa para leitura. Nada novo está implementado; a criação espera o
-criador ler, analisar, ajudar e aprovar as etapas 5–7.
+**Estado honesto:** projeto conceitual atual aprovado pelo criador em
+2027-01-01 (D48), **só o conceitual; criação ainda não**. Nada novo está
+implementado; etapas 5–7 e criação continuam esperando um “pode”
+separado do criador.
 
 ## 2. Princípios que mandam no desenho
 
@@ -576,10 +579,10 @@ base (`versoes.md`), como manda a etapa 2.
 Este documento é o **centro do projeto**: etapas 5–7, circuitos 00–09,
 governança, manual e README derivam dele sem reinterpretar. Mudança de
 conceito entra aqui primeiro, registrada com o que mudou e por quê, e é
-varrida em tudo que afetar. **Aprovado pelo criador em 2026-12-28**;
-refação estrutural de 2026-12-29 (D32) sem apagar decisão nenhuma. A
-criação do sistema continua esperando leitura, análise, ajuda do criador e
-o “pode” sobre as etapas 5–7.
+varrida em tudo que afetar. Aprovação original em 2026-12-28, refação
+estrutural de 2026-12-29 (D32) sem apagar decisão nenhuma e **versão
+atual aprovada em 2027-01-01 (D48), só o conceitual; criação ainda
+não**. Etapas 5–7 e criação continuam esperando um “pode” separado.
 
 **Porta do especialista (D38/RF-77):** a base FreeBSD oficial é apenas a
 **casca lacrada** do sistema. O usuário comum **não instala nada nela** —
